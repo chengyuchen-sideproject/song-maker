@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>歌曲製造機 Pro | AI 曲風整改 × 台美股饒舌 × Suno & YouTube 全套工作站</title>
-  <link rel="stylesheet" href="css/style.css?v=20261126k" />
+  <link rel="stylesheet" href="css/style.css?v=20261126l" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0d1117" />
 </head>
@@ -261,25 +261,28 @@
           </div>
         </div>
 
-        <!-- Suno 免費音檔提取與下載破解區 -->
+        <!-- Suno 官方嵌入播放與系統內錄轉 WAV 工具 -->
         <div style="margin-top:16px;padding:14px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.35);border-radius:12px">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-            <div style="font-weight:800;color:#34d399;font-size:0.95rem">🔓 Suno 免費音檔提取器 (免訂閱直接下載 MP3 / 影片原檔)</div>
-            <span style="font-size:0.75rem;color:#94a3b8">支援貼上 Suno 分享連結 (`suno.com/song/...` 或 `suno.com/s/...`)</span>
+            <div style="font-weight:800;color:#34d399;font-size:0.95rem">🎙️ Suno 歌曲內嵌播放 & 瀏覽器分頁無損內錄轉 .WAV</div>
+            <span style="font-size:0.75rem;color:#94a3b8">為什麼直接抓 `.m4a` 打不開？因為 Suno 新版已對 `.m4a` 啟用 AES-CTR 串流加密！</span>
           </div>
           <div class="input-with-btn" style="margin-bottom:10px">
             <input
               type="text"
               id="suno-share-url"
-              placeholder="在此貼上 Suno 的歌曲分享網址 (例如 https://suno.com/song/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)..."
+              placeholder="貼上 Suno 歌曲網址 (例如 https://suno.com/song/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx) 載入官方播放器..."
             />
-            <button id="btn-extract-suno" class="btn-accent" style="background:#10b981;white-space:nowrap">🎧 解析免費下載連結</button>
+            <button id="btn-extract-suno" class="btn-accent" style="background:#10b981;white-space:nowrap">🎧 載入播放器 & 啟動內錄</button>
           </div>
           <div id="suno-extract-result" style="display:none;padding:10px 12px;background:#090d16;border:1px solid #1e293b;border-radius:8px;margin-bottom:10px;font-size:0.84rem"></div>
           <div style="font-size:0.78rem;color:#cbd5e1;line-height:1.6">
-            💡 <strong>為什麼舊版 <code>cdn1.suno.ai</code> 會顯示 <code>MissingKey</code>？</strong><br>
-            Suno 官方近期已將舊的 <code>cdn1.suno.ai/*.mp3</code> 鎖上 AWS CloudFront 簽章（直接開會出現 <code>Missing Key-Pair-Id</code>），並將真實音檔改放在公開串流節點 <strong><code>d2lwuy8qc234o3.cloudfront.net/1/clip/{UUID}.m4a</code></strong>！<br>
-            ✅ <strong>現在只要將 Suno 歌曲網址貼到上方並按「🎧 解析免費下載連結」</strong>，系統會自動連線至新版免簽章節點，提供 <strong>一鍵直接下載 `.m4a` 原生高音質音檔</strong> 與 <strong>瀏覽器即時無損轉檔 `.wav` 下載</strong>（完全不會再出現 `MissingKey`）！
+            💡 <strong>為什麼下載下來的 <code>.m4a</code> 無法播放也無法轉 MP3？</strong><br>
+            經檢測檔案標頭，Suno 最新版（代號 Mango DRM）已將所有公開 <code>.m4a</code> 音檔使用 <strong>AES-CTR 加密</strong>，因此直接下載回來的檔案是加密資料塊，任何播放器或轉檔軟體都無法開啟。<br>
+            ✅ <strong>100% 成功儲存為無損 <code>.WAV</code> 的方法（瀏覽器分頁數位內錄）：</strong><br>
+            1️⃣ 在上方貼上 Suno 歌曲網址按「🎧 載入播放器 & 啟動內錄」（或直接在另一分頁打開 Suno 歌曲頁面）。<br>
+            2️⃣ 點擊下方出現的 <strong>「🔴 開始錄製分頁音訊 (自動轉無損 .WAV)」</strong>，在彈出的瀏覽器視窗選擇<strong>該分頁</strong>並勾選<strong>「一併分享分頁音訊 (Share tab audio)」</strong>。<br>
+            3️⃣ 播放完畢後點擊「⏹ 停止並下載 .WAV 音檔」，即可直接獲得<strong>完全未加密、任何播放器與剪輯軟體皆可直接開啟的高音質 <code>.wav</code> 音樂檔</strong>！
           </div>
         </div>
       </div>
@@ -329,6 +332,6 @@
 
   <div id="toast" class="toast" aria-live="polite">已複製到剪貼簿！</div>
 
-  <script src="js/app.js?v=20261126k"></script>
+  <script src="js/app.js?v=20261128a"></script>
 </body>
 </html>
