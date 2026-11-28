@@ -1710,8 +1710,119 @@ const SUNO_REC_STATE = {
   lastSoundEpoch: 0,
   autoStopOnSilence: true,
   maxDurationSec: 0,
-  exportMp4: true
+  exportMp4: true,
+  mvImages: [],
+  mvLyrics: []
 };
+
+function extractCleanLyricsForMv() {
+  const lyricsEl = document.getElementById("out-lyrics");
+  if (!lyricsEl) return [];
+  const raw = lyricsEl.innerText || lyricsEl.textContent || "";
+  return raw
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l && !/^\[.*\]$/.test(l) && !/^🇹🇼|^🇺🇸/.test(l))
+    .map((l) => l.replace(/\[[^\]]+\]/g, "").trim())
+    .filter((l) => l.length >= 3);
+}
+
+function detectLyricScene(line, titleText) {
+  const txt = `${line || ""} ${titleText || ""}`.toLowerCase();
+  if (/跌停|崩盤|斷頭|追繳|綠油油|青青草原|泡麵|公園|紙箱|溫蒂|麥當勞|套牢|墓碑|死貓|crash|margin|liquidat|noodle|wendy|bleed|red/.test(txt)) {
+    return { id: "crash", label: "🩸 崩盤洗盤警戒", c1: "#071a12", c2: "#1a0a10", accent: "#4ade80", accent2: "#ef4444", icon: "📉" };
+  }
+  if (/ai|算力|輝達|nvda|晶片|晶圓|台積電|tsmc|cowos|矽光子|機器人|比特幣|bitcoin|btc|agent|silicon|gpu/.test(txt)) {
+    return { id: "ai", label: "🤖 AI 算力新紀元", c1: "#081226", c2: "#1b1038", accent: "#38bdf8", accent2: "#a855f7", icon: "⚡" };
+  }
+  if (/軋空|漲停|破頂|主升段|多頭|鑽石手|噴出|黃金交叉|新高|squeeze|moon|diamond|bull|breakout|rocket/.test(txt)) {
+    return { id: "bull", label: "🚀 多頭軋空主升段", c1: "#1f0a12", c2: "#241409", accent: "#f87171", accent2: "#fde047", icon: "🚀" };
+  }
+  if (/選擇權|夜盤|莊家|關稅|聯準會|美債|外資|四巫日|法說會|options|tariff|fed|powell|bond|futures|wall street/.test(txt)) {
+    return { id: "battle", label: "🎯 多空籌碼對決", c1: "#0a1428", c2: "#210e1c", accent: "#60a5fa", accent2: "#fb7185", icon: "🎯" };
+  }
+  return { id: "stage", label: "🎤 原創音樂現場", c1: "#0b1120", c2: "#1e1b4b", accent: "#34d399", accent2: "#fde047", icon: "🎵" };
+}
+
+function handleSunoMvImagesUpload(inputEl) {
+  const files = Array.from((inputEl && inputEl.files) || []).slice(0, 12);
+  if (!files.length) return;
+  SUNO_REC_STATE.mvImages = [];
+  let loaded = 0;
+  files.forEach((file) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        SUNO_REC_STATE.mvImages.push(img);
+        loaded++;
+        if (loaded === files.length) {
+          updateMvImagePreviewBar();
+          refreshMvPreviewCanvas();
+          showToast(`🖼️ 已載入 ${SUNO_REC_STATE.mvImages.length} 張圖片，將自動串接成動態轉場 MV！`);
+        }
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function clearSunoMvImages() {
+  SUNO_REC_STATE.mvImages = [];
+  const inp = document.getElementById("input-suno-mv-images");
+  if (inp) inp.value = "";
+  updateMvImagePreviewBar();
+  refreshMvPreviewCanvas();
+  showToast("🧹 已清除自訂圖片，改用歌詞自動主題動畫 MV！");
+}
+
+function updateMvImagePreviewBar() {
+  const bar = document.getElementById("suno-mv-thumbs");
+  if (!bar) return;
+  if (!SUNO_REC_STATE.mvImages.length) {
+    bar.innerHTML = `<span style="font-size:0.72rem;color:#94a3b8">未上傳圖片：錄製時將依歌名與歌詞關鍵字自動繪製多場景動態小 MV + 封面</span>`;
+    return;
+  }
+  bar.innerHTML = `
+    <span style="font-size:0.72rem;color:#34d399;font-weight:700">✅ 已載入 ${SUNO_REC_STATE.mvImages.length} 張串接圖（每 10 秒平滑縮放轉場）：</span>
+    <button type="button" onclick="clearSunoMvImages()" style="padding:2px 8px;font-size:0.7rem;border-radius:4px;border:1px solid #475569;background:#1e293b;color:#f87171;cursor:pointer">✕ 清除圖片</button>
+  `;
+}
+
+function refreshMvPreviewCanvas() {
+  const preview = document.getElementById("suno-mv-preview-canvas");
+  if (!preview) return;
+  const titleText = (document.getElementById("out-song-title")?.textContent || "AI Stock Market Rap").trim();
+  const presetObj = STYLE_PRESETS[currentState.preset];
+  const subText = `${presetObj ? presetObj.nameZh : "AI Music"}  •  ${currentState.bpm} BPM  •  台美股饒舌`;
+  const lyrics = extractCleanLyricsForMv();
+  drawYouTubeVisualizerFrame(preview, null, null, titleText, subText, 5, lyrics, 240);
+}
+
+function downloadYouTubeCoverPng() {
+  const c = document.createElement("canvas");
+  c.width = 1280;
+  c.height = 720;
+  const titleText = (document.getElementById("out-song-title")?.textContent || "AI Stock Market Rap").trim();
+  const presetObj = STYLE_PRESETS[currentState.preset];
+  const subText = `${presetObj ? presetObj.nameZh : "AI Music"}  •  ${currentState.bpm} BPM  •  台美股饒舌`;
+  const lyrics = extractCleanLyricsForMv();
+  drawYouTubeVisualizerFrame(c, null, null, titleText, subText, 12, lyrics, 240);
+  c.toBlob((blob) => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    const stamp = new Date().toISOString().replace(/[:.T-]/g, "").slice(0, 14);
+    a.download = `youtube-cover-${stamp}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+    showToast("🖼️ 已下載 1280×720 YouTube 封面縮圖 (.PNG)！");
+  }, "image/png");
+}
 
 function pickYouTubeVideoMime() {
   if (typeof MediaRecorder === "undefined") return null;
@@ -1731,97 +1842,226 @@ function pickYouTubeVideoMime() {
   return null;
 }
 
-function drawYouTubeVisualizerFrame(canvas, analyser, freqData, titleText, subText, elapsedSec) {
+function drawImageCoverKenBurns(ctx, img, W, H, progress, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  const scale = 1.04 + progress * 0.1;
+  const imgRatio = img.width / Math.max(1, img.height);
+  const canvasRatio = W / H;
+  let drawW, drawH;
+  if (imgRatio > canvasRatio) {
+    drawH = H * scale;
+    drawW = drawH * imgRatio;
+  } else {
+    drawW = W * scale;
+    drawH = drawW / imgRatio;
+  }
+  const panX = (progress - 0.5) * 40;
+  const panY = (0.5 - progress) * 20;
+  ctx.drawImage(img, (W - drawW) / 2 + panX, (H - drawH) / 2 + panY, drawW, drawH);
+  ctx.restore();
+}
+
+function drawYouTubeVisualizerFrame(canvas, analyser, freqData, titleText, subText, elapsedSec, lyricsArr = [], totalDurSec = 240) {
   const ctx = canvas.getContext("2d");
   const W = canvas.width;
   const H = canvas.height;
+  const t = elapsedSec;
 
-  // 背景漸層
-  const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, "#090d1a");
-  bg.addColorStop(0.5, "#111b33");
-  bg.addColorStop(1, "#0b1120");
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W, H);
-
-  // 細微科技網格線
-  ctx.strokeStyle = "rgba(56, 189, 248, 0.07)";
-  ctx.lineWidth = 1;
-  for (let x = 0; x < W; x += 64) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  // 取得目前對應歌詞行與下一行
+  const lines = Array.isArray(lyricsArr) && lyricsArr.length ? lyricsArr : [];
+  let curLine = "";
+  let nextLine = "";
+  if (lines.length) {
+    const dur = Math.max(60, totalDurSec || 240);
+    const idx = Math.min(lines.length - 1, Math.floor((t / dur) * lines.length));
+    curLine = lines[idx] || "";
+    nextLine = lines[idx + 1] || "";
   }
-  for (let y = 0; y < H; y += 64) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-  }
+  const scene = detectLyricScene(curLine, titleText);
 
-  // 頂部標籤
-  ctx.fillStyle = "rgba(16, 185, 129, 0.2)";
-  ctx.strokeStyle = "#10b981";
-  ctx.lineWidth = 2;
-  ctx.fillRect(W / 2 - 230, 56, 460, 42);
-  ctx.strokeRect(W / 2 - 230, 56, 460, 42);
-  ctx.fillStyle = "#34d399";
-  ctx.font = "bold 20px 'Segoe UI', 'Microsoft JhengHei', sans-serif";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText("SONG MAKER PRO  •  OFFICIAL AUDIO", W / 2, 77);
-
-  // 主歌名（自動換行最多 2 行）
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "bold 46px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
-  const maxW = W - 160;
-  let line1 = titleText || "AI Stock Market Rap";
-  let line2 = "";
-  if (ctx.measureText(line1).width > maxW) {
-    const mid = Math.ceil(line1.length * 0.55);
-    line2 = line1.slice(mid);
-    line1 = line1.slice(0, mid);
-  }
-  if (line2) {
-    ctx.fillText(line1, W / 2, 168);
-    ctx.fillText(line2, W / 2, 224);
+  // 1. 背景層：若有上傳圖片，進行平滑 Ken Burns 串接轉場；否則繪製歌詞主題動態背景
+  const imgs = SUNO_REC_STATE.mvImages || [];
+  if (imgs.length > 0) {
+    const slideSec = 10;
+    const rawIdx = Math.floor(t / slideSec);
+    const curImg = imgs[rawIdx % imgs.length];
+    const nextImg = imgs[(rawIdx + 1) % imgs.length];
+    const localP = (t % slideSec) / slideSec;
+    drawImageCoverKenBurns(ctx, curImg, W, H, localP, 1);
+    if (imgs.length > 1 && localP > 0.85) {
+      const fade = (localP - 0.85) / 0.15;
+      drawImageCoverKenBurns(ctx, nextImg, W, H, 0, fade);
+    }
+    // 電影感暗角遮罩，確保字幕與封面字清晰
+    const ov = ctx.createLinearGradient(0, 0, 0, H);
+    ov.addColorStop(0, "rgba(7,11,22,0.72)");
+    ov.addColorStop(0.45, "rgba(7,11,22,0.38)");
+    ov.addColorStop(1, "rgba(7,11,22,0.88)");
+    ctx.fillStyle = ov;
+    ctx.fillRect(0, 0, W, H);
   } else {
-    ctx.fillText(line1, W / 2, 190);
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, scene.c1);
+    bg.addColorStop(1, scene.c2);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 細微網格
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.07)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    // 依歌詞場景繪製動態視覺元素（K線 / 算力節點 / 雷達光暈）
+    const glow = ctx.createRadialGradient(W * 0.5, H * 0.42, 30, W * 0.5, H * 0.42, 460);
+    glow.addColorStop(0, scene.accent + "33");
+    glow.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    // 動態背景 K 線蠟燭圖
+    const candleCount = 22;
+    for (let i = 0; i < candleCount; i++) {
+      const cx = 60 + i * 56;
+      const wave = Math.sin(i * 0.55 + t * 0.8) * 65 + Math.cos(i * 0.3 - t * 0.4) * 35;
+      const trend = scene.id === "bull" ? -i * 6 : (scene.id === "crash" ? i * 5.5 : 0);
+      const cy = 360 + wave + trend;
+      const ch = 26 + ((i * 19) % 48);
+      const isUp = scene.id === "crash" ? (i % 4 === 0) : (i % 3 !== 0);
+      ctx.strokeStyle = isUp ? "rgba(248,113,113,0.32)" : "rgba(74,222,128,0.32)";
+      ctx.fillStyle = isUp ? "rgba(239,68,68,0.22)" : "rgba(34,197,94,0.22)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - ch * 0.9);
+      ctx.lineTo(cx, cy + ch * 0.9);
+      ctx.stroke();
+      ctx.fillRect(cx - 10, cy - ch / 2, 20, ch);
+    }
   }
 
-  // 副標
-  ctx.fillStyle = "#94a3b8";
-  ctx.font = "22px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
-  ctx.fillText(subText, W / 2, 272);
+  // 2. 左側自動生成專輯封面卡片 (Cover Art)
+  const cardX = 72, cardY = 64, cardS = 220;
+  ctx.save();
+  ctx.shadowColor = scene.accent;
+  ctx.shadowBlur = 24;
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(cardX, cardY, cardS, cardS);
+  ctx.restore();
+  if (imgs.length > 0) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(cardX, cardY, cardS, cardS);
+    ctx.clip();
+    drawImageCoverKenBurns(ctx, imgs[0], cardS, cardS, 0, 1);
+    ctx.restore();
+  } else {
+    const cg = ctx.createLinearGradient(cardX, cardY, cardX + cardS, cardY + cardS);
+    cg.addColorStop(0, scene.accent);
+    cg.addColorStop(1, scene.accent2);
+    ctx.fillStyle = cg;
+    ctx.fillRect(cardX, cardY, cardS, cardS);
+    ctx.fillStyle = "rgba(9,13,26,0.58)";
+    ctx.fillRect(cardX + 12, cardY + 12, cardS - 24, cardS - 24);
+    ctx.font = "76px 'Segoe UI Emoji', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(scene.icon, cardX + cardS / 2, cardY + cardS / 2 - 14);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 18px 'Microsoft JhengHei', sans-serif";
+    ctx.fillText(scene.label.replace(/^[^\s]+\s/, ""), cardX + cardS / 2, cardY + cardS - 34);
+  }
+  ctx.strokeStyle = scene.accent;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(cardX, cardY, cardS, cardS);
 
-  // 即時 48 柱音訊頻譜視覺化
+  // 3. 右上方歌名、場景標籤與曲風資訊
+  const infoX = cardX + cardS + 38;
+  ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+  ctx.fillRect(infoX, cardY, 270, 34);
+  ctx.strokeStyle = scene.accent;
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(infoX, cardY, 270, 34);
+  ctx.fillStyle = scene.accent;
+  ctx.font = "bold 16px 'Microsoft JhengHei', sans-serif";
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText(`SONG MAKER PRO • ${scene.label}`, infoX + 12, cardY + 17);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 42px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
+  const maxTitleW = W - infoX - 70;
+  let t1 = titleText || "AI Stock Market Rap";
+  let t2 = "";
+  if (ctx.measureText(t1).width > maxTitleW) {
+    const split = Math.ceil(t1.length * 0.54);
+    t2 = t1.slice(split);
+    t1 = t1.slice(0, split);
+  }
+  ctx.fillText(t1, infoX, cardY + 86);
+  if (t2) ctx.fillText(t2, infoX, cardY + 138);
+
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = "21px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
+  ctx.fillText(subText, infoX, cardY + (t2 ? 190 : 148));
+
+  // 4. 中央 48 柱即時音訊頻譜視覺化
   if (analyser && freqData) {
     analyser.getByteFrequencyData(freqData);
   }
   const barCount = 48;
-  const specW = W - 220;
-  const startX = 110;
-  const baseY = 590;
-  const maxBarH = 260;
+  const specW = W - 144;
+  const startX = 72;
+  const baseY = 500;
+  const maxBarH = 165;
   const gap = 6;
   const barW = (specW - gap * (barCount - 1)) / barCount;
 
   for (let i = 0; i < barCount; i++) {
     const idx = Math.floor((i / barCount) * (freqData ? freqData.length * 0.65 : 1));
-    const val = freqData ? freqData[idx] / 255 : 0.1;
-    const h = Math.max(10, Math.round(val * maxBarH));
+    const val = freqData ? freqData[idx] / 255 : (0.2 + Math.abs(Math.sin(i * 0.4 + t * 2)) * 0.45);
+    const h = Math.max(8, Math.round(val * maxBarH));
     const x = startX + i * (barW + gap);
     const y = baseY - h;
-
     const grad = ctx.createLinearGradient(0, y, 0, baseY);
-    grad.addColorStop(0, "#fde047");
-    grad.addColorStop(0.45, "#38bdf8");
-    grad.addColorStop(1, "#10b981");
+    grad.addColorStop(0, scene.accent2);
+    grad.addColorStop(1, scene.accent);
     ctx.fillStyle = grad;
     ctx.fillRect(x, y, barW, h);
   }
 
-  // 底部時間顯示
-  const mm = String(Math.floor(elapsedSec / 60)).padStart(2, "0");
-  const ss = String(elapsedSec % 60).padStart(2, "0");
-  ctx.fillStyle = "#64748b";
-  ctx.font = "bold 20px Consolas, monospace";
-  ctx.fillText(`HD 720P  |  ${mm}:${ss}`, W / 2, 658);
+  // 5. 下方動態歌詞字幕區 (Karaoke Subtitle Box)
+  ctx.fillStyle = "rgba(9, 13, 26, 0.82)";
+  ctx.fillRect(60, 528, W - 120, 128);
+  ctx.strokeStyle = scene.accent + "88";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(60, 528, W - 120, 128);
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#fde047";
+  ctx.font = "bold 30px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
+  const dispCur = curLine.length > 36 ? curLine.slice(0, 36) + "…" : (curLine || titleText);
+  ctx.fillText(dispCur, W / 2, 576);
+
+  if (nextLine) {
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "20px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
+    const dispNext = nextLine.length > 46 ? nextLine.slice(0, 46) + "…" : nextLine;
+    ctx.fillText(dispNext, W / 2, 624);
+  }
+
+  // 6. 底部進度條與時間
+  const mm = String(Math.floor(t / 60)).padStart(2, "0");
+  const ss = String(Math.floor(t % 60)).padStart(2, "0");
+  const pct = Math.min(1, t / Math.max(60, totalDurSec || 240));
+  ctx.fillStyle = "#1e293b";
+  ctx.fillRect(60, 678, W - 220, 8);
+  ctx.fillStyle = scene.accent;
+  ctx.fillRect(60, 678, Math.round((W - 220) * pct), 8);
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = "bold 18px Consolas, monospace";
+  ctx.fillText(`HD 720P  ${mm}:${ss}`, W - 60, 684);
 }
 
 async function extractSunoFreeDownload() {
@@ -1896,8 +2136,21 @@ async function extractSunoFreeDownload() {
           </label>
         </div>
 
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;background:rgba(30,41,59,0.55);border-radius:6px;border:1px dashed #334155">
+          <label class="btn-secondary-sm" style="cursor:pointer;padding:5px 10px;font-size:0.76rem;color:#38bdf8;border-color:#38bdf8">
+            🖼️ 上傳 1~12 張圖片串接小 MV（選填）
+            <input type="file" id="input-suno-mv-images" accept="image/*" multiple style="display:none" onchange="handleSunoMvImagesUpload(this)" />
+          </label>
+          <button type="button" onclick="downloadYouTubeCoverPng()" class="btn-secondary-sm" style="cursor:pointer;padding:5px 10px;font-size:0.76rem;color:#fde047;border-color:#fde047">🎨 下載 720p YouTube 封面縮圖 (.PNG)</button>
+          <div id="suno-mv-thumbs" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span style="font-size:0.72rem;color:#94a3b8">未上傳圖片：錄製時將依歌名與歌詞關鍵字自動繪製多場景動態小 MV + 封面</span>
+          </div>
+        </div>
+
+        <canvas id="suno-mv-preview-canvas" width="1280" height="720" style="width:100%;max-width:480px;aspect-ratio:16/9;border-radius:8px;border:1px solid #334155;background:#090d1a"></canvas>
+
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-          <button type="button" id="btn-suno-rec-start" onclick="startSunoTabRecorder()" class="btn-accent" style="padding:8px 14px;border-radius:6px;font-size:0.84rem;background:#ef4444;color:#fff;font-weight:700;border:none;cursor:pointer">🔴 開始背景靜音錄製 (.MP4 / .WAV)</button>
+          <button type="button" id="btn-suno-rec-start" onclick="startSunoTabRecorder()" class="btn-accent" style="padding:8px 14px;border-radius:6px;font-size:0.84rem;background:#ef4444;color:#fff;font-weight:700;border:none;cursor:pointer">🔴 開始背景靜音錄製 (.MP4 小MV / .WAV)</button>
           <button type="button" id="btn-suno-rec-stop" onclick="stopSunoTabRecorder()" disabled class="btn-secondary-sm" style="padding:8px 14px;border-radius:6px;font-size:0.84rem;cursor:pointer;color:#fde047;border-color:#fde047;opacity:0.5">⏹ 停止並下載 YouTube .MP4</button>
           <span id="suno-rec-timer" style="font-family:Consolas,monospace;font-size:0.86rem;color:#94a3b8;font-weight:700">00:00</span>
         </div>
@@ -1915,6 +2168,7 @@ async function extractSunoFreeDownload() {
     </div>
   `;
   showToast(uuid ? "🎧 Suno 播放器已載入，按紅色按鈕即可開始無損內錄！" : "🎙️ 已開啟分頁無損內錄工具！");
+  setTimeout(refreshMvPreviewCanvas, 30);
 }
 
 async function startSunoTabRecorder() {
@@ -2007,7 +2261,7 @@ async function startSunoTabRecorder() {
     SUNO_REC_STATE.mediaRecorder = null;
     clearInterval(SUNO_REC_STATE.videoDrawTimer);
     if (mimePick) {
-      const vCanvas = document.createElement("canvas");
+      const vCanvas = document.getElementById("suno-mv-preview-canvas") || document.createElement("canvas");
       vCanvas.width = 1280;
       vCanvas.height = 720;
       SUNO_REC_STATE.videoCanvas = vCanvas;
@@ -2015,12 +2269,15 @@ async function startSunoTabRecorder() {
       const titleText = (document.getElementById("out-song-title")?.textContent || "AI Stock Market Rap").trim();
       const presetObj = STYLE_PRESETS[currentState.preset];
       const subText = `${presetObj ? presetObj.nameZh : "AI Music"}  •  ${currentState.bpm} BPM  •  台美股饒舌`;
+      SUNO_REC_STATE.mvLyrics = extractCleanLyricsForMv();
+      const totalDurEst = maxDurSec > 0 ? maxDurSec : 240;
 
-      drawYouTubeVisualizerFrame(vCanvas, analyserNode, freqData, titleText, subText, 0);
+      drawYouTubeVisualizerFrame(vCanvas, analyserNode, freqData, titleText, subText, 0, SUNO_REC_STATE.mvLyrics, totalDurEst);
       SUNO_REC_STATE.videoDrawTimer = setInterval(() => {
         if (!SUNO_REC_STATE.isRecording) return;
-        const sec = Math.floor((Date.now() - SUNO_REC_STATE.startEpoch) / 1000);
-        drawYouTubeVisualizerFrame(vCanvas, analyserNode, freqData, titleText, subText, sec);
+        const baseEpoch = SUNO_REC_STATE.firstSoundEpoch || SUNO_REC_STATE.startEpoch;
+        const sec = Math.max(0, (Date.now() - baseEpoch) / 1000);
+        drawYouTubeVisualizerFrame(vCanvas, analyserNode, freqData, titleText, subText, sec, SUNO_REC_STATE.mvLyrics, totalDurEst);
       }, 100);
 
       const canvasStream = vCanvas.captureStream(15);
