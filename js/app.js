@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "VT1-sitWRtY": {
+    title: "Avril Lavigne《Wish You Were Here》催淚深情流行龐克搖滾 × 賣飛在起漲點的吶喊說唱",
+    bpm: 82,
+    preset: "avril-wishyouwerehere",
+    vibe: "清脆心碎木吉他刷弦與脆弱真誠女聲主歌 (82 BPM) × 副歌核爆級失真電吉他音牆與撕裂吶喊（「Damn, damn, damn! 真希望我的持股還在車上，I wish you were here!」）× 中段走心男聲快嘴 Rap 唱出砍在阿呆谷、眼睜睜看著飆股鎖漲停的痛徹心扉！",
+    dna: ["💔 \"Damn, Damn, Damn! 賣飛在起漲點\"", "🎸 82 BPM 木吉他抒情轉核爆流行龐克", "🚀 \"I Wish You Were Here!\" 盼持股還在車上", "🎤 艾薇兒式撕裂高音×走心快嘴 Rap"]
+  },
   X8COjmk4Jkg: {
     title: "KAFE.HU & KEY.L 劉聰《經濟艙》微醺詩意爵士說唱 × 雲層之上治癒副歌",
     bpm: 82,
@@ -188,6 +195,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "avril-wishyouwerehere": {
+    nameZh: "Avril Lavigne《Wish You Were Here》風：催淚木吉他轉核爆流行龐克搖滾 ×「Damn, damn, damn!」賣飛吶喊女高音 × 走心說唱",
+    defaultBpm: 82,
+    sunoStyleZh:
+      "Emotional 2010s pop-rock power ballad and pop-punk anthem fused with heartfelt Mandarin hip-hop rap, {BPM} BPM, crisp tender strummed acoustic guitar and vulnerable intimate female rock vocal in the verse building into an explosive arena chorus with crashing distorted power-chord electric guitars, pounding live stadium drums, and a raw soaring high-belt female vocal screaming with bittersweet longing (Damn, damn, damn! What I'd do to have you here! I wish you were here!), trading bars with an emotional melodic male rapper in Verse 2 about selling too early before a massive bull run, goosebump-inducing dynamic contrast",
+    sunoStyleEn:
+      "Emotional 2010s pop-punk power ballad and stadium alternative rock crossover with heartfelt melodic rap verse, {BPM} BPM, intimate strummed acoustic guitar and fragile raw female vocal in the verse exploding into thunderous distorted power-chord guitars, soaring high-note female rock belt (Damn, damn, damn! What I'd do to have you here, here, here! I wish you were here!), crashing cymbals and an emotional rapid-fire male rap verse about paper-handing right before the breakout, cathartic anthemic finale",
+    sunoExclude: "EDM, techno, trap cowbell, death metal, dark drill, robotic autotune, cheerful ukulele",
+    dnaTags: ["💔 \"Damn, Damn, Damn! 賣飛在起漲點\"", "🎸 82 BPM 木吉他抒情轉核爆流行龐克", "🚀 \"I Wish You Were Here!\" 盼持股還在車上", "🎤 艾薇兒式撕裂高音×走心快嘴 Rap"]
+  },
   "kafehu-economycabin": {
     nameZh: "KAFE.HU & 劉聰《經濟艙》風：微醺爵士鋼琴 Boom-Bap × 磁性意識流詩意說唱 ×「就算你在經濟艙」走心旋律副歌",
     defaultBpm: 82,
@@ -462,7 +479,7 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "kafehu-economycabin",
+  preset: "avril-wishyouwerehere",
   bpm: 82,
   topics: new Set([
     "nvda",
@@ -2630,6 +2647,193 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAvrilWishYouWereHerePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Damn, damn, damn! 真希望我的持股還在車上，I wish you were here, here, here!";
+  const hookLineEn =
+    currentState.customHook ||
+    "Damn, damn, damn! What I'd do to still hold you here, here, here! I wish you were here!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、鴻海";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Foxconn";
+
+  const lyricsZh = `[Intro: Tender Crisp Strummed Acoustic Guitar Arpeggios & Soft Heartbeat Kick Drum (82 BPM)]
+[Vulnerable Emotional Female Rock Vocal - Avril Style]
+我可以很堅強，我可以假裝不在乎帳面上的盈虧
+但一打開 ${stockList} 的日Ｋ線，看著它甩開我一路直衝雲霄……
+所有的防備瞬間瓦解。
+
+[Verse 1: Intimate Emotional Female Vocal, Clean Acoustic Guitar Strums & Gentle Bass]
+I can be tough, I can be strong
+面對千點震盪我曾發誓絕不退讓
+但那天早盤的一根假跌破長黑棒，卻把我的信心徹底擊碎在地上
+我在阿呆谷底顫抖著按下全部市價賣出
+以為自己逃過了崩盤，卻在十分鐘後眼睜睜看著它鎖死漲停一字線飛向天際！
+
+[Pre-Chorus: Escalating Electric Guitar Swell & Building Tom-Drum Roll]
+Everything I say, 說好一張不賣奇蹟自來
+Now I'm staring at an empty portfolio, 空手望著主升段離開
+Every single tick it climbs higher without me, 痛到快無法呼吸——！
+
+[Chorus: Explosive Pop-Punk Power-Chord Electric Guitars & Soaring Raw Female High-Note Belt!]
+${hookLineZh}
+What I'd do to have my shares back right here, here, here!
+看著 ${stockList} 破頂創歷史新高，我卻只能在場外拍斷大腿 (I wish you were here!)
+Damn, damn, damn! 那天為什麼要手賤砍在最低點
+如果時間能倒流回開盤九點零五分，我發誓用鑽石手死抱到永遠
+I wish, I wish you were here!
+
+[Verse 2: Heartfelt Melodic Male Rapper Trading Emotional Bars with Female Vocal Over Driving Rock Drums!]
+[Rapper] （深情走心流行龐克說唱 × 密集押韻自嘲 Flow）
+Yo! 打開對帳單看著已實現獲利只有可憐的三千塊便當錢
+轉頭看我剛賣掉的 ${stockList} 連拉五根漲停板，少賺了一台保時捷跟半間信義區套房的頭期款
+昨天被主力精準掃掉停損就立刻Ｖ轉噴出，感覺市場在我螢幕後面裝了監視器
+聽信股版冥燈反指標喊高檔出貨，結果追高殺低兩面巴，賣飛在起漲點比套牢還讓人窒息
+關掉看盤 APP 走進公園吹冷風，看著螢幕上別人曬出的翻倍對帳單只剩滿腔悔恨
+但這次擦乾眼淚我不再當軟弱的紙手，等下一次回測頸線與 VWAP 支撐，我一定把失去的榮耀全部討回來！
+[Female Vocal] Everything I did, 砍倉的那一秒我真的後悔莫及
+Now I'm never gonna let a fakeout shake me out again——！
+
+[Chorus: Explosive Pop-Punk Power-Chord Electric Guitars & Full Band Stadium Climax!]
+${hookLineZh}
+What I'd do to have my shares back right here, here, here!
+看著 ${stockList} 軋空噴出不回頭，空手的痛比融資斷頭還撕裂 (I wish you were here!)
+Damn, damn, damn! 明明買在最漂亮的起漲點
+卻為了區區幾趴的洗盤把整段波段主升段雙手拱讓給外資
+I wish, I wish you were here!
+
+[Bridge: Stripped-Back Heartbreaking Acoustic Guitar & Raw Whispering Vocal Building into Screaming Climax!]
+[Female Vocal, soft and fragile]
+No, I don't wanna let go... 我再也不要輕易放手
+這一次我看穿了五檔抽單與假跌破的詭計……
+([Rapper] 記住賣飛的痛！下次上車握緊鑽石手，絕不在黎明前下車！Let's go!)
+[Female Vocal, Maximum Soaring High-Note Belt!]
+I'm holding on to the next breakout—NEVER LETTING GO!
+
+[Chorus: Final Maximum Voltage Arena Pop-Punk Finale, Overlapping Dual Vocals & Crashing Cymbals!]
+${hookLineZh}
+What I'd do to have you here, here, here!
+從今天起告別紙手與追高殺低，鎖定 ${stockList} 迎接下一段輝煌主升段
+Damn, damn, damn! 曾經賣飛的眼淚，都會化作未來翻倍的勳章
+I wish, I wish you were here!
+
+[Outro: Fading Acoustic Guitar Chords & Bittersweet Whisper]
+[Female Vocal]
+Damn, damn, damn... 下一次漲停，我一定還在車上。
+I wish you were here... 收盤！
+[End]`;
+
+  const lyricsEn = `[Intro: Tender Crisp Strummed Acoustic Guitar Arpeggios & Soft Heartbeat Kick Drum (82 BPM)]
+[Vulnerable Emotional Female Rock Vocal - Avril Style]
+I can be tough, I can be strong
+Staring at the ${stockListEn} breakout chart after I sold the bottom...
+It's not like that at all.
+
+[Verse 1: Intimate Emotional Female Vocal, Clean Acoustic Guitar Strums & Gentle Bass]
+I can be tough, I can be strong
+Thought I could survive every shakeout all day long
+There's just something about that morning fakeout candle that broke my nerve
+Hit market sell right at the exact bottom tick, thought I was being smart
+Ten minutes later it reversed and locked limit-up, tearing my whole heart apart!
+
+[Pre-Chorus: Escalating Electric Guitar Swell & Building Tom-Drum Roll]
+Everything I swore about having diamond hands
+Vanished in a panic when the stop-hunt hit the stands
+Watching every green candle climb higher without me—!
+
+[Chorus: Explosive Pop-Punk Power-Chord Electric Guitars & Soaring Raw Female High-Note Belt!]
+${hookLineEn}
+Watching ${stockListEn} blast past all-time highs from the sidelines in tears!
+Damn, damn, damn! Why did my paper hands fold right at the floor?
+If I could rewind back to 9:05 AM, I'd hold forevermore
+I wish, I wish you were here!
+
+[Verse 2: Heartfelt Melodic Male Rapper Trading Emotional Bars with Female Vocal Over Driving Rock Drums!]
+[Rapper] (Heartfelt Pop-Punk Rap Flow × Relatable Retail Confession)
+Yo! Sold for a tiny lunch-money profit thinking I outsmarted the tape
+Then watched ${stockListEn} rip five straight sessions into outer space without a brake
+Swear the market maker tapped my stop-loss to the penny just to V-shape and fly
+Selling early at the launchpad hurts ten times worse than watching a bag bleed dry
+Closed the broker app walking past the park bench replaying that panic click in my head
+Never again—next pullback to VWAP support I'm strapping in with iron hands instead!
+[Female Vocal] Everything I lost, I'm learning from the pain
+Next time the bull run starts I'm riding through the rain—!
+
+[Chorus: Explosive Pop-Punk Power-Chord Electric Guitars & Full Band Stadium Climax!]
+${hookLineEn}
+Watching ${stockListEn} squeeze the shorts without my position on board!
+Damn, damn, damn! Had the cleanest breakout entry of the year
+Gave it all away to a five-minute stop-hunt fueled by fear
+I wish, I wish you were here!
+
+[Bridge: Stripped-Back Heartbreaking Acoustic Guitar & Raw Whispering Vocal Building into Screaming Climax!]
+[Female Vocal, soft and fragile]
+No, I don't wanna let go... never folding on a shakeout again...
+([Rapper] Remember the pain of selling too early—next wave we hold to the moon!)
+[Female Vocal, Maximum Soaring High-Note Belt!]
+I'm staying on the rocket—NEVER LETTING GO!
+
+[Chorus: Final Maximum Voltage Arena Pop-Punk Finale, Overlapping Dual Vocals & Crashing Cymbals!]
+${hookLineEn}
+Goodbye paper hands, locking onto ${stockListEn} for the next parabolic run
+Damn, damn, damn! Every missed-gain tear turns into diamond discipline won
+I wish, I wish you were here!
+
+[Outro: Fading Acoustic Guitar Chords & Bittersweet Whisper]
+[Female Vocal]
+Damn, damn, damn... next limit-up, I'll still be on board.
+I wish you were here... Market closed!
+[End]`;
+
+  return {
+    zh: {
+      title: "真希望持股還在車上・賣飛的眼淚 (Wish You Were Here on the Bull Run)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI催淚流行龐克搖滾】《真希望持股還在車上 Wish You Were Here》｜致敬艾薇兒 Avril Lavigne 經典神曲！唱出賣飛在起漲點的痛 (Official Audio)`,
+        `《真希望持股還在車上 (Wish You Were Here on the Bull Run)》｜「Damn, damn, damn!」木吉他抒情轉核爆搖滾 × 走心說唱 (${bpm} BPM)`,
+        `砍在阿呆谷十分鐘後直接漲停噴出？聽完艾薇兒風《Wish You Were Here》全體散戶破防落淚 💔🎸`
+      ],
+      ytDesc: `💔「Damn, damn, damn! 真希望我的持股還在車上，I wish you were here, here, here!」
+致敬搖滾小天后 Avril Lavigne（艾薇兒）全球破數億點擊的最催淚流行龐克神曲《Wish You Were Here》（參考網址：VT1-sitWRtY），這首《真希望持股還在車上・賣飛的眼淚 (Wish You Were Here on the Bull Run)》以 ${bpm} BPM 清脆心碎的木吉他刷弦與脆弱真誠女聲主歌揭開序幕，並在副歌瞬間炸裂為核爆級失真電吉他音牆與艾薇兒式撕裂吶喊高音！
+精準唱出每個股民最破防的共同回憶——比套牢更痛的，就是早盤被一根假跌破長黑棒洗出場、在阿呆谷底砍掉 ${stockList}，結果十分鐘後眼睜睜看著它鎖死漲停一路破頂創歷史新高（「賣飛在起漲點」）；中段更加入走心男聲快嘴 Rap，從自嘲「只賺便當錢卻少賺一台保時捷」到立誓下次用鑽石手死抱到底！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 催淚木吉他流行搖滾抒情 ➔ 副歌核爆級 Pop-Punk 失真電吉他音牆
+• 完美還原原曲標誌性「Damn, damn, damn! I wish you were here!」撕裂情感爆發力
+• 女聲搖滾吶喊 × 中段深情走心快嘴 Rap 雙軌交織
+
+💬 你最痛的一次「賣飛在起漲點」是哪一支股票？在留言區刷一排「💔 Damn! 真希望我還在車上」！
+
+#台股 #美股 #AvrilLavigne #WishYouWereHere #艾薇兒 #流行龐克 #搖滾饒舌 #賣飛 #阿呆谷 #台積電 #輝達 #股市迷因 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "真希望持股還在車上・賣飛的眼淚 (Wish You Were Here on the Bull Run)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `真希望持股還在車上 (Wish You Were Here on the Bull Run) | Avril Lavigne Style Pop-Punk Ballad × Stock Rap (${bpm} BPM)`,
+        `"Damn, Damn, Damn! Why Did I Sell the Bottom?" 💔🎸 Selling Too Early Anthem (Official AI Audio)`,
+        `When You Paper-Hand Right Before the Breakout 🚀 Avril Lavigne "Wish You Were Here" Wall Street Parody`
+      ],
+      ytDesc: `💔 "Damn, damn, damn! What I'd do to still hold you here, here, here! I wish you were here!"
+Inspired by Avril Lavigne's iconic emotional pop-punk power ballad "Wish You Were Here", this ${bpm} BPM acoustic-to-explosive rock anthem and heartfelt rap crossover captures the most heartbreaking feeling in trading: getting shaken out at the exact bottom of ${stockListEn} and watching it rocket to all-time highs without you!
+
+#StockMarketRap #AvrilLavigne #WishYouWereHere #PopPunk #PaperHands #DiamondHands #WallStreetMemes #TSMC #NVDA #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildKafehuEconomyCabinPackage(p, bpm, flags) {
@@ -6831,6 +7035,17 @@ function buildSongPackage() {
   const hasTariff = currentState.topics.has("tariff");
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
+
+  if (currentState.preset === "avril-wishyouwerehere") {
+    return buildAvrilWishYouWereHerePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
 
   if (currentState.preset === "kafehu-economycabin") {
     return buildKafehuEconomyCabinPackage(p, bpm, {
