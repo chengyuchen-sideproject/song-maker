@@ -1696,7 +1696,10 @@ const SUNO_REC_STATE = {
   startEpoch: 0,
   timerId: null,
   currentUuid: "",
-  lastBlobUrl: ""
+  lastBlobUrl: "",
+  hasDetectedAudio: false,
+  lastSoundEpoch: 0,
+  autoStopOnSilence: true
 };
 
 async function extractSunoFreeDownload() {
@@ -1751,8 +1754,19 @@ async function extractSunoFreeDownload() {
       `}
 
       <div style="padding:10px 12px;background:#0f172a;border:1px solid rgba(16,185,129,0.4);border-radius:8px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:0.78rem;color:#cbd5e1">
+          <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+            <input type="checkbox" id="chk-suno-silent-bg" checked />
+            <span>🔇 背景靜音錄製（不放出聲音，可切到其他視窗做別的事）</span>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+            <input type="checkbox" id="chk-suno-auto-stop" checked />
+            <span>⏱️ 播完自動停止並下載 .WAV（偵測結尾靜音 4 秒）</span>
+          </label>
+        </div>
+
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-          <button type="button" id="btn-suno-rec-start" onclick="startSunoTabRecorder()" class="btn-accent" style="padding:8px 14px;border-radius:6px;font-size:0.84rem;background:#ef4444;color:#fff;font-weight:700;border:none;cursor:pointer">🔴 開始錄製分頁音訊 (自動轉無損 .WAV)</button>
+          <button type="button" id="btn-suno-rec-start" onclick="startSunoTabRecorder()" class="btn-accent" style="padding:8px 14px;border-radius:6px;font-size:0.84rem;background:#ef4444;color:#fff;font-weight:700;border:none;cursor:pointer">🔴 開始背景靜音錄製 (.WAV)</button>
           <button type="button" id="btn-suno-rec-stop" onclick="stopSunoTabRecorder()" disabled class="btn-secondary-sm" style="padding:8px 14px;border-radius:6px;font-size:0.84rem;cursor:pointer;color:#fde047;border-color:#fde047;opacity:0.5">⏹ 停止並下載 .WAV 音檔</button>
           <span id="suno-rec-timer" style="font-family:Consolas,monospace;font-size:0.86rem;color:#94a3b8;font-weight:700">00:00</span>
         </div>
@@ -1785,6 +1799,12 @@ async function startSunoTabRecorder() {
   const timerEl = document.getElementById("suno-rec-timer");
   const outputEl = document.getElementById("suno-rec-output");
 
+  const silentBg = document.getElementById("chk-suno-silent-bg")?.checked ?? true;
+  const autoStop = document.getElementById("chk-suno-auto-stop")?.checked ?? true;
+  SUNO_REC_STATE.autoStopOnSilence = autoStop;
+  SUNO_REC_STATE.hasDetectedAudio = false;
+  SUNO_REC_STATE.lastSoundEpoch = 0;
+
   try {
     if (statusEl) statusEl.textContent = "⏳ 請在瀏覽器視窗選擇播放 Suno 的分頁，並勾選「分享分頁音訊」...";
     const stream = await navigator.mediaDevices.getDisplayMedia({
@@ -1792,7 +1812,8 @@ async function startSunoTabRecorder() {
       audio: {
         echoCancellation: false,
         noiseSuppression: false,
-        autoGainControl: false
+        autoGainControl: false,
+        suppressLocalAudioPlayback: silentBg
       },
       preferCurrentTab: Boolean(SUNO_REC_STATE.currentUuid)
     });
@@ -1843,6 +1864,20 @@ async function startSunoTabRecorder() {
       const pct = Math.min(100, Math.round(rms * 280));
       const meterEl = document.getElementById("suno-rec-meter");
       if (meterEl) meterEl.style.width = `${pct}%`;
+
+      // 偵測音訊開始與播完後的結尾靜音（4 秒自動停止下載）
+      const nowMs = Date.now();
+      if (rms > 0.002) {
+        SUNO_REC_STATE.hasDetectedAudio = true;
+        SUNO_REC_STATE.lastSoundEpoch = nowMs;
+      } else if (
+        SUNO_REC_STATE.autoStopOnSilence &&
+        SUNO_REC_STATE.hasDetectedAudio &&
+        SUNO_REC_STATE.lastSoundEpoch > 0 &&
+        (nowMs - SUNO_REC_STATE.lastSoundEpoch) >= 4000
+      ) {
+        stopSunoTabRecorder();
+      }
     };
 
     sourceNode.connect(processorNode);
@@ -1870,7 +1905,9 @@ async function startSunoTabRecorder() {
     }
     if (outputEl) outputEl.style.display = "none";
     if (statusEl) {
-      statusEl.innerHTML = `<span style="color:#34d399;font-weight:700">🔴 錄音中 (${SUNO_REC_STATE.sampleRate} Hz 立體聲無損 PCM) — 現在請按 Suno 播放鍵！</span>`;
+      const modeTag = silentBg ? "🔇 背景靜音錄製中（喇叭不會出聲）" : "🔴 錄音中";
+      const autoTag = autoStop ? "・播完將自動停止下載" : "";
+      statusEl.innerHTML = `<span style="color:#34d399;font-weight:700">${modeTag} (${SUNO_REC_STATE.sampleRate} Hz 無損 PCM${autoTag}) — 按下 Suno 播放鍵即可切走視窗！</span>`;
     }
 
     clearInterval(SUNO_REC_STATE.timerId);
