@@ -1781,13 +1781,137 @@ function updateMvImagePreviewBar() {
   const bar = document.getElementById("suno-mv-thumbs");
   if (!bar) return;
   if (!SUNO_REC_STATE.mvImages.length) {
-    bar.innerHTML = `<span style="font-size:0.72rem;color:#94a3b8">未上傳圖片：錄製時將依歌名與歌詞關鍵字自動繪製多場景動態小 MV + 封面</span>`;
+    bar.innerHTML = `<span style="font-size:0.72rem;color:#94a3b8">未載入圖片：可點「✨ AI 自動生成歌詞關聯圖」或自行上傳圖片；未載入時會使用動態 K 線主題 MV</span>`;
     return;
   }
+  const thumbsHtml = SUNO_REC_STATE.mvImages
+    .map((img, i) => `<img src="${img.src}" alt="MV-${i + 1}" style="width:52px;height:30px;object-fit:cover;border-radius:4px;border:1px solid #38bdf8" />`)
+    .join("");
   bar.innerHTML = `
-    <span style="font-size:0.72rem;color:#34d399;font-weight:700">✅ 已載入 ${SUNO_REC_STATE.mvImages.length} 張串接圖（每 10 秒平滑縮放轉場）：</span>
+    <span style="font-size:0.72rem;color:#34d399;font-weight:700">✅ 已載入 ${SUNO_REC_STATE.mvImages.length} 張 MV 串接圖（每 10 秒平滑縮放轉場）：</span>
+    <div style="display:inline-flex;gap:4px;align-items:center">${thumbsHtml}</div>
     <button type="button" onclick="clearSunoMvImages()" style="padding:2px 8px;font-size:0.7rem;border-radius:4px;border:1px solid #475569;background:#1e293b;color:#f87171;cursor:pointer">✕ 清除圖片</button>
   `;
+}
+
+function buildMvImagePromptsFromLyrics() {
+  const titleText = (document.getElementById("out-song-title")?.textContent || "").trim();
+  const lyrics = extractCleanLyricsForMv().join(" ");
+  const allTxt = `${titleText} ${lyrics}`.toLowerCase();
+  const baseStyle = "cinematic music video still, ultra detailed digital art, dramatic neon lighting, 16:9 widescreen, no text, no letters, no watermark";
+
+  const prompts = [];
+  // 1. 封面主視覺：依歌名/曲風
+  if (/經濟艙|economy cabin|飛機|靠窗/.test(allTxt)) {
+    prompts.push(`moody rainy airplane economy class window seat at night overlooking glowing neon city skyline and holographic stock chart reflections, lo-fi jazz hip hop vibe, ${baseStyle}`);
+  } else if (/complicated|複雜|艾薇兒|滑板/.test(allTxt)) {
+    prompts.push(`rebellious Y2K punk rock neon cityscape with glowing holographic candlestick stock charts on billboards, energetic electric guitar aura, ${baseStyle}`);
+  } else if (/radioactive|核爆|末日/.test(allTxt)) {
+    prompts.push(`apocalyptic neon stadium thunder lightning storm, glowing cybernetic golden bull rising from silicon ashes with stock charts, ${baseStyle}`);
+  } else if (/viva|王朝|國王/.test(allTxt)) {
+    prompts.push(`majestic fallen king in modern suit standing atop Wall Street skyscraper overlooking golden holographic stock market empire, ${baseStyle}`);
+  } else {
+    prompts.push(`epic Wall Street and Taipei 101 cyberpunk financial district at night, giant glowing neon bull and bear holographic statues with candlestick charts, ${baseStyle}`);
+  }
+
+  // 2~4. 依歌詞關鍵字自動匹配關聯場景
+  const scenePool = [
+    {
+      re: /輝達|nvda|台積電|tsmc|cowos|算力|ai|晶片|機器人|silicon|gpu/,
+      prompt: `futuristic glowing silicon microchip wafer factory and cyberpunk AI supercomputer server hall with cyan and gold laser beams, ${baseStyle}`
+    },
+    {
+      re: /軋空|漲停|破頂|主升段|鑽石手|噴出|squeeze|moon|diamond|bull/,
+      prompt: `massive glowing neon red and golden bull rocket blasting upward through dark storm clouds with soaring stock chart lasers, ${baseStyle}`
+    },
+    {
+      re: /崩盤|跌停|斷頭|泡麵|公園|紙箱|溫蒂|青青草原|套牢|crash|margin|noodle|wendy/,
+      prompt: `moody cinematic lone trader sitting under neon rain at midnight staring at glowing green and red candlestick screens, cyberpunk dramatic atmosphere, ${baseStyle}`
+    },
+    {
+      re: /選擇權|夜盤|莊家|關稅|聯準會|美債|外資|options|tariff|fed|futures/,
+      prompt: `late night high-tech Wall Street trading command center with six glowing monitors showing options charts, tense dramatic blue and crimson lighting, ${baseStyle}`
+    },
+    {
+      re: /比特幣|bitcoin|btc|微策略|mstr/,
+      prompt: `glowing golden bitcoin monolith floating above cyberpunk metropolis with digital data streams and neon skyline, ${baseStyle}`
+    },
+    {
+      re: /航海|水手|長榮|貨櫃|shipping/,
+      prompt: `giant neon-lit cargo container ship sailing through dramatic stormy cybernetic ocean waves under glowing stock market aurora, ${baseStyle}`
+    }
+  ];
+
+  scenePool.forEach((s) => {
+    if (prompts.length < 4 && s.re.test(allTxt)) {
+      prompts.push(s.prompt);
+    }
+  });
+
+  const fallbacks = [
+    `dramatic cyberpunk stock exchange floor with glowing holographic candlestick charts floating in midair, ${baseStyle}`,
+    `futuristic neon sports car parked overlooking glowing night financial skyline with reflections on wet asphalt, ${baseStyle}`,
+    `abstract glowing gold and emerald financial wave spectrum pulsing in dark concert stage spotlight, ${baseStyle}`
+  ];
+  let fbIdx = 0;
+  while (prompts.length < 4 && fbIdx < fallbacks.length) {
+    prompts.push(fallbacks[fbIdx++]);
+  }
+  return prompts.slice(0, 4);
+}
+
+async function generateAiMvImagesFromLyrics(btnEl) {
+  const bar = document.getElementById("suno-mv-thumbs");
+  const origText = btnEl ? btnEl.textContent : "";
+  const prompts = buildMvImagePromptsFromLyrics();
+  const baseSeed = Math.floor(Math.random() * 900000) + 1000;
+
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = "⏳ AI 正在依歌詞繪製 4 張關聯圖...";
+  }
+  if (bar) {
+    bar.innerHTML = `<span style="font-size:0.74rem;color:#38bdf8">⏳ 正在依據歌名與歌詞情境生成 4 張 1280×720 AI 關聯圖片（約需 8~18 秒）...</span>`;
+  }
+
+  let doneCount = 0;
+  const loadOne = (prompt, idx) => new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    const timer = setTimeout(() => resolve(null), 28000);
+    img.onload = () => {
+      clearTimeout(timer);
+      doneCount++;
+      if (bar) {
+        bar.innerHTML = `<span style="font-size:0.74rem;color:#38bdf8">⏳ AI 關聯圖片生成中 (${doneCount}/${prompts.length})...</span>`;
+      }
+      resolve(img);
+    };
+    img.onerror = () => {
+      clearTimeout(timer);
+      resolve(null);
+    };
+    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1280&height=720&nologo=true&seed=${baseSeed + idx * 37}`;
+    img.src = url;
+  });
+
+  const results = await Promise.all(prompts.map((p, i) => loadOne(p, i)));
+  const validImgs = results.filter(Boolean);
+
+  if (btnEl) {
+    btnEl.disabled = false;
+    btnEl.textContent = origText;
+  }
+
+  if (validImgs.length > 0) {
+    SUNO_REC_STATE.mvImages = validImgs;
+    updateMvImagePreviewBar();
+    refreshMvPreviewCanvas();
+    showToast(`✨ 已成功生成 ${validImgs.length} 張歌詞關聯 AI 圖片，封面與小 MV 已套用！`);
+  } else {
+    updateMvImagePreviewBar();
+    showToast("⚠️ AI 圖片伺服器暫時忙碌，請稍後再試或改用手動上傳圖片！");
+  }
 }
 
 function refreshMvPreviewCanvas() {
@@ -1840,6 +1964,42 @@ function pickYouTubeVideoMime() {
     } catch (e) {}
   }
   return null;
+}
+
+function wrapCanvasText(ctx, text, maxWidth, maxLines = 2) {
+  const str = String(text || "").trim();
+  if (!str) return [""];
+  const lines = [];
+  let current = "";
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    const test = current + ch;
+    if (ctx.measureText(test).width > maxWidth && current.length > 0) {
+      lines.push(current);
+      if (lines.length >= maxLines) {
+        let last = lines[maxLines - 1];
+        while (last.length > 1 && ctx.measureText(last + "…").width > maxWidth) {
+          last = last.slice(0, -1);
+        }
+        lines[maxLines - 1] = last + "…";
+        return lines;
+      }
+      current = ch === " " ? "" : ch;
+    } else {
+      current = test;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
+function truncateCanvasText(ctx, text, maxWidth) {
+  let str = String(text || "").trim();
+  if (ctx.measureText(str).width <= maxWidth) return str;
+  while (str.length > 1 && ctx.measureText(str + "…").width > maxWidth) {
+    str = str.slice(0, -1);
+  }
+  return str + "…";
 }
 
 function drawImageCoverKenBurns(ctx, img, W, H, progress, alpha) {
@@ -1975,35 +2135,31 @@ function drawYouTubeVisualizerFrame(canvas, analyser, freqData, titleText, subTe
   ctx.lineWidth = 3;
   ctx.strokeRect(cardX, cardY, cardS, cardS);
 
-  // 3. 右上方歌名、場景標籤與曲風資訊
+  // 3. 右上方歌名、場景標籤與曲風資訊（動態計算框線寬度與精準換行，絕不超出邊界）
   const infoX = cardX + cardS + 38;
-  ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
-  ctx.fillRect(infoX, cardY, 270, 34);
+  const maxTitleW = W - infoX - 64;
+  const badgeText = `SONG MAKER PRO • ${scene.label}`;
+  ctx.font = "bold 16px 'Microsoft JhengHei', sans-serif";
+  const badgeW = Math.min(maxTitleW, Math.ceil(ctx.measureText(badgeText).width) + 28);
+  ctx.fillStyle = "rgba(15, 23, 42, 0.82)";
+  ctx.fillRect(infoX, cardY, badgeW, 34);
   ctx.strokeStyle = scene.accent;
   ctx.lineWidth = 1.5;
-  ctx.strokeRect(infoX, cardY, 270, 34);
+  ctx.strokeRect(infoX, cardY, badgeW, 34);
   ctx.fillStyle = scene.accent;
-  ctx.font = "bold 16px 'Microsoft JhengHei', sans-serif";
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.fillText(`SONG MAKER PRO • ${scene.label}`, infoX + 12, cardY + 17);
+  ctx.fillText(truncateCanvasText(ctx, badgeText, badgeW - 20), infoX + 14, cardY + 17);
 
   ctx.fillStyle = "#ffffff";
-  ctx.font = "bold 42px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
-  const maxTitleW = W - infoX - 70;
-  let t1 = titleText || "AI Stock Market Rap";
-  let t2 = "";
-  if (ctx.measureText(t1).width > maxTitleW) {
-    const split = Math.ceil(t1.length * 0.54);
-    t2 = t1.slice(split);
-    t1 = t1.slice(0, split);
-  }
-  ctx.fillText(t1, infoX, cardY + 86);
-  if (t2) ctx.fillText(t2, infoX, cardY + 138);
+  ctx.font = "bold 40px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
+  const titleLines = wrapCanvasText(ctx, titleText || "AI Stock Market Rap", maxTitleW, 2);
+  ctx.fillText(titleLines[0] || "", infoX, cardY + 84);
+  if (titleLines[1]) ctx.fillText(titleLines[1], infoX, cardY + 136);
 
   ctx.fillStyle = "#cbd5e1";
-  ctx.font = "21px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
-  ctx.fillText(subText, infoX, cardY + (t2 ? 190 : 148));
+  ctx.font = "20px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
+  ctx.fillText(truncateCanvasText(ctx, subText, maxTitleW), infoX, cardY + (titleLines[1] ? 188 : 146));
 
   // 4. 中央 48 柱即時音訊頻譜視覺化
   if (analyser && freqData) {
@@ -2137,13 +2293,14 @@ async function extractSunoFreeDownload() {
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;background:rgba(30,41,59,0.55);border-radius:6px;border:1px dashed #334155">
+          <button type="button" onclick="generateAiMvImagesFromLyrics(this)" class="btn-accent" style="cursor:pointer;padding:6px 12px;font-size:0.78rem;background:#7c3aed;color:#fff;font-weight:700;border:none;border-radius:6px">✨ AI 自動生成 4 張歌詞關聯 MV 圖</button>
           <label class="btn-secondary-sm" style="cursor:pointer;padding:5px 10px;font-size:0.76rem;color:#38bdf8;border-color:#38bdf8">
-            🖼️ 上傳 1~12 張圖片串接小 MV（選填）
+            🖼️ 手動上傳 1~12 張圖片
             <input type="file" id="input-suno-mv-images" accept="image/*" multiple style="display:none" onchange="handleSunoMvImagesUpload(this)" />
           </label>
           <button type="button" onclick="downloadYouTubeCoverPng()" class="btn-secondary-sm" style="cursor:pointer;padding:5px 10px;font-size:0.76rem;color:#fde047;border-color:#fde047">🎨 下載 720p YouTube 封面縮圖 (.PNG)</button>
-          <div id="suno-mv-thumbs" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            <span style="font-size:0.72rem;color:#94a3b8">未上傳圖片：錄製時將依歌名與歌詞關鍵字自動繪製多場景動態小 MV + 封面</span>
+          <div id="suno-mv-thumbs" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%">
+            <span style="font-size:0.72rem;color:#94a3b8">未載入圖片：可點「✨ AI 自動生成歌詞關聯圖」或自行上傳圖片；未載入時會使用動態 K 線主題 MV</span>
           </div>
         </div>
 
