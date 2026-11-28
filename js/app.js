@@ -1689,7 +1689,14 @@ const SUNO_REC_STATE = {
   audioCtx: null,
   sourceNode: null,
   processorNode: null,
+  analyserNode: null,
+  mediaDestNode: null,
   silentGain: null,
+  mediaRecorder: null,
+  videoChunks: [],
+  videoMime: null,
+  videoCanvas: null,
+  videoDrawTimer: null,
   leftChunks: [],
   rightChunks: [],
   sampleRate: 48000,
@@ -1697,12 +1704,125 @@ const SUNO_REC_STATE = {
   timerId: null,
   currentUuid: "",
   lastBlobUrl: "",
+  lastVideoBlobUrl: "",
   hasDetectedAudio: false,
   firstSoundEpoch: 0,
   lastSoundEpoch: 0,
   autoStopOnSilence: true,
-  maxDurationSec: 0
+  maxDurationSec: 0,
+  exportMp4: true
 };
+
+function pickYouTubeVideoMime() {
+  if (typeof MediaRecorder === "undefined") return null;
+  const candidates = [
+    { mime: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", ext: "mp4" },
+    { mime: "video/mp4;codecs=avc1,mp4a.40.2", ext: "mp4" },
+    { mime: "video/mp4", ext: "mp4" },
+    { mime: "video/webm;codecs=vp9,opus", ext: "webm" },
+    { mime: "video/webm;codecs=vp8,opus", ext: "webm" },
+    { mime: "video/webm", ext: "webm" }
+  ];
+  for (const c of candidates) {
+    try {
+      if (MediaRecorder.isTypeSupported(c.mime)) return c;
+    } catch (e) {}
+  }
+  return null;
+}
+
+function drawYouTubeVisualizerFrame(canvas, analyser, freqData, titleText, subText, elapsedSec) {
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width;
+  const H = canvas.height;
+
+  // 背景漸層
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#090d1a");
+  bg.addColorStop(0.5, "#111b33");
+  bg.addColorStop(1, "#0b1120");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // 細微科技網格線
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.07)";
+  ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 64) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y < H; y += 64) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+
+  // 頂部標籤
+  ctx.fillStyle = "rgba(16, 185, 129, 0.2)";
+  ctx.strokeStyle = "#10b981";
+  ctx.lineWidth = 2;
+  ctx.fillRect(W / 2 - 230, 56, 460, 42);
+  ctx.strokeRect(W / 2 - 230, 56, 460, 42);
+  ctx.fillStyle = "#34d399";
+  ctx.font = "bold 20px 'Segoe UI', 'Microsoft JhengHei', sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("SONG MAKER PRO  •  OFFICIAL AUDIO", W / 2, 77);
+
+  // 主歌名（自動換行最多 2 行）
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 46px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
+  const maxW = W - 160;
+  let line1 = titleText || "AI Stock Market Rap";
+  let line2 = "";
+  if (ctx.measureText(line1).width > maxW) {
+    const mid = Math.ceil(line1.length * 0.55);
+    line2 = line1.slice(mid);
+    line1 = line1.slice(0, mid);
+  }
+  if (line2) {
+    ctx.fillText(line1, W / 2, 168);
+    ctx.fillText(line2, W / 2, 224);
+  } else {
+    ctx.fillText(line1, W / 2, 190);
+  }
+
+  // 副標
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "22px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
+  ctx.fillText(subText, W / 2, 272);
+
+  // 即時 48 柱音訊頻譜視覺化
+  if (analyser && freqData) {
+    analyser.getByteFrequencyData(freqData);
+  }
+  const barCount = 48;
+  const specW = W - 220;
+  const startX = 110;
+  const baseY = 590;
+  const maxBarH = 260;
+  const gap = 6;
+  const barW = (specW - gap * (barCount - 1)) / barCount;
+
+  for (let i = 0; i < barCount; i++) {
+    const idx = Math.floor((i / barCount) * (freqData ? freqData.length * 0.65 : 1));
+    const val = freqData ? freqData[idx] / 255 : 0.1;
+    const h = Math.max(10, Math.round(val * maxBarH));
+    const x = startX + i * (barW + gap);
+    const y = baseY - h;
+
+    const grad = ctx.createLinearGradient(0, y, 0, baseY);
+    grad.addColorStop(0, "#fde047");
+    grad.addColorStop(0.45, "#38bdf8");
+    grad.addColorStop(1, "#10b981");
+    ctx.fillStyle = grad;
+    ctx.fillRect(x, y, barW, h);
+  }
+
+  // 底部時間顯示
+  const mm = String(Math.floor(elapsedSec / 60)).padStart(2, "0");
+  const ss = String(elapsedSec % 60).padStart(2, "0");
+  ctx.fillStyle = "#64748b";
+  ctx.font = "bold 20px Consolas, monospace";
+  ctx.fillText(`HD 720P  |  ${mm}:${ss}`, W / 2, 658);
+}
 
 async function extractSunoFreeDownload() {
   const inputEl = document.getElementById("suno-share-url");
@@ -1757,6 +1877,10 @@ async function extractSunoFreeDownload() {
 
       <div style="padding:10px 12px;background:#0f172a;border:1px solid rgba(16,185,129,0.4);border-radius:8px;display:flex;flex-direction:column;gap:8px">
         <div style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:0.78rem;color:#cbd5e1">
+          <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:#38bdf8;font-weight:700">
+            <input type="checkbox" id="chk-suno-export-mp4" checked />
+            <span>🎬 直接下載 YouTube 專用 .MP4 影片（含 720p 動態頻譜封面，可直接上傳 YouTube）</span>
+          </label>
           <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
             <input type="checkbox" id="chk-suno-silent-bg" checked />
             <span>🔇 背景靜音錄製（不放出聲音，可切去別的分頁看影片）</span>
@@ -1773,8 +1897,8 @@ async function extractSunoFreeDownload() {
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-          <button type="button" id="btn-suno-rec-start" onclick="startSunoTabRecorder()" class="btn-accent" style="padding:8px 14px;border-radius:6px;font-size:0.84rem;background:#ef4444;color:#fff;font-weight:700;border:none;cursor:pointer">🔴 開始背景靜音錄製 (.WAV)</button>
-          <button type="button" id="btn-suno-rec-stop" onclick="stopSunoTabRecorder()" disabled class="btn-secondary-sm" style="padding:8px 14px;border-radius:6px;font-size:0.84rem;cursor:pointer;color:#fde047;border-color:#fde047;opacity:0.5">⏹ 停止並下載 .WAV 音檔</button>
+          <button type="button" id="btn-suno-rec-start" onclick="startSunoTabRecorder()" class="btn-accent" style="padding:8px 14px;border-radius:6px;font-size:0.84rem;background:#ef4444;color:#fff;font-weight:700;border:none;cursor:pointer">🔴 開始背景靜音錄製 (.MP4 / .WAV)</button>
+          <button type="button" id="btn-suno-rec-stop" onclick="stopSunoTabRecorder()" disabled class="btn-secondary-sm" style="padding:8px 14px;border-radius:6px;font-size:0.84rem;cursor:pointer;color:#fde047;border-color:#fde047;opacity:0.5">⏹ 停止並下載 YouTube .MP4</button>
           <span id="suno-rec-timer" style="font-family:Consolas,monospace;font-size:0.86rem;color:#94a3b8;font-weight:700">00:00</span>
         </div>
 
@@ -1806,6 +1930,7 @@ async function startSunoTabRecorder() {
   const timerEl = document.getElementById("suno-rec-timer");
   const outputEl = document.getElementById("suno-rec-output");
 
+  const exportMp4 = document.getElementById("chk-suno-export-mp4")?.checked ?? true;
   const silentBg = document.getElementById("chk-suno-silent-bg")?.checked ?? true;
   const autoStop = document.getElementById("chk-suno-auto-stop")?.checked ?? true;
   const durRaw = (document.getElementById("input-suno-duration")?.value || "").trim();
@@ -1815,6 +1940,7 @@ async function startSunoTabRecorder() {
     if (mmss) maxDurSec = Number(mmss[1]) * 60 + Number(mmss[2]);
     else if (/^\d+$/.test(durRaw)) maxDurSec = Number(durRaw);
   }
+  SUNO_REC_STATE.exportMp4 = exportMp4;
   SUNO_REC_STATE.autoStopOnSilence = autoStop;
   SUNO_REC_STATE.maxDurationSec = maxDurSec;
   SUNO_REC_STATE.hasDetectedAudio = false;
@@ -1852,19 +1978,67 @@ async function startSunoTabRecorder() {
 
     const sourceNode = audioCtx.createMediaStreamSource(stream);
     const processorNode = audioCtx.createScriptProcessor(4096, 2, 2);
+    const analyserNode = audioCtx.createAnalyser();
+    analyserNode.fftSize = 256;
+    const mediaDestNode = audioCtx.createMediaStreamDestination();
     const silentGain = audioCtx.createGain();
     silentGain.gain.value = 0;
 
     SUNO_REC_STATE.leftChunks = [];
     SUNO_REC_STATE.rightChunks = [];
+    SUNO_REC_STATE.videoChunks = [];
     SUNO_REC_STATE.sampleRate = audioCtx.sampleRate || 48000;
     SUNO_REC_STATE.stream = stream;
     SUNO_REC_STATE.audioCtx = audioCtx;
     SUNO_REC_STATE.sourceNode = sourceNode;
     SUNO_REC_STATE.processorNode = processorNode;
+    SUNO_REC_STATE.analyserNode = analyserNode;
+    SUNO_REC_STATE.mediaDestNode = mediaDestNode;
     SUNO_REC_STATE.silentGain = silentGain;
     SUNO_REC_STATE.isRecording = true;
     SUNO_REC_STATE.startEpoch = Date.now();
+
+    sourceNode.connect(analyserNode);
+    sourceNode.connect(mediaDestNode);
+
+    // 同步錄製 1280×720 HD YouTube 專用 MP4 (含視訊軌 + AAC 音軌，可直接上傳 YouTube)
+    const mimePick = exportMp4 ? pickYouTubeVideoMime() : null;
+    SUNO_REC_STATE.videoMime = mimePick;
+    SUNO_REC_STATE.mediaRecorder = null;
+    clearInterval(SUNO_REC_STATE.videoDrawTimer);
+    if (mimePick) {
+      const vCanvas = document.createElement("canvas");
+      vCanvas.width = 1280;
+      vCanvas.height = 720;
+      SUNO_REC_STATE.videoCanvas = vCanvas;
+      const freqData = new Uint8Array(analyserNode.frequencyBinCount);
+      const titleText = (document.getElementById("out-song-title")?.textContent || "AI Stock Market Rap").trim();
+      const presetObj = STYLE_PRESETS[currentState.preset];
+      const subText = `${presetObj ? presetObj.nameZh : "AI Music"}  •  ${currentState.bpm} BPM  •  台美股饒舌`;
+
+      drawYouTubeVisualizerFrame(vCanvas, analyserNode, freqData, titleText, subText, 0);
+      SUNO_REC_STATE.videoDrawTimer = setInterval(() => {
+        if (!SUNO_REC_STATE.isRecording) return;
+        const sec = Math.floor((Date.now() - SUNO_REC_STATE.startEpoch) / 1000);
+        drawYouTubeVisualizerFrame(vCanvas, analyserNode, freqData, titleText, subText, sec);
+      }, 100);
+
+      const canvasStream = vCanvas.captureStream(15);
+      const combinedStream = new MediaStream([
+        ...canvasStream.getVideoTracks(),
+        ...mediaDestNode.stream.getAudioTracks()
+      ]);
+      const mr = new MediaRecorder(combinedStream, {
+        mimeType: mimePick.mime,
+        videoBitsPerSecond: 1500000,
+        audioBitsPerSecond: 192000
+      });
+      mr.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) SUNO_REC_STATE.videoChunks.push(e.data);
+      };
+      mr.start(1000);
+      SUNO_REC_STATE.mediaRecorder = mr;
+    }
 
     processorNode.onaudioprocess = (ev) => {
       if (!SUNO_REC_STATE.isRecording) return;
@@ -1961,81 +2135,126 @@ function stopSunoTabRecorder() {
   if (!SUNO_REC_STATE.isRecording) return;
   SUNO_REC_STATE.isRecording = false;
   clearInterval(SUNO_REC_STATE.timerId);
+  clearInterval(SUNO_REC_STATE.videoDrawTimer);
 
-  try { if (SUNO_REC_STATE.processorNode) SUNO_REC_STATE.processorNode.disconnect(); } catch (e) {}
-  try { if (SUNO_REC_STATE.sourceNode) SUNO_REC_STATE.sourceNode.disconnect(); } catch (e) {}
-  try { if (SUNO_REC_STATE.silentGain) SUNO_REC_STATE.silentGain.disconnect(); } catch (e) {}
-  try { if (SUNO_REC_STATE.stream) SUNO_REC_STATE.stream.getTracks().forEach((t) => t.stop()); } catch (e) {}
-  try { if (SUNO_REC_STATE.audioCtx && SUNO_REC_STATE.audioCtx.close) SUNO_REC_STATE.audioCtx.close(); } catch (e) {}
+  const mr = SUNO_REC_STATE.mediaRecorder;
+  const mimePick = SUNO_REC_STATE.videoMime;
+  const hasActiveMr = mr && mr.state !== "inactive";
 
-  const startBtn = document.getElementById("btn-suno-rec-start");
-  const stopBtn = document.getElementById("btn-suno-rec-stop");
-  const statusEl = document.getElementById("suno-rec-status");
-  const timerEl = document.getElementById("suno-rec-timer");
-  const meterEl = document.getElementById("suno-rec-meter");
-  const outputEl = document.getElementById("suno-rec-output");
+  const finalizeExport = () => {
+    try { if (SUNO_REC_STATE.processorNode) SUNO_REC_STATE.processorNode.disconnect(); } catch (e) {}
+    try { if (SUNO_REC_STATE.analyserNode) SUNO_REC_STATE.analyserNode.disconnect(); } catch (e) {}
+    try { if (SUNO_REC_STATE.sourceNode) SUNO_REC_STATE.sourceNode.disconnect(); } catch (e) {}
+    try { if (SUNO_REC_STATE.silentGain) SUNO_REC_STATE.silentGain.disconnect(); } catch (e) {}
+    try { if (SUNO_REC_STATE.stream) SUNO_REC_STATE.stream.getTracks().forEach((t) => t.stop()); } catch (e) {}
+    try { if (SUNO_REC_STATE.audioCtx && SUNO_REC_STATE.audioCtx.close) SUNO_REC_STATE.audioCtx.close(); } catch (e) {}
 
-  if (startBtn) { startBtn.disabled = false; startBtn.style.opacity = "1"; }
-  if (stopBtn) { stopBtn.disabled = true; stopBtn.style.opacity = "0.5"; }
-  if (timerEl) timerEl.style.color = "#94a3b8";
-  if (meterEl) meterEl.style.width = "0%";
+    const startBtn = document.getElementById("btn-suno-rec-start");
+    const stopBtn = document.getElementById("btn-suno-rec-stop");
+    const statusEl = document.getElementById("suno-rec-status");
+    const timerEl = document.getElementById("suno-rec-timer");
+    const meterEl = document.getElementById("suno-rec-meter");
+    const outputEl = document.getElementById("suno-rec-output");
 
-  const left = mergeFloat32Chunks(SUNO_REC_STATE.leftChunks);
-  const right = mergeFloat32Chunks(SUNO_REC_STATE.rightChunks);
-  SUNO_REC_STATE.leftChunks = [];
-  SUNO_REC_STATE.rightChunks = [];
+    if (startBtn) { startBtn.disabled = false; startBtn.style.opacity = "1"; }
+    if (stopBtn) { stopBtn.disabled = true; stopBtn.style.opacity = "0.5"; }
+    if (timerEl) timerEl.style.color = "#94a3b8";
+    if (meterEl) meterEl.style.width = "0%";
 
-  if (left.length === 0) {
-    if (statusEl) statusEl.textContent = "⚠️ 沒有錄到任何音訊資料。";
-    return;
-  }
+    const left = mergeFloat32Chunks(SUNO_REC_STATE.leftChunks);
+    const right = mergeFloat32Chunks(SUNO_REC_STATE.rightChunks);
+    const videoChunks = SUNO_REC_STATE.videoChunks.slice();
+    SUNO_REC_STATE.leftChunks = [];
+    SUNO_REC_STATE.rightChunks = [];
+    SUNO_REC_STATE.videoChunks = [];
 
-  // 自動裁切頭尾純靜音（方便先按錄音再去按播放，不留過長空白）
-  const { trimmedL, trimmedR, hasSound } = trimStereoSilence(left, right, SUNO_REC_STATE.sampleRate);
-  if (!hasSound) {
-    if (statusEl) {
-      statusEl.innerHTML = `<span style="color:#f87171">⚠️ 錄到的音訊全為靜音！請確認 Suno 播放器有正常播放且未被靜音。</span>`;
+    if (left.length === 0) {
+      if (statusEl) statusEl.textContent = "⚠️ 沒有錄到任何音訊資料。";
+      return;
     }
-    showToast("⚠️ 錄到全靜音，請確認有按下播放鍵！");
-    return;
-  }
 
-  const wavBlob = encodeStereoPcmToWavBlob(trimmedL, trimmedR, SUNO_REC_STATE.sampleRate);
-  if (SUNO_REC_STATE.lastBlobUrl) URL.revokeObjectURL(SUNO_REC_STATE.lastBlobUrl);
-  const blobUrl = URL.createObjectURL(wavBlob);
-  SUNO_REC_STATE.lastBlobUrl = blobUrl;
+    // 自動裁切頭尾純靜音（方便先按錄音再去按播放，不留過長空白）
+    const { trimmedL, trimmedR, hasSound } = trimStereoSilence(left, right, SUNO_REC_STATE.sampleRate);
+    if (!hasSound) {
+      if (statusEl) {
+        statusEl.innerHTML = `<span style="color:#f87171">⚠️ 錄到的音訊全為靜音！請確認 Suno 播放器有正常播放且未被靜音。</span>`;
+      }
+      showToast("⚠️ 錄到全靜音，請確認有按下播放鍵！");
+      return;
+    }
 
-  const stamp = new Date().toISOString().replace(/[:.T-]/g, "").slice(0, 14);
-  const filename = SUNO_REC_STATE.currentUuid
-    ? `suno-${SUNO_REC_STATE.currentUuid.slice(0, 8)}-${stamp}.wav`
-    : `suno-recording-${stamp}.wav`;
-  const durationSec = (trimmedL.length / SUNO_REC_STATE.sampleRate).toFixed(1);
-  const sizeMb = (wavBlob.size / (1024 * 1024)).toFixed(2);
+    const wavBlob = encodeStereoPcmToWavBlob(trimmedL, trimmedR, SUNO_REC_STATE.sampleRate);
+    if (SUNO_REC_STATE.lastBlobUrl) URL.revokeObjectURL(SUNO_REC_STATE.lastBlobUrl);
+    const wavUrl = URL.createObjectURL(wavBlob);
+    SUNO_REC_STATE.lastBlobUrl = wavUrl;
 
-  // 自動觸發下載
-  const a = document.createElement("a");
-  a.href = blobUrl;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+    const stamp = new Date().toISOString().replace(/[:.T-]/g, "").slice(0, 14);
+    const baseName = SUNO_REC_STATE.currentUuid
+      ? `suno-${SUNO_REC_STATE.currentUuid.slice(0, 8)}-${stamp}`
+      : `suno-recording-${stamp}`;
+    const wavFilename = `${baseName}.wav`;
+    const durationSec = (trimmedL.length / SUNO_REC_STATE.sampleRate).toFixed(1);
+    const wavSizeMb = (wavBlob.size / (1024 * 1024)).toFixed(2);
 
-  if (statusEl) {
-    statusEl.innerHTML = `<span style="color:#34d399;font-weight:700">✅ 錄製完成！已自動下載無損 .WAV（${durationSec} 秒 / ${sizeMb} MB）</span>`;
-  }
-  if (outputEl) {
-    outputEl.style.display = "block";
-    outputEl.innerHTML = `
-      <div style="display:flex;flex-direction:column;gap:6px">
-        <div style="font-size:0.78rem;color:#34d399;font-weight:700">🎵 錄製完成預覽（標準 16-bit PCM WAV，任何播放器皆可直接開啟）：</div>
-        <audio controls src="${blobUrl}" style="width:100%;height:36px"></audio>
-        <div>
-          <a href="${blobUrl}" download="${filename}" class="btn-accent" style="display:inline-block;text-decoration:none;padding:6px 14px;border-radius:6px;font-size:0.8rem;background:#10b981;color:#fff;font-weight:700">⬇️ 再次下載 ${filename} (${sizeMb} MB)</a>
+    let videoUrl = "";
+    let videoFilename = "";
+    let videoSizeMb = "";
+    let videoExt = "";
+    if (videoChunks.length > 0 && mimePick) {
+      const videoBlob = new Blob(videoChunks, { type: mimePick.mime });
+      if (SUNO_REC_STATE.lastVideoBlobUrl) URL.revokeObjectURL(SUNO_REC_STATE.lastVideoBlobUrl);
+      videoUrl = URL.createObjectURL(videoBlob);
+      SUNO_REC_STATE.lastVideoBlobUrl = videoUrl;
+      videoExt = mimePick.ext;
+      videoFilename = `${baseName}-youtube.${videoExt}`;
+      videoSizeMb = (videoBlob.size / (1024 * 1024)).toFixed(2);
+    }
+
+    // 自動觸發下載：優先下載 YouTube 專用 .MP4 影片，否則下載 .WAV
+    const a = document.createElement("a");
+    if (videoUrl) {
+      a.href = videoUrl;
+      a.download = videoFilename;
+    } else {
+      a.href = wavUrl;
+      a.download = wavFilename;
+    }
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    if (statusEl) {
+      statusEl.innerHTML = videoUrl
+        ? `<span style="color:#34d399;font-weight:700">✅ 錄製完成！已自動下載 YouTube 專用 .${videoExt.toUpperCase()} 影片（${durationSec} 秒 / ${videoSizeMb} MB，可直接上傳 YouTube）</span>`
+        : `<span style="color:#34d399;font-weight:700">✅ 錄製完成！已自動下載無損 .WAV（${durationSec} 秒 / ${wavSizeMb} MB）</span>`;
+    }
+    if (outputEl) {
+      outputEl.style.display = "block";
+      outputEl.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${videoUrl ? `
+            <div style="font-size:0.78rem;color:#38bdf8;font-weight:700">🎬 YouTube 專用 720p 影片預覽（含標準視訊軌 + 音軌，可直接上傳 YouTube Studio）：</div>
+            <video controls src="${videoUrl}" style="width:100%;max-height:220px;border-radius:8px;background:#000"></video>
+          ` : `
+            <div style="font-size:0.78rem;color:#34d399;font-weight:700">🎵 錄製完成預覽（標準 16-bit PCM WAV）：</div>
+            <audio controls src="${wavUrl}" style="width:100%;height:36px"></audio>
+          `}
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            ${videoUrl ? `<a href="${videoUrl}" download="${videoFilename}" class="btn-accent" style="display:inline-block;text-decoration:none;padding:6px 14px;border-radius:6px;font-size:0.8rem;background:#2563eb;color:#fff;font-weight:700">🎬 下載 YouTube 專用 .${videoExt.toUpperCase()} (${videoSizeMb} MB)</a>` : ""}
+            <a href="${wavUrl}" download="${wavFilename}" class="btn-accent" style="display:inline-block;text-decoration:none;padding:6px 14px;border-radius:6px;font-size:0.8rem;background:#10b981;color:#fff;font-weight:700">🎵 下載無損 .WAV 音檔 (${wavSizeMb} MB)</a>
+          </div>
         </div>
-      </div>
-    `;
+      `;
+    }
+    showToast(videoUrl ? `🎬 已匯出 YouTube 專用 .${videoExt.toUpperCase()} 影片！` : `🎵 已成功匯出無損 WAV (${durationSec}秒)！`);
+  };
+
+  if (hasActiveMr) {
+    mr.onstop = finalizeExport;
+    try { mr.stop(); } catch (e) { finalizeExport(); }
+  } else {
+    finalizeExport();
   }
-  showToast(`🎵 已成功匯出無損 WAV (${durationSec}秒)！`);
 }
 
 function mergeFloat32Chunks(chunks) {
