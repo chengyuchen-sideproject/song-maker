@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  s8QYxmpuyxg: {
+    title: "Avril Lavigne《My Happy Ending》硬派後油漬流行龐克 × 財富自由破滅吐槽說唱",
+    bpm: 112,
+    preset: "avril-happyending",
+    vibe: "標誌性「Oh-oh, oh-oh!」悶音失真電吉他切分前奏與強勁搖滾鼓點 (112 BPM) × 副歌爽感爆棚的艾薇兒式怒吼（「So much for my happy ending! 說好的財富自由大結局呢！」）× 犀利吐槽男聲快嘴 Rap 拆穿法說會變法會與利多出盡的殘酷真相！",
+    dna: ["🎸 112 BPM 後油漬龐克悶音電吉他", "🔥 \"So Much For My Happy Ending!\"", "😤 說好的財富自由大結局呢！", "🎤 艾薇兒式酷帥怒吼×犀利吐槽 Rap"]
+  },
   "0G3_kG5FFfQ": {
     title: "Avril Lavigne《When You're Gone》鋼琴弦樂催淚搖滾抒情 × 本金離去後的走心說唱",
     bpm: 75,
@@ -202,6 +209,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "avril-happyending": {
+    nameZh: "Avril Lavigne《My Happy Ending》風：硬派後油漬流行龐克 ×「So much for my happy ending!」說好的財富自由大結局呢 × 犀利吐槽說唱",
+    defaultBpm: 112,
+    sunoStyleZh:
+      "2000s post-grunge pop-punk and alternative rock anthem fused with sharp sarcastic Mandarin rap, {BPM} BPM, iconic vocal hook intro (Oh-oh, oh-oh!) over crunchy palm-muted distorted electric guitar chugs and punchy live rock drums, fierce edgy female rock lead vocal (Avril Lavigne Under My Skin era) belting an explosive cathartic chorus (So much for my happy ending! 說好的財富自由大結局呢！), trading razor-sharp biting rap bars with an energetic male rapper in Verse 2 about sell-the-news traps and kicking toxic stocks to the curb, massive stadium rock guitars and raw rebellious attitude",
+    sunoStyleEn:
+      "2000s post-grunge pop-punk and alternative rock smash fused with biting sarcastic rap verse, {BPM} BPM, signature haunting Oh-oh vocal hook over driving palm-muted distorted electric guitars and thunderous live rock drums, fierce edgy female rock vocalist belting a massive cathartic chorus (So much for my happy ending!), paired with a punchy rapid-fire male rapper calling out sell-the-news dumps and fake guru promises, huge power-chord finale",
+    sunoExclude: "EDM, techno, trap cowbell, slow lullaby, country twang, cheerful ukulele, robotic autotune",
+    dnaTags: ["🎸 112 BPM 後油漬龐克悶音電吉他", "🔥 \"So Much For My Happy Ending!\"", "😤 說好的財富自由大結局呢！", "🎤 艾薇兒式酷帥怒吼×犀利吐槽 Rap"]
+  },
   "avril-whenyouregone": {
     nameZh: "Avril Lavigne《When You're Gone》風：淒美鋼琴與交響弦樂搖滾抒情 ×「When you're gone」催淚女高音 × 爆倉重生說唱",
     defaultBpm: 75,
@@ -496,8 +513,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "avril-whenyouregone",
-  bpm: 75,
+  preset: "avril-happyending",
+  bpm: 112,
   topics: new Set([
     "nvda",
     "tsmc",
@@ -2664,6 +2681,192 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAvrilHappyEndingPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "So much for my happy ending! 說好的財富自由大結局呢，結果變成利多出盡套山頂！";
+  const hookLineEn =
+    currentState.customHook ||
+    "So much for my happy ending! You were all the gains I thought I knew, till the sell-the-news dump broke right through!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、鴻海";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Foxconn";
+
+  const lyricsZh = `[Intro: Iconic Haunting "Oh-oh, oh-oh!" Female Vocal Hook Over Crunchy Palm-Muted Distorted Electric Guitar Chugs (112 BPM)]
+[Edgy Rebellious Female Rock Vocal - Avril Style]
+Oh-oh, oh-oh!
+Oh-oh, oh-oh!
+當初喊著必噴翻倍的劇本，怎麼開盤直接演成災難片？
+
+[Verse 1: Punchy Attitude-Filled Female Vocal, Driving Palm-Muted Rock Guitars & Crisp Snare]
+Let's talk this over, 這已經不是第一次被法說會畫大餅騙進去
+新聞頭條寫得天花亂墜，說今年營收翻倍、目標價上看無窮大
+我信了那句「送分題不買可惜」，把年終跟積蓄全部歐印壓身家
+結果財報一開完隔天開高走低，留我一個人在高檔墓碑線上吹冷風！
+
+[Pre-Chorus: Escalating Distorted Power Chords & Tom-Drum Build]
+All this time, 你說這支是穩賺不賠的寶藏
+怎麼一買進就公告董監申報轉讓，把我的信任踩在腳底下——！
+
+[Chorus: Explosive Post-Grunge Pop-Punk Guitar Wall & Fierce Cathartic Female Belt!]
+You were everything, everything that I wanted
+我們明明說好一起破頂翻倍 (We were meant to be!)
+卻在最後一刻利多出盡把我丟在阿呆谷裡 (You took it all away!)
+${hookLineZh}
+Oh-oh, oh-oh!
+說好的財富自由大結局呢——全都碎成一片青青草原！
+
+[Verse 2: Razor-Sharp Sarcastic Male Rapper Trading Bars with Fierce Female Vocal Over Heavy Rock Groove!]
+[Rapper] （犀利吐槽後油漬龐克說唱 × 機關槍連押 Flow）
+Yo! 昨天新聞才剛吹爆訂單能見度看到西元三千年，今天開盤外資直接倒貨兩萬張不留情面
+說好的穩健配息結果賺了股息賠了價差，除息後一路貼息貼到我開始懷疑人生
+投顧老師還敢在節目上說拉回就是買點，我看是拉高出貨準備幫主力結帳還差不多
+別再跟爛股票談戀愛幻想它會回心轉意，套牢了還騙自己叫做「長期價值投資」
+果斷砍掉那些沒有基本面的題材陷阱，把資金全部集中回真正有護城河的 ${stockList}！
+[Female Vocal] It's nice to know that you were there, 謝謝你用一根跌停板把我徹底打醒
+Now I'm walking away from the hype—絕不再當任何人的接盤俠！
+
+[Chorus: Explosive Post-Grunge Pop-Punk Guitar Wall & Full Stadium Sing-Along!]
+You were everything, everything that I wanted
+曾經以為滿倉歐印就能提前退休 (We were meant to be!)
+結果差點被五檔假單跟融資維持率送進公園 (You took it all away!)
+${hookLineZh}
+Oh-oh, oh-oh!
+告別毒藥飆股，我自己的大結局由我自己來寫！
+
+[Bridge: Stripped-Back Grunge Guitar Riff & Defiant Dual-Vocal Build-Up!]
+[Female Vocal, raw and defiant]
+It's nice to know that you were there... 謝謝這場最貴的震撼教育
+Thanks for acting like you cared—我再也不會聽信任何盤後馬後砲！
+([Rapper] 認錯停損不可恥！把子彈留給 ${stockList} 的真突破，這次換我們笑到最後！)
+[Female Vocal, Maximum Rock Scream Belt!]
+NO MORE FAKE PROMISES—I'M TAKING BACK CONTROL!
+
+[Chorus: Final Maximum Voltage Post-Grunge Pop-Punk Finale, Crashing Cymbals & Soaring Ad-libs!]
+You were everything, everything that I wanted
+如今我看穿了所有畫大餅的套路，只相信 K 線量價與紀律
+${hookLineZh}
+握緊 ${stockList}，親手改寫屬於我的真正 Happy Ending!
+Oh-oh, oh-oh!
+
+[Outro: Iconic Palm-Muted Guitar Chugs & Fading "Oh-oh" Hook]
+[Female Vocal]
+Oh-oh, oh-oh... So much for the fake tips.
+真正的 Happy Ending，靠自己的紀律贏回來。收盤！
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic Haunting "Oh-oh, oh-oh!" Female Vocal Hook Over Crunchy Palm-Muted Distorted Electric Guitar Chugs (112 BPM)]
+[Edgy Rebellious Female Rock Vocal - Avril Style]
+Oh-oh, oh-oh!
+Oh-oh, oh-oh!
+They promised a guaranteed breakout—and handed me a bag instead.
+
+[Verse 1: Punchy Attitude-Filled Female Vocal, Driving Palm-Muted Rock Guitars & Crisp Snare]
+Let's talk this over, it's not like we're gonna stay bagholding all year
+Every headline screamed easy money, every analyst raised the target to the stratosphere
+I bought the hype right at the open, went all-in dreaming of early retirement bliss
+Then the earnings call turned into a funeral and left me hanging on a cliff like this!
+
+[Pre-Chorus: Escalating Distorted Power Chords & Tom-Drum Build]
+All this time, you were pretending to be a safe-haven gem
+Till insiders filed to dump their shares right on top of retail again—!
+
+[Chorus: Explosive Post-Grunge Pop-Punk Guitar Wall & Fierce Cathartic Female Belt!]
+You were everything, everything that I wanted
+We were meant to be a ten-bagger breakout dream
+You were all the gains I thought I knew, and I thought we were bulletproof
+${hookLineEn}
+Oh-oh, oh-oh!
+So much for my happy ending!
+
+[Verse 2: Razor-Sharp Sarcastic Male Rapper Trading Bars with Fierce Female Vocal Over Heavy Rock Groove!]
+[Rapper] (Biting Post-Grunge Rap-Rock Flow)
+Yo! Yesterday the headlines hyped a backlog stretching to the year three thousand
+Next morning institutions dumped twenty million shares while retail stood there frowning
+Promised juicy dividends just to lose twenty percent on the share price drop
+TV guru yelling buy the dip while smart money's cashing out right at the top
+Never marry a broken chart pretending it's a long-term value play
+Cut the dead weight fast and rotate straight into ${stockListEn} today!
+[Female Vocal] It's nice to know that you were there, thanks for waking me up with a red-candle slap
+Now I'm done being exit liquidity for any Wall Street trap!
+
+[Chorus: Explosive Post-Grunge Pop-Punk Guitar Wall & Full Stadium Sing-Along!]
+You were everything, everything that I wanted
+Thought one YOLO trade would buy the Lambo keys
+Instead a five-minute stop-hunt brought my margin to its knees
+${hookLineEn}
+Oh-oh, oh-oh!
+Writing my own happy ending with discipline instead!
+
+[Bridge: Stripped-Back Grunge Guitar Riff & Defiant Dual-Vocal Build-Up!]
+[Female Vocal, raw and defiant]
+It's nice to know that you were there... thanks for the most expensive lesson of my life
+Thanks for acting like you cared—never falling for hype again!
+([Rapper] Cut the losers ruthlessly, back ${stockListEn} with iron rules—this time we win!)
+[Female Vocal, Maximum Rock Scream Belt!]
+NO MORE FAKE HYPE—I'M TAKING BACK CONTROL!
+
+[Chorus: Final Maximum Voltage Post-Grunge Pop-Punk Finale, Crashing Cymbals & Soaring Ad-libs!]
+You were everything, everything that I wanted
+Now I trust the tape, the volume, and my stop-loss over every rumor spun
+${hookLineEn}
+Holding ${stockListEn}—rewriting my real Happy Ending!
+Oh-oh, oh-oh!
+
+[Outro: Iconic Palm-Muted Guitar Chugs & Fading "Oh-oh" Hook]
+[Female Vocal]
+Oh-oh, oh-oh... So much for the hype.
+Real Happy Ending earned by discipline. Market closed!
+[End]`;
+
+  return {
+    zh: {
+      title: "說好的財富自由大結局呢 (So Much For My Happy Ending)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI硬派龐克搖滾饒舌】《說好的財富自由大結局呢 My Happy Ending》｜致敬艾薇兒 Avril Lavigne 經典神曲！吐槽法說會變法會與利多出盡 (Official Audio)`,
+        `《說好的財富自由大結局呢 (So Much For My Happy Ending)》｜「Oh-oh, oh-oh!」後油漬龐克悶音電吉他 × 犀利吐槽快嘴 Rap (${bpm} BPM)`,
+        `說好的送分題怎麼變套牢題？聽完艾薇兒風《My Happy Ending》果斷砍爛股換回台積電與輝達 🎸🔥`
+      ],
+      ytDesc: `🎸「Oh-oh, oh-oh! So much for my happy ending! 說好的財富自由大結局呢，結果變成利多出盡套山頂！」
+致敬搖滾小天后 Avril Lavigne（艾薇兒）《Under My Skin》時期最具爆發力的硬派後油漬流行龐克經典《My Happy Ending》（參考網址：s8QYxmpuyxg），這首《說好的財富自由大結局呢 (So Much For My Happy Ending)》以 ${bpm} BPM 標誌性的「Oh-oh, oh-oh!」洗腦開場與厚重悶音失真電吉他切分音炸裂登場！
+用艾薇兒式酷帥不羈、直球對決的搖滾怒吼，搭配中段犀利辛辣的男聲快嘴 Rap，狠狠吐槽法說會變法會、董監申報轉讓、賺了股息賠了價差、跟爛股票談戀愛自我安慰的慘痛經歷——果斷揮別題材陷阱，把資金重新聚焦在 ${stockList}，靠自己的紀律親手改寫真正的 Happy Ending！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 後油漬龐克 (Post-Grunge Pop-Punk) 悶音電吉他 × 強勁現場搖滾鼓組
+• 標誌性「Oh-oh, oh-oh! So much for my happy ending!」高張力副歌大合唱
+• 酷帥女聲搖滾怒吼 × 中段犀利吐槽股市迷因快嘴 Rap
+
+💬 你曾經買過最「So much for my happy ending」的送分題變套牢題是哪一支？留言區互相取暖 🎸🔥！
+
+#台股 #美股 #AvrilLavigne #MyHappyEnding #艾薇兒 #流行龐克 #後油漬搖滾 #利多出盡 #法說會變法會 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "說好的財富自由大結局呢 (So Much For My Happy Ending)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `說好的財富自由大結局呢 (So Much For My Happy Ending) | Avril Lavigne Style Post-Grunge Pop-Punk × Stock Rap (${bpm} BPM)`,
+        `"So Much For My Happy Ending!" 🎸🔥 Roasting Sell-The-News Traps & Fake Stock Tips (Official AI Audio)`,
+        `When The "Guaranteed Breakout" Turns Into Exit Liquidity 😂 Avril Lavigne Style Wall Street Rock Anthem`
+      ],
+      ytDesc: `🎸 "Oh-oh, oh-oh! So much for my happy ending!"
+Inspired by Avril Lavigne's iconic 2004 post-grunge pop-punk smash "My Happy Ending", this ${bpm} BPM crunchy-guitar rock anthem and biting rap crossover roasts sell-the-news dumps, insider selling, and dividend traps—before rotating back into ${stockListEn} with iron discipline!
+
+#StockMarketRap #AvrilLavigne #MyHappyEnding #PopPunk #PostGrunge #SellTheNews #WallStreetMemes #TSMC #NVDA #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildAvrilWhenYoureGonePackage(p, bpm, flags) {
@@ -7230,6 +7433,17 @@ function buildSongPackage() {
   const hasTariff = currentState.topics.has("tariff");
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
+
+  if (currentState.preset === "avril-happyending") {
+    return buildAvrilHappyEndingPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
 
   if (currentState.preset === "avril-whenyouregone") {
     return buildAvrilWhenYoureGonePackage(p, bpm, {
