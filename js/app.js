@@ -2041,22 +2041,22 @@ function drawYouTubeVisualizerFrame(canvas, analyser, freqData, titleText, subTe
   ctx.font = "20px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
   ctx.fillText(truncateCanvasText(ctx, subText, maxTitleW), infoX, cardY + (titleLines[1] ? 188 : 146));
 
-  // 4. 中央 48 柱即時音訊頻譜視覺化
+  // 4. 中央至下方 48 柱大型即時音訊頻譜視覺化（不顯示無法精準對拍的歌詞字幕，畫面更俐落專業）
   if (analyser && freqData) {
     analyser.getByteFrequencyData(freqData);
   }
   const barCount = 48;
   const specW = W - 144;
   const startX = 72;
-  const baseY = 500;
-  const maxBarH = 165;
+  const baseY = 636;
+  const maxBarH = 265;
   const gap = 6;
   const barW = (specW - gap * (barCount - 1)) / barCount;
 
   for (let i = 0; i < barCount; i++) {
     const idx = Math.floor((i / barCount) * (freqData ? freqData.length * 0.65 : 1));
     const val = freqData ? freqData[idx] / 255 : (0.2 + Math.abs(Math.sin(i * 0.4 + t * 2)) * 0.45);
-    const h = Math.max(8, Math.round(val * maxBarH));
+    const h = Math.max(10, Math.round(val * maxBarH));
     const x = startX + i * (barW + gap);
     const y = baseY - h;
     const grad = ctx.createLinearGradient(0, y, 0, baseY);
@@ -2066,38 +2066,18 @@ function drawYouTubeVisualizerFrame(canvas, analyser, freqData, titleText, subTe
     ctx.fillRect(x, y, barW, h);
   }
 
-  // 5. 下方動態歌詞字幕區 (Karaoke Subtitle Box)
-  ctx.fillStyle = "rgba(9, 13, 26, 0.82)";
-  ctx.fillRect(60, 528, W - 120, 128);
-  ctx.strokeStyle = scene.accent + "88";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(60, 528, W - 120, 128);
-
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#fde047";
-  ctx.font = "bold 30px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
-  const dispCur = curLine.length > 36 ? curLine.slice(0, 36) + "…" : (curLine || titleText);
-  ctx.fillText(dispCur, W / 2, 576);
-
-  if (nextLine) {
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = "20px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
-    const dispNext = nextLine.length > 46 ? nextLine.slice(0, 46) + "…" : nextLine;
-    ctx.fillText(dispNext, W / 2, 624);
-  }
-
-  // 6. 底部進度條與時間
+  // 5. 底部進度條與時間
   const mm = String(Math.floor(t / 60)).padStart(2, "0");
   const ss = String(Math.floor(t % 60)).padStart(2, "0");
   const pct = Math.min(1, t / Math.max(60, totalDurSec || 240));
   ctx.fillStyle = "#1e293b";
-  ctx.fillRect(60, 678, W - 220, 8);
+  ctx.fillRect(72, 676, W - 232, 8);
   ctx.fillStyle = scene.accent;
-  ctx.fillRect(60, 678, Math.round((W - 220) * pct), 8);
+  ctx.fillRect(72, 676, Math.round((W - 232) * pct), 8);
   ctx.textAlign = "right";
   ctx.fillStyle = "#cbd5e1";
   ctx.font = "bold 18px Consolas, monospace";
-  ctx.fillText(`HD 720P  ${mm}:${ss}`, W - 60, 684);
+  ctx.fillText(`HD 720P  ${mm}:${ss}`, W - 72, 682);
 }
 
 async function extractSunoFreeDownload() {
