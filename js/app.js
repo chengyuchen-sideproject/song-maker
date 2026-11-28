@@ -1698,8 +1698,10 @@ const SUNO_REC_STATE = {
   currentUuid: "",
   lastBlobUrl: "",
   hasDetectedAudio: false,
+  firstSoundEpoch: 0,
   lastSoundEpoch: 0,
-  autoStopOnSilence: true
+  autoStopOnSilence: true,
+  maxDurationSec: 0
 };
 
 async function extractSunoFreeDownload() {
@@ -1754,14 +1756,19 @@ async function extractSunoFreeDownload() {
       `}
 
       <div style="padding:10px 12px;background:#0f172a;border:1px solid rgba(16,185,129,0.4);border-radius:8px;display:flex;flex-direction:column;gap:8px">
-        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:0.78rem;color:#cbd5e1">
+        <div style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:0.78rem;color:#cbd5e1">
           <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
             <input type="checkbox" id="chk-suno-silent-bg" checked />
-            <span>🔇 背景靜音錄製（不放出聲音，可切到其他視窗做別的事）</span>
+            <span>🔇 背景靜音錄製（不放出聲音，可切去別的分頁看影片）</span>
           </label>
           <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
             <input type="checkbox" id="chk-suno-auto-stop" checked />
-            <span>⏱️ 播完自動停止並下載 .WAV（偵測結尾靜音 4 秒）</span>
+            <span>⏱️ 結尾靜音 2.5 秒自動停</span>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:6px;color:#fde047;font-weight:700">
+            <span>🎯 防循環歌長上限 (分:秒)：</span>
+            <input type="text" id="input-suno-duration" value="" placeholder="例如 4:57" style="width:76px;padding:3px 6px;border-radius:5px;border:1px solid #475569;background:#1e293b;color:#fde047;font-family:Consolas,monospace;font-size:0.8rem;text-align:center" />
+            <span style="font-weight:400;color:#94a3b8;font-size:0.72rem">（看上方播放器右側總長度填入，防 Suno 自動重播）</span>
           </label>
         </div>
 
@@ -1801,12 +1808,21 @@ async function startSunoTabRecorder() {
 
   const silentBg = document.getElementById("chk-suno-silent-bg")?.checked ?? true;
   const autoStop = document.getElementById("chk-suno-auto-stop")?.checked ?? true;
+  const durRaw = (document.getElementById("input-suno-duration")?.value || "").trim();
+  let maxDurSec = 0;
+  if (durRaw) {
+    const mmss = durRaw.match(/^(\d{1,2})\s*[:：]\s*(\d{1,2})$/);
+    if (mmss) maxDurSec = Number(mmss[1]) * 60 + Number(mmss[2]);
+    else if (/^\d+$/.test(durRaw)) maxDurSec = Number(durRaw);
+  }
   SUNO_REC_STATE.autoStopOnSilence = autoStop;
+  SUNO_REC_STATE.maxDurationSec = maxDurSec;
   SUNO_REC_STATE.hasDetectedAudio = false;
+  SUNO_REC_STATE.firstSoundEpoch = 0;
   SUNO_REC_STATE.lastSoundEpoch = 0;
 
   try {
-    if (statusEl) statusEl.textContent = "⏳ 請在瀏覽器視窗選擇播放 Suno 的分頁，並勾選「分享分頁音訊」...";
+    if (statusEl) statusEl.textContent = "⏳ 請在瀏覽器視窗選擇「分頁」(勿選整個畫面)，並勾選「分享分頁音訊」...";
     const stream = await navigator.mediaDevices.getDisplayMedia({
       video: true,
       audio: {
@@ -1815,7 +1831,9 @@ async function startSunoTabRecorder() {
         autoGainControl: false,
         suppressLocalAudioPlayback: silentBg
       },
-      preferCurrentTab: Boolean(SUNO_REC_STATE.currentUuid)
+      preferCurrentTab: Boolean(SUNO_REC_STATE.currentUuid),
+      selfBrowserSurface: "include",
+      surfaceSwitching: "exclude"
     });
 
     const audioTracks = stream.getAudioTracks();
@@ -1865,16 +1883,28 @@ async function startSunoTabRecorder() {
       const meterEl = document.getElementById("suno-rec-meter");
       if (meterEl) meterEl.style.width = `${pct}%`;
 
-      // 偵測音訊開始與播完後的結尾靜音（4 秒自動停止下載）
+      // 偵測音訊開始、歌長上限自動停（防 Suno 循環重播）與結尾靜音 2.5 秒自動停
       const nowMs = Date.now();
       if (rms > 0.002) {
-        SUNO_REC_STATE.hasDetectedAudio = true;
+        if (!SUNO_REC_STATE.hasDetectedAudio) {
+          SUNO_REC_STATE.hasDetectedAudio = true;
+          SUNO_REC_STATE.firstSoundEpoch = nowMs;
+        }
         SUNO_REC_STATE.lastSoundEpoch = nowMs;
-      } else if (
+      }
+      if (
+        SUNO_REC_STATE.maxDurationSec > 0 &&
+        SUNO_REC_STATE.hasDetectedAudio &&
+        (nowMs - SUNO_REC_STATE.firstSoundEpoch) >= (SUNO_REC_STATE.maxDurationSec + 1.5) * 1000
+      ) {
+        stopSunoTabRecorder();
+        return;
+      }
+      if (
         SUNO_REC_STATE.autoStopOnSilence &&
         SUNO_REC_STATE.hasDetectedAudio &&
         SUNO_REC_STATE.lastSoundEpoch > 0 &&
-        (nowMs - SUNO_REC_STATE.lastSoundEpoch) >= 4000
+        (nowMs - SUNO_REC_STATE.lastSoundEpoch) >= 2500
       ) {
         stopSunoTabRecorder();
       }
@@ -1906,8 +1936,8 @@ async function startSunoTabRecorder() {
     if (outputEl) outputEl.style.display = "none";
     if (statusEl) {
       const modeTag = silentBg ? "🔇 背景靜音錄製中（喇叭不會出聲）" : "🔴 錄音中";
-      const autoTag = autoStop ? "・播完將自動停止下載" : "";
-      statusEl.innerHTML = `<span style="color:#34d399;font-weight:700">${modeTag} (${SUNO_REC_STATE.sampleRate} Hz 無損 PCM${autoTag}) — 按下 Suno 播放鍵即可切走視窗！</span>`;
+      const limitTag = maxDurSec > 0 ? `・達 ${durRaw} 自動停止` : (autoStop ? "・靜音 2.5 秒自動停" : "");
+      statusEl.innerHTML = `<span style="color:#34d399;font-weight:700">${modeTag} (${SUNO_REC_STATE.sampleRate} Hz 無損 PCM${limitTag}) — 按下 Suno 播放鍵即可切走視窗！</span>`;
     }
 
     clearInterval(SUNO_REC_STATE.timerId);
