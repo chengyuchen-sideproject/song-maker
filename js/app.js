@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "0G3_kG5FFfQ": {
+    title: "Avril Lavigne《When You're Gone》鋼琴弦樂催淚搖滾抒情 × 本金離去後的走心說唱",
+    bpm: 75,
+    preset: "avril-whenyouregone",
+    vibe: "標誌性淒美鋼琴獨奏與大提琴弦樂鋪陳 (75 BPM) × 副歌史詩級失真電吉他與艾薇兒式撕心裂肺高音（「When you're gone, 當多頭離去、本金不見以後，螢幕上每一根Ｋ線都好想念你」）× 中段走心敘事男聲 Rap 唱出爆倉後的沉澱與浴火重生！",
+    dna: ["🎹 75 BPM 淒美鋼琴×交響弦樂搖滾", "😭 \"When You're Gone!\" 當多頭與本金離去", "🎸 史詩級電吉他爆發×撕裂高音", "🎤 艾薇兒式催淚女聲×深夜走心說唱"]
+  },
   "VT1-sitWRtY": {
     title: "Avril Lavigne《Wish You Were Here》催淚深情流行龐克搖滾 × 賣飛在起漲點的吶喊說唱",
     bpm: 82,
@@ -195,6 +202,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "avril-whenyouregone": {
+    nameZh: "Avril Lavigne《When You're Gone》風：淒美鋼琴與交響弦樂搖滾抒情 ×「When you're gone」催淚女高音 × 爆倉重生說唱",
+    defaultBpm: 75,
+    sunoStyleZh:
+      "Heartbreaking 2000s piano-and-strings power rock ballad fused with emotional Mandarin storytelling rap, {BPM} BPM, delicate melancholic grand piano intro and sweeping orchestral cello and violins with fragile breathy female vocal in the verse, erupting into a massive cinematic pop-rock chorus with crashing arena drums, soaring distorted electric guitars, and a raw tear-jerking female high-note belt (When you're gone, the pieces of my account are missing you!), paired with a deeply sincere melodic male rap verse about rebuilding from a bear market drawdown, unforgettable goosebump climax",
+    sunoStyleEn:
+      "Heartbreaking 2000s piano and orchestral strings rock power ballad with an emotional storytelling rap verse, {BPM} BPM, tender melancholic grand piano and cello intro with intimate fragile female vocal, building into an explosive stadium rock chorus with soaring distorted guitars, crashing cymbals, and a raw emotional female power belt (When you're gone, the pieces of my portfolio are missing you!), heartfelt melodic male rap verse about surviving the bear market and rising again, cinematic emotional finale",
+    sunoExclude: "EDM, techno, trap cowbell, fast drill, cheerful pop, bubblegum pop, robotic autotune",
+    dnaTags: ["🎹 75 BPM 淒美鋼琴×交響弦樂搖滾", "😭 \"When You're Gone!\" 當多頭與本金離去", "🎸 史詩級電吉他爆發×撕裂高音", "🎤 艾薇兒式催淚女聲×深夜走心說唱"]
+  },
   "avril-wishyouwerehere": {
     nameZh: "Avril Lavigne《Wish You Were Here》風：催淚木吉他轉核爆流行龐克搖滾 ×「Damn, damn, damn!」賣飛吶喊女高音 × 走心說唱",
     defaultBpm: 82,
@@ -479,8 +496,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "avril-wishyouwerehere",
-  bpm: 82,
+  preset: "avril-whenyouregone",
+  bpm: 75,
   topics: new Set([
     "nvda",
     "tsmc",
@@ -2647,6 +2664,184 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAvrilWhenYoureGonePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "When you're gone! 當多頭離去、本金不見以後，螢幕上每一根Ｋ線都好想念你";
+  const hookLineEn =
+    currentState.customHook ||
+    "When you're gone, the pieces of my portfolio are missing you! When you're gone, the green candles I knew are fading too!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、鴻海";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Foxconn";
+
+  const lyricsZh = `[Intro: Delicate Melancholic Grand Piano Solo & Warm Sweeping Orchestral Cello (75 BPM)]
+[Fragile Emotional Female Vocal - Avril Style]
+我一直以為，多頭行情永遠不會離開……
+直到螢幕染成一片沉默的綠，我才明白，原來失去本金是這麼安靜又這麼痛。
+
+[Verse 1: Intimate Breathy Female Vocal, Grand Piano Arpeggios & Soft Strings]
+I always needed time on my own
+曾經我以為自己看懂了每一根均線與多空
+直到那場毫無預警的崩盤海嘯捲走所有漲幅，只留我獨自坐在凌晨的螢幕前發抖
+All I ever wanted was for ${stockList} to stay above the line
+但當融資維持率拉響警報、停損單無情成交的那一刻，整個世界瞬間安靜下來
+
+[Pre-Chorus: Swelling Orchestral Violins & Slow Heartbeat Snare Build]
+我曾以為只要關掉 APP 就能忘記痛楚
+但每一次開盤鐘聲響起，都在提醒我失去的歲月與籌碼——！
+
+[Chorus: Explosive Symphonic Rock Guitars, Crashing Stadium Drums & Tear-Jerking High Female Belt!]
+${hookLineZh}
+When you're gone, 曾經紅通通的漲停板，如今只剩回憶裡閃爍的光影
+And all the words I needed to hear—「牛市回來了」—總是太晚才響起
+I've never felt this way before, 看著空蕩蕩的帳戶才懂紀律多珍貴
+Everything that I do, 都在等著多頭再次回頭！
+
+[Verse 2: Sincere Melodic Male Rapper Storytelling Over Emotional Piano & Driving Rock Drums!]
+[Rapper] （深夜走心鋼琴搖滾說唱 × 深刻自省敘事 Flow）
+Yo! 以前總覺得錢來得太容易，隨手點滑鼠就能多出幾個月的薪水
+從來沒想過熊市來的時候連逃命波都不給，把無本當沖跟高倍槓桿的傲慢徹底碾碎
+那段關燈吃泡麵、躲在公司廁所偷看盤的日子，每一筆交割單都像刻在心上的傷痕
+曾經越攤越平接到滿手鮮血，才終於看懂「留得青山在」比一夜暴富更值得敬畏
+現在我把浮躁的賭性全部埋葬在過去的阿呆谷底，只專注守好 ${stockList} 的核心趨勢與停損紀律
+就算此刻多頭暫時離席，我也在黑夜裡磨利了刀鋒，準備好迎接下一次破曉的晨曦！
+[Female Vocal] We were made for the bull run, 只是當時的我太不懂得敬畏風險
+Now I'm standing here stronger, 等著黎明再次照亮這片盤面——！
+
+[Chorus: Explosive Symphonic Rock Guitars, Full Orchestra & Soaring Female Power Belt!]
+${hookLineZh}
+When you're gone, 帳戶裡消失的數字教會我什麼是真正的成熟
+And the days feel like years while waiting through the consolidation chop
+I've never felt this way before, 不再盲目追高殺低，只為守住未來的每一分勝率
+Everything that I do, 都在等著 ${stockList} 重返榮耀！
+
+[Bridge: Stripped-Back Emotional Piano & Cello Solo Rising into Cathartic Symphonic Climax!]
+[Female Vocal, raw and tearful]
+We were meant to ride the wave... 曾經的輝煌並不是夢
+擦乾眼淚，把所有的虧損當成最昂貴的學費……
+([Rapper] 失去的本金終會靠紀律一點一滴贏回來！這一次，絕不重蹈覆轍！)
+[Female Vocal, Maximum Soaring High-Note Belt!]
+I MISS YOU—AND I'M READY FOR THE COMEBACK!
+
+[Chorus: Final Maximum Cinematic Orchestra & Rock Guitar Wall Climax!]
+${hookLineZh}
+When you're gone, 每一次跌倒都讓我離真正的贏家更近一步
+不再害怕震盪洗盤，握緊紀律與 ${stockList} 走過最長的黑夜
+When you're gone... 直到多頭歸來的那一天！
+
+[Outro: Returning Solo Grand Piano & Fading Cello Whisper]
+[Female Vocal]
+When you're gone... 敬畏市場，守住本金。
+下一次牛市，我會以最強的姿態迎接你。收盤！
+[End]`;
+
+  const lyricsEn = `[Intro: Delicate Melancholic Grand Piano Solo & Warm Sweeping Orchestral Cello (75 BPM)]
+[Fragile Emotional Female Vocal - Avril Style]
+I always thought the bull market would never leave...
+Until the screens bled quiet, and I learned how loud an empty account can be.
+
+[Verse 1: Intimate Breathy Female Vocal, Grand Piano Arpeggios & Soft Strings]
+I always needed time on my own
+Never thought I'd sit in front of red candles completely alone
+All I ever wanted was for ${stockListEn} to hold the support line
+Till the margin-call alert shattered the silence and took away everything that was mine
+
+[Pre-Chorus: Swelling Orchestral Violins & Slow Heartbeat Snare Build]
+I tried deleting the broker app to numb the sting
+Every opening bell still echoes with the gains I lost chasing everything—!
+
+[Chorus: Explosive Symphonic Rock Guitars, Crashing Stadium Drums & Tear-Jerking High Female Belt!]
+${hookLineEn}
+And the words I need to hear—the bull is back—will always get me through the day
+I've never felt this way before, learning what real risk control is worth
+Everything that I do reminds me of the highs we used to know!
+
+[Verse 2: Sincere Melodic Male Rapper Storytelling Over Emotional Piano & Driving Rock Drums!]
+[Rapper] (Emotional Piano-Rock Storytelling Rap Flow)
+Yo! Used to think profits grew on trees every time I tapped the buy screen
+Never respected the bear cycle till leverage wiped my balance completely clean
+Late nights eating instant noodles hiding in the office stall staring at the red tape
+Averaging down into a falling knife with zero stop-loss left me no escape
+Now I buried the gambler's ego in that drawdown valley and forged iron discipline instead
+Watching ${stockListEn} quietly build a base while sharpening my edge for the dawn ahead!
+[Female Vocal] We were made to ride the trend, I just learned the hard way how to survive
+Now I'm standing here wiser, keeping my conviction alive—!
+
+[Chorus: Explosive Symphonic Rock Guitars, Full Orchestra & Soaring Female Power Belt!]
+${hookLineEn}
+And the days feel like years waiting through the sideways chop
+I've never felt this way before, never chasing hype again, protecting every dollar earned
+Everything that I do is preparing for ${stockListEn} to rise again!
+
+[Bridge: Stripped-Back Emotional Piano & Cello Solo Rising into Cathartic Symphonic Climax!]
+[Female Vocal, raw and tearful]
+We were made for each other... those breakout days were real...
+Turning every painful loss into tuition for the trader I'm becoming...
+([Rapper] What we lost to greed, we win back with patience and iron discipline!)
+[Female Vocal, Maximum Soaring High-Note Belt!]
+I'M READY FOR THE BULL RUN TO COME HOME!
+
+[Chorus: Final Maximum Cinematic Orchestra & Rock Guitar Wall Climax!]
+${hookLineEn}
+When you're gone, every scar taught me how to protect the crown
+Standing steady with ${stockListEn} through the darkest storm
+Until the bull returns!
+
+[Outro: Returning Solo Grand Piano & Fading Cello Whisper]
+[Female Vocal]
+When you're gone... respect the market, protect your capital.
+Next bull run, I'll be ready. Market closed!
+[End]`;
+
+  return {
+    zh: {
+      title: "當多頭離去・本金不見以後 (When The Bull Is Gone)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI鋼琴弦樂搖滾說唱】《當多頭離去 When The Bull Is Gone》｜致敬艾薇兒 Avril Lavigne 催淚神曲〈When You're Gone〉！爆倉沉澱與重生之歌 (Official Audio)`,
+        `《當多頭離去・本金不見以後 (When The Bull Is Gone)》｜淒美鋼琴大提琴轉史詩搖滾 × 深夜走心說唱 (${bpm} BPM)`,
+        `只有賠過大錢的股民才聽得懂！當艾薇兒《When You're Gone》遇上熊市爆倉與紀律覺醒 🎹😭`
+      ],
+      ytDesc: `🎹「When you're gone! 當多頭離去、本金不見以後，螢幕上每一根Ｋ線都好想念你……」
+致敬搖滾小天后 Avril Lavigne（艾薇兒）最具代表性的鋼琴弦樂催淚神曲《When You're Gone》（參考網址：0G3_kG5FFfQ），這首《當多頭離去・本金不見以後 (When The Bull Is Gone)》以 ${bpm} BPM 淒美動人的鋼琴獨奏與深沉大提琴揭開序幕，在副歌瞬間推進為磅礴交響弦樂、失真電吉他音牆與撕心裂肺的女聲高音！
+獻給每一位在股海經歷過大起大落、融資斷頭、越攤越平與刪 APP 自閉的交易者——失去本金的痛雖然安靜卻刻骨銘心，但在中段走心的深夜敘事說唱中，我們把賭徒的傲慢埋葬在過去的阿呆谷底，用鋼鐵紀律守望 ${stockList}，靜待下一次多頭破曉歸來！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 淒美鋼琴獨奏 × 交響弦樂大提琴 ➔ 副歌史詩級抒情搖滾爆發
+• 完美致敬原曲「When you're gone」催淚情感張力與高音吶喊
+• 深夜走心自省男聲 Rap 唱出散戶最真實的成長與覺醒
+
+💬 哪一次虧損讓你徹底覺醒、學會敬畏市場與停損紀律？在留言區分享你的故事，一起守住本金迎向下一波牛市 🎹🔥！
+
+#台股 #美股 #AvrilLavigne #WhenYoureGone #艾薇兒 #鋼琴搖滾 #催淚神曲 #爆倉重生 #交易紀律 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "當多頭離去・本金不見以後 (When The Bull Is Gone)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `當多頭離去 (When The Bull Is Gone) | Avril Lavigne "When You're Gone" Style Piano-Rock Ballad × Stock Rap (${bpm} BPM)`,
+        `"When You're Gone, The Pieces of My Portfolio Are Missing You..." 🎹😭 Bear Market Comeback Anthem`,
+        `Only Traders Who Survived a Drawdown Will Feel This 💔 Piano & Strings Rock Ballad (TSMC, NVDA)`
+      ],
+      ytDesc: `🎹 "When you're gone, the pieces of my portfolio are missing you..."
+Inspired by Avril Lavigne's timeless piano-and-strings power ballad "When You're Gone", this ${bpm} BPM symphonic rock and heartfelt storytelling rap anthem reflects on the painful tuition of a bear-market drawdown—and rising back stronger with iron discipline on ${stockListEn}!
+
+#StockMarketRap #AvrilLavigne #WhenYoureGone #PianoRockBallad #TradingDiscipline #BearMarket #TSMC #NVDA #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildAvrilWishYouWereHerePackage(p, bpm, flags) {
@@ -7035,6 +7230,17 @@ function buildSongPackage() {
   const hasTariff = currentState.topics.has("tariff");
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
+
+  if (currentState.preset === "avril-whenyouregone") {
+    return buildAvrilWhenYoureGonePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
 
   if (currentState.preset === "avril-wishyouwerehere") {
     return buildAvrilWishYouWereHerePackage(p, bpm, {
