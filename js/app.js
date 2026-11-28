@@ -491,6 +491,10 @@ const ALL_TOPIC_KEYS = [
   "BBU",
   "robot",
   "cpi",
+  "aiAgent",
+  "usDebt",
+  "yenCarry",
+  "cryptoBtc",
   "squeeze",
   "daytrade",
   "margincall",
@@ -499,6 +503,10 @@ const ALL_TOPIC_KEYS = [
   "pledge",
   "jail",
   "levETF",
+  "dcaDip",
+  "chaseTop",
+  "stopHunt",
+  "dividendTrap",
   "wick",
   "ma",
   "macd",
@@ -507,6 +515,10 @@ const ALL_TOPIC_KEYS = [
   "vwap",
   "gap",
   "bollinger",
+  "deadCat",
+  "headShoulders",
+  "graveDoji",
+  "boxBreak",
   "options",
   "ZeroDTE",
   "inst",
@@ -515,6 +527,10 @@ const ALL_TOPIC_KEYS = [
   "pcr",
   "retail",
   "afterhours",
+  "witching",
+  "earningsCall",
+  "nationalFund",
+  "insiderDump",
   "wendys",
   "inverse",
   "oneLot",
@@ -524,7 +540,11 @@ const ALL_TOPIC_KEYS = [
   "shipping",
   "diamond",
   "buffett",
-  "guru"
+  "guru",
+  "marryStock",
+  "toiletTrade",
+  "greenScreen",
+  "allInRetry"
 ];
 
 const RANDOM_STOCK_POOL = [
@@ -545,7 +565,13 @@ const RANDOM_STOCK_POOL = [
   { zh: "所羅門 (2359) AI 視覺人形機器人", en: "Solomon 3D-vision humanoid robotics", tag: "#機器人概念股" },
   { zh: "帕蘭泰爾 (PLTR) 國防 AI 大數據神股", en: "Palantir defense AI ontology engine", tag: "#PLTR" },
   { zh: "元大台灣50正2 (00631L) 槓桿教主", en: "Yuanta Taiwan 50 Daily 2X Leverage ETF", tag: "#正2教派" },
-  { zh: "遊戲驛站 (GME) 咆哮小貓迷因軋空", en: "GameStop Roaring Kitty meme short squeeze", tag: "#GME迷因股" }
+  { zh: "遊戲驛站 (GME) 咆哮小貓迷因軋空", en: "GameStop Roaring Kitty meme short squeeze", tag: "#GME迷因股" },
+  { zh: "博通 (AVGO) 客製化 AI 晶片 ASIC", en: "Broadcom custom AI ASIC powerhouse", tag: "#博通AVGO" },
+  { zh: "微軟 (MSFT) Azure 雲端與 AI Agent", en: "Microsoft Azure cloud & AI Agents", tag: "#微軟MSFT" },
+  { zh: "元大美債20年 (00679B) 債蛙送分題", en: "20-Year US Treasury Bond ETF 00679B", tag: "#美債ETF債蛙" },
+  { zh: "緯穎 (6669) AI 液冷伺服器千金股", en: "Wiwynn AI liquid-cooled server leader", tag: "#緯穎6669" },
+  { zh: "華城 (1519) 重電綠能變壓器飆股", en: "Fortune Electric power-grid transformer rocket", tag: "#重電華城" },
+  { zh: "富邦金 (2881) 金融存股護盤主力", en: "Fubon Financial dividend fortress", tag: "#金融存股" }
 ];
 
 const TRADING_KEYWORD_ENGINE = {
@@ -1136,6 +1162,286 @@ const TRADING_KEYWORD_ENGINE = {
     ],
     tagZh: "#投顧老師 #蓋牌四張吹一張 #恭喜會員",
     tagEn: "#FakeStockGuru #HindsightTrader #LaserPointer"
+  },
+  aiAgent: {
+    zh: [
+      "矽谷巨頭瘋狂燒錢砸資本支出，AI Agent 軟體接棒硬體算力把天花板再度掀翻",
+      "從生成式聊天進化到自主代理人，雲端資料中心軍備競賽把多頭火力全面點燃",
+      "開源模型與算力霸權輪番交鋒，誰掌握 AI Agent 生態圈誰就是下一代股王"
+    ],
+    en: [
+      "Big Tech burning billions in cloud CapEx race, AI Agents taking the baton at a blistering pace",
+      "From chatbots to autonomous digital crews, software monetization lighting up the Nasdaq fuse",
+      "Open-source shocks colliding with GPU kings, whoever owns the Agent layer owns everything"
+    ],
+    tagZh: "#AIAgent #算力軍備賽 #資本支出",
+    tagEn: "#AIAgents #CloudCapEx #AIRally"
+  },
+  usDebt: {
+    zh: [
+      "當初說好降息美債是穩賺送分題，結果殖利率越飆越高把滿手債蛙套在沼澤裡",
+      "零零六七九Ｂ越買越低喊著領息護體，看股票天天噴出只有美債還在原地嘆氣",
+      "債券價格跟著通膨數據上沖下洗，債蛙蹲在池塘裡苦等降息循環救命的奇蹟"
+    ],
+    en: [
+      "They promised 20-year Treasuries were a free-money trade, instead yields spiked higher and the bond frogs got played",
+      "Holding TLT collecting coupons while tech stocks moon, watching bond charts sink every single afternoon",
+      "Treasury yields whipping on every inflation print, bondholders praying for a rate-cut sprint"
+    ],
+    tagZh: "#美債ETF #債蛙 #送分題變送命題",
+    tagEn: "#BondFrogs #TLT #TreasuryYields"
+  },
+  yenCarry: {
+    zh: [
+      "日本央行突然升息引爆日圓套利平倉潮，Carry Trade 連鎖踩踏把全球股市血洗一遭",
+      "借便宜日圓歐印美股的槓桿瞬間反噬，東京開盤熔斷警報把華爾街嚇得魂飛魄散",
+      "匯率一夕反轉引發跨市場無差別砍倉，流動性危機裡唯有保留現金才能撿到黃金"
+    ],
+    en: [
+      "Bank of Japan hikes and triggers the Yen carry unwind, leveraged funds dumping everything they can find",
+      "Cheap Yen loans snapping back in a global margin storm, Tokyo circuit breakers shaking every trading dorm",
+      "Currency shockwaves forcing cross-asset liquidation, cash-rich snipers waiting for the capitulation"
+    ],
+    tagZh: "#日圓套利 #CarryTrade #全球股災",
+    tagEn: "#YenCarryTrade #BOJ #GlobalSelloff"
+  },
+  cryptoBtc: {
+    zh: [
+      "比特幣衝破十萬美元大關點燃幣股聯動，微策略跟著槓桿狂飆把空頭直接送進太空",
+      "二十四小時不休市的加密戰場比台指夜盤還狂，一根插針上下五千點專殺高倍合約黨",
+      "華爾街現貨 ETF 瘋狂掃貨數位黃金，幣圈一天人間十年心臟不夠強別輕易進場"
+    ],
+    en: [
+      "Bitcoin smashing past a hundred grand ignites the proxy run, MicroStrategy blasting shorts into the sun",
+      "Twenty-four-seven crypto volatility makes futures look tame, one wick liquidating fifty-x leverage in the game",
+      "Spot ETFs vacuuming digital gold off the floor, one day in crypto feels like a ten-year war"
+    ],
+    tagZh: "#比特幣破十萬 #幣股聯動 #微策略",
+    tagEn: "#Bitcoin100K #MSTR #CryptoStocks"
+  },
+  dcaDip: {
+    zh: [
+      "跌五趴攤平、跌十趴再加碼，結果左側接刀接到滿手鮮血越攤越平直接變大股東",
+      "嘴上說要微笑曲線分批佈局低接，還沒等到右半邊上揚子彈已經在半山腰全部打光",
+      "攤平最怕攤到基本面反轉的景氣循環股，紀律停損跟無腦加碼只在一念之間"
+    ],
+    en: [
+      "Averaging down at minus five, doubling down at minus ten, catching falling knives till I own the board again",
+      "Preaching the smiling-curve DCA plan every day, ran out of dry powder halfway down the cliff anyway",
+      "Averaging down a broken trend is a silent account killer, know when to cut before the bag gets bigger"
+    ],
+    tagZh: "#越攤越平 #左側接刀 #微笑曲線",
+    tagEn: "#AveragingDown #CatchingFallingKnives #DCA"
+  },
+  chaseTop: {
+    zh: [
+      "看到大長紅忍不住手癢市價追高，買完瞬間反轉收黑，嚇到砍在最低點它又拉漲停",
+      "追高殺低像被主力兩面甩巴掌，漲的時候不敢買、跌的時候不敢抱，完美避開所有獲利",
+      "情緒化下單永遠慢市場半拍，戒掉看到紅Ｋ就衝動的壞習慣才能跳出韭菜輪迴"
+    ],
+    en: [
+      "Chasing the giant green candle right at the peak, panic-selling the bottom five minutes later feeling weak",
+      "Buy high sell low getting slapped from left and right, dodging every profit while taking every bite",
+      "Emotional entries always arrive one candle late, break the FOMO habit to change your trading fate"
+    ],
+    tagZh: "#追高殺低 #兩面巴 #買最高砍最低",
+    tagEn: "#BuyHighSellLow #FOMOTrading #Whipsawed"
+  },
+  stopHunt: {
+    zh: [
+      "才剛精準打到我的停損價一毛不差就立刻Ｖ轉噴出，主力是不是在我螢幕裝了監視器",
+      "每筆停損單都像幫市場點火的燃料，掃完我這口單立刻直奔漲停板氣到想砸鍵盤",
+      "別把停損設在大家都看得到的整數關卡，閃過主力的獵殺掃單區才能抱住主升段"
+    ],
+    en: [
+      "Tapped my stop-loss to the exact penny then V-shaped to the moon, swear the market maker's spying in my room",
+      "My stop order acted like rocket fuel for the rally, swept me out then blasted straight across the valley",
+      "Stop placing stops right on obvious round-number lines, dodge the liquidity sweep to catch the climb"
+    ],
+    tagZh: "#掃停損就V轉 #主力裝監視器 #獵殺停損",
+    tagEn: "#StopHunt #LiquiditySweep #VShapedReversal"
+  },
+  dividendTrap: {
+    zh: [
+      "興高采烈參加除息以為領到被動收入，結果一路貼息賠了價差才發現只是左手換右手",
+      "賺了五趴股息卻賠了二十趴本金，高殖利率陷阱把存股族變成了動彈不得的套牢族",
+      "填息才是真的賺、沒填息只是拿自己的錢配給自己，看懂總報酬才不會掉進配息迷思"
+    ],
+    en: [
+      "Celebrated the juicy dividend payout with a smile, then watched the stock sink twenty percent in exile",
+      "Made five percent in yield while losing twenty on the share, left-hand-to-right-hand trap caught me unaware",
+      "Only a filled ex-dividend gap puts real profit in your hand, total return beats a high-yield trap in any land"
+    ],
+    tagZh: "#賺股息賠價差 #貼息 #左手換右手",
+    tagEn: "#DividendTrap #YieldTrap #TotalReturn"
+  },
+  deadCat: {
+    zh: [
+      "急跌後的反彈別急著喊多頭回歸，小心只是死貓跳逃命波讓你接下主力最後一棒",
+      "早盤假突破誘多吸引散戶進場追價，午盤直接翻黑倒貨把追高買盤全數埋在山頂",
+      "量縮反彈不過前高就是標準逃命訊號，看清死貓跳陷阱才不會在反彈裡再度重傷"
+    ],
+    en: [
+      "Don't scream bull market on a dead-cat bounce rip, that weak-volume rally is a classic exit-liquidity trap",
+      "Morning fakeout breakout luring retail to buy the top, afternoon distribution turning every hope into a drop",
+      "When bounces stall below resistance on fading volume flow, recognize the trap before the second leg down blows"
+    ],
+    tagZh: "#死貓跳 #逃命波 #假突破真出貨",
+    tagEn: "#DeadCatBounce #Fakeout #BullTrap"
+  },
+  headShoulders: {
+    zh: [
+      "高檔Ｍ頭雙頂成形一舉跌破頸線支撐，套牢賣壓像雪崩般傾瀉而下誰擋誰重傷",
+      "底部打完紮實Ｗ底帶量突破頸線大關，等幅測距目標直接打開新一波多頭主升段",
+      "頸線是多空兵家必爭的生死分水嶺，Ｍ頭破位果斷減碼、Ｗ底站穩全力出擊"
+    ],
+    en: [
+      "Double-top M pattern cracking through the neckline floor, overhead supply crashing like an avalanche roar",
+      "Clean W-bottom base breaking out with surging volume might, measured-move targets launching straight into flight",
+      "The neckline separates the breakdown from the breakout run, respect the structure before the crowd gets undone"
+    ],
+    tagZh: "#M頭雙頂 #W底突破 #頸線攻防",
+    tagEn: "#DoubleTop #WBottom #NecklineBreak"
+  },
+  graveDoji: {
+    zh: [
+      "高檔爆出歷史天量卻收了一根長上影墓碑線，主力拉高倒貨的訊號已經寫在Ｋ棒上",
+      "天量見天價不是傳說而是血淋淋的鐵律，爆量不漲隔天開低就是籌碼鬆動的警鐘",
+      "看到高檔避雷針與長黑吞噬還硬要凹單，往往就是從大賺變大賠的轉折起點"
+    ],
+    en: [
+      "Record climax volume printing a towering gravestone doji top, smart money unloading while retail refuses to stop",
+      "Climax volume with zero follow-through rings the warning bell, gap-down next morning turns euphoria to hell",
+      "Ignoring a giant shooting star at the peak of the trend is how a winning trade meets a brutal end"
+    ],
+    tagZh: "#墓碑線 #高檔爆天量 #天量見天價",
+    tagEn: "#GravestoneDoji #ClimaxVolume #Distribution"
+  },
+  boxBreak: {
+    zh: [
+      "盤整三個月的箱型區間終於帶量長紅突破，橫有多長豎有多高直接點燃波段噴出行情",
+      "突破箱頂後量縮回測前高支撐不破，教科書等級的籌碼換手買點就在眼前浮現",
+      "箱型整理最考驗耐心，別在震盪裡被洗掉，等那根關鍵帶量突破Ｋ棒再一舉進場"
+    ],
+    en: [
+      "Three months coiled inside a tight consolidation box, one high-volume breakout candle blows off the locks",
+      "Low-volume pullback kissing former resistance turned support, textbook retest entry right at the breakout port",
+      "The wider the base the higher the space when it rips, stay patient through the chop then ride the breakout flips"
+    ],
+    tagZh: "#箱型突破 #橫有多長豎有多高 #量縮回測",
+    tagEn: "#BoxBreakout #BaseBreakout #VolumeRetest"
+  },
+  witching: {
+    zh: [
+      "美股四巫日四重衍生品同時結算，尾盤爆出天量甩尾震盪把多空神經拉到最緊繃",
+      "MSCI 季度權重調整最後一盤搓合瞬間爆出幾百億，指數急拉急殺全靠被動資金調倉",
+      "結算日與權重調整日的最後五分鐘風雲變色，沒看懂爆量甩尾邏輯別亂追最後一盤"
+    ],
+    en: [
+      "Quadruple Witching Friday as four derivatives expire as one, closing-bell volume spiking like a loaded gun",
+      "MSCI quarterly rebalance slamming billions into the final print, index whipping violently on passive fund sprint",
+      "Final five minutes on rebalance day rewrite the daily bar, don't chase the closing auction blind from afar"
+    ],
+    tagZh: "#四巫日 #MSCI調整 #尾盤爆量甩尾",
+    tagEn: "#QuadWitching #MSCIRebalance #ClosingAuction"
+  },
+  earningsCall: {
+    zh: [
+      "財報數字明明創歷史新高，結果法說會一開完變成法會，隔天利多出盡直接開高走低",
+      "市場早就把好消息提前 Price In 漲完一段，展望少講半句樂觀外資就無情倒貨出場",
+      "賭財報跟法說會就像擲硬幣開盲盒，等法會開完看懂市場真實反應再進場最穩當"
+    ],
+    en: [
+      "Record earnings beat on paper yet the guidance missed the hype, earnings call turned into a funeral overnight",
+      "Good news already priced in three weeks ahead of the date, sell-the-news dump sealed every late buyer's fate",
+      "Gambling into earnings is a pure coin-flip blind box, wait for the post-call trend instead of taking shocks"
+    ],
+    tagZh: "#法說會變法會 #利多出盡 #開高走低",
+    tagEn: "#SellTheNews #EarningsCall #PricedIn"
+  },
+  nationalFund: {
+    zh: [
+      "大盤血流成河時國安基金端出救市糖漿進場護盤，官股行庫聯手買超替市場注入強心針",
+      "聽見國安基金宣布授權進場空軍立刻腳軟，歷史勝率擺在眼前誰敢跟國家隊正面對作",
+      "恐慌極致往往伴隨官股護盤長下影線，跟著政策底慢慢撿便宜勝過在半山腰盲目殺低"
+    ],
+    en: [
+      "When panic floods the floor the stabilization fund steps in, state-bank buying igniting the reversal spin",
+      "Short sellers tremble the moment the rescue committee meets, fighting the national plunge-protection team brings defeat",
+      "Peak fear meets policy-floor support with a giant lower wick, accumulate calmly while the crowd is panic-sick"
+    ],
+    tagZh: "#國安基金 #糖漿護盤 #國家隊進場",
+    tagEn: "#StabilizationFund #PlungeProtection #PolicyFloor"
+  },
+  insiderDump: {
+    zh: [
+      "股價剛創波段新高就公告董監申報轉讓大賣股，大股東自己都在跑散戶還傻傻幫忙抬轎",
+      "一邊是公司高層逢高申報賣股獲利了結，另一邊是低檔實施庫藏股護盤宣示信心底線",
+      "永遠盯緊內部人持股變化與轉讓公告，大股東真金白銀的動作比任何新聞都還誠實"
+    ],
+    en: [
+      "Stock hits a fresh peak and insiders file to dump millions of shares, while retail keeps buying completely unawares",
+      "Top brass cashing out at highs versus buybacks defending the floor, insider filings tell the truth behind every door",
+      "Follow what executives do with their own stock not what they say, real money footprints always light the way"
+    ],
+    tagZh: "#董監轉讓 #內部人倒貨 #庫藏股護盤",
+    tagEn: "#InsiderSelling #StockBuyback #SmartMoney"
+  },
+  marryStock: {
+    zh: [
+      "原本說好賺三趴就跑的短線價差，套牢二十趴後突然覺醒改口說我是長期價值投資人",
+      "千萬別跟股票談戀愛，越跌越幫它找利多理由安慰自己，最後硬生生把虧損抱成信仰",
+      "從投機變投資只需要一根跌停板，承認看錯果斷停損比把套牢股當傳家寶勇敢得多"
+    ],
+    en: [
+      "Planned a quick three-percent scalp before the morning bell, down twenty percent now I'm a long-term value investor as well",
+      "Never marry your stock or invent excuses for a bleeding chart, falling in love with a bag tears your portfolio apart",
+      "One limit-down candle turns a day-trader into Warren Buffett overnight, admitting you're wrong early keeps your future bright"
+    ],
+    tagZh: "#套牢變價值投資 #跟股票談戀愛 #自我安慰",
+    tagEn: "#AccidentalInvestor #MarriedToTheBag #StockMeme"
+  },
+  toiletTrade: {
+    zh: [
+      "上班時間假裝拉肚子躲在公司廁所偷看盤，蹲了二十分鐘當沖直接賠掉半年年終獎金",
+      "老闆以為我腸胃不好每天九點準時報到隔間，其實我正盯著五檔跳動心跳飆到一百八",
+      "領著固定月薪在馬桶上當沖幫券商打工，走出廁所雙腳發麻還得裝作若無其事繼續開會"
+    ],
+    en: [
+      "Hiding in the office bathroom stall at nine-thirty sharp, twenty minutes of scalping just wiped my bonus off the chart",
+      "Boss thinks I got stomach trouble running to the restroom daily, really I'm watching five-minute candles wrecking me silently",
+      "Legs numb on the toilet paying broker fees with my paycheck grind, walking back to the meeting pretending everything is fine"
+    ],
+    tagZh: "#廁所看盤 #薪水小偷當沖 #賠掉年終",
+    tagEn: "#BathroomTrader #OfficeScalping #TradingMeme"
+  },
+  greenScreen: {
+    zh: [
+      "打開自選股清單映入眼簾一整片青青草原，台股滿江綠油油護眼模式直接幫我開到最滿",
+      "別人過清明節掃墓我天天在螢幕前看滿山遍野的綠，買進瞬間就像對這支股票下了詛咒",
+      "綠到發光綠到心發慌，把看盤軟體紅綠配色偷偷對調就能暫時獲得短暫的心靈慰藉"
+    ],
+    en: [
+      "Opened my watchlist to a glowing emerald sea of red, every ticker I touch drops instantly like lead",
+      "Taiwan market painted lush green like an endless mountain pasture, my buy button triggers an immediate disaster",
+      "Swapping the red-and-green candle colors just to feel some peace, praying for this drawdown streak to finally cease"
+    ],
+    tagZh: "#青青草原 #滿江綠 #買進即套牢",
+    tagEn: "#SeaOfRed #PortfolioBleed #TradingHumor"
+  },
+  allInRetry: {
+    zh: [
+      "拍著胸脯發誓這次真的不一樣，翻開紀錄才發現上次爆倉前我也講過一模一樣的台詞",
+      "贏了會所嫩模、輸了下海幹活，每次說好最後一把拚回本結果又把剛領的薪水全塞進去",
+      "戒掉梭哈翻本的賭徒心態，把每一口單當成紀律生意來做才是真正走得長遠的贏家"
+    ],
+    en: [
+      "Swearing on my honor that this time is truly different, checked my journal and saw the exact same quote before I went bankrupt",
+      "Saying one last all-in revenge trade to make it all back, depositing the fresh paycheck straight into the same trap",
+      "Ditch the casino mindset of doubling down to break even, treat risk like a business and watch your equity climb to heaven"
+    ],
+    tagZh: "#這次真的不一樣 #贏了嫩模輸了下海 #最後一把",
+    tagEn: "#ThisTimeIsDifferent #RevengeTrading #CasinoMeme"
   }
 };
 
@@ -1164,11 +1470,11 @@ function shuffleArray(arr) {
 function randomizeSongKeywords(notify = true) {
   // 每個分類（含股市迷因）至少隨機挑 1~2 個，總共隨機挑 7~11 個不同關鍵字
   const groups = [
-    ["nvda", "tsmc", "whipsaw", "tariff", "etf", "BBU", "robot", "cpi"],
-    ["squeeze", "daytrade", "margincall", "settlement", "limitlock", "pledge", "jail", "levETF"],
-    ["wick", "ma", "macd", "fibonacci", "orderbook", "vwap", "gap", "bollinger"],
-    ["options", "ZeroDTE", "inst", "broker", "fomo", "pcr", "retail", "afterhours"],
-    ["wendys", "inverse", "oneLot", "ancestors", "noodles", "appDelete", "shipping", "diamond", "buffett", "guru"]
+    ["nvda", "tsmc", "whipsaw", "tariff", "etf", "BBU", "robot", "cpi", "aiAgent", "usDebt", "yenCarry", "cryptoBtc"],
+    ["squeeze", "daytrade", "margincall", "settlement", "limitlock", "pledge", "jail", "levETF", "dcaDip", "chaseTop", "stopHunt", "dividendTrap"],
+    ["wick", "ma", "macd", "fibonacci", "orderbook", "vwap", "gap", "bollinger", "deadCat", "headShoulders", "graveDoji", "boxBreak"],
+    ["options", "ZeroDTE", "inst", "broker", "fomo", "pcr", "retail", "afterhours", "witching", "earningsCall", "nationalFund", "insiderDump"],
+    ["wendys", "inverse", "oneLot", "ancestors", "noodles", "appDelete", "shipping", "diamond", "buffett", "guru", "marryStock", "toiletTrade", "greenScreen", "allInRetry"]
   ];
   const picked = new Set();
   groups.forEach((g) => {
