@@ -2329,8 +2329,91 @@ const SUNO_REC_STATE = {
   maxDurationSec: 0,
   exportMp4: true,
   mvImages: [],
-  mvLyrics: []
+  mvLyrics: [],
+  sunoCoverImg: null,
+  sunoCoverUrl: "",
+  coverHoldSec: 3,
+  previewMode: "cover"
 };
+
+function getPrimaryCoverImage() {
+  if (SUNO_REC_STATE.mvImages && SUNO_REC_STATE.mvImages.length > 0) {
+    return SUNO_REC_STATE.mvImages[0];
+  }
+  return SUNO_REC_STATE.sunoCoverImg || null;
+}
+
+function loadCorsImage(url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("image load failed"));
+    img.src = url;
+  });
+}
+
+async function loadSunoOriginalCover(uuid) {
+  SUNO_REC_STATE.sunoCoverImg = null;
+  SUNO_REC_STATE.sunoCoverUrl = "";
+  const statusEl = document.getElementById("suno-cover-status");
+  if (!uuid) {
+    if (statusEl) statusEl.textContent = "未偵測到 Suno 歌曲 ID（可手動上傳圖片作為封面，或使用自動主題封面）";
+    refreshMvPreviewCanvas();
+    return;
+  }
+  if (statusEl) statusEl.innerHTML = `<span style="color:#38bdf8">⏳ 正在擷取 Suno 原始封面圖（保留作為 YouTube 封面與影片開場）...</span>`;
+  const candidates = [
+    `https://cdn2.suno.ai/image_large_${uuid}.jpeg`,
+    `https://wsrv.nl/?url=cdn2.suno.ai/image_large_${uuid}.jpeg&w=1280&output=jpg`,
+    `https://wsrv.nl/?url=cdn2.suno.ai/image_${uuid}.jpeg&w=1280&output=jpg`,
+    `https://wsrv.nl/?url=cdn1.suno.ai/image_large_${uuid}.jpeg&w=1280&output=jpg`
+  ];
+  for (const url of candidates) {
+    try {
+      const img = await loadCorsImage(url);
+      if (SUNO_REC_STATE.currentUuid !== uuid) return;
+      SUNO_REC_STATE.sunoCoverImg = img;
+      SUNO_REC_STATE.sunoCoverUrl = `https://cdn2.suno.ai/image_large_${uuid}.jpeg`;
+      if (statusEl) {
+        statusEl.innerHTML = `<span style="color:#34d399;font-weight:700">✅ 已保留 Suno 原始封面圖（開場前 ${SUNO_REC_STATE.coverHoldSec} 秒靜態保留作 YouTube 封面，之後自動轉為動態動畫）</span>`;
+      }
+      refreshMvPreviewCanvas();
+      return;
+    } catch (e) {}
+  }
+  if (statusEl) {
+    statusEl.innerHTML = `<span style="color:#fbbf24">⚠️ 無法自動讀取此首 Suno 原始封面（可能為私人歌曲），你可點上方按鈕手動上傳封面圖，或使用系統自動封面。</span>`;
+  }
+  refreshMvPreviewCanvas();
+}
+
+function setMvPreviewMode(mode) {
+  SUNO_REC_STATE.previewMode = mode === "anim" ? "anim" : "cover";
+  const btnCover = document.getElementById("btn-preview-cover");
+  const btnAnim = document.getElementById("btn-preview-anim");
+  if (btnCover) {
+    btnCover.style.background = SUNO_REC_STATE.previewMode === "cover" ? "#0284c7" : "#1e293b";
+    btnCover.style.color = SUNO_REC_STATE.previewMode === "cover" ? "#fff" : "#cbd5e1";
+  }
+  if (btnAnim) {
+    btnAnim.style.background = SUNO_REC_STATE.previewMode === "anim" ? "#7c3aed" : "#1e293b";
+    btnAnim.style.color = SUNO_REC_STATE.previewMode === "anim" ? "#fff" : "#cbd5e1";
+  }
+  refreshMvPreviewCanvas();
+}
+
+function updateCoverHoldSec(val) {
+  const sec = Math.max(0, Math.min(10, Number(val) || 0));
+  SUNO_REC_STATE.coverHoldSec = sec;
+  const statusEl = document.getElementById("suno-cover-status");
+  if (statusEl && getPrimaryCoverImage()) {
+    statusEl.innerHTML = sec > 0
+      ? `<span style="color:#34d399;font-weight:700">✅ 已保留原始封面圖（開場前 ${sec} 秒靜態保留作 YouTube 封面，之後平滑轉為動態動畫）</span>`
+      : `<span style="color:#38bdf8;font-weight:700">🎬 已設為 0 秒：影片從第 0 秒直接播放動態動畫（仍可按上方按鈕單獨下載原封面 PNG）</span>`;
+  }
+  refreshMvPreviewCanvas();
+}
 
 function extractCleanLyricsForMv() {
   const lyricsEl = document.getElementById("out-lyrics");
@@ -2418,7 +2501,9 @@ function refreshMvPreviewCanvas() {
   const presetObj = STYLE_PRESETS[currentState.preset];
   const subText = `${presetObj ? presetObj.nameZh : "AI Music"}  •  ${currentState.bpm} BPM  •  台美股饒舌`;
   const lyrics = extractCleanLyricsForMv();
-  drawYouTubeVisualizerFrame(preview, null, null, titleText, subText, 5, lyrics, 240);
+  const mode = SUNO_REC_STATE.previewMode || "cover";
+  const previewTime = mode === "cover" ? 0 : Math.max(8, (SUNO_REC_STATE.coverHoldSec || 3) + 5);
+  drawYouTubeVisualizerFrame(preview, null, null, titleText, subText, previewTime, lyrics, 240, mode);
 }
 
 function downloadYouTubeCoverPng() {
@@ -2429,7 +2514,7 @@ function downloadYouTubeCoverPng() {
   const presetObj = STYLE_PRESETS[currentState.preset];
   const subText = `${presetObj ? presetObj.nameZh : "AI Music"}  •  ${currentState.bpm} BPM  •  台美股饒舌`;
   const lyrics = extractCleanLyricsForMv();
-  drawYouTubeVisualizerFrame(c, null, null, titleText, subText, 12, lyrics, 240);
+  drawYouTubeVisualizerFrame(c, null, null, titleText, subText, 0, lyrics, 240, "cover");
   c.toBlob((blob) => {
     if (!blob) return;
     const url = URL.createObjectURL(blob);
@@ -2441,7 +2526,7 @@ function downloadYouTubeCoverPng() {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 3000);
-    showToast("🖼️ 已下載 1280×720 YouTube 封面縮圖 (.PNG)！");
+    showToast("🖼️ 已下載 1280×720 原始封面 YouTube 縮圖 (.PNG)！");
   }, "image/png");
 }
 
@@ -2519,7 +2604,84 @@ function drawImageCoverKenBurns(ctx, img, W, H, progress, alpha) {
   ctx.restore();
 }
 
-function drawYouTubeVisualizerFrame(canvas, analyser, freqData, titleText, subText, elapsedSec, lyricsArr = [], totalDurSec = 240) {
+function drawOriginalCoverStage(ctx, coverImg, W, H, titleText, subText, scene, alpha = 1) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+
+  if (coverImg) {
+    const imgRatio = coverImg.width / Math.max(1, coverImg.height);
+    const canvasRatio = W / H;
+    if (imgRatio >= 1.45) {
+      // 橫向原圖：直接滿版無損保留作為 YouTube 封面圖
+      drawImageCoverKenBurns(ctx, coverImg, W, H, 0, 1);
+    } else {
+      // 方形或直式原圖（如 Suno 原生封面）：柔焦放大背景延伸 + 中央完整保留原始封面圖不裁切
+      ctx.save();
+      ctx.filter = "blur(18px) brightness(0.45)";
+      drawImageCoverKenBurns(ctx, coverImg, W, H, 0, 1);
+      ctx.restore();
+
+      const ov = ctx.createRadialGradient(W * 0.5, H * 0.5, 120, W * 0.5, H * 0.5, W * 0.65);
+      ov.addColorStop(0, "rgba(15,23,42,0.12)");
+      ov.addColorStop(1, "rgba(5,8,18,0.72)");
+      ctx.fillStyle = ov;
+      ctx.fillRect(0, 0, W, H);
+
+      const maxH = H - 72;
+      const maxW = W - 120;
+      let drawH = maxH;
+      let drawW = drawH * imgRatio;
+      if (drawW > maxW) {
+        drawW = maxW;
+        drawH = drawW / imgRatio;
+      }
+      const x = Math.round((W - drawW) / 2);
+      const y = Math.round((H - drawH) / 2);
+
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.75)";
+      ctx.shadowBlur = 36;
+      ctx.drawImage(coverImg, x, y, drawW, drawH);
+      ctx.restore();
+
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, drawW, drawH);
+    }
+  } else {
+    // 若無原封面圖，繪製乾淨高質感靜態 YouTube 封面（不含頻譜雜訊）
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, scene.c1);
+    bg.addColorStop(1, scene.c2);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const glow = ctx.createRadialGradient(W * 0.5, H * 0.45, 40, W * 0.5, H * 0.45, 520);
+    glow.addColorStop(0, scene.accent + "44");
+    glow.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.font = "112px 'Segoe UI Emoji', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(scene.icon, W / 2, H * 0.34);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 54px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
+    const lines = wrapCanvasText(ctx, titleText || "AI Stock Market Rap", W - 180, 2);
+    ctx.fillText(lines[0] || "", W / 2, H * 0.56);
+    if (lines[1]) ctx.fillText(lines[1], W / 2, H * 0.66);
+
+    ctx.fillStyle = scene.accent;
+    ctx.font = "bold 24px 'Microsoft JhengHei', 'Segoe UI', sans-serif";
+    ctx.fillText(truncateCanvasText(ctx, subText, W - 200), W / 2, H * 0.78);
+  }
+
+  ctx.restore();
+}
+
+function drawYouTubeVisualizerFrame(canvas, analyser, freqData, titleText, subText, elapsedSec, lyricsArr = [], totalDurSec = 240, forceMode = null) {
   const ctx = canvas.getContext("2d");
   const W = canvas.width;
   const H = canvas.height;
@@ -2536,15 +2698,31 @@ function drawYouTubeVisualizerFrame(canvas, analyser, freqData, titleText, subTe
     nextLine = lines[idx + 1] || "";
   }
   const scene = detectLyricScene(curLine, titleText);
+  const primaryCover = getPrimaryCoverImage();
+  const holdSec = Math.max(0, Number(SUNO_REC_STATE.coverHoldSec ?? 3));
+  const fadeSec = 1.0;
 
-  // 1. 背景層：若有上傳圖片，進行平滑 Ken Burns 串接轉場；否則繪製歌詞主題動態背景
+  // 強制預覽／下載 YouTube 靜態原封面圖
+  if (forceMode === "cover") {
+    drawOriginalCoverStage(ctx, primaryCover, W, H, titleText, subText, scene, 1);
+    return;
+  }
+
+  // 錄製開場前 holdSec 秒：完整靜態保留原封面圖作為 YouTube 影片封面，之後平滑轉為動畫
+  if (forceMode !== "anim" && holdSec > 0 && t < holdSec) {
+    drawOriginalCoverStage(ctx, primaryCover, W, H, titleText, subText, scene, 1);
+    return;
+  }
+
+  // 1. 背景層：若有上傳圖片，進行平滑 Ken Burns 串接轉場；否則若有 Suno 原封面則以微動背景搭配歌詞動態特效，或繪製歌詞主題動態背景
   const imgs = SUNO_REC_STATE.mvImages || [];
+  const animT = Math.max(0, t - (forceMode === "anim" ? 0 : holdSec));
   if (imgs.length > 0) {
     const slideSec = 10;
-    const rawIdx = Math.floor(t / slideSec);
+    const rawIdx = Math.floor(animT / slideSec);
     const curImg = imgs[rawIdx % imgs.length];
     const nextImg = imgs[(rawIdx + 1) % imgs.length];
-    const localP = (t % slideSec) / slideSec;
+    const localP = (animT % slideSec) / slideSec;
     drawImageCoverKenBurns(ctx, curImg, W, H, localP, 1);
     if (imgs.length > 1 && localP > 0.85) {
       const fade = (localP - 0.85) / 0.15;
@@ -2563,6 +2741,12 @@ function drawYouTubeVisualizerFrame(canvas, analyser, freqData, titleText, subTe
     bg.addColorStop(1, scene.c2);
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
+
+    // 若有 Suno 原封面，作為柔和動態 Ken Burns 氛圍底圖疊加
+    if (primaryCover) {
+      const loopP = (animT % 14) / 14;
+      drawImageCoverKenBurns(ctx, primaryCover, W, H, loopP, 0.24);
+    }
 
     // 細微網格
     ctx.strokeStyle = "rgba(148, 163, 184, 0.07)";
@@ -2605,12 +2789,16 @@ function drawYouTubeVisualizerFrame(canvas, analyser, freqData, titleText, subTe
   ctx.fillStyle = "#0f172a";
   ctx.fillRect(cardX, cardY, cardS, cardS);
   ctx.restore();
-  if (imgs.length > 0) {
+  if (primaryCover) {
     ctx.save();
     ctx.beginPath();
     ctx.rect(cardX, cardY, cardS, cardS);
     ctx.clip();
-    drawImageCoverKenBurns(ctx, imgs[0], cardS, cardS, 0, 1);
+    const imgRatio = primaryCover.width / Math.max(1, primaryCover.height);
+    let dw = cardS, dh = cardS;
+    if (imgRatio > 1) { dh = cardS; dw = cardS * imgRatio; }
+    else { dw = cardS; dh = cardS / imgRatio; }
+    ctx.drawImage(primaryCover, cardX + (cardS - dw) / 2, cardY + (cardS - dh) / 2, dw, dh);
     ctx.restore();
   } else {
     const cg = ctx.createLinearGradient(cardX, cardY, cardX + cardS, cardY + cardS);
@@ -2695,6 +2883,12 @@ function drawYouTubeVisualizerFrame(canvas, analyser, freqData, titleText, subTe
   ctx.fillStyle = "#cbd5e1";
   ctx.font = "bold 18px Consolas, monospace";
   ctx.fillText(`HD 720P  ${mm}:${ss}`, W - 72, 682);
+
+  // 6. 封面轉動畫的 1 秒平滑淡出過渡（保留原封面圖 N 秒後絲滑變成動態動畫）
+  if (forceMode !== "anim" && holdSec > 0 && t >= holdSec && t < holdSec + fadeSec) {
+    const coverAlpha = Math.max(0, 1 - (t - holdSec) / fadeSec);
+    drawOriginalCoverStage(ctx, primaryCover, W, H, titleText, subText, scene, coverAlpha);
+  }
 }
 
 async function extractSunoFreeDownload() {
@@ -2774,13 +2968,32 @@ async function extractSunoFreeDownload() {
             🖼️ 上傳 1~12 張圖片串接小 MV（選填）
             <input type="file" id="input-suno-mv-images" accept="image/*" multiple style="display:none" onchange="handleSunoMvImagesUpload(this)" />
           </label>
-          <button type="button" onclick="downloadYouTubeCoverPng()" class="btn-secondary-sm" style="cursor:pointer;padding:5px 10px;font-size:0.76rem;color:#fde047;border-color:#fde047">🎨 下載 720p YouTube 封面縮圖 (.PNG)</button>
+          <button type="button" onclick="downloadYouTubeCoverPng()" class="btn-secondary-sm" style="cursor:pointer;padding:5px 10px;font-size:0.76rem;color:#fde047;border-color:#fde047">🎨 下載原封面 YouTube 縮圖 (.PNG)</button>
+          <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.76rem;color:#34d399;font-weight:700">
+            <span>🎞️ 開場保留原封面：</span>
+            <select id="sel-suno-cover-hold" onchange="updateCoverHoldSec(this.value)" style="padding:3px 6px;border-radius:5px;border:1px solid #34d399;background:#0f172a;color:#34d399;font-size:0.76rem;cursor:pointer">
+              <option value="0" ${SUNO_REC_STATE.coverHoldSec === 0 ? "selected" : ""}>0 秒（直接播動畫）</option>
+              <option value="2" ${SUNO_REC_STATE.coverHoldSec === 2 ? "selected" : ""}>2 秒後變動畫</option>
+              <option value="3" ${SUNO_REC_STATE.coverHoldSec === 3 ? "selected" : ""}>3 秒後變動畫（推薦）</option>
+              <option value="5" ${SUNO_REC_STATE.coverHoldSec === 5 ? "selected" : ""}>5 秒後變動畫</option>
+            </select>
+          </label>
+          <div id="suno-cover-status" style="font-size:0.74rem;color:#94a3b8;width:100%">
+            正在準備封面圖（開場靜態保留作 YouTube 封面，之後平滑轉為動態動畫）...
+          </div>
           <div id="suno-mv-thumbs" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%">
-            <span style="font-size:0.72rem;color:#94a3b8">未上傳圖片：錄製時將依歌名與歌詞關鍵字自動繪製多場景動態小 MV + 封面</span>
+            <span style="font-size:0.72rem;color:#94a3b8">未上傳圖片：將優先保留 Suno 原始封面圖，之後依歌名與歌詞自動切換動態小 MV 動畫</span>
           </div>
         </div>
 
-        <canvas id="suno-mv-preview-canvas" width="1280" height="720" style="width:100%;max-width:480px;aspect-ratio:16/9;border-radius:8px;border:1px solid #334155;background:#090d1a"></canvas>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <button type="button" id="btn-preview-cover" onclick="setMvPreviewMode('cover')" style="padding:4px 10px;font-size:0.74rem;border-radius:5px;border:1px solid #38bdf8;background:#0284c7;color:#fff;cursor:pointer;font-weight:700">🖼️ 預覽 YouTube 封面圖（開場）</button>
+            <button type="button" id="btn-preview-anim" onclick="setMvPreviewMode('anim')" style="padding:4px 10px;font-size:0.74rem;border-radius:5px;border:1px solid #64748b;background:#1e293b;color:#cbd5e1;cursor:pointer;font-weight:700">🎬 預覽後續動態動畫</button>
+            <span style="font-size:0.72rem;color:#94a3b8">下載前可先預覽封面圖與動畫，錄製時前 ${SUNO_REC_STATE.coverHoldSec} 秒為原封面、之後自動淡入動畫</span>
+          </div>
+          <canvas id="suno-mv-preview-canvas" width="1280" height="720" style="width:100%;max-width:480px;aspect-ratio:16/9;border-radius:8px;border:1px solid #334155;background:#090d1a"></canvas>
+        </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
           <button type="button" id="btn-suno-rec-start" onclick="startSunoTabRecorder()" class="btn-accent" style="padding:8px 14px;border-radius:6px;font-size:0.84rem;background:#ef4444;color:#fff;font-weight:700;border:none;cursor:pointer">🔴 開始背景靜音錄製 (.MP4 小MV / .WAV)</button>
@@ -2800,8 +3013,12 @@ async function extractSunoFreeDownload() {
       </div>
     </div>
   `;
-  showToast(uuid ? "🎧 Suno 播放器已載入，按紅色按鈕即可開始無損內錄！" : "🎙️ 已開啟分頁無損內錄工具！");
-  setTimeout(refreshMvPreviewCanvas, 30);
+  SUNO_REC_STATE.previewMode = "cover";
+  showToast(uuid ? "🎧 Suno 播放器已載入，正在擷取原始封面圖..." : "🎙️ 已開啟分頁無損內錄工具！");
+  setTimeout(() => {
+    refreshMvPreviewCanvas();
+    loadSunoOriginalCover(uuid);
+  }, 30);
 }
 
 async function startSunoTabRecorder() {
