@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "DLV8FpyxZPQ": {
+    title: "Ashe《Stop The Wedding!》戲劇交響流行 Orchestral Pop × 快撤單別跟爛股結婚！",
+    bpm: 134,
+    preset: "ashe-stopthewedding",
+    vibe: "標誌性 134 BPM 宏大電影級交響弦樂與緊湊心跳鼓點 × 音樂劇般戲劇張力女聲大合唱（「The warning signs are flashing now! Stop the wedding! 快取消這筆下單，別跟爛股票結婚！」）× 揭穿假利多冰山陷阱，在委託成交前一秒果斷撤單逃跑！",
+    dna: ["🎻 134 BPM 戲劇交響流行弦樂", "🚨 \"Stop The Wedding! (Ah-ah!)\"", "🧊 識破假利多冰山×最後一秒撤單逃生", "🎭 百老匯電影感大合唱×清醒風控說唱"]
+  },
   "aSugSGCC12I": {
     title: "Sabrina Carpenter《Manchild》俏皮鄉村 Synth-Pop × 股市巨嬰毒舌吐槽神曲",
     bpm: 123,
@@ -251,6 +258,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "ashe-stopthewedding": {
+    nameZh: "Ashe《Stop The Wedding!》風：宏大戲劇交響流行 ×「快取消下單！別跟爛股結婚」撤單逃生大合唱",
+    defaultBpm: 134,
+    sunoStyleZh:
+      "Theatrical cinematic Orchestral Pop & sweeping Baroque-Pop anthem (Ashe 'Stop The Wedding!' style), {BPM} BPM, grand surging string orchestra, dramatic piano chords, urgent racing drums, and rich Broadway-style backing vocal harmonies, expressive powerhouse female pop vocalist shifting from suspenseful whispered warning verses to an explosive urgent singalong chorus ('The warning signs are flashing now! Stop the wedding! Ah-ah! 快取消這筆下單，別跟爛股票結婚！') interwoven with a sharp cinematic male rap verse exposing fake stock hype and last-second risk-management escapes, dramatic tempo-shift bridge",
+    sunoStyleEn:
+      "Theatrical cinematic Orchestral Pop & sweeping Baroque-Pop anthem (Ashe 'Stop The Wedding!' style), {BPM} BPM, lush soaring string section, urgent racing percussion, dramatic grand piano hits, and stacked Broadway-style vocal harmonies, expressive powerhouse female pop vocalist building from tense conspiratorial verses into a thrilling urgent chorus ('The warning signs are flashing now! Stop the wedding! Ah-ah! Cancel the trade and run away!') paired with a razor-sharp cinematic male rap verse calling out pump-and-dump icebergs and last-second discipline, grand orchestral finale",
+    sunoExclude: "mumble trap, monotone lo-fi, heavy death metal, harsh dubstep, dry acoustic folk",
+    dnaTags: ["🎻 134 BPM 戲劇交響流行弦樂", "🚨 \"Stop The Wedding! (Ah-ah!)\"", "🧊 識破假利多冰山×最後一秒撤單逃生", "🎭 百老匯電影感大合唱×清醒風控說唱"]
+  },
   "sabrina-manchild": {
     nameZh: "Sabrina Carpenter《Manchild》風：復古鄉村 Synth-Pop ×「股市巨嬰」俏皮毒舌吐槽 ×「Amen, hey, men!」魔性合唱",
     defaultBpm: 123,
@@ -615,8 +632,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "sabrina-manchild",
-  bpm: 123,
+  preset: "ashe-stopthewedding",
+  bpm: 134,
   topics: new Set([
     "nvda",
     "tsmc",
@@ -3481,6 +3498,192 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAsheStopTheWeddingPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "警示燈全都在閃紅了！快取消這筆下單！(Ah-ah!) Stop the wedding! 別跟爛股票結婚！(Ah-ah!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "The warning signs are flashing now! Stop the order! (Ah-ah!) Stop the wedding! Don't marry a falling knife! (Ah-ah!)";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、微軟";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Microsoft";
+
+  const lyricsZh = `[Intro: Dramatic Surging String Orchestra & Suspenseful Piano Chords (${bpm} BPM)]
+[Female Pop Vocalist - Ashe Theatrical Cinematic Style]
+(Urgent strings swell — racing heartbeat drums enter)
+我在盤前收到一張神秘內線紙條，上面寫著「看完立刻焚毀」——
+
+[Verse 1: Tense Cinematic Storytelling Over Driving Strings & Crisp Percussion]
+[Female Vocalist]
+我打開這份吹上天的利多報告，一種詭異的直覺慢慢沉進心底
+這不是什麼起飛前的緊張手軟，眼前閃爍的更不是漲停煙火
+天空烏雲密布，前面那塊明明就是專撞散戶的融資斷頭冰山！(That's an iceberg!)
+主力自以為拉抬的演技像絲絨一樣滑順，差點讓我傻傻信以為真
+但我在另一間房間透過財報裂縫看穿了真相——
+腦海裡的聲音全都在對我尖叫：「不要買！快住手！」("No! Don't!")
+
+[Chorus: Explosive Sweeping Orchestral Pop Drop & Rich Broadway Harmonies!]
+[Female Vocalist + Choir]
+你不需要浪費整個夜晚，把真心與本金全賠在這場騙局！
+${hookLineZh}
+就算限價買單已經擺好在桌上、全場群組都在敲碗等你接最後一棒
+立刻撕掉委託單轉身狂奔逃跑——
+Stop the wedding! (Ah-ah!) Stop the wedding! (Ah-ah!)
+
+[Verse 2: Racing Strings + Sharp Cinematic Male Rap Warning]
+[Male Rapper - Urgent, razor-clear theatrical flow]
+醒醒吧！九點鐘開盤的鐘聲不是婚禮進行曲，是主力倒貨的倒數計時！
+把爛股票抱進禮堂發誓「套牢也不賣」，這不叫深情，這叫拿本金陪葬！
+營收衰退、大股東偷偷申報轉讓，新聞卻還在跟你畫十年太空大餅
+既然已經在裂縫裡看見了冰山，就別為了那點面子硬把船往礁石上撞！
+把子彈收回來，真正值得你長線相守、基本面經得起考驗的是 ${stockList}！
+
+[Chorus: Grand Surging Orchestra, Racing Drums & Soaring Vocal Harmonies!]
+[Female Vocalist + Choir]
+你不需要浪費整個牛市，把血汗錢鎖死在沒有未來的空殼！
+${hookLineZh}
+就算大家都在喊「錯過就來不及」、就算群組老師催你趕快歐印簽字
+立刻點下刪單鍵，燒掉那張追高幻想快逃跑——
+Stop the wedding! (Ah-ah!) Stop the wedding! (Ah-ah!)
+
+[Bridge: Dramatic Tempo Slow-Down to Lone Piano & Swelling Cellos — Moment of Clarity!]
+[Female Vocalist - Vulnerable, building into fearless power]
+差一點我就按下確認鍵，把未來交給一場美麗的幻覺
+差一點我就為了別人的掌聲，親手簽下套牢十年的賣身契
+(Strings explode back to full tempo!)
+但今天我聽見了內心最清醒的警報聲！
+拒絕跟空氣題材結婚，把資金留給真正能陪我穿越風暴的 ${stockList}！
+
+[Final Chorus: Full Broadway Orchestral Climax, Soaring Choir & Triumphant Escape!]
+[Female Vocalist + Male Rapper Ad-Libs]
+${hookLineZh}
+The warning signs are flashing now! 刪掉追高委託單，奪回我的自由與現金！
+Even though the table's set, 就算盤面演得再華麗，我看穿真相轉身就走！
+帶著清醒的紀律奔向 ${stockList}——
+Stop the wedding! (Ah-ah!) Stop the wedding! (Ah-ah!)
+
+[Outro: Dramatic Final String Flourish & Crisp Piano Chord]
+[Female Vocalist]
+Stop the wedding! (Ah-ah!)
+(Order cancelled — capital saved!)
+[End]`;
+
+  const lyricsEn = `[Intro: Dramatic Surging String Orchestra & Suspenseful Piano Chords (${bpm} BPM)]
+[Female Pop Vocalist - Ashe Theatrical Cinematic Style]
+(Urgent strings swell — racing heartbeat drums enter)
+I found a secret hot-tip note: "Buy before the bell, burn after reading this..."
+
+[Verse 1: Tense Cinematic Storytelling Over Driving Strings & Crisp Percussion]
+[Female Vocalist]
+It's supernatural, the sinking feeling crawling through the tape
+This isn't pre-market cold feet, and those green flashes aren't fireworks
+The sky is menacing, and dead ahead—that's a margin-call iceberg!
+The promoter thinks he's velvet smooth, I almost fell for the hype-train act
+Till I peeked behind the earnings sheet and saw right through the cracks
+The voices in my head are screaming: "No! Don't!"
+
+[Chorus: Explosive Sweeping Orchestral Pop Drop & Rich Broadway Harmonies!]
+[Female Vocalist + Choir]
+You don't have to waste your capital and wear your portfolio out!
+${hookLineEn}
+Even though the limit buy is set and the whole chatroom is waiting
+You can cancel that order and run away—
+Stop the wedding! (Ah-ah!) Stop the wedding! (Ah-ah!)
+
+[Verse 2: Racing Strings + Sharp Cinematic Male Rap Warning]
+[Male Rapper - Urgent, razor-clear theatrical flow]
+Wake up! That opening bell isn't wedding chimes—it's exit-liquidity crunch time!
+Vowing "til death do us part" to a dying meme stock ain't loyalty, it's financial suicide
+Insiders quietly dumping shares while headlines paint a fairy-tale parade
+You spotted the iceberg through the fog, don't steer your whole account into the blade!
+Pull your bid back, protect your cash, and save that commitment for true moats like ${stockListEn}!
+
+[Chorus: Grand Surging Orchestra, Racing Drums & Soaring Vocal Harmonies!]
+[Female Vocalist + Choir]
+You don't have to waste this whole bull run chained to a broken chart!
+${hookLineEn}
+Even though the hype table's set and the gurus are screaming "buy now!"
+Hit cancel, burn the FOMO script, and sprint out the door—
+Stop the wedding! (Ah-ah!) Stop the wedding! (Ah-ah!)
+
+[Bridge: Dramatic Tempo Slow-Down to Lone Piano & Swelling Cellos — Moment of Clarity!]
+[Female Vocalist - Vulnerable, building into fearless power]
+One click away from marrying a trap dressed up in velvet headlines
+One second away from trading all my discipline for empty noise
+(Strings explode back to full tempo!)
+Not today—I hear every alarm loud and clear!
+Saving my conviction for real compounding leaders like ${stockListEn}!
+
+[Final Chorus: Full Broadway Orchestral Climax, Soaring Choir & Triumphant Escape!]
+[Female Vocalist + Male Rapper Ad-Libs]
+${hookLineEn}
+The warning signs are flashing now! Cancel the chase, reclaim my capital!
+Even though the guests are waiting, I'm walking out the chapel with my cash intact!
+Running straight toward real value in ${stockListEn}—
+Stop the wedding! (Ah-ah!) Stop the wedding! (Ah-ah!)
+
+[Outro: Dramatic Final String Flourish & Crisp Piano Chord]
+[Female Vocalist]
+Stop the wedding! (Ah-ah!)
+(Order cancelled — capital saved!)
+[End]`;
+
+  return {
+    zh: {
+      title: "快取消這筆下單！(Stop The Wedding! - Abort The Trade!)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI戲劇交響流行】《快取消這筆下單！》｜致敬 Ashe〈Stop The Wedding!〉！別跟爛股票結婚×最後一秒撤單逃生神曲 (${bpm} BPM)`,
+        `《別跟爛股結婚！》Abort The Trade｜「The warning signs are flashing now! Stop the wedding!」百老匯交響級台美股警示神曲`,
+        `差一秒按確認鍵買在山頂？腦中警鈴大響：「No! Don't! Stop The Wedding!」🎻🚨 致敬 Ashe 電影感神曲！`
+      ],
+      ytDesc: `🎻「The warning signs are flashing now! Stop the wedding! (Ah-ah!) 快取消這筆下單，別跟爛股票結婚！」
+致敬 Ashe 充滿百老匯電影張力的交響流行神曲〈Stop The Wedding!〉，這首《快取消這筆下單！(Abort The Trade!)》以 ${bpm} BPM 宏大管弦弦樂、緊湊心跳鼓點與高張力大合唱，演繹散戶在開盤前夕識破假利多冰山、拒絕跟空氣爛股綁死十年的熱血「撤單逃婚記」！
+在委託成交最後一秒果斷刪單，把資金留給真正值得長期相守的 ${stockList}！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 宏大戲劇交響流行 Orchestral Pop（電影級弦樂推進 + 戲劇變速 Bridge）
+• 超燃洗腦副歌：「${hookLineZh}」
+• 音樂劇般女聲張力 × 清醒風控男聲說唱，守護本金並鎖定 ${stockList}！
+
+💬 你有沒有哪一次「最後一秒按下撤單鍵」成功躲過大崩盤？留言區分享你的神救援 🎻🚨！
+
+#台股 #美股 #Ashe #StopTheWedding #撤單 #避雷 #風險控管 #台積電 #輝達 #SunoAI #AI音樂 #交響流行`
+    },
+    en: {
+      title: "快取消這筆下單！(Stop The Wedding! - Abort The Trade!)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Abort The Trade! (Stop The Wedding!) | Theatrical Orchestral Pop Stock Warning Anthem (Ashe Style, ${bpm} BPM)`,
+        `"The Warning Signs Are Flashing Now! Stop The Wedding!" 🎻🚨 Don't Marry a Falling Knife | Cinematic Pop & Rap`,
+        `One Click Away From Buying The Top?! "No! Don't! Stop The Wedding!" 🧊 Theatrical Wall Street Anthem (${bpm} BPM)`
+      ],
+      ytDesc: `🎻 "The warning signs are flashing now! Stop the order! Stop the wedding! Don't marry a falling knife!"
+Inspired by Ashe's sweeping theatrical Orchestral Pop anthem "Stop The Wedding!", this ${bpm} BPM cinematic banger captures that split-second moment of clarity when you spot the iceberg behind a hype stock, hit cancel before the opening bell, and save your capital for true compounding leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM Grand Orchestral Pop with surging strings, racing drums & Broadway-scale harmonies
+• Urgent Anthemic Hook: "${hookLineEn}"
+• Dramatic Tempo-Shift Bridge + Risk-Management Rap: Walk away from hype traps, commit to ${stockListEn}!
+
+💬 What was the best trade you ever cancelled at the last second? Tell us below 🎻🚨!
+
+#WallStreetPop #Ashe #StopTheWedding #OrchestralPop #RiskManagement #TradingDiscipline #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildSabrinaManchildPackage(p, bpm, flags) {
@@ -9468,6 +9671,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "ashe-stopthewedding") {
+    return buildAsheStopTheWeddingPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "sabrina-manchild") {
     return buildSabrinaManchildPackage(p, bpm, {
       hasNvda,
@@ -10074,6 +10288,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "ashe-stopthewedding": "epic-anthem",
   "sabrina-manchild": "epic-anthem",
   "benson-mystical": "epic-anthem",
   "billie-birds": "ballad-emo",
