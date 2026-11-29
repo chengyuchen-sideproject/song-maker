@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "5fjjOfgPLg4": {
+    title: "Wiz_H 張子豪《說唱入門教學2.0》反諷毒舌教學 Trap × 韭菜入門教學2.0",
+    bpm: 129,
+    preset: "wizh-rap101",
+    vibe: "標誌性一本正經口白開場（「OK 今天給大家帶來一個股市入門教學2.0，只要照著這套反指標做，賠錢會變得像呼吸一樣簡單！」）× 129 BPM 炸場重低音 808 現代 Trap 律動 × 洗腦反諷副歌（「Woo 沒難度！簡單函數，買在高點的愛因斯坦！」）× 後半段氣場全開展現真正風控實力（「足夠鋒利所以需要刀鞘，上坡路就低著頭，Little kid be humble！」）",
+    dna: ["🎓 129 BPM 反諷教學系炸場 Trap", "🔥 \"沒難度！簡單函數，股市的愛因斯坦\"", "🤡 辛辣吐槽假股神×跟風抄明牌", "🗡️ \"上坡路低著頭，Little Kid Be Humble\""]
+  },
   s8QYxmpuyxg: {
     title: "Avril Lavigne《My Happy Ending》硬派後油漬流行龐克 × 財富自由破滅吐槽說唱",
     bpm: 112,
@@ -209,6 +216,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "wizh-rap101": {
+    nameZh: "Wiz_H 張子豪《說唱入門教學2.0》風：反諷教學口白 ×「沒難度！簡單函數」洗腦炸場 Trap × 犀利快嘴吐槽",
+    defaultBpm: 129,
+    sunoStyleZh:
+      "Hard-hitting modern Mandarin satirical Trap Hip-Hop live-stage banger (Wiz_H Zhang Zihao Rap 101 v2.0 style), {BPM} BPM, deadpan humorous spoken-word tutorial intro over bouncy dark synth plucks, dropping into heavy booming 808 sub-bass, crisp rapid hi-hat rolls, and punchy club-ready trap drums, razor-sharp charismatic male rapper switching effortlessly between playful sarcastic punchlines, mock-Chinglish parody hooks (Woo! 沒難度！簡單函數，玩股市的愛因斯坦！), and lethal razor-tight technical double-time rap bars in the final verse about real risk management and staying humble on the climb, massive live crowd hype energy",
+    sunoStyleEn:
+      "Hard-hitting modern satirical Trap Hip-Hop festival banger, {BPM} BPM, cheeky deadpan spoken-word trading tutorial intro over bouncy dark synth stabs, exploding into heavy booming 808 sub-bass, snappy hi-hat rolls, and infectious bounce drums, charismatic sharp-tongued male rapper delivering sarcastic punchlines mocking fake stock gurus and FOMO chasers with a catchy chant chorus (Woo! Too easy! Simple math, I'm the Einstein of buying the top!), shifting into a fierce lethal double-time technical flow about true trading discipline and staying humble, huge live-stage energy",
+    sunoExclude: "slow ballad, acoustic folk, country, lullaby, soft jazz elevator music, heavy metal screamo, robotic mumble",
+    dnaTags: ["🎓 129 BPM 反諷教學系炸場 Trap", "🔥 \"沒難度！簡單函數，股市的愛因斯坦\"", "🤡 辛辣吐槽假股神×跟風抄明牌", "🗡️ \"上坡路低著頭，Little Kid Be Humble\""]
+  },
   "avril-happyending": {
     nameZh: "Avril Lavigne《My Happy Ending》風：硬派後油漬流行龐克 ×「So much for my happy ending!」說好的財富自由大結局呢 × 犀利吐槽說唱",
     defaultBpm: 112,
@@ -513,8 +530,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "avril-happyending",
-  bpm: 112,
+  preset: "wizh-rap101",
+  bpm: 129,
   topics: new Set([
     "nvda",
     "tsmc",
@@ -3162,6 +3179,188 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildWizHRap101Package(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Woo！沒難度！簡單函數，買在高點的愛因斯坦！送分題記結論就行了——抄明牌比呼吸還簡單！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Woo! Too easy! Simple math, I'm the Einstein of buying the top! Copy-paste every ticker alert—losing cash like it never stops!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、鴻海";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Foxconn";
+
+  const lyricsZh = `[Intro: Deadpan Humorous Spoken-Word Tutorial Over Bouncy Dark Synth Plucks (${bpm} BPM)]
+[Male Rapper - Wiz_H Style, cheeky deadpan lecture tone]
+OK，今天給大家帶來一個這個……「股市入門教學 2.0」
+不管你是剛開戶的小白，還是天天在公園排隊的老韭菜
+只要照著老師今天教的這套反指標公式操作
+你會發現，在台股跟美股虧錢——會變得像呼吸一樣簡單！
+準備好筆記了嗎？Drop the 808! Let's go!
+
+[Verse 1: Bouncy Satirical Trap Flow, Snappy Hi-Hats & Punchy 808 Bounce]
+[Rapper] （反諷教學毒舌快嘴 × 洗腦律動 Flow）
+第一課送分題，不用看財報記結論就行了，直接抄別人的明牌
+股版、投顧、財經網紅誰昨天漲停就追誰的，買進前記得先喊聲「起飛囉」才算專業對白
+什麼基本面、毛利率、本益比？太複雜了咱們直接略過不看
+新聞利多一出來立刻市價歐印滿倉幹進去，順便把融資跟質押全部開到最滿！
+還要記得學幾句聽起來很高級的華爾街英文裝一下專業——
+"I'm 買保險！I'm 價值投資！" (Yeah!)
+"Buy high, sell low! At the park bench eating my tea-egg!" (Skrrt!)
+賺三趴就手抖全砍掉生怕賣飛，套三十趴突然領悟人生改口說「我買的是未來」
+對帳單只截賺錢那兩百塊發限動炫耀，虧掉半年薪水的那幾支就當作從來沒存在！
+
+[Chorus: High-Energy Live-Stage Chant Hook, Booming 808 Sub-Bass & Crowd Bounce!]
+${hookLineZh}
+Woo！沒難度！今天開高我追進、明天跌停我蓋牌！
+只要不打開看盤軟體就等於沒賠錢，這套心法全市場誰敢說不帥？
+Woo！沒難度！簡單函數，當沖界的愛因斯坦！
+別人恐懼我貪婪，別人小賠我直接預約公園第一排！
+
+[Verse 2: Razor-Sharp Sarcastic Flow Exposing Fake Gurus & Paper-Hands Hypocrisy]
+[Rapper] （機關槍精準咬字 × 犀利揭穿股市亂象）
+第二課教你認識市場裡的假股神，免費飆股群組裡九十九個暗樁在喊「謝謝老師帶飛」
+五支股票蓋牌四支、只挑剛好鎖漲停那一支出來吹，虧錢的時候全群禁言直接已讀不回
+昨天還私訊問我哪支能翻倍，今天賺了點零頭就跑去開課收學費
+欠了市場幾次停損都不肯學乖，連最基本的風控都不懂，拿什麼在股海裡談發財？
+看清楚了——那些整天喊著「穩賺不賠送分題」的，往往都在等著你幫他接最後一棒
+追高殺低兩面被主力巴到頭暈目眩，還以為自己只是運氣稍微差了一點點剛好撞牆！
+
+[Bridge: Beat Strips Down to Dark Bass & Sharp Rimshot — Attitude Shifts from Satire to Real Mastery!]
+[Rapper, calm, lethal, razor-focused delivery]
+好了，玩笑開到這邊，現在講點真正能救你命的乾貨
+交易不是比誰手速快、也不是在賭場裡閉著眼睛猜大小
+我寫的交易計畫跟畫的結構線，每一筆進退都像一首嚴謹的詩
+足夠鋒利所以需要紀律當作刀鞘，盯緊真正有護城河的 ${stockList} 才是王道
+別賺了兩根漲停就飄到外太空忘記自己是誰
+上坡路就低著頭默默複盤——Little kid, be humble!
+
+[Chorus: Explosive Final Stage Finale, Full 808 Drop & Ad-Lib Callouts!]
+${hookLineZh}
+Woo！沒難度！看穿假神話的套路，把紀律刻進骨子裡才叫真痛快！
+不抄別人的明牌，只信自己的Ｋ線量價與風控底牌！
+Woo！沒難度！簡單函數，手握 ${stockList} 穩穩走上主升段！
+上坡路就低著頭，等收盤交出最硬的對帳單！
+
+[Outro: Playful Spoken Wrap-Up Over Fading 808 & Synth Pluck]
+[Rapper]
+OK，今天的《股市入門教學 2.0》就上到這裡
+聽懂反諷的記得設好停損、管好部位；沒聽懂的……記得去大安森林公園幫我佔個位子
+Class dismissed! Be humble! Peace!
+[End]`;
+
+  const lyricsEn = `[Intro: Deadpan Humorous Spoken-Word Tutorial Over Bouncy Dark Synth Plucks (${bpm} BPM)]
+[Male Rapper - Cheeky deadpan professor tone]
+OK, welcome back everyone to "Retail Trader 101, Version 2.0"
+Whether you just opened your brokerage app or you've been camping on a park bench since last quarter
+Just follow this foolproof inverse-indicator formula step by step
+And I promise—losing money on Wall Street will feel as effortless as breathing!
+Got your notebooks ready? Drop the 808! Let's go!
+
+[Verse 1: Bouncy Satirical Trap Flow, Snappy Hi-Hats & Punchy 808 Bounce]
+Lesson one, free points—skip the earnings report, just copy everybody's ticker hype
+Whoever printed a green candle on social media yesterday, smash market-buy at the open with your eyes shut tight
+Fundamentals, margins, valuation? Way too boring, throw that textbook out the door
+Wait till the headline hits peak euphoria, then max out your margin and double down for more!
+Make sure you sprinkle in some fancy Wall Street buzzwords so you sound legit—
+"I'm a value investor! I'm hedging the dip!" (Yeah!)
+"Buy high, sell low! At the bus stop eating cold noodles on the go!" (Skrrt!)
+Take three-percent profits with shaking hands, then hold a forty-percent drawdown calling it "long-term conviction"
+Screenshot the one tiny green trade for your story, while hiding the blown-up account like it's pure fiction!
+
+[Chorus: High-Energy Live-Stage Chant Hook, Booming 808 Sub-Bass & Crowd Bounce!]
+${hookLineEn}
+Woo! Too easy! Chase the gap-up at nine-thirty, delete the app by noon!
+If I never check my balance then the loss ain't real—every retail legend knows this tune!
+Woo! Too easy! Simple math, I'm the Einstein of the trading floor!
+Be greedy when they're fearful, then get margin-called straight out the door!
+
+[Verse 2: Razor-Sharp Sarcastic Flow Exposing Fake Gurus & Paper-Hands Hypocrisy]
+Lesson two—spot the fake trading gurus running "free" alert groups with ninety-nine bots cheering "thanks coach!"
+Hide four red alerts behind the curtain, parade the one lucky limit-up ticker like a golden brooch
+Yesterday begging for tips in the DMs, today selling a five-thousand-dollar course on how to get rich quick
+Won't respect a stop-loss, won't own a mistake—if you can't manage risk, how you gonna survive this market's kick?
+Wake up—every "guaranteed free money" signal is just someone looking for exit liquidity to dump on your lap
+Getting whipsawed both ways at the top and bottom, still blaming bad luck while walking straight into the trap!
+
+[Bridge: Beat Strips Down to Dark Bass & Sharp Rimshot — Attitude Shifts from Satire to Real Mastery!]
+[Rapper, calm, lethal, razor-focused delivery]
+Alright, jokes aside—now let's talk about what actually keeps you alive in this game
+Trading isn't a button-mashing contest or flipping coins in the dark
+Every level I map and every position I size reads like a disciplined poem on the chart
+A blade this sharp needs risk management as its sheath—locking real conviction onto ${stockListEn}
+Don't catch two green days and start acting like you invented the bull market
+Keep your head down on the uphill climb—Little kid, be humble!
+
+[Chorus: Explosive Final Stage Finale, Full 808 Drop & Ad-Lib Callouts!]
+${hookLineEn}
+Woo! Too easy! Seeing right through the fake guru circus—discipline is the real flex tonight!
+No blind copy-pasting signals, just clean price action and risk control locked tight!
+Woo! Too easy! Simple math, riding ${stockListEn} with a real plan in sight!
+Keep your head down on the climb, let the audited PnL speak when the bell rings bright!
+
+[Outro: Playful Spoken Wrap-Up Over Fading 808 & Synth Pluck]
+[Rapper]
+Alright, that's a wrap for "Retail Trader 101 Version 2.0"
+If you caught the sarcasm, respect your stops and size smart; if you didn't... save me a bench at the park
+Class dismissed! Be humble! Peace!
+[End]`;
+
+  return {
+    zh: {
+      title: "韭菜入門教學2.0 (Retail Trader 101 v2.0)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI反諷饒舌】《韭菜入門教學2.0》｜致敬 Wiz_H 張子豪〈說唱入門教學2.0〉！毒舌拆穿假股神×追高抄明牌神曲 (${bpm} BPM)`,
+        `《韭菜入門教學2.0》Retail Trader 101｜「Woo 沒難度！簡單函數，買在高點的愛因斯坦！」台美股必聽反諷 Trap`,
+        `OK今天帶來股市入門教學2.0！只要照著做虧錢像呼吸一樣簡單😂 後半段反轉超炸裂！🎓🔥`
+      ],
+      ytDesc: `🎓「OK，今天給大家帶來一個這個股市入門教學 2.0——只要照著這套反指標公式做，虧錢會變得像呼吸一樣簡單！」
+致敬 Wiz_H 張子豪在《中國說唱巔峰對決》炸翻全場的經典反諷神曲〈說唱入門教學 2.0〉，這首《韭菜入門教學 2.0》以 ${bpm} BPM 現代重低音 808 炸場 Trap 節奏，用一本正經的「反向教學」把股版抄明牌、詐騙飆股群組、蓋牌投顧老師、追高殺低與套牢變價值投資一次吐槽個夠！
+更在 Bridge 帥氣反轉氣場：「足夠鋒利所以需要紀律當刀鞘，上坡路就低著頭——Little kid, be humble！」獻給每一位從繳學費一路進化成紀律贏家的實戰操盤手！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 現代毒舌反諷 Trap（一本正經教學口白開場 + 炸裂 808 Bounce + 現場互動感拉滿）
+• 洗腦反諷副歌：「${hookLineZh}」
+• 後半段帥氣反轉：鎖定真正有護城河的 ${stockList}，用風控紀律交出最硬的對帳單！
+
+💬 你中了「韭菜入門教學」裡面的哪幾條？在留言區自首刷一排「Little kid be humble 🎓🔥」！
+
+#台股 #美股 #說唱入門教學 #WizH #張子豪 #韭菜入門教學 #假股神 #當沖 #台積電 #輝達 #SunoAI #AI音樂 #中文饒舌 #股市迷因`
+    },
+    en: {
+      title: "韭菜入門教學2.0 (Retail Trader 101 v2.0)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Retail Trader 101 v2.0 | Satirical Trap Hip-Hop Stock Market Anthem (Wiz_H "Rap 101" Style, ${bpm} BPM)`,
+        `"Too Easy! Simple Math, Einstein of Buying the Top!" 🎓 Retail Trader 101 v2.0 | Wall Street Satire Rap`,
+        `Losing Money Like Breathing 😂 "Retail Trader 101 v2.0" — Exposing Fake Stock Gurus & FOMO Chasers 🔥`
+      ],
+      ytDesc: `🎓 "OK, welcome to Retail Trader 101 v2.0 — follow this inverse-indicator formula and losing money on Wall Street will feel as effortless as breathing!"
+Inspired by Wiz_H Zhang Zihao's viral satirical Trap anthem "Rap Introduction 2.0", this ${bpm} BPM hard-hitting 808 banger roasts fake stock gurus, blind ticker copying, FOMO top-buying, and accidental "value investing" — before flipping the switch in the bridge to real trading discipline and staying humble on the climb with ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM Hard-Hitting Satirical Trap (Deadpan spoken tutorial intro + heavy 808 bounce + razor-sharp double-time switch)
+• Catchy Parody Hook: "${hookLineEn}"
+• Real Talk Bridge: "A blade this sharp needs risk management as its sheath — Little kid, be humble!"
+
+💬 Which rule from Retail Trader 101 have you been guilty of? Drop it in the comments!
+
+#WallStreetRap #StockMarketSatire #TrapHipHop #WizH #TradingHumor #RiskManagement #NVDA #TSMC #SunoAI #AIMusic #BeHumble`
+    }
+  };
 }
 
 function buildAvrilHappyEndingPackage(p, bpm, flags) {
@@ -7915,6 +8114,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "wizh-rap101") {
+    return buildWizHRap101Package(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "avril-happyending") {
     return buildAvrilHappyEndingPackage(p, bpm, {
       hasNvda,
@@ -8455,6 +8665,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "wizh-rap101": "street-cypher",
   "avril-happyending": "punk-rock",
   "avril-complicated": "punk-rock",
   "avril-wishyouwerehere": "punk-rock",
