@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "82-jTNka3uc": {
+    title: "Ariana Grande《hate that i made you love me》絲絨暗黑 Synth-Pop R&B × 飆股女王暈船告誡",
+    bpm: 96,
+    preset: "ariana-hatethatimadeyouloveme",
+    vibe: "標誌性 96 BPM 暗黑迷幻 Synth-Pop × 絲絨氣音 R&B 層次和聲與清脆 Trap 鼓點 × 冷豔致命副歌（「Yeah, I, I, I, hate that I made you love me / 怪我讓你愛上我的 K 線紅，可我甚至都沒怎麼動！」）× 穿插清醒冷冽說唱揭穿追高暈船的致命幻覺，Bridge 一句「I don't really think so」氣場拉滿！",
+    dna: ["🌙 96 BPM 絲絨暗黑 Synth-Pop R&B", "💎 \"Hate That I Made You Love Me\"", "💋 飆股女王冷豔獨白×散戶暈船陷阱", "🎤 空靈海豚音和聲×清醒 Trap 說唱"]
+  },
   "5fjjOfgPLg4": {
     title: "Wiz_H 張子豪《說唱入門教學2.0》反諷毒舌教學 Trap × 韭菜入門教學2.0",
     bpm: 129,
@@ -216,6 +223,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "ariana-hatethatimadeyouloveme": {
+    nameZh: "Ariana Grande《hate that i made you love me》風：絲絨暗黑 Synth-Pop R&B ×「Hate that I made you love me」飆股女王冷豔獨白 × 清醒 Trap 說唱",
+    defaultBpm: 96,
+    sunoStyleZh:
+      "Sultry dark Alt-Pop & glossy Synth-Pop R&B with crisp modern Trap percussion (Ariana Grande 'hate that i made you love me' / Max Martin style), {BPM} BPM, shimmering moody analog synth pads, deep pulsing sub-bass, snappy hi-hats, and lush multi-layered breathy female soprano harmonies, cool effortless female vocalist singing intoxicating detached hooks ('Yeah, I, I, I, hate that I made you love me / 怪我讓你愛上我的 K 線紅，可我甚至都沒怎麼動！') paired with a razor-sharp nocturnal male R&B-Trap rapper breaking down stock-market FOMO traps and margin illusions, icy cinematic bridge with soaring whistle-register ad-libs and devastating 'I don't really think so' drop",
+    sunoStyleEn:
+      "Sultry dark Alt-Pop & glossy Synth-Pop R&B with crisp modern Trap drums (Ariana Grande 'hate that i made you love me' / Max Martin production style), {BPM} BPM, shimmering midnight synth arpeggios, deep velvety 808 sub-bass, tight trap hi-hats, and lush stacked breathy female vocal harmonies, detached confident female soprano delivering addictive hooks ('Yeah, I, I, I, hate that I made you love me / Sorry if I made me your type / Cause I barely tried') trading tension with a sleek midnight male R&B-Trap rapper exposing FOMO chasers and margin euphoria, hypnotic bridge climaxing with ethereal high harmonies and a cold 'I don't really think so' beat drop",
+    sunoExclude: "heavy metal, punk rock screaming, acoustic country, cheesy EDM festival drop, cheerful bubblegum pop, lo-fi mumble",
+    dnaTags: ["🌙 96 BPM 絲絨暗黑 Synth-Pop R&B", "💎 \"Hate That I Made You Love Me\"", "💋 飆股女王冷豔獨白×散戶暈船陷阱", "🎤 空靈海豚音和聲×清醒 Trap 說唱"]
+  },
   "wizh-rap101": {
     nameZh: "Wiz_H 張子豪《說唱入門教學2.0》風：反諷教學口白 ×「沒難度！簡單函數」洗腦炸場 Trap × 犀利快嘴吐槽",
     defaultBpm: 129,
@@ -530,8 +547,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "wizh-rap101",
-  bpm: 129,
+  preset: "ariana-hatethatimadeyouloveme",
+  bpm: 96,
   topics: new Set([
     "nvda",
     "tsmc",
@@ -3179,6 +3196,237 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildArianaHateThatIMadeYouLoveMePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Yeah, I, I, I，怪我讓你愛上我的 K 線紅！抱歉剛好長成你最暈的夢！Yeah, I, I，怪我讓你為我滿倉衝——可我甚至都沒怎麼動！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Yeah, I, I, I, hate that I made you love my rally high! Sorry if my breakout made me your type! Yeah, I, I, hate that I made you go all-in on me—'cause I barely even tried!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、聯發科";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, MediaTek";
+
+  const lyricsZh = `[Intro: Shimmering Dark Synth Pads & Velvet Breathy Vocal Harmonies (${bpm} BPM)]
+[Female Soprano - Ariana Grande Style, silky breathy ad-libs]
+(Mmm, yeah, I, I, I...)
+(Look at that green candle glow...)
+你盯著螢幕心跳加速，以為這場漲停是為你寫的序幕
+Turned your tears into diamonds, got good at goodbyes...
+
+[Verse 1: Sultry Downtempo Synth-Pop R&B Groove & Crisp Trap Hi-Hats]
+[Female Vocalist - Detached, hypnotic, velvety tone]
+我也說不上來為什麼，你總對我移不開視線
+開盤跳空像火在跳舞，紅Ｋ亮得照穿整片天
+我把追高者的眼淚煉成高檔出貨的鑽石，早就練就最優雅的告別
+你以為這叫真愛，其實只是籌碼在月色裡換了幾條線
+
+[Pre-Chorus: Rising Moody Synth Pulse & Layered Whisper Harmonies]
+[Female Vocalist]
+你該知道我終究會從你手裡優雅抽身 (抽身)
+像從冰冷籌碼堆裡盛開的花，趁你還在猜測我是真是假
+我一眼就能看穿你的貪婪，像月蝕前的陰影悄悄爬上天花板
+And it's all bad news... (All bad news...)
+
+[Chorus: Glossy Dark Synth-Pop Drop, Deep Pulsing Sub-Bass & Stacked Ariana Harmonies!]
+[Female Vocalist]
+${hookLineZh}
+Sorry if I made me your type，漲停鎖死只是我隨手留下的迷幻
+Yeah, I, I, I，怪我讓你愛上我 (You love me, baby)
+明明連主力都還沒真正用力拉抬——'Cause I barely tried!
+Yeah, I, I, I... (Ooh, ooh, yeah)
+
+[Verse 2: Sleek Midnight Male R&B-Trap Rap Interplay Over Pulsing Bass]
+[Male Rapper - Cool, razor-sharp nocturnal flow]
+醒醒吧兄弟，現在盤面到底發生了什麼事？
+你研究我的線型像膜拜皇冠，融資加碼借滿了所有籌碼跟意志
+昨天陽光照得你暖烘烘，今天一根長黑冷風吹得你全身僵硬
+就像一隻蜜蜂死死黏在甜蜜的漲停板蜂蜜裡，連停損鍵都按不下去！
+[Female Vocalist - Soft ghostly echo]
+(Warm, kissed by the sun, then cold like the wind...)
+(A bee stuck in honey, never letting go...)
+
+[Pre-Chorus: Hypnotic Synth Build & Ethereal Backing Vocals]
+[Female Vocalist]
+你還覺得自己挺深情，死抱著我停在半山腰不肯走 (不肯走)
+但我早就看透這場戲，別想用幻想遮住頭頂的月亮 (Don't eclipse the moon)
+因為利多出盡的時候，全市場響起的——'Cause it's all bad news!
+
+[Chorus: Velvet Trap-Pop Groove, Lush High Harmonies & Crisp Rimshots!]
+[Female Vocalist]
+${hookLineZh}
+Sorry if I made me your type，開高走低只是我最溫柔的淘汰
+Yeah, I, I, I，怪我讓你愛上我 (Hate that I made you)
+還沒出全力就讓你繳出全部籌碼——'Cause I barely tried!
+Yeah, I, I, I...
+
+[Bridge: Beat Strips Down to Cinematic Dark Synths & Soaring Whistle-Register Echoes]
+[Female Vocalist - Cool, piercing, unapologetic delivery]
+我承接過你每一次不安的投射、每一次盲目的信仰
+告訴我，為什麼永遠都是這樣？
+賺的時候喊我女神，跌停的時候卻恨不得把市場全罵光？
+難道真是我的錯，你們自願把身家與槓桿雙手奉上？
+(Beat cuts dead — icy whispered line)
+I don't really think so.
+[Male Rapper - Calm, grounded conviction]
+所以別再對妖股暈船，把視線拉回真正有護城河的 ${stockList}
+守好紀律與風控，才不用在月蝕降臨時替別人的狂歡買單！
+
+[Final Chorus: Explosive Dark Synth-Pop Finale, Layered Soprano Runs & Deep 808 Pulse!]
+[Female Vocalist + Male Rapper Ad-Libs]
+${hookLineZh}
+(Yeah, I, I, hate that I made you love me, baby!)
+Sorry if I made me your type，看懂趨勢的人早就繫好安全帶！
+Yeah, I, I，怪我讓你愛上我，守住 ${stockList} 才配得上真正的精彩！
+'Cause I barely tried...
+Yeah, I, I, I... (Ooh, yeah, hate that I made you love me...)
+
+[Outro: Fading Midnight Synth Arpeggios & Ethereal Breathy Harmonies]
+[Female Vocalist]
+Yeah, I hate that I made you love me
+Sorry if I made me your type...
+(Keep your stops tight, baby...)
+'Cause I barely tried... Yeah, I, I, I...
+[End]`;
+
+  const lyricsEn = `[Intro: Shimmering Dark Synth Pads & Velvet Breathy Vocal Harmonies (${bpm} BPM)]
+[Female Soprano - Ariana Grande Style, silky breathy ad-libs]
+(Mmm, yeah, I, I, I...)
+(Watch that midnight ticker glow...)
+Turned retail tears into diamonds, got so good at goodbyes...
+
+[Verse 1: Sultry Downtempo Synth-Pop R&B Groove & Crisp Trap Hi-Hats]
+[Female Vocalist - Detached, hypnotic, velvety tone]
+I can't tell you why, but something on your screen
+Is dancing with fire, green candles lit like the sky
+Turned panic tears into diamonds, got good at taking profits and saying goodbye
+You called it conviction, I called it liquidity passing by
+
+[Pre-Chorus: Rising Moody Synth Pulse & Layered Whisper Harmonies]
+[Female Vocalist]
+Just know that I will find my way from you (My way from you)
+Like flowers from a tomb while you're still guessing if the breakout's true
+And I can see right through your leverage, like shadows on the moon
+And it's all bad news... (All bad news...)
+
+[Chorus: Glossy Dark Synth-Pop Drop, Deep Pulsing Sub-Bass & Stacked Ariana Harmonies!]
+[Female Vocalist]
+${hookLineEn}
+Sorry if my breakout made me your type, locking limit-up without even breaking a sweat
+Yeah, I, I, I, hate that I made you love me (You love me, baby)
+Leveraged to the ceiling on a headline bet—'cause I barely even tried!
+Yeah, I, I, I... (Ooh, ooh, yeah)
+
+[Verse 2: Sleek Midnight Male R&B-Trap Rap Interplay Over Pulsing Bass]
+[Male Rapper - Cool, razor-sharp nocturnal flow]
+What's happening now? Check the tape before the bell rings out
+You studied my chart like a golden crown, borrowed margin till your account went down
+Warm, kissed by the bull-run sun, then cold like a gap-down wind
+A bee stuck in honey on a parabolic spike, praying for a bounce that's never coming in!
+[Female Vocalist - Soft ghostly echo]
+(Warm, kissed by the sun, then cold like the wind...)
+(A bee stuck in honey, never letting go...)
+
+[Pre-Chorus: Hypnotic Synth Build & Ethereal Backing Vocals]
+[Female Vocalist]
+Know that I will find my way from you (My way from you)
+I guess it's kinda cute how you're still holding bags right where you are
+But I can see right through (Right through)
+Just don't eclipse the moon
+'Cause it's all bad news!
+
+[Chorus: Velvet Trap-Pop Groove, Lush High Harmonies & Crisp Rimshots!]
+[Female Vocalist]
+${hookLineEn}
+Sorry if I made me your type, a siren on the tape dressed in velvet green
+Yeah, I, I, hate that I made you love me (Hate that I made you)
+Gave away your stop-loss chasing a dream—'cause I barely tried!
+Yeah, I, I, I...
+
+[Bridge: Beat Strips Down to Cinematic Dark Synths & Soaring Whistle-Register Echoes]
+[Female Vocalist - Cool, piercing, unapologetic delivery]
+I've held your projections when your portfolio felt so insecure
+Tell me, why is it always this way?
+Cheer when I'm vertical, blame the whole market the moment I fade?
+Is it really my fault you all gave me your margin of your own accord?
+(Beat cuts dead — icy whispered line)
+I don't really think so.
+[Male Rapper - Calm, grounded conviction]
+So snap out the spell, stop chasing sirens and lock back into real moats like ${stockListEn}
+Respect the risk, protect the principal—don't pay the tab when the eclipse rolls in!
+
+[Final Chorus: Explosive Dark Synth-Pop Finale, Layered Soprano Runs & Deep 808 Pulse!]
+[Female Vocalist + Male Rapper Ad-Libs]
+${hookLineEn}
+(Yeah, I, I, hate that I made you love me, baby!)
+Sorry if I made me your type—real traders keep their discipline tight!
+Yeah, I, I, hate that I made you love me, riding ${stockListEn} with a plan in sight!
+'Cause I barely tried...
+Yeah, I, I, I... (Ooh, yeah, hate that I made you love me...)
+
+[Outro: Fading Midnight Synth Arpeggios & Ethereal Breathy Harmonies]
+[Female Vocalist]
+Yeah, I hate that I made you love me
+Sorry if I made me your type...
+(Keep your stops tight, baby...)
+'Cause I barely tried... Yeah, I, I, I...
+[End]`;
+
+  return {
+    zh: {
+      title: "怪我讓你愛上我 (Hate That I Made You Love Me - Market Siren)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI暗黑R&B說唱】《怪我讓你愛上我》｜致敬 Ariana Grande〈hate that i made you love me〉！飆股女王冷豔獨白×散戶暈船神曲 (${bpm} BPM)`,
+        `《怪我讓你愛上我的K線紅》Market Siren｜「'Cause I barely tried！」絲絨暗黑 Synth-Pop × 台美股追高暈船告誡`,
+        `難道真是我的錯，你們自己把融資交給我？「I don't really think so.」🌙💎 Ariana Grande 風台美股暗黑神曲！`
+      ],
+      ytDesc: `🌙「Yeah, I, I, I，怪我讓你愛上我的 K 線紅——抱歉剛好長成你最暈的夢，可我甚至都沒怎麼動！」
+致敬 Ariana Grande 絲絨暗黑 Synth-Pop R&B 神曲〈hate that i made you love me〉，這首《怪我讓你愛上我 (Market Siren)》以 ${bpm} BPM 迷幻暗黑合成器、空靈氣音女聲和聲與清脆現代 Trap 鼓點，化身「當紅飆股女王」冷豔直視所有追高暈船、滿倉歐印、像蜜蜂黏在漲停板蜂蜜裡的散戶！
+更在 Bridge 霸氣還原靈魂拷問：「難道真是我的錯，你們自願把身家與槓桿雙手奉上？I don't really think so.」提醒所有交易者別被妖股迷惑，把籌碼回歸真正有護城河的 ${stockList}！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 絲絨暗黑 Alt-Pop / Synth-Pop R&B × 現代清脆 Trap 律動
+• 洗腦致命副歌：「${hookLineZh}」
+• 冷豔女高音和聲 × 清醒深夜男聲 R&B-Trap 說唱交錯對比，鎖定 ${stockList} 穩守風控紀律！
+
+💬 你曾經對哪一支妖股「暈船滿倉」最後才清醒？在留言區分享你的故事 🌙💎！
+
+#台股 #美股 #ArianaGrande #HateThatIMadeYouLoveMe #SynthPop #暗黑RnB #飆股 #追高 #台積電 #輝達 #SunoAI #AI音樂 #股市情歌`
+    },
+    en: {
+      title: "怪我讓你愛上我 (Hate That I Made You Love Me - Market Siren)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Market Siren (Hate That I Made You Love Me) | Dark Synth-Pop R&B Stock Market Anthem (Ariana Grande Style, ${bpm} BPM)`,
+        `"Sorry If My Breakout Made Me Your Type" 🌙💎 Market Siren | Velvet Alt-Pop & Midnight Trap-Rap`,
+        `"Is It Really My Fault You Gave Me Your Margin? I Don't Really Think So." 💋 Dark Wall Street R&B Anthem`
+      ],
+      ytDesc: `🌙 "Yeah, I, I, I, hate that I made you love my rally high — sorry if my breakout made me your type, 'cause I barely even tried!"
+Inspired by Ariana Grande's velvety dark Synth-Pop R&B track "hate that i made you love me", this ${bpm} BPM midnight groove turns the chart's hottest parabolic stock into a detached siren singing to FOMO chasers stuck like a bee in honey — before a razor-sharp male R&B-Trap verse snaps you back to real moats like ${stockListEn} and strict risk discipline!
+
+🎧 Track Highlights:
+• ${bpm} BPM Dark Alt-Pop / Glossy Synth-Pop R&B with crisp modern Trap drums & lush soprano harmonies
+• Addictive Detached Hook: "${hookLineEn}"
+• Cold Bridge Drop: "Is it really my fault you all gave me your margin of your own accord? I don't really think so."
+
+💬 Which parabolic ticker made you fall in love at the top? Drop it in the comments 🌙💎!
+
+#WallStreetRnB #DarkSynthPop #ArianaGrande #HateThatIMadeYouLoveMe #StockMarketMusic #FOMO #RiskManagement #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildWizHRap101Package(p, bpm, flags) {
@@ -8114,6 +8362,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "ariana-hatethatimadeyouloveme") {
+    return buildArianaHateThatIMadeYouLoveMePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "wizh-rap101") {
     return buildWizHRap101Package(p, bpm, {
       hasNvda,
@@ -8665,6 +8924,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "ariana-hatethatimadeyouloveme": "dark-club",
   "wizh-rap101": "street-cypher",
   "avril-happyending": "punk-rock",
   "avril-complicated": "punk-rock",
