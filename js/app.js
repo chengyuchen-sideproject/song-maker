@@ -546,6 +546,16 @@ const ALL_TOPIC_KEYS = [
   "usDebt",
   "yenCarry",
   "cryptoBtc",
+  "deepseek",
+  "goldRush",
+  "trumpTrade",
+  "quantum",
+  "droneDefense",
+  "nuclearAI",
+  "appleEdge",
+  "evPriceWar",
+  "chinaStimulus",
+  "semiconWar",
   "squeeze",
   "daytrade",
   "margincall",
@@ -558,6 +568,10 @@ const ALL_TOPIC_KEYS = [
   "chaseTop",
   "stopHunt",
   "dividendTrap",
+  "oddLot",
+  "afterNight",
+  "convertibleBond",
+  "shortCoverRally",
   "wick",
   "ma",
   "macd",
@@ -570,6 +584,9 @@ const ALL_TOPIC_KEYS = [
   "headShoulders",
   "graveDoji",
   "boxBreak",
+  "rsiDivergence",
+  "cupHandle",
+  "goldenPocket",
   "options",
   "ZeroDTE",
   "inst",
@@ -582,6 +599,10 @@ const ALL_TOPIC_KEYS = [
   "earningsCall",
   "nationalFund",
   "insiderDump",
+  "gammaSqueeze",
+  "darkPool",
+  "etfSwap",
+  "taiwanDollar",
   "wendys",
   "inverse",
   "oneLot",
@@ -595,7 +616,11 @@ const ALL_TOPIC_KEYS = [
   "marryStock",
   "toiletTrade",
   "greenScreen",
-  "allInRetry"
+  "allInRetry",
+  "parkBench",
+  "scamGroup",
+  "wifeHide",
+  "crystalBall"
 ];
 
 const RANDOM_STOCK_POOL = [
@@ -622,7 +647,15 @@ const RANDOM_STOCK_POOL = [
   { zh: "元大美債20年 (00679B) 債蛙送分題", en: "20-Year US Treasury Bond ETF 00679B", tag: "#美債ETF債蛙" },
   { zh: "緯穎 (6669) AI 液冷伺服器千金股", en: "Wiwynn AI liquid-cooled server leader", tag: "#緯穎6669" },
   { zh: "華城 (1519) 重電綠能變壓器飆股", en: "Fortune Electric power-grid transformer rocket", tag: "#重電華城" },
-  { zh: "富邦金 (2881) 金融存股護盤主力", en: "Fubon Financial dividend fortress", tag: "#金融存股" }
+  { zh: "富邦金 (2881) 金融存股護盤主力", en: "Fubon Financial dividend fortress", tag: "#金融存股" },
+  { zh: "台光電 (2383) AI 伺服器高階銅箔基板", en: "Elite Material high-speed AI server CCL", tag: "#台光電2383" },
+  { zh: "川湖 (2059) AI 伺服器滑軌千金王者", en: "King Slide AI server rail-kit champion", tag: "#川湖2059" },
+  { zh: "健策 (3653) 均熱片水冷散熱大廠", en: "Jentech heat-spreader liquid-cooling leader", tag: "#健策3653" },
+  { zh: "雷虎 (8033) 軍工無人機國防自主", en: "Thunder Tiger defense UAV drone play", tag: "#軍工無人機" },
+  { zh: "IonQ (IONQ) 量子運算妖股雲霄飛車", en: "IonQ quantum computing rollercoaster rocket", tag: "#量子運算" },
+  { zh: "Vistra (VST) AI 資料中心核電電力霸主", en: "Vistra AI data-center nuclear power surge", tag: "#核電概念股" },
+  { zh: "黃金現貨 (GLD) 亂世避險歷史天價", en: "Spot Gold GLD safe-haven all-time high", tag: "#黃金天價" },
+  { zh: "蘋果 (AAPL) Apple Intelligence 換機浪潮", en: "Apple Intelligence edge-AI upgrade cycle", tag: "#蘋果AAPL" }
 ];
 
 const TRADING_KEYWORD_ENGINE = {
@@ -1493,6 +1526,406 @@ const TRADING_KEYWORD_ENGINE = {
     ],
     tagZh: "#這次真的不一樣 #贏了嫩模輸了下海 #最後一把",
     tagEn: "#ThisTimeIsDifferent #RevengeTrading #CasinoMeme"
+  },
+  deepseek: {
+    zh: [
+      "DeepSeek 開源震撼彈半夜炸翻矽谷，算力降本重估讓輝達一晚蒸發幾千億",
+      "低成本推理模型改寫 AI 軍備劇本，硬體狂殺之際軟體應用股正悄悄接棒起飛",
+      "市場先恐慌砍殺再冷靜讀懂傑文斯悖論，算力越便宜全球 AI 需求只會越炸裂",
+      "開源大模型把護城河重新洗牌，看懂邊緣推論與雲端分工才不會在震盪裡迷航"
+    ],
+    en: [
+      "DeepSeek open-source shockwave rocking Silicon Valley overnight, repricing AI compute in a flash of fright",
+      "Lean reasoning models rewriting the hardware spend script, while software names quietly catch the rotational lift",
+      "Panic sell first then read the Jevons paradox right, cheaper compute only makes global AI demand burn twice as bright",
+      "Open-weight breakthroughs reshuffling every tech moat, spotting edge inference winners keeps your equity afloat"
+    ],
+    tagZh: "#DeepSeek #開源AI #算力重估",
+    tagEn: "#DeepSeek #OpenSourceAI #AIComputeReset"
+  },
+  goldRush: {
+    zh: [
+      "地緣衝突與央行狂囤推升黃金屢創歷史天價，亂世避險資金全往閃亮金屬裡鑽",
+      "黃金現貨衝破三千大關不回頭，股市殺聲震天時只有金條在保險箱裡偷笑",
+      "降息預期疊加去美元化浪潮，黃金 ETF 與金礦股成了資金最硬的防空洞",
+      "法幣印鈔機停不下來讓黃金越飆越高，配置一點避險部位才睡得著每晚夜盤"
+    ],
+    en: [
+      "Geopolitical tension and central-bank buying pushing spot gold to fresh all-time highs",
+      "Gold smashing past historic ceilings without looking back, shining steady while equities crack",
+      "Rate-cut bets and de-dollarization fueling the safe-haven bid, gold ETFs sheltering portfolios when storms hit",
+      "Fiat printers humming nonstop sending bullion to the sky, a little golden hedge keeps night-session stress dry"
+    ],
+    tagZh: "#黃金天價 #避險資金 #央行買金",
+    tagEn: "#GoldAllTimeHigh #SafeHaven #BullionRally"
+  },
+  trumpTrade: {
+    zh: [
+      "川普交易二點零席捲華爾街，關稅大棒、減稅紅利與去監管讓類股天天大風吹",
+      "白宮社群貼文一發就是千點行情，操盤手現在比讀財報還勤快刷新推文動態",
+      "製造業回流與能源鬆綁喊得震天響，美元強勢與美債殖利率同步拉扯全球熱錢",
+      "政策風向轉得比Ｋ線還快，押對受惠板塊吃香喝辣、押錯關稅重災區直接躺平"
+    ],
+    en: [
+      "Trump Trade 2.0 sweeping across Wall Street, tariffs, tax cuts, and deregulation flipping sectors on repeat",
+      "One midnight policy post triggering a thousand-point swing, traders refreshing social feeds before the opening ring",
+      "Reshoring rhetoric and energy deregulation roaring loud, strong dollar and rising yields testing the crowd",
+      "Policy headlines turning faster than a one-minute bar, riding the favored sector keeps your PnL above par"
+    ],
+    tagZh: "#川普交易 #美國優先 #政策行情",
+    tagEn: "#TrumpTrade #PolicyVolatility #WallStreetMacro"
+  },
+  quantum: {
+    zh: [
+      "量子運算概念股一週翻倍飆翻天，結果黃仁勳一句還要等二十年直接全體腰斬",
+      "前一天還在幻想量子霸權改變世界，隔天一句冷水潑下來把追高散戶凍成冰棒",
+      "題材炒作像煙火一樣燦爛又短暫，量子股暴跌完沒兩週又拉出暴力Ｖ轉讓人看傻眼",
+      "超前時代的夢幻科技最容易變成雲霄飛車，設好移動停利才不會把帳面獲利全吐回去"
+    ],
+    en: [
+      "Quantum computing tickers doubling in a single week, till one keynote timeline comment wiped out the peak",
+      "Dreaming of quantum supremacy changing the world by noon, frozen at the top before the next afternoon",
+      "Hype-driven rockets burn bright and crash fast, then whip back in a violent V-reversal to shock the cast",
+      "Futuristic moonshots ride the wildest volatility track, trail your stops tight or give every paper gain back"
+    ],
+    tagZh: "#量子運算 #題材雲霄飛車 #概念股",
+    tagEn: "#QuantumStocks #TechHype #VolatilityRide"
+  },
+  droneDefense: {
+    zh: [
+      "全球軍費預算節節攀升，軍工無人機與國防自主題材一有風吹草動就點火鎖漲停",
+      "地緣政治升溫讓大盤瑟瑟發抖，只有軍工航太與無人機供應鏈逆勢紅通通一片",
+      "不對稱作戰把無人機變成新時代剛需，國家隊標案與外銷大單撐起中長線想像空間",
+      "每次國際局勢拉緊警報資金就秒切換軍工股，題材來的快去得也快切記盯緊量能續航"
+    ],
+    en: [
+      "Global defense budgets climbing higher every year, UAV drones and aerospace stocks igniting whenever tensions appear",
+      "While geopolitical headlines rattle the broader tape, defense and drone suppliers rally straight out of the gate",
+      "Autonomous drones turning into modern defense essentials, government contracts fueling multi-quarter breakout potentials",
+      "War-risk alerts rotate capital into defense names in seconds flat, watch the volume follow-through before chasing at that"
+    ],
+    tagZh: "#軍工無人機 #國防自主 #避險題材",
+    tagEn: "#DefenseStocks #UAVDrones #GeopoliticalPlay"
+  },
+  nuclearAI: {
+    zh: [
+      "AI 資料中心吃電像無底洞，科技巨頭搶簽核電重啟協議引爆重電與電力股大行情",
+      "算力的盡頭其實是電力與變壓器，SMR 小型模組化核能成了矽谷最新的黃金密碼",
+      "缺電焦慮讓台美重電股聯手狂飆，從電網升級到儲能設備訂單排到好幾年以後",
+      "GPU 越塞越滿機房熱到發燙，核電加液冷散熱聯手扛起這場 AI 基建超級週期"
+    ],
+    en: [
+      "AI data centers gulping gigawatts around the clock, tech giants reviving nuclear plants and sending power stocks to rock",
+      "At the end of every compute boom stands electricity and grid steel, small modular reactors becoming Silicon Valley's hottest deal",
+      "Grid bottlenecks launching transformer and utility leaders high, multi-year power backlogs stretching into the sky",
+      "Racks packed with GPUs running hotter than the sun, nuclear baseload plus liquid cooling powering the AI run"
+    ],
+    tagZh: "#AI核電 #重電缺電 #SMR核能",
+    tagEn: "#NuclearAI #PowerGrid #DataCenterEnergy"
+  },
+  appleEdge: {
+    zh: [
+      "Apple Intelligence 正式引爆邊緣 AI 換機潮，沉寂已久的蘋概股供應鏈終於等到春風",
+      "庫克一出手就把端側推論塞進每支手機，鏡頭、聲學與機殼大廠營收跟著水漲船高",
+      "每逢秋季發表會前夕蘋概股先演預期行情，發表會當晚利多出盡還是再噴全看預購數字",
+      "從雲端算力走向人手一台 AI 終端裝置，蘋果生態系的換機週期才正要拉開序幕"
+    ],
+    en: [
+      "Apple Intelligence sparking the edge-AI upgrade wave, waking up the supply chain from a long quiet cave",
+      "On-device inference sliding into every pocket screen, lifting optics, acoustics, and casing suppliers clean",
+      "Pre-keynote rally building up before the autumn stage, preorder numbers deciding if we break out or disengage",
+      "Moving from cloud clusters into everyday handheld AI gear, the Cupertino ecosystem refresh cycle is shifting into gear"
+    ],
+    tagZh: "#AppleIntelligence #蘋概股 #邊緣AI",
+    tagEn: "#AppleIntelligence #EdgeAI #SupplyChain"
+  },
+  evPriceWar: {
+    zh: [
+      "電動車殺價搶市殺到見骨，毛利率保衛戰裡只有握有自駕軟體的贏家能笑到最後",
+      "特斯拉 Robotaxi 無人計程車願景點燃想像，馬斯克一句話就能讓股價單日暴衝十幾趴",
+      "傳統車廠轉型陣痛疊加關稅壁壘，電動車供應鏈大洗牌正淘汰沒競爭力的二線廠商",
+      "從硬體拚規格打到 FSD 全自動駕駛訂閱費，這場移動革命才剛進入最精彩的下半場"
+    ],
+    en: [
+      "EV price wars slashing margins down to the bone, only autonomous-software leaders survive on the throne",
+      "Tesla Robotaxi vision igniting another parabolic spark, one Elon demo shifting billions in the dark",
+      "Legacy automakers squeezed by tariffs and transition pain, shaking out weak links across the battery chain",
+      "From hardware spec sheets to recurring FSD subscriptions at scale, the mobility revolution is rewriting every tale"
+    ],
+    tagZh: "#電動車價格戰 #Robotaxi #FSD自駕",
+    tagEn: "#EVPriceWar #Robotaxi #AutonomousDriving"
+  },
+  chinaStimulus: {
+    zh: [
+      "政策組合拳暴力救市點燃陸港股狂飆，中概 ETF 單週暴漲讓踏空的人集體心癢難耐",
+      "昨天還在喊沒救了今天直接溢價搶籌碼，陸股雲霄飛車考驗誰跑得比政策利多還快",
+      "降準降息加消費補貼輪番端上桌，外資熱錢急著回補中概股把恆生指數拉出旱地拔蔥",
+      "追高溢價 ETF 最怕隔天折價回吐，政策市行情講求快狠準別把短線反彈抱成信仰"
+    ],
+    en: [
+      "Surprise stimulus bazookas launching China and Hong Kong equities sky-high, leaving underweighted funds scrambling to buy",
+      "Doom-and-gloom yesterday turning into wild ETF premiums today, policy-driven rockets punish anyone who chases late",
+      "Rate cuts and fiscal boosts firing off in rapid succession, fast money rushing back in a furious short-cover session",
+      "Never overpay for bloated ETF premiums on a vertical spike, ride policy momentum sharp and exit while the bids are ripe"
+    ],
+    tagZh: "#陸港股救市 #中概ETF #政策市",
+    tagEn: "#ChinaStimulus #HKStocks #PolicyRally"
+  },
+  semiconWar: {
+    zh: [
+      "先進製程晶片禁令一紙公文再度升級，設備與材料供應鏈在一夕之間重新劃分版圖",
+      "出口管制清單越列越長，成熟製程搶單轉單效應讓晶圓代工族群走出截然不同的命運",
+      "從光刻機到高頻寬記憶體 HBM 全面卡脖子，半導體早已不只是科技而是國力博弈",
+      "每次禁令風聲傳出晶片股先嚇跌一波，等市場算清轉單受惠股反而又拉出絕地反攻"
+    ],
+    en: [
+      "Fresh export-control rules tightening on leading-edge silicon, redrawing equipment and materials maps overnight",
+      "Restrictions expanding from lithography down to HBM stacks, splitting foundry winners from tariff-hit tracks",
+      "Semiconductors turned from pure tech into geopolitical chess, supply-chain localization creating a whole new test",
+      "Chip stocks knee-jerk drop on every restriction headline, then rebound hard once order-transfer beneficiaries shine"
+    ],
+    tagZh: "#晶片禁令 #半導體博弈 #轉單效應",
+    tagEn: "#ChipBan #SemiconWar #SupplyChainShift"
+  },
+  oddLot: {
+    zh: [
+      "薪水有限沒關係我靠盤中零股慢慢攢，每個月定期定額把護國神山一片片搬回家",
+      "別看不起小資族十股二十股的螞蟻雄兵，大跌時散戶零股買盤常把權值股撐出銅牆鐵壁",
+      "盤中零股撮合越來越快，省下每天一杯手搖飲換成複利滾雪球十年後差出一個階級",
+      "不用借錢開槓桿也能參與牛市盛宴，紀律零股存股讓小資金一樣擁有時間的魔法"
+    ],
+    en: [
+      "Small paycheck no problem, stacking odd-lot shares brick by brick every single month without fail",
+      "Never underestimate the retail odd-lot army buying dips, turning ten-share orders into iron support on the strips",
+      "Skipping daily overpriced lattes to feed compounding growth, steady fractional accumulation wins the long-term oath",
+      "Zero margin stress and zero overnight panic attacks, disciplined odd-lot investing puts time squarely at your back"
+    ],
+    tagZh: "#盤中零股 #小資存股 #定期定額",
+    tagEn: "#OddLotInvesting #DCA #Compounding"
+  },
+  afterNight: {
+    zh: [
+      "美股盤後財報一公布就像搭自由落體電梯，十秒鐘內跳空正負十五趴心跳直接停半拍",
+      "白天在台股看還風平浪靜，半夜美股盤前盤後一開獎直接決定明天九點的生死命運",
+      "盤後流動性薄如蟬翼，一筆大單就能把價差拉到天邊，沒事別在黑夜裡亂掛市價單",
+      "熬夜盯著美股盤後數字跳動像在開彩券，等隔天正規盤量能出來再看清真正方向"
+    ],
+    en: [
+      "After-hours earnings hitting the tape like a broken elevator, gapping fifteen percent in ten seconds flat",
+      "Calm waters during Taipei daylight, then midnight US extended-hours prints decide tomorrow's entire fate",
+      "Thin extended-hours liquidity stretches spreads razor wide, throwing market orders in the dark is a rookie slide",
+      "Watching after-hours candles flash like a midnight lottery draw, wait for the regular-session volume to reveal the law"
+    ],
+    tagZh: "#美股盤後 #財報電梯 #跳空驚魂",
+    tagEn: "#AfterHours #EarningsGap #ExtendedSession"
+  },
+  convertibleBond: {
+    zh: [
+      "可轉債 CB 掛牌轉換價藏著公司派的真心話，拉抬現股過轉換價才是籌碼大戲的高潮",
+      "懂行的高手盯緊可轉債拆解與競拍溢價，把下檔保護跟上檔爆發力一起握在手心",
+      "現股還在低檔盤整但 CB 已經悄悄創高，聰明資金早就在債市裡提前洩漏拉抬訊號",
+      "轉換期間一到套利融券與現股拉鋸戰開打，看懂可轉債籌碼就能提早卡位主力劇本"
+    ],
+    en: [
+      "Convertible bond conversion prices whisper the insiders' true target, lifting the common above strike sparks the real market",
+      "Sharp players track CB auction premiums and arbitrage flows, pairing downside cushions with upside explosive shows",
+      "Common shares still sleepy while the convertible quietly breaks high, smart credit money always tips its hand on the sly",
+      "When conversion windows open and arb shorts collide with bulls, reading the CB tape puts you ahead of the rules"
+    ],
+    tagZh: "#可轉債CB #轉換價玄機 #籌碼套利",
+    tagEn: "#ConvertibleBonds #CBArbitrage #SmartMoneyTape"
+  },
+  shortCoverRally: {
+    zh: [
+      "套牢至少還有股票作伴，最崩潰的是清倉避險結果大盤一路狂噴被嘎空手嘎到心碎",
+      "滿手現金苦等回檔上車，結果指數天天創高不回頭，看著別人數鈔票比自己虧錢還痛",
+      "怕追高所以一路空手觀望，最後忍無可忍在最高點追進去剛好幫大家接最後一棒",
+      "分批建倉永遠比全進全出優雅，留著基本部位在場內才不會淪為看戲的空手觀眾"
+    ],
+    en: [
+      "Holding a drawdown stings, yet sitting all-cash while the index rips vertical hurts ten times worse",
+      "Waiting patiently for a pullback that never arrives, watching everyone else print gains while your cash just dies",
+      "Too scared to buy the breakout till FOMO snaps at the absolute top, stepping in just as the rally decides to stop",
+      "Scaling in beats all-or-nothing timing every single day, keeping core exposure lets you ride instead of watch away"
+    ],
+    tagZh: "#嘎空手 #滿手現金痛 #踏空FOMO",
+    tagEn: "#CashDrag #MissedRally #FOMOPain"
+  },
+  rsiDivergence: {
+    zh: [
+      "股價連創新高但 RSI 卻悄悄走出頂背離，動能衰竭的紅燈已經在副圖上瘋狂閃爍",
+      "以為 RSI 破八十超買就可以無腦放空，結果強勢股直接高檔鈍化把空軍嘎到懷疑人生",
+      "低檔 RSI 底背離搭配量縮止跌，往往就是恐慌盤洗乾淨後最甜美的反轉起手式",
+      "震盪盤看 RSI 高賣低買很爽，碰到單邊主升段記得順勢而為別跟指標鈍化硬碰硬"
+    ],
+    en: [
+      "Price printing higher highs while RSI prints lower peaks, hidden momentum exhaustion flashing warning streaks",
+      "Shorting blindly just because RSI crossed eighty into overbought, only to get steamrolled by a momentum juggernaut",
+      "Bullish RSI divergence on drying sell volume near the floor, the sweetest reversal cue when panic runs out the door",
+      "Oscillators shine in choppy ranges, yet in a roaring trend never fight an overbought indicator straight into the wind"
+    ],
+    tagZh: "#RSI背離 #高檔鈍化 #動能警訊",
+    tagEn: "#RSIDivergence #OverboughtSqueeze #Momentum"
+  },
+  cupHandle: {
+    zh: [
+      "走了半年的圓弧底再收斂出漂亮杯柄，教科書等級的 Cup and Handle 準備帶量點火噴出",
+      "杯柄量縮洗盤把最後一批沒耐心的浮額震出場，突破杯緣那刻就是波段主升段起跑線",
+      "威廉歐尼爾最愛的咖啡杯帶柄形態在日線圖上成形，耐心等到帶量長紅過前高再扣扳機",
+      "圓底築得越紮實、杯柄回撤越淺越有力，好形態配上好業績就是飆股起飛的雙引擎"
+    ],
+    en: [
+      "Months of smooth rounded accumulation carving a tight handle right below resistance, ready to detonate",
+      "Dry volume inside the handle shaking out the last impatient hands, breaking the rim kicks off the breakout dance",
+      "Classic O'Neil cup-and-handle setup glowing clean on the daily chart, pull the trigger when heavy volume blasts it apart",
+      "Deep steady base with a shallow crisp handle, pair strong earnings with this pattern and watch the rocket scramble"
+    ],
+    tagZh: "#咖啡杯帶柄 #CupAndHandle #突破形態",
+    tagEn: "#CupAndHandle #ChartPattern #BreakoutSetup"
+  },
+  goldenPocket: {
+    zh: [
+      "季線生命線保衛戰一觸即發，只要均線扣抵位置往下移，翻揚助漲的順風馬上就要來臨",
+      "懂技術面的人不只看股價位置更算均線扣抵，扣低值助漲、扣高值助跌才是均線背後的秘密",
+      "回測六十日季線留下一根帶量長下影線，機構防線守得像鐵板一樣宣告多頭趨勢沒結束",
+      "跌破生命線三天站不回就要提高警覺，尊重趨勢斜率勝過在均線下方苦苦祈禱奇蹟"
+    ],
+    en: [
+      "Defending the sixty-day quarterly moving average like a fortress wall, turning slope upward as old highs roll off",
+      "Pros don't just stare at the moving average, they track the roll-off date to know when tailwinds kick in on cue",
+      "Testing the quarterly lifeline and snapping back with a strong volume wick, proving institutional bids are still thick",
+      "If it breaks the lifeline and fails to reclaim in three days flat, respect the trend shift instead of praying on the mat"
+    ],
+    tagZh: "#季線保衛戰 #均線扣抵 #生命線",
+    tagEn: "#QuarterlyMA #TrendLifeline #MovingAverage"
+  },
+  gammaSqueeze: {
+    zh: [
+      "買權未平倉暴增引爆 Gamma Squeeze，造市商為了避險被迫一路追買現股助漲衝上雲霄",
+      "選擇權買方把履約價一層層打穿，Delta 避險買盤像滾雪球一樣把空頭碾壓成粉塵",
+      "Gamma 擠壓來的時候基本面暫時靠邊站，純粹的衍生品結構就把股價推上外太空",
+      "追進 Gamma 狂潮記得盯緊結算日到期時間，避險買盤一退潮股價回落速度同樣驚人"
+    ],
+    en: [
+      "Call open interest exploding into a full Gamma Squeeze, market makers forced to chase spot shares just to hedge",
+      "Strike after strike getting steamrolled by call buyers, delta-hedging flows snowballing bears right off the ledge",
+      "When gamma takes the wheel fundamentals step aside, pure options mechanics launching tickers on a vertical ride",
+      "Track expiration day closely when riding a gamma wave, once dealer hedges unwind the gravity drop can misbehave"
+    ],
+    tagZh: "#GammaSqueeze #造市商避險 #選擇權軋空",
+    tagEn: "#GammaSqueeze #DealerHedging #OptionsFlow"
+  },
+  darkPool: {
+    zh: [
+      "盤中看起來風平浪靜沒動靜，收盤一查盤後鉅額交易才發現神秘大戶早就在暗池換手幾十億",
+      "暗池大單不驚動五檔報價悄悄吸籌，等散戶從新聞裡反應過來股價早就拉開第一段成本區",
+      "盤後鉅額配對交易溢價成交藏著玄機，外資與壽險大戶的真實布局都寫在申報數據裡",
+      "別只盯著盤中跳動的散單喧囂，多看一眼大額暗池異動就能讀懂巨鯨真正游向哪片海域"
+    ],
+    en: [
+      "Tape looked sleepy all afternoon, then post-close block prints revealed billions swapping hands in the dark pool",
+      "Quiet institutional accumulation hidden off the lit order book, lifting off long before retail even takes a look",
+      "Premium block trades crossing after the bell leave clues behind, showing where pension funds and whales are aligned",
+      "Ignore the noisy retail ripples on the minute chart, follow the dark-pool whale prints to read the market's heart"
+    ],
+    tagZh: "#暗池交易 #盤後鉅額 #大戶換手",
+    tagEn: "#DarkPool #BlockTrades #WhaleFlow"
+  },
+  etfSwap: {
+    zh: [
+      "千億高股息 ETF 換股名單提前曝光，市場先卡位吃豆腐結果公告當天反手被主力倒貨洗臉",
+      "納入成分股被動買盤連買五天拉出狂潮，剔除名單則面臨無情調節賣壓一路壓著打",
+      "ETF 換股潮成了台股專屬的季度大戲，想吃投信豆腐記得提早進場更要懂得比被動資金早一步落袋",
+      "成分股權重調整最後幾天爆出巨量換手，別在被動買盤買完最後一張那天傻傻去接最後一棒"
+    ],
+    en: [
+      "Billion-dollar ETF rebalance lists leaking early, front-runners trying to eat institutional flow only to get reversed",
+      "New additions riding five straight days of passive inflows, while deleted tickers face relentless forced selling blows",
+      "Quarterly ETF reshuffles turning into a signature market game, front-run smart and take profits before the final print",
+      "Massive closing-bell volume sealing the rebalance window, never be the one buying right after passive demand runs dry"
+    ],
+    tagZh: "#ETF換股 #吃豆腐行情 #被動買盤",
+    tagEn: "#ETFRebalance #PassiveFlow #FrontRunning"
+  },
+  taiwanDollar: {
+    zh: [
+      "新台幣匯率急貶外資熱錢連夜匯出，權值股淪為提款機讓大盤一路承壓喘不過氣",
+      "台幣強勢急升熱錢大舉湧入台北匯市，股匯雙漲的資金派對直接把指數推上歷史新頁",
+      "看台股不能不看美元指數跟台幣走勢，匯率轉折往往比大盤Ｋ線提早兩天發出預警",
+      "外資一邊賣現股一邊匯出賺匯差，看懂匯率水位才不會在熱錢退潮時逆流硬扛"
+    ],
+    en: [
+      "Taiwan dollar sliding fast as foreign hot money heads for the exit, turning blue chips into ATMs across the board",
+      "Sharp TWD appreciation pulling global liquidity right back into Taipei, stock-and-currency twin rallies breaking records",
+      "Never trade emerging markets blind to the FX screen, currency pivots often flash two days before equities lean",
+      "Foreign funds juggling equity gains with FX spreads, reading the currency tide keeps you out of liquidity traps"
+    ],
+    tagZh: "#台幣匯率 #外資熱錢 #股匯雙漲",
+    tagEn: "#FXFlow #HotMoney #CurrencyMacro"
+  },
+  parkBench: {
+    zh: [
+      "今天收盤前已經先去大安森林公園場勘，景觀第一排搖滾區 VIP 紙箱位我先幫大家卡好了",
+      "大盤跳水五百點公園長椅瞬間一位難求，晚來的人連防風厚紙板都要排隊用搶的",
+      "從信義區豪宅看到大安森林公園露營區，原來財富自由跟風餐露宿之間只差三根跌停板",
+      "股版留言區集體相約公園野餐團建，帶上泡麵跟報紙笑中帶淚明天開盤繼續拚回來"
+    ],
+    en: [
+      "Scouted the prime park bench row before the closing bell, already reserved VIP cardboard boxes for the whole squad",
+      "Five-hundred-point flush made every park bench sell out fast, latecomers fighting over windproof corrugated scraps",
+      "From penthouse dreams to park-bench camping in three limit-down days, humbling lessons delivered in the coldest ways",
+      "Forum regulars organizing a midnight park picnic meetup, laughing through the pain before tomorrow's opening bell"
+    ],
+    tagZh: "#大安森林公園 #VIP紙箱 #公園搖滾區",
+    tagEn: "#ParkBenchVIP #CardboardBox #TradingHumor"
+  },
+  scamGroup: {
+    zh: [
+      "手機天天跳出免費飆股簡訊跟美女助教邀進群，免費的最貴一進去直接帶你直飛天台",
+      "群組裡一百個帳號九十九個都是暗樁在喊謝謝老師帶賺，唯一一個真散戶就是你自己",
+      "聽信陌生群組去下載奇怪的假下單軟體，賺錢時領不出來才發現整場獲利全是後台改數字",
+      "真正會賺錢的高手忙著複盤哪有空私訊求你發財，守住本金第一步就是封鎖所有飆股詐騙群"
+    ],
+    en: [
+      "Spam texts promising free ten-baggers and friendly group assistants, the 'free' signal ends straight on the rooftop",
+      "Ninety-nine bots cheering 'thank you master' inside the chat, and you're the only real wallet funding the trap",
+      "Downloading shady fake trading apps from random links, realizing those paper profits were just rigged pixels on screen",
+      "Real winners are busy managing risk not DMing strangers to get rich, blocking scam groups is your first alpha pitch"
+    ],
+    tagZh: "#飆股簡訊 #詐騙群組 #免費的最貴",
+    tagEn: "#StockScam #FakeGuruGroup #ProtectYourCapital"
+  },
+  wifeHide: {
+    zh: [
+      "偷藏的私房錢全壓進股市結果被套在半山腰，現在手機解鎖密碼比銀行金庫還機密",
+      "另一半問今天股票賺多少我只能笑著說小賺便當錢，其實未實現損益已經少了一台國產車",
+      "每晚趁家人睡著才敢偷偷打開對帳單算帳，這種刺激感比玩當沖還讓人背脊發涼",
+      "早知道當初把獎金乖乖上繳太座安太歲，至少還能換來家庭和樂而不是滿螢幕的綠光"
+    ],
+    en: [
+      "Secret stash quietly wired into the brokerage account, now my phone passcode is guarded tighter than Fort Knox",
+      "Partner asks how the market went and I say 'made lunch money,' while unrealized losses quietly ate a brand-new sedan",
+      "Waiting till the house is asleep just to peek at the PnL screen, heart pounding louder than any intraday squeeze",
+      "Should've handed the bonus straight to the boss at home, would've bought peace of mind instead of this red zone"
+    ],
+    tagZh: "#偷藏私房錢 #對帳單機密 #家庭危機",
+    tagEn: "#SecretPortfolio #HideThePnL #TraderLife"
+  },
+  crystalBall: {
+    zh: [
+      "盤後檢討線圖每個人都是料事如神的巴菲特，一到九點開盤下單每個人都變成慈善提款機",
+      "看右邊空白的Ｋ線圖手心冒汗不敢買，等收盤走完才拍大腿說這支明明教科書標準買點",
+      "馬後砲分析頭頭是道、進場紀律零零落落，寫好交易計畫再下單才不會天天活在後悔裡",
+      "把盤後的神準預測變成盤中的冷靜執行，少一點事後諸葛多一點紀律才是真正的進階之路"
+    ],
+    en: [
+      "After the close everyone's Warren Buffett reading the chart, at the opening bell everyone turns into an ATM machine",
+      "Sweating palms staring at the blank right edge of the screen, then slapping my forehead once the candle finishes clean",
+      "Hindsight analysis sounds like a Wall Street genius, live execution falls apart unless you trade a written plan",
+      "Turn post-market hindsight into calm real-time discipline, less captain-hindsight talk and more systematic execution"
+    ],
+    tagZh: "#盤後巴菲特 #盤中提款機 #馬後砲",
+    tagEn: "#HindsightTrader #TradingDiscipline #LiveExecution"
   }
 };
 
@@ -1518,14 +1951,43 @@ function shuffleArray(arr) {
   return copy;
 }
 
+function pickNonRepeatingIndex(maxLen, prevIdx) {
+  if (!maxLen || maxLen <= 1) return 0;
+  let next = Math.floor(Math.random() * maxLen);
+  if (typeof prevIdx === "number" && next === prevIdx) {
+    next = (next + 1 + Math.floor(Math.random() * (maxLen - 1))) % maxLen;
+  }
+  return next;
+}
+
 function randomizeSongKeywords(notify = true) {
-  // 每個分類（含股市迷因）至少隨機挑 1~2 個，總共隨機挑 7~11 個不同關鍵字
+  // 每個分類（含時事與股市迷因）至少隨機挑 1~2 個，總共隨機挑 7~11 個不同關鍵字
   const groups = [
-    ["nvda", "tsmc", "whipsaw", "tariff", "etf", "BBU", "robot", "cpi", "aiAgent", "usDebt", "yenCarry", "cryptoBtc"],
-    ["squeeze", "daytrade", "margincall", "settlement", "limitlock", "pledge", "jail", "levETF", "dcaDip", "chaseTop", "stopHunt", "dividendTrap"],
-    ["wick", "ma", "macd", "fibonacci", "orderbook", "vwap", "gap", "bollinger", "deadCat", "headShoulders", "graveDoji", "boxBreak"],
-    ["options", "ZeroDTE", "inst", "broker", "fomo", "pcr", "retail", "afterhours", "witching", "earningsCall", "nationalFund", "insiderDump"],
-    ["wendys", "inverse", "oneLot", "ancestors", "noodles", "appDelete", "shipping", "diamond", "buffett", "guru", "marryStock", "toiletTrade", "greenScreen", "allInRetry"]
+    [
+      "nvda", "tsmc", "whipsaw", "tariff", "etf", "BBU", "robot", "cpi", "aiAgent",
+      "usDebt", "yenCarry", "cryptoBtc", "deepseek", "goldRush", "trumpTrade",
+      "quantum", "droneDefense", "nuclearAI", "appleEdge", "evPriceWar", "chinaStimulus", "semiconWar"
+    ],
+    [
+      "squeeze", "daytrade", "margincall", "settlement", "limitlock", "pledge",
+      "jail", "levETF", "dcaDip", "chaseTop", "stopHunt", "dividendTrap",
+      "oddLot", "afterNight", "convertibleBond", "shortCoverRally"
+    ],
+    [
+      "wick", "ma", "macd", "fibonacci", "orderbook", "vwap", "gap",
+      "bollinger", "deadCat", "headShoulders", "graveDoji", "boxBreak",
+      "rsiDivergence", "cupHandle", "goldenPocket"
+    ],
+    [
+      "options", "ZeroDTE", "inst", "broker", "fomo", "pcr", "retail",
+      "afterhours", "witching", "earningsCall", "nationalFund", "insiderDump",
+      "gammaSqueeze", "darkPool", "etfSwap", "taiwanDollar"
+    ],
+    [
+      "wendys", "inverse", "oneLot", "ancestors", "noodles", "appDelete",
+      "shipping", "diamond", "buffett", "guru", "marryStock", "toiletTrade",
+      "greenScreen", "allInRetry", "parkBench", "scamGroup", "wifeHide", "crystalBall"
+    ]
   ];
   const picked = new Set();
   groups.forEach((g) => {
@@ -1544,14 +2006,22 @@ function randomizeSongKeywords(notify = true) {
   }
 
   currentState.topics = picked;
+  currentState.topicOrder = shuffleArray([...picked]);
   currentState.randomSeed = Date.now() + Math.floor(Math.random() * 100000);
 
-  // 為每個關鍵字隨機挑一個歌詞句型版本 (0, 1, 2)
+  // 為每個關鍵字隨機挑選與上次不重複的歌詞句型版本 + 獨立微調種子
+  const prevVMap = currentState.variantMap || {};
+  const prevMicro = currentState.microVariantMap || {};
   const vMap = {};
+  const microMap = {};
   ALL_TOPIC_KEYS.forEach((k) => {
-    vMap[k] = Math.floor(Math.random() * 3);
+    const entry = TRADING_KEYWORD_ENGINE[k];
+    const len = entry && Array.isArray(entry.zh) ? entry.zh.length : 3;
+    vMap[k] = pickNonRepeatingIndex(len, prevVMap[k]);
+    microMap[k] = pickNonRepeatingIndex(12, prevMicro[k]);
   });
   currentState.variantMap = vMap;
+  currentState.microVariantMap = microMap;
 
   // 隨機抽 2~3 個當次專屬熱門標的寫入歌詞
   currentState.autoRandomStocks = shuffleArray(RANDOM_STOCK_POOL).slice(0, 3);
@@ -1619,6 +2089,17 @@ function bindEvents() {
       } else {
         currentState.topics.add(topic);
         chip.classList.add("active");
+        // 手動勾選新關鍵字時，自動配發與上次不同的句型與微調變體，避免生硬重複
+        const entry = TRADING_KEYWORD_ENGINE[topic];
+        const len = entry && Array.isArray(entry.zh) ? entry.zh.length : 3;
+        if (!currentState.variantMap) currentState.variantMap = {};
+        if (!currentState.microVariantMap) currentState.microVariantMap = {};
+        currentState.variantMap[topic] = pickNonRepeatingIndex(len, currentState.variantMap[topic]);
+        currentState.microVariantMap[topic] = pickNonRepeatingIndex(12, currentState.microVariantMap[topic]);
+        if (!currentState.topicOrder) currentState.topicOrder = [];
+        if (!currentState.topicOrder.includes(topic)) {
+          currentState.topicOrder.push(topic);
+        }
       }
       renderAll();
     });
@@ -7973,47 +8454,372 @@ function formatLyricsHtml(text) {
     .join("\n");
 }
 
+const PRESET_VIBE_MAP = {
+  "avril-happyending": "punk-rock",
+  "avril-complicated": "punk-rock",
+  "avril-wishyouwerehere": "punk-rock",
+  "bonjovi-mylife": "punk-rock",
+  "lp-numb": "punk-rock",
+  "leave-raprock": "punk-rock",
+  "avril-whenyouregone": "ballad-emo",
+  "gaga-shallow": "ballad-emo",
+  "moon-notcome": "ballad-emo",
+  "prodigal-return": "ballad-emo",
+  "kafehu-economycabin": "jazz-chill",
+  "lofi-chill-rap": "jazz-chill",
+  "ace-rivals": "jazz-chill",
+  "coldplay-viva": "epic-anthem",
+  "dragons-radioactive": "epic-anthem",
+  "climb-anthem": "epic-anthem",
+  "drift-north": "epic-anthem",
+  "oned-beautiful": "epic-anthem",
+  "gaga-badromance": "dark-club",
+  "mj-thriller": "dark-club",
+  "cyber-phonk": "dark-club",
+  "wallstreet-drill": "dark-club",
+  "you-too-rapper": "street-cypher",
+  "gem-misssimilar": "street-cypher",
+  "gai-ascetic": "street-cypher",
+  "fox-victorywine": "street-cypher",
+  "pharaoh-ghostface": "street-cypher",
+  "cypher-fourkings": "street-cypher",
+  "hotdog-oldschool": "street-cypher",
+  "gunfire-hk": "street-cypher"
+};
+
+const VIBE_PROFILES = {
+  "punk-rock": {
+    breakdownTagZh: "[Guitar-Driven Rap-Rock Breakdown: Driving Distorted Chords & Snare Build]",
+    breakdownTagEn: "[Guitar-Driven Rap-Rock Breakdown: Driving Distorted Chords & Snare Build]",
+    verseLeadZh: ["你看清了沒，", "別再裝傻了，", "說穿了其實，", "仔細盯緊看，"],
+    verseLeadEn: ["Look closer now, ", "Face the noise, ", "Let's be honest, ", "Turn it up loud, "],
+    tailAdlibZh: [" (Oh-oh!)", " (Wake up!)", " ——這就是現實！", " (No turning back!)"],
+    tailAdlibEn: [" (Oh-oh!)", " (Wake up!)", " — yeah, feel that!", " (No turning back!)"],
+    stockTemplatesZh: [
+      (s) => `別再被假題材牽著鼻子走，把子彈鎖緊在 ${s} 才算真正看懂這局`,
+      (s) => `喧囂散去後只剩真金不怕火煉，${s} 才是我們不肯低頭的硬核底牌`,
+      (s) => `雜訊再吵也蓋不住趨勢節奏，這波目光直接釘死 ${s} 改寫結局`,
+      (s) => `甩開那些畫大餅的空氣神話，把籌碼重壓回 ${s} 才配得上這場反擊`
+    ],
+    stockTemplatesEn: [
+      (s) => `Done chasing fake hype—locking conviction straight onto ${s} to flip the script`,
+      (s) => `When the smoke clears only real leaders stand, riding ${s} with unshaken grit`,
+      (s) => `Turn the noise down and crank the guitars up, spotlight locked on ${s} right now`,
+      (s) => `No more empty promises on the tape—backing ${s} to write our own ending loud`
+    ],
+    customKwTemplatesZh: [
+      (k) => `盯緊 ${k} 的關鍵防線，誰也別想再用假動作把我洗出場`,
+      (k) => `耳機裡電吉他轟鳴，心裡只鎖定 ${k} 這幾個硬核訊號`,
+      (k) => `這回合不聽雜音只看 ${k}，用自己的紀律打出最爽的一仗`
+    ],
+    customKwTemplatesEn: [
+      (k) => `Eyes locked on ${k} at the pivot line—nobody shakes me out this time`,
+      (k) => `Guitars roaring loud while I zero in on ${k} with iron discipline`,
+      (k) => `Blocking out the static, trading ${k} on my own terms tonight`
+    ]
+  },
+  "ballad-emo": {
+    breakdownTagZh: "[Stripped-Back Late-Night Confessional Interlude: Soft Piano & Emotional Flow]",
+    breakdownTagEn: "[Stripped-Back Late-Night Confessional Interlude: Soft Piano & Emotional Flow]",
+    verseLeadZh: ["回頭細細看，", "靜下心才發現，", "誰都曾經歷過，", "關掉雜訊之後，"],
+    verseLeadEn: ["Looking back right now, ", "Quietly inside, ", "If you've ever felt it, ", "When the noise fades out, "],
+    tailAdlibZh: ["……", " (Still holding on...)", "，這課學費刻進心底", " (Yeah...)"],
+    tailAdlibEn: ["...", " (Still holding on...)", " — every scar remembers", " (Yeah...)"],
+    stockTemplatesZh: [
+      (s) => `走過幾回大起大落才明白，把時間留給 ${s} 才能陪自己走出低谷`,
+      (s) => `夜深人靜翻開對帳單，還好手裡留著 ${s} 替明天點亮一點微光`,
+      (s) => `擦乾眼淚重新校準方向，這次只把耐心交給真正值得的 ${s}`,
+      (s) => `從傷痕裡長出冷靜的羽翼，守著 ${s} 等下一道晨曦照進窗台`
+    ],
+    stockTemplatesEn: [
+      (s) => `After all the storms I finally see—giving time to ${s} is how I heal and grow`,
+      (s) => `Late-night statements glowing soft, holding onto ${s} for tomorrow's quiet dawn`,
+      (s) => `Wiping the dust off every bruise, placing patient faith in ${s} this time`,
+      (s) => `From every heartbreak comes a calmer heart, watching ${s} light the road ahead`
+    ],
+    customKwTemplatesZh: [
+      (k) => `心裡默默記住 ${k} 教會我的事，慢一點反而走得更遠`,
+      (k) => `把 ${k} 寫進交易日記裡，提醒自己不再重蹈覆轍`,
+      (k) => `看著螢幕上的 ${k}，這次學會用平靜接住每一陣風浪`
+    ],
+    customKwTemplatesEn: [
+      (k) => `Holding onto the lesson of ${k}, learning to breathe through every wave`,
+      (k) => `Writing ${k} down in the midnight journal so I never lose my way`,
+      (k) => `Watching ${k} unfold slowly, meeting the storm with a steadier pulse`
+    ]
+  },
+  "jazz-chill": {
+    breakdownTagZh: "[Smooth Midnight Jazz-Rap Pocket: Warm Rhodes Chords & Laid-Back Groove]",
+    breakdownTagEn: "[Smooth Midnight Jazz-Rap Pocket: Warm Rhodes Chords & Laid-Back Groove]",
+    verseLeadZh: ["微醺之間看懂，", "慢半拍回過神，", "倒杯咖啡盯著，", "換個角度看盤，"],
+    verseLeadEn: ["Sip it slow and watch, ", "In the midnight pocket, ", "Zooming out a beat, ", "Smooth on the tape, "],
+    tailAdlibZh: [" (Smooth)", " (Uh-huh)", "，節奏別亂", " (Keep it cool)"],
+    tailAdlibEn: [" (Smooth)", " (Uh-huh)", " — keep the groove", " (Stay cool)"],
+    stockTemplatesZh: [
+      (s) => `不急著跟人群搶跑道，泡杯手沖把目光輕輕放在 ${s} 的長線節奏上`,
+      (s) => `窗外霓虹閃爍、爵士鼓點慢敲，這局我只優雅鎖定 ${s} 的籌碼脈絡`,
+      (s) => `把焦慮交給盤中雜訊，我在三萬英尺雲層上靜靜欣賞 ${s} 的曲線`,
+      (s) => `微醺卻清醒地翻看自選清單，${s} 正隨著節拍走出自己的韻味`
+    ],
+    stockTemplatesEn: [
+      (s) => `No rush in the crowd—sipping slow while tracking ${s} in the pocket`,
+      (s) => `City neon humming with the Rhodes, keeping smooth focus on ${s} tonight`,
+      (s) => `Leave the panic to the noisy tape, cruising calm above ${s} on the chart`,
+      (s) => `Half-asleep city, wide-awake mind—watching ${s} move right on the beat`
+    ],
+    customKwTemplatesZh: [
+      (k) => `輕輕圈出 ${k} 的節奏點，不慌不忙照著拍子進退`,
+      (k) => `把 ${k} 融進今晚的爵士拍點，看盤也能像聽黑膠一樣從容`,
+      (k) => `盯著 ${k} 的量價呼吸，慢一拍出手反而最精準`
+    ],
+    customKwTemplatesEn: [
+      (k) => `Letting ${k} breathe in the pocket, entering smooth right on the one`,
+      (k) => `Blending ${k} into this midnight groove, calm hands win the long game`,
+      (k) => `Reading ${k} like a classic vinyl spin, zero rush and pure timing`
+    ]
+  },
+  "epic-anthem": {
+    breakdownTagZh: "[Anthemic Stadium Breakdown: Thundering War Drums & Rising Strings]",
+    breakdownTagEn: "[Anthemic Stadium Breakdown: Thundering War Drums & Rising Strings]",
+    verseLeadZh: ["號角已經吹響，", "站在風口浪尖，", "時代正在翻頁，", "迎著狂風抬頭，"],
+    verseLeadEn: ["Hear the war drums roll, ", "Standing at the edge, ", "History turns the page, ", "Rising through the storm, "],
+    tailAdlibZh: [" (Whoa-oh!)", " (Rise up!)", "——全場見證！", " (Let's go!)"],
+    tailAdlibEn: [" (Whoa-oh!)", " (Rise up!)", " — witness the climb!", " (Let's go!)"],
+    stockTemplatesZh: [
+      (s) => `戰鼓擂響、旗幟高揚，這波時代主升段由 ${s} 領軍衝破所有天花板`,
+      (s) => `從谷底仰望星辰的我們，握緊 ${s} 把這場多空戰役唱成傳奇史詩`,
+      (s) => `浪潮奔湧無可阻擋，鎖定 ${s} 在資本歷史的座標上刻下名字`,
+      (s) => `萬人齊喊的節奏震碎懷疑，跟著 ${s} 迎向屬於強者的破曉時刻`
+    ],
+    stockTemplatesEn: [
+      (s) => `War drums echoing across the floor—${s} leading the charge past every ceiling`,
+      (s) => `From the ashes to the summit, riding ${s} into an unforgettable anthem`,
+      (s) => `Unstoppable momentum rising high, carving our mark with ${s} tonight`,
+      (s) => `Stadium lights blazing bright as ${s} breaks through the horizon line`
+    ],
+    customKwTemplatesZh: [
+      (k) => `把 ${k} 刻在戰旗之上，迎著千點震盪依然昂首前行`,
+      (k) => `這場戰役的關鍵密碼就是 ${k}，用信念撐過最暗的黑夜`,
+      (k) => `鎖定 ${k} 的突破信號，全速衝向屬於我們的巔峰`
+    ],
+    customKwTemplatesEn: [
+      (k) => `Carrying ${k} on our banner straight through the thousand-point storm`,
+      (k) => `${k} is the spark igniting the climb—no fear when the drums hit`,
+      (k) => `Locked on ${k} as the sky opens wide, marching straight to the top`
+    ]
+  },
+  "dark-club": {
+    breakdownTagZh: "[Dark High-Voltage Switch-Up: Heavy 808 Bass & Midnight Synth Pulse]",
+    breakdownTagEn: "[Dark High-Voltage Switch-Up: Heavy 808 Bass & Midnight Synth Pulse]",
+    verseLeadZh: ["紅色警報拉響，", "別眨眼看清楚，", "這場盤局開啟，", "心跳加速瞬間，"],
+    verseLeadEn: ["Red alert is on, ", "Don't blink on the tape, ", "Darkness hits the floor, ", "Pulse racing fast, "],
+    tailAdlibZh: [" (Skrrt!)", " (Watch out!)", "——獵殺時刻！", " (Boom!)"],
+    tailAdlibEn: [" (Skrrt!)", " (Watch out!)", " — game on!", " (Boom!)"],
+    stockTemplatesZh: [
+      (s) => `霓虹切開黑夜、重低音震動螢幕，雷達全開直接鎖死 ${s} 的暗湧籌碼`,
+      (s) => `這場高壓遊戲沒有溫柔劇本，緊盯 ${s} 在血雨腥風裡收割超額報酬`,
+      (s) => `零點鐘聲響起盤面暗潮洶湧，把籌碼對準 ${s} 搶在莊家前一步扣板機`,
+      (s) => `賽博螢幕閃著紅綠冷光，唯有握緊 ${s} 的獵手能在這場暗夜派對全身而退`
+    ],
+    stockTemplatesEn: [
+      (s) => `Heavy 808s shaking the midnight glass, radar locked cold onto ${s}`,
+      (s) => `No mercy in this high-voltage game—hunting alpha straight through ${s}`,
+      (s) => `Midnight bell rings and liquidity shifts, pulling the trigger on ${s} first`,
+      (s) => `Neon candles flashing red and green, only apex hunters ride ${s} clean`
+    ],
+    customKwTemplatesZh: [
+      (k) => `雷達鎖死 ${k} 的異常脈動，在暗流湧動裡精準出手`,
+      (k) => `重低音落下那一秒，全神貫注盯緊 ${k} 的每一次跳動`,
+      (k) => `把 ${k} 寫進暗夜作戰清單，誰敢眨眼誰就被洗出局`
+    ],
+    customKwTemplatesEn: [
+      (k) => `Radar locked cold on ${k}, striking fast before the crowd reacts`,
+      (k) => `808 drop hits hard—every eye on ${k} as volatility spikes`,
+      (k) => `Putting ${k} on the midnight hit-list, zero hesitation on the trigger`
+    ]
+  },
+  "street-cypher": {
+    breakdownTagZh: "[Cypher Beat-Switch Breakdown: Raw Boom-Bap Punchlines & Double-Time Flow]",
+    breakdownTagEn: "[Cypher Beat-Switch Breakdown: Raw Boom-Bap Punchlines & Double-Time Flow]",
+    verseLeadZh: ["聽好了兄弟，", "Check it，說真的，", "江湖規矩就是，", "把話攤開來講，"],
+    verseLeadEn: ["Check it, real talk, ", "Listen close now, ", "Street rules on the tape, ", "Keep it a hundred, "],
+    tailAdlibZh: [" (Facts!)", " (Ay!)", "，懂的都懂！", " (Real talk!)"],
+    tailAdlibEn: [" (Facts!)", " (Ay!)", " — you already know!", " (Real talk!)"],
+    stockTemplatesZh: [
+      (s) => `別在股版吹牛皮了拿對帳單說話，這局老子直接點名 ${s} 陪我殺出重圍`,
+      (s) => `麥克風遞過來換我交卷，籌碼全鎖定 ${s} 在江湖裡寫下真功夫`,
+      (s) => `少聽那些馬後砲老師畫大餅，盯緊 ${s} 的量價才是真派頭`,
+      (s) => `Cypher 節奏一換全場安靜，看我用 ${s} 的實戰走位把空軍打服`
+    ],
+    stockTemplatesEn: [
+      (s) => `Quit flexing fake screenshots and show the PnL—calling out ${s} to run the table`,
+      (s) => `Pass the mic on the beat-switch, locking real conviction onto ${s} right here`,
+      (s) => `Zero love for hindsight gurus—pure price action on ${s} speaks the loudest`,
+      (s) => `Whole cypher goes quiet when I step in, letting ${s} do all the talking`
+    ],
+    customKwTemplatesZh: [
+      (k) => `實話擺在檯面上，這波就看 ${k} 誰才是真正敢扛單的狠角色`,
+      (k) => `別跟我扯理論，盤中直接拿 ${k} 的走位來一決勝負`,
+      (k) => `記住 ${k} 這幾個關鍵字，實戰派從來只靠實力說話`
+    ],
+    customKwTemplatesEn: [
+      (k) => `Putting ${k} right on the cypher table—only real conviction survives`,
+      (k) => `Skip the textbook talk, let's settle the score on ${k} live on the tape`,
+      (k) => `Remember ${k} when the bell rings, real traders let the fills speak`
+    ]
+  }
+};
+
+const MICRO_SWAPS_ZH = [
+  ["大盤", ["加權指數", "盤面", "多空戰場"]],
+  ["散戶", ["小散", "追高族", "場內散戶"]],
+  ["主力", ["控盤大戶", "幕後主力", "聰明資金"]],
+  ["華爾街", ["美股夜盤", "華爾街資金", "紐約盤面"]],
+  ["市場", ["盤面", "資金戰場", "多空市場"]],
+  ["股價", ["線圖走勢", "盤中報價", "股價曲線"]],
+  ["隔天", ["次日開盤", "明天早盤", "隔日早盤"]]
+];
+
+const MICRO_SWAPS_EN = [
+  ["Wall Street", ["the trading floor", "big money", "Wall Street"]],
+  ["retail", ["the crowd", "late buyers", "retail"]],
+  ["chart", ["tape", "candles", "chart"]],
+  ["market", ["session", "tape", "market"]],
+  ["traders", ["players", "desks", "traders"]]
+];
+
+function hashStringSeed(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+function applySubtleMicroVariation(line, lang, vibeKey, key, microIdx, posInGroup, groupLen) {
+  const profile = VIBE_PROFILES[vibeKey] || VIBE_PROFILES["street-cypher"];
+  const seed = hashStringSeed(`${currentState.preset}:${key}:${microIdx}:${posInGroup}`);
+  let out = line;
+
+  // 1. 細微詞彙微調（最多替換 1 處，保持自然韻律與語意，消除千篇一律的複製貼上感）
+  const swaps = lang === "zh" ? MICRO_SWAPS_ZH : MICRO_SWAPS_EN;
+  if (seed % 3 !== 0) {
+    const startIdx = seed % swaps.length;
+    for (let i = 0; i < swaps.length; i++) {
+      const [fromWord, candidates] = swaps[(startIdx + i) % swaps.length];
+      if (out.includes(fromWord)) {
+        const replacement = candidates[(seed + microIdx) % candidates.length];
+        if (replacement !== fromWord) {
+          out = out.replace(fromWord, replacement);
+        }
+        break;
+      }
+    }
+  }
+
+  // 2. 段落首句加上符合當前曲風情緒的自然過場引導，讓歌詞與原曲段落無縫銜接
+  if (posInGroup === 0) {
+    const leads = lang === "zh" ? profile.verseLeadZh : profile.verseLeadEn;
+    const lead = leads[(seed + microIdx) % leads.length];
+    if (lang === "zh") {
+      if (!/^(Yo|Check|Hey|聽好了|你看清|深夜|微醺|號角|午夜)/.test(out)) {
+        out = `${lead}${out}`;
+      }
+    } else {
+      if (!/^(Yo|Check|Look|Face|Listen|Midnight|Hear)/i.test(out)) {
+        const lowerFirst = /^[A-Z][a-z]/.test(out) ? out.charAt(0).toLowerCase() + out.slice(1) : out;
+        out = `${lead}${lowerFirst}`;
+      }
+    }
+  }
+
+  // 3. 段落收尾句加上對應曲風的語氣 Ad-lib，增強音樂張力
+  if (posInGroup === groupLen - 1 && groupLen >= 2) {
+    const adlibs = lang === "zh" ? profile.tailAdlibZh : profile.tailAdlibEn;
+    const adlib = adlibs[(seed + microIdx) % adlibs.length];
+    if (!out.endsWith(")") && !out.endsWith("！") && !out.endsWith("!")) {
+      out = `${out}${adlib}`;
+    }
+  }
+
+  return out;
+}
+
+function insertBeforeFirstMatch(text, patterns, insertion) {
+  for (const regex of patterns) {
+    if (regex.test(text)) {
+      return text.replace(regex, (m) => `${insertion}${m}`);
+    }
+  }
+  return `${text}\n${insertion}`;
+}
+
 function injectExtraTradingBars(pkg) {
-  const extraZh = [];
-  const extraEn = [];
+  const vibeKey = PRESET_VIBE_MAP[currentState.preset] || "street-cypher";
+  const profile = VIBE_PROFILES[vibeKey] || VIBE_PROFILES["street-cypher"];
+
+  const rawZh = [];
+  const rawEn = [];
+  const rawMeta = [];
   const extraTagsZh = [];
   const extraTagsEn = [];
 
-  // 依據當次隨機順序與隨機變體句庫抽取歌詞行
-  const activeKeys = Object.keys(TRADING_KEYWORD_ENGINE).filter((k) => currentState.topics.has(k));
+  // 依據當次隨機打亂後的順序抽取關鍵字（不再每次固定同順序）
+  const orderedSource =
+    Array.isArray(currentState.topicOrder) && currentState.topicOrder.length > 0
+      ? [
+          ...currentState.topicOrder.filter((k) => currentState.topics.has(k) && TRADING_KEYWORD_ENGINE[k]),
+          ...Object.keys(TRADING_KEYWORD_ENGINE).filter(
+            (k) => currentState.topics.has(k) && !currentState.topicOrder.includes(k)
+          )
+        ]
+      : Object.keys(TRADING_KEYWORD_ENGINE).filter((k) => currentState.topics.has(k));
 
-  activeKeys.forEach((key) => {
+  orderedSource.forEach((key) => {
     const item = TRADING_KEYWORD_ENGINE[key];
-    const vIdx = currentState.variantMap && typeof currentState.variantMap[key] === "number"
-      ? currentState.variantMap[key]
-      : 0;
+    const vIdx =
+      currentState.variantMap && typeof currentState.variantMap[key] === "number"
+        ? currentState.variantMap[key]
+        : 0;
+    const microIdx =
+      currentState.microVariantMap && typeof currentState.microVariantMap[key] === "number"
+        ? currentState.microVariantMap[key]
+        : hashStringSeed(`${currentState.preset}:${key}`);
     const lineZh = Array.isArray(item.zh) ? item.zh[vIdx % item.zh.length] : item.zh;
     const lineEn = Array.isArray(item.en) ? item.en[vIdx % item.en.length] : item.en;
-    extraZh.push(lineZh);
-    extraEn.push(lineEn);
+    rawZh.push(lineZh);
+    rawEn.push(lineEn);
+    rawMeta.push({ key, microIdx });
     extraTagsZh.push(item.tagZh);
     extraTagsEn.push(item.tagEn);
   });
 
-  // 自動注入當次隨機抽取的熱門個股標的（確保每首歌都有不同的股票與題材組合）
+  // 依曲風語氣客製化個股標的收尾句（不再每次同一句套用）
+  let stockLineZh = "";
+  let stockLineEn = "";
   if (currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0) {
     const sZh = currentState.autoRandomStocks.map((s) => s.zh).join("、");
     const sEn = currentState.autoRandomStocks.map((s) => s.en).join(", ");
-    extraZh.push(`這局籌碼隨機鎖定 ${sZh}，在多空洗盤的風暴裡寫下獨一無二的對帳單`);
-    extraEn.push(`Rotating alpha locked onto ${sEn}, carving a unique track record through the market storm`);
+    const sSeed = hashStringSeed(`${currentState.preset}:${sZh}:${currentState.randomSeed || 0}`);
+    stockLineZh = profile.stockTemplatesZh[sSeed % profile.stockTemplatesZh.length](sZh);
+    stockLineEn = profile.stockTemplatesEn[sSeed % profile.stockTemplatesEn.length](sEn);
     currentState.autoRandomStocks.forEach((s) => {
       extraTagsZh.push(s.tag);
     });
   }
 
+  let customLineZh = "";
+  let customLineEn = "";
   if (currentState.customKeywords) {
     const kws = currentState.customKeywords
       .split(/[,，、\s]+/)
       .map((s) => s.trim())
       .filter(Boolean);
     if (kws.length > 0) {
-      extraZh.push(`盤面鎖定 ${kws.join("、")} 的關鍵價位，籌碼與Ｋ線交織出我們的實戰態度`);
-      extraEn.push(`Locked in on ${kws.join(", ")} at the key breakout level, conviction and volume setting the pace`);
+      const kSeed = hashStringSeed(`${currentState.preset}:${kws.join(",")}`);
+      customLineZh = profile.customKwTemplatesZh[kSeed % profile.customKwTemplatesZh.length](kws.join("、"));
+      customLineEn = profile.customKwTemplatesEn[kSeed % profile.customKwTemplatesEn.length](kws.join(", "));
       kws.forEach((k) => {
         extraTagsZh.push(`#${k.replace(/^#/, "")}`);
         extraTagsEn.push(`#${k.replace(/^#/, "")}`);
@@ -8021,32 +8827,83 @@ function injectExtraTradingBars(pkg) {
     }
   }
 
-  if (extraZh.length > 0) {
-    // 拆分為兩段：前半段直接融入 Verse 1 / Verse 2 之間，後半段作為專屬實戰 Breakdown，讓整首歌從頭到尾都隨每次隨機關鍵字變化
-    const mid = Math.ceil(extraZh.length / 2);
-    const firstHalfZh = extraZh.slice(0, mid);
-    const secondHalfZh = extraZh.slice(mid);
-    const firstHalfEn = extraEn.slice(0, mid);
-    const secondHalfEn = extraEn.slice(mid);
+  const totalKw = rawZh.length;
+  if (totalKw > 0 || stockLineZh || customLineZh) {
+    // 若使用者全選大量關鍵字，精選最契合篇幅的段落織入歌詞（最多 16 句），其餘關鍵字仍完整收錄至 YouTube SEO 標籤
+    const maxWoven = 16;
+    const wovenCount = Math.min(totalKw, maxWoven);
 
-    if (firstHalfZh.length > 0) {
-      const verseInsertZh = `\n${firstHalfZh.join("\n")}\n`;
-      const verseInsertEn = `\n${firstHalfEn.join("\n")}\n`;
-      pkg.zh.lyrics = pkg.zh.lyrics.replace(/\n\[Chorus/, `${verseInsertZh}\n[Chorus`);
-      pkg.en.lyrics = pkg.en.lyrics.replace(/\n\[Chorus/, `${verseInsertEn}\n[Chorus`);
+    const hasBridgeZh = /\n\[Bridge/.test(pkg.zh.lyrics);
+    const hasBridgeEn = /\n\[Bridge/.test(pkg.en.lyrics);
+
+    let g1End, g2End;
+    if (wovenCount >= 6 && hasBridgeZh && hasBridgeEn) {
+      g1End = Math.ceil(wovenCount / 3);
+      g2End = Math.ceil((wovenCount * 2) / 3);
+    } else {
+      g1End = Math.ceil(wovenCount / 2);
+      g2End = g1End;
     }
 
-    if (secondHalfZh.length > 0) {
-      const blockZh = `\n[Trading Alpha Breakdown: Randomized live market operation bars]\n${secondHalfZh.join("\n")}\n`;
-      const blockEn = `\n[Trading Alpha Breakdown: Randomized live market operation bars]\n${secondHalfEn.join("\n")}\n`;
-      pkg.zh.lyrics = pkg.zh.lyrics.replace(/\n\[Outro/, `${blockZh}\n[Outro`);
-      pkg.en.lyrics = pkg.en.lyrics.replace(/\n\[Outro/, `${blockEn}\n[Outro`);
+    const formatGroup = (start, end, lang) => {
+      const len = end - start;
+      const lines = [];
+      for (let i = start; i < end; i++) {
+        const src = lang === "zh" ? rawZh[i] : rawEn[i];
+        const meta = rawMeta[i];
+        lines.push(applySubtleMicroVariation(src, lang, vibeKey, meta.key, meta.microIdx, i - start, len));
+      }
+      return lines;
+    };
+
+    const g1Zh = formatGroup(0, g1End, "zh");
+    const g1En = formatGroup(0, g1End, "en");
+    const g2Zh = formatGroup(g1End, g2End, "zh");
+    const g2En = formatGroup(g1End, g2End, "en");
+    const g3Zh = formatGroup(g2End, wovenCount, "zh");
+    const g3En = formatGroup(g2End, wovenCount, "en");
+
+    if (customLineZh) {
+      g1Zh.push(customLineZh);
+      g1En.push(customLineEn);
+    }
+    if (stockLineZh) {
+      g3Zh.push(stockLineZh);
+      g3En.push(stockLineEn);
+    }
+
+    // 1. 優先織入 Verse 1 尾端（在 [Pre-Chorus 之前，避免打斷 Pre-Chorus → Chorus 的情緒推升！）
+    if (g1Zh.length > 0) {
+      pkg.zh.lyrics = insertBeforeFirstMatch(
+        pkg.zh.lyrics,
+        [/\n\[Pre-Chorus/, /\n\[Chorus/],
+        `\n${g1Zh.join("\n")}\n`
+      );
+      pkg.en.lyrics = insertBeforeFirstMatch(
+        pkg.en.lyrics,
+        [/\n\[Pre-Chorus/, /\n\[Chorus/],
+        `\n${g1En.join("\n")}\n`
+      );
+    }
+
+    // 2. 若段落較豐富，自然織入 Bridge 之前（作為 Verse 2 / 進 Bridge 前的流暢銜接）
+    if (g2Zh.length > 0) {
+      pkg.zh.lyrics = insertBeforeFirstMatch(pkg.zh.lyrics, [/\n\[Bridge/], `\n${g2Zh.join("\n")}\n`);
+      pkg.en.lyrics = insertBeforeFirstMatch(pkg.en.lyrics, [/\n\[Bridge/], `\n${g2En.join("\n")}\n`);
+    }
+
+    // 3. 收尾段落使用符合當前曲風基因的 Suno 段落標籤，消除機械撕裂感
+    if (g3Zh.length > 0) {
+      const blockZh = `\n${profile.breakdownTagZh}\n${g3Zh.join("\n")}\n`;
+      const blockEn = `\n${profile.breakdownTagEn}\n${g3En.join("\n")}\n`;
+      pkg.zh.lyrics = insertBeforeFirstMatch(pkg.zh.lyrics, [/\n\[Outro/], blockZh);
+      pkg.en.lyrics = insertBeforeFirstMatch(pkg.en.lyrics, [/\n\[Outro/], blockEn);
     }
   }
 
   if (extraTagsZh.length > 0) {
-    pkg.zh.ytDesc += `\n${extraTagsZh.join(" ")}`;
-    pkg.en.ytDesc += `\n${extraTagsEn.join(" ")}`;
+    pkg.zh.ytDesc += `\n${[...new Set(extraTagsZh)].join(" ")}`;
+    pkg.en.ytDesc += `\n${[...new Set(extraTagsEn)].join(" ")}`;
   }
 
   return pkg;
