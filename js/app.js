@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "366CV87TguE": {
+    title: "Bebe Rexha & Faithless《New Religion》128 BPM 霓虹電音 House × Ｋ線新信仰狂潮",
+    bpm: 128,
+    preset: "beberexha-newreligion",
+    vibe: "標誌性 128 BPM Faithless 級歐陸迷幻電音合成器與炸裂四拍 House 舞池重拍 × Bebe Rexha 穿透力高亢女聲聖歌（「I feel the beat, it's like a new religion! 紀律與複利就是我的新信仰！」）× 深夜美股霓虹螢幕氛圍搭配電音快嘴說唱，全場腎上腺素拉滿！",
+    dna: ["⚡ 128 BPM 霓虹 Deep House / EDM", "⛪ \"It's Like A New Religion!\"", "🌃 深夜美股霓虹交易室×複利新信仰", "🎤 穿透力高亢女聲×電音律動說唱"]
+  },
   "RGq8HhCxYrM": {
     title: "Alex Warren《PASSENGER》熱血 Pop-Folk Rock × 拒當散戶乘客搶回方向盤",
     bpm: 136,
@@ -265,6 +272,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "beberexha-newreligion": {
+    nameZh: "Bebe Rexha & Faithless《New Religion》風：128 BPM 霓虹電音 Deep House ×「Ｋ線新信仰」舞池聖歌大合唱",
+    defaultBpm: 128,
+    sunoStyleZh:
+      "Euphoric high-energy Electronic Dance-Pop, Deep House & European Trance-House club anthem (Bebe Rexha & Faithless 'New Religion' style), {BPM} BPM, B minor iconic hypnotic pizzicato synth riff, pounding four-on-the-floor club kick, deep pulsing sidechained bass, and soaring atmospheric rave pads, powerhouse commanding female pop-EDM vocalist belting uplifting anthemic chorus ('I feel the beat, it's like a new religion! 紀律與複利就是我的新信仰！') paired with a razor-sharp rhythmic electronic rap verse about midnight Wall Street trading discipline, festival neon climax",
+    sunoStyleEn:
+      "Euphoric high-energy Electronic Dance-Pop, Deep House & classic European Trance-House club anthem (Bebe Rexha & Faithless 'New Religion' style), {BPM} BPM, B minor iconic hypnotic synth riff, driving four-on-the-floor club kick, deep rolling bassline, and shimmering neon synth risers, powerhouse commanding female EDM-pop vocalist soaring into an ecstatic singalong chorus ('I feel the trend, I feel the pulse, it's like a new religion! Compounding discipline is my new religion!') paired with a sleek rhythmic rap verse capturing midnight market mastery, huge festival club drop",
+    sunoExclude: "slow country ballad, acoustic folk, heavy metal screamo, sluggish lo-fi mumble, jazz elevator music",
+    dnaTags: ["⚡ 128 BPM 霓虹 Deep House / EDM", "⛪ \"It's Like A New Religion!\"", "🌃 深夜美股霓虹交易室×複利新信仰", "🎤 穿透力高亢女聲×電音律動說唱"]
+  },
   "alexwarren-passenger": {
     nameZh: "Alex Warren《PASSENGER》風：疾馳 Pop-Folk 搖滾 ×「副駕駛座怎麼開車？(Woop-woop!)」搶回操盤方向盤大合唱",
     defaultBpm: 136,
@@ -649,8 +666,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "alexwarren-passenger",
-  bpm: 136,
+  preset: "beberexha-newreligion",
+  bpm: 128,
   topics: new Set([
     "nvda",
     "tsmc",
@@ -3515,6 +3532,200 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildBebeRexhaNewReligionPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "我感受這波脈動、感受這波節奏，這就是我的新信仰！(New religion!) 在霓虹交易大廳裡找回清醒的自己，複利與紀律就是我的 New religion!";
+  const hookLineEn =
+    currentState.customHook ||
+    "I feel the trend, I feel the pulse, it's like a new religion! Out on the trading floor, I found my calm inside the rhythm! Compounding discipline is my new religion!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、微軟";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Microsoft";
+
+  const lyricsZh = `[Intro: Hypnotic Faithless-Style Pizzicato Synth Riff & Deep Pulsing Club Pads (${bpm} BPM)]
+[Female Pop-EDM Vocalist - Bebe Rexha Powerhouse Tone]
+(Atmospheric neon synth swell — four-on-the-floor pulse building)
+深夜美股開盤的微光裡，我聽見一首把我從套牢裡喚醒的旋律...
+
+[Verse 1: Driving Deep House Bassline & Ethereal Neon Synth Textures]
+[Female Vocalist]
+在深夜寂靜的盤面裡，一根帶量突破的長紅把我重新喚醒
+量價齊揚的節奏像一首催眠旋律，讓我徹底看清這場資本的律動
+每一個跳動的報價拉近了距離，直到突破前高親吻整片星空
+我在閃耀紅綠霓虹的交易螢幕前，終於找到了真正屬於自己的方向——
+So bright... (如此耀眼！)
+
+[Pre-Chorus: Rising EDM Snare Roll & Shimmering Trance Synth Riser]
+[Female Vocalist - Building into euphoric release]
+今晚我徹底甦醒！(And tonight I come alive!)
+甩開恐慌與貪婪的枷鎖，準備好迎接最純粹的趨勢重拍——
+
+[Chorus: Explosive 128 BPM Deep House / Club Drop & Soaring Anthemic Vocals!]
+[Female Vocalist]
+${hookLineZh}
+它把我從低谷高高托起 (It lifts me up!)，不靠運氣、不靠謠言的純粹信念！
+I found the rhythm, found the discipline—my new religion!
+
+[Post-Chorus: Iconic Hypnotic Faithless Synth Drop & Chanted Hooks!]
+New religion! (Pulsing club synth riff!)
+My new religion!
+New religion!
+I found the rhythm, found the compounding—my new religion!
+
+[Verse 2: Sleek High-Energy Electronic Male Rap Over Driving House Groove]
+[Male Rapper - Crisp, hypnotic club-cadence flow]
+午夜一點半的霓虹燈照亮整張多螢幕戰情室，美債殖利率與期指跳動像電音節拍
+以前我信明牌、信小道消息、信聊天室裡一窩蜂的狂熱噪音，結果次次被洗出場外
+現在我只信三件事：量價結構、嚴格停損、以及真正掌握時代算力與獲利的 ${stockList}
+不用在紅綠閃爍裡焦慮失眠，當你的交易系統穩如磐石，每一次震盪都成了舞池裡的節奏點！
+Hands up in the neon lights—把雜訊調成靜音，讓複利的低頻帶著帳面一路起飛！
+
+[Pre-Chorus: Euphoric Synth Swell & Racing Hi-Hats]
+[Female Vocalist]
+今晚我徹底甦醒！(And tonight I come alive!)
+在霓虹交織的Ｋ線教堂裡，看準趨勢、果斷執行——
+
+[Chorus: Full Festival Club Explosion, Pounding Four-on-the-Floor & Layered Vocals!]
+[Female Vocalist]
+${hookLineZh}
+Out on the floor, out on the floor, 手握 ${stockList} 穩穩踩準多頭節奏！
+It lifts me up, it lifts me up, 穿越牛熊的堅定紀律！
+I found the discipline, found the compounding—my new religion!
+
+[Bridge / Final Drop: Massive European Trance-House Climax & Crowd Euphoria!]
+[Female Vocalist + Male Rapper Ad-Libs]
+New religion! (Faithless-style synth riff explodes!)
+My new religion! (手握 ${stockList}，鎖定主升段！)
+New religion!
+I feel the beat, I feel the trend—my new religion!
+
+[Outro: Fading Hypnotic Synth Riff & Deep Club Bass Pulse]
+[Female Vocalist]
+New religion...
+My new religion...
+(Neon lights fading into the closing bell...)
+[End]`;
+
+  const lyricsEn = `[Intro: Hypnotic Faithless-Style Pizzicato Synth Riff & Deep Pulsing Club Pads (${bpm} BPM)]
+[Female Pop-EDM Vocalist - Bebe Rexha Powerhouse Tone]
+(Atmospheric neon synth swell — four-on-the-floor pulse building)
+Deep in the midnight session, I heard a rhythm that brought my portfolio back to life...
+
+[Verse 1: Driving Deep House Bassline & Ethereal Neon Synth Textures]
+[Female Vocalist]
+Deep in the night, I saw a clean breakout that brought me back to life
+It moved like a melody across the tape and I was hypnotized
+With every green tick, it pulled me close until we kissed the sky
+I found my purpose in the trading rooms filled with neon lights
+So bright...
+
+[Pre-Chorus: Rising EDM Snare Roll & Shimmering Trance Synth Riser]
+[Female Vocalist - Building into euphoric release]
+And tonight I come alive!
+Dropping the fear, dropping the noise—stepping straight into the flow!
+
+[Chorus: Explosive 128 BPM Deep House / Club Drop & Soaring Anthemic Vocals!]
+[Female Vocalist]
+${hookLineEn}
+It lifts me up, it lifts me up—pure conviction with no hesitation!
+I found the rhythm, found the discipline—my new religion!
+
+[Post-Chorus: Iconic Hypnotic Faithless Synth Drop & Chanted Hooks!]
+New religion! (Pulsing club synth riff!)
+My new religion!
+New religion!
+I found the rhythm, found the compounding—my new religion!
+
+[Verse 2: Sleek High-Energy Electronic Male Rap Over Driving House Groove]
+[Male Rapper - Crisp, hypnotic club-cadence flow]
+Midnight glow across six screens, futures pulsing like a four-on-the-floor club beat
+Used to worship viral tips and panic headlines till the whipsaw knocked me off my feet
+Now I keep it simple: clean price action, iron stop-losses, and relentless leaders like ${stockListEn}
+No more insomnia staring at every penny tick—when your system's locked in, volatility is just music!
+Hands up in the neon lights—mute the bears and let compounding run the night!
+
+[Pre-Chorus: Euphoric Synth Swell & Racing Hi-Hats]
+[Female Vocalist]
+And tonight I come alive!
+Inside the neon cathedral of the charts, crystal clear and unshakable—
+
+[Chorus: Full Festival Club Explosion, Pounding Four-on-the-Floor & Layered Vocals!]
+[Female Vocalist]
+${hookLineEn}
+Out on the floor, out on the floor, riding ${stockListEn} right on the beat!
+It lifts me up, it lifts me up—unstoppable focus through every cycle!
+I found the rhythm, found the compounding—my new religion!
+
+[Bridge / Final Drop: Massive European Trance-House Climax & Crowd Euphoria!]
+[Female Vocalist + Male Rapper Ad-Libs]
+New religion! (Faithless-style synth riff explodes!)
+My new religion! (Locked in on ${stockListEn}!)
+New religion!
+I feel the beat, I feel the trend—my new religion!
+
+[Outro: Fading Hypnotic Synth Riff & Deep Club Bass Pulse]
+[Female Vocalist]
+New religion...
+My new religion...
+(Neon lights fading into the closing bell...)
+[End]`;
+
+  return {
+    zh: {
+      title: "Ｋ線新信仰 (New Religion - Market Rhythm)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI霓虹電音聖歌】《Ｋ線新信仰》｜致敬 Bebe Rexha & Faithless〈New Religion〉！深夜美股夜盤×複利紀律神曲 (${bpm} BPM)`,
+        `《Ｋ線新信仰》Market Rhythm｜「I feel the beat, it's like a new religion!」128 BPM Deep House 台美股電音狂潮`,
+        `深夜霓虹交易室的電音覺醒！⚡⛪ 致敬 Bebe Rexha & Faithless〈New Religion〉超炸舞池神曲！`
+      ],
+      ytDesc: `⚡「I feel the beat, I feel the beat, it's like a new religion! 在霓虹交易大廳裡找回清醒的自己，複利與紀律就是我的新信仰！」
+致敬 Bebe Rexha 聯手傳奇電音天團 Faithless 打造的歐陸俱樂部聖歌〈New Religion〉，這首《Ｋ線新信仰 (Market Rhythm)》以 ${bpm} BPM 催眠電音合成器 Riff、炸裂四拍 Deep House 重拍與穿透力高亢女聲，完美還原深夜美股交易室霓虹閃爍的腎上腺素氛圍！
+告別盲目追消息與失眠焦慮，用紀律與複利鎖定 ${stockList}，把每一次市場震盪都變成屬於贏家的舞池節奏！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 歐陸 Deep House / Trance-House 電音聖歌（Faithless 級迷幻合成器 Drop + 霓虹氛圍拉滿）
+• 超燃洗腦副歌：「${hookLineZh}」
+• 穿透力女聲大合唱 × 深夜電音節奏說唱，帶你手握 ${stockList} 進入最強操盤心流！
+
+💬 你的「交易新信仰」是什麼？在留言區刷一排「New Religion ⚡⛪」！
+
+#台股 #美股 #BebeRexha #Faithless #NewReligion #EDM #DeepHouse #美股夜盤 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "Ｋ線新信仰 (New Religion - Market Rhythm)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Market Rhythm (New Religion) | 128 BPM Deep House & EDM Trading Anthem (Bebe Rexha & Faithless Style)`,
+        `"Compounding Discipline Is My New Religion!" ⚡⛪ Neon Wall Street Club Anthem (${bpm} BPM)`,
+        `Deep In The Midnight Session 🌃 Bebe Rexha & Faithless Style Euphoric EDM Stock Market Anthem`
+      ],
+      ytDesc: `⚡ "I feel the trend, I feel the pulse, it's like a new religion — out on the trading floor, compounding discipline is my new religion!"
+Inspired by Bebe Rexha & Faithless's euphoric 128 BPM club anthem "New Religion", this neon-lit Deep House & Trance-Pop track fuses hypnotic synth riffs, pounding four-on-the-floor drums, and powerhouse vocals with a razor-sharp rap verse — turning midnight market discipline and conviction in ${stockListEn} into pure dancefloor euphoria!
+
+🎧 Track Highlights:
+• ${bpm} BPM European Deep House / EDM Club Anthem with hypnotic Faithless-style synth drops
+• Uplifting Club Hook: "${hookLineEn}"
+• Powerhouse Vocal Chorus + Midnight Trading Rap: Mute the noise, ride ${stockListEn} on the beat!
+
+💬 What's your #1 rule in your trading "New Religion"? Drop it below ⚡⛪!
+
+#WallStreetEDM #BebeRexha #Faithless #NewReligion #DeepHouse #TradingMindset #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildAlexWarrenPassengerPackage(p, bpm, flags) {
@@ -9870,6 +10081,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "beberexha-newreligion") {
+    return buildBebeRexhaNewReligionPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "alexwarren-passenger") {
     return buildAlexWarrenPassengerPackage(p, bpm, {
       hasNvda,
@@ -10498,6 +10720,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "beberexha-newreligion": "dark-club",
   "alexwarren-passenger": "epic-anthem",
   "ashe-stopthewedding": "epic-anthem",
   "sabrina-manchild": "epic-anthem",
