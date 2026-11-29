@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "aSugSGCC12I": {
+    title: "Sabrina Carpenter《Manchild》俏皮鄉村 Synth-Pop × 股市巨嬰毒舌吐槽神曲",
+    bpm: 123,
+    preset: "sabrina-manchild",
+    vibe: "標誌性「Ha, oh boy!」俏皮口白開場 × 123 BPM 輕快復古鄉村融合 Synth-Pop 彈跳律動 × 毒舌又洗腦副歌（「Man-child! 股市巨嬰！從來不懂設停損，賺錢吹牛賠錢哭！」）× 超魔性 Bridge 互動合唱「Amen, hey, men!」配犀利說唱把巨嬰散戶吐槽到笑翻！",
+    dna: ["🤠 123 BPM 復古鄉村×Synth-Pop", "🍼 \"Man-Child!\" 股市巨嬰洗腦副歌", "💅 俏皮毒舌吐槽×拒絕當免費明牌保母", "🙏 \"Amen, Hey, Men!\" 魔性互動合唱"]
+  },
   "U8QhB8_0t2g": {
     title: "Benson Boone《Mystical Magical》80s 復古 Glam Pop-Rock × 魔幻主升段漲停狂歡",
     bpm: 126,
@@ -244,6 +251,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "sabrina-manchild": {
+    nameZh: "Sabrina Carpenter《Manchild》風：復古鄉村 Synth-Pop ×「股市巨嬰」俏皮毒舌吐槽 ×「Amen, hey, men!」魔性合唱",
+    defaultBpm: 123,
+    sunoStyleZh:
+      "Playful witty Country-inflected 1980s Synth-Pop & bouncy Disco-Pop anthem (Sabrina Carpenter 'Manchild' style), {BPM} BPM, G major bright twangy acoustic guitar strums blended with sparkling retro synthesizers, groovy bouncy bassline, and crisp snappy drums, cheeky sassy female pop vocalist opening with a playful sigh ('Ha, oh boy!') delivering razor-sharp tongue-in-cheek roast hooks ('Man-child! 股市巨嬰！Why you always come a-running to me?') and a hilarious call-and-response gospel-pop bridge ('Amen! Hey, men!') paired with a witty conversational male rap verse roasting immature stock-market FOMO chasers",
+    sunoStyleEn:
+      "Playful witty Country-inflected 1980s Synth-Pop & bouncy Disco-Pop anthem (Sabrina Carpenter 'Manchild' style), {BPM} BPM, bright twangy country-pop guitar licks layered with sparkling retro synth pads, lively bouncy bass, and crisp four-on-the-floor drums, sassy charismatic female pop vocalist opening with a cheeky 'Ha, oh boy!' delivering sarcastic laugh-out-loud hooks ('Man-child! Why you always come a-running to me? Never heard of a stop-loss!') and an infectious call-and-response bridge ('Amen! Hey, men!') trading punchlines with a sharp playful male rap verse roasting immature retail traders",
+    sunoExclude: "heavy metal, dark horror trap, sad slow piano ballad, aggressive screaming, mumble lo-fi",
+    dnaTags: ["🤠 123 BPM 復古鄉村×Synth-Pop", "🍼 \"Man-Child!\" 股市巨嬰洗腦副歌", "💅 俏皮毒舌吐槽×拒絕當免費明牌保母", "🙏 \"Amen, Hey, Men!\" 魔性互動合唱"]
+  },
   "benson-mystical": {
     nameZh: "Benson Boone《Mystical Magical》風：80s 復古華麗搖滾 ×「Moonbeam Ice Cream! Mystical Magical!」主升段魔幻噴出大合唱",
     defaultBpm: 126,
@@ -598,8 +615,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "benson-mystical",
-  bpm: 126,
+  preset: "sabrina-manchild",
+  bpm: 123,
   topics: new Set([
     "nvda",
     "tsmc",
@@ -3464,6 +3481,198 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildSabrinaManchildPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Man-child! 股市巨嬰！為什麼賠錢總是跑來找我哭？從來不懂設停損，腦袋一半都在追高賭！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Man-child! Market baby! Why you always come a-running to my DMs when it dips? Never heard of a stop-loss, half your brain chasing hype tips!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、聯發科";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, MediaTek";
+
+  const lyricsZh = `[Intro: Playful Twangy Guitar & Sparkling 80s Synth Bounce (${bpm} BPM)]
+[Female Pop Vocalist - Sabrina Carpenter Sassy Spoken Sigh]
+Ha, oh boy... 又來私訊問我明天買哪支了？
+
+[Verse 1: Bouncy Country-Synth Pop Groove & Witty Sarcastic Phrasing]
+[Female Vocalist]
+你說看盤軟體當機沒辦法停損，其實只是自己手軟忘記按下去
+你這套「追高殺低」的操作穿搭，天啊，我真心希望你是在反串搞笑而已
+剛才還跟我說這波翻倍穩了？我怎麼連你進場邏輯都沒看到影子
+這套甩鍋劇本實在太眼熟了，寶貝，你管這種交易性格叫什麼名字？
+
+[Pre-Chorus: Snappy Rhythmic Pause & Cheeky Teasing Build]
+[Female Vocalist]
+是笨嗎？(Stupid?)
+還是慢半拍？(Or is it slow?)
+還是單純沒救了？(Maybe it's useless?)
+但我知道一個更可愛的詞來形容你——
+
+[Chorus: Catchy Country-Inflected Synth-Pop Explosion & Sassy Singalong!]
+[Female Vocalist]
+${hookLineZh}
+Oh my life! 能不能放過一個無辜的操盤手讓我清靜點？
+從來沒聽過風險控管 (Self-care)，連基本財報都不看就滿倉梭哈！
+Man-child! 賺錢叫自己少年股神、套牢就跑來把我的耐心全吸光！
+
+[Verse 2: Cheeky Upbeat Groove + Witty Conversational Male Rap Roast]
+[Female Vocalist]
+為什麼買在最高點的時候這麼自信，卻連Ｋ線怎麼看都裝傻？
+每天這樣無腦融資歐印，你到底是怎麼在股海裡活到今天的啊？
+只要沒人在旁邊盯著你設停損，你就永遠把部位放著爛到斷頭
+算了，這筆學費我決定直接怪你當初沒把風險意識學透！
+[Male Rapper - Playful, sharp, tongue-in-cheek flow]
+拜託長大一點吧兄弟，市場不是你家客廳更不會給你發奶嘴
+追漲停的時候沒問過我，跌停鎖死突然半夜三點打來問「現在怎麼賠？」
+別再把自己的帳戶當作遊樂場，功課不做只想伸手要免費明牌
+把眼睛擦亮看清楚基本面，穩穩研究真正有獲利護城河的 ${stockList} 才算成年人的買賣！
+
+[Chorus: Full Bouncy Country-Disco Pop Chorus & Layered Backing Harmonies!]
+[Female Vocalist]
+${hookLineZh}
+Oh my life! 能不能別再把投顧群組的廢話當作聖旨？
+從來不懂資金分配，腦袋一半都在幻想隔日沖翻倍！
+Man-child! 為什麼每次大盤回檔都要跑來找我當情緒保母？
+
+[Bridge: Iconic Call-and-Response Gospel-Pop Chant — Hilarious & Super Catchy!]
+[Female Vocalist + Backing Choir]
+喔，我最愛那些裝作很懂技術分析的男孩
+我最愛那些連停損單都不會掛的巨嬰天才
+但我發誓是他們自己跑來私訊我，我可沒去招惹他們！
+Amen! Hey, men!
+喔，我最愛那些追高套牢還嘴硬的男孩 (Play hard to get!)
+我最愛那些賠錢就怪外資跟聯準會的天才 (Incompetent!)
+我發誓是他們自己挑上我當許願池，我可沒選他們！(Not choosin' them!)
+Amen (Amen!), hey, men (Hey, men!)
+學會獨立看懂 ${stockList} 的價值，才是真正長大的第一步！
+
+[Outro: Sassy Singalong Fade Over Twangy Guitar & Retro Synth Groove]
+[Female Vocalist + Choir Ad-Libs]
+Man-child! 為什麼每次回檔都要跑來找我哭？(Always come a-running to me!)
+Oh my life! 放過無辜的交易員吧！(Amen!)
+學會自己管好部位、抱緊 ${stockList}，別再當股市巨嬰！
+Amen... (Hey, men!)
+[End]`;
+
+  const lyricsEn = `[Intro: Playful Twangy Guitar & Sparkling 80s Synth Bounce (${bpm} BPM)]
+[Female Pop Vocalist - Sabrina Carpenter Sassy Spoken Sigh]
+Ha, oh boy... another midnight DM asking for a "guaranteed ten-bagger"?
+
+[Verse 1: Bouncy Country-Synth Pop Groove & Witty Sarcastic Phrasing]
+[Female Vocalist]
+You said your broker app froze up, you just forgot to set a stop-loss
+That whole YOLO options portfolio—God, I really hope it's ironic
+Did you just say you're retiring early? Didn't know you even read an earnings chart
+It's all just so familiar, baby, what do you call that?
+
+[Pre-Chorus: Snappy Rhythmic Pause & Cheeky Teasing Build]
+[Female Vocalist]
+Stupid?
+Or is it slow?
+Maybe it's FOMO?
+But there's a cuter word for it, I know...
+
+[Chorus: Catchy Country-Inflected Synth-Pop Explosion & Sassy Singalong!]
+[Female Vocalist]
+${hookLineEn}
+Oh my life! Won't you let an innocent trader drink her coffee in peace?
+Never heard of risk management, half your brain just ain't there!
+Man-child! Bragging on green days, crying in my inbox when the market pulls back!
+
+[Verse 2: Cheeky Upbeat Groove + Witty Conversational Male Rap Roast]
+[Female Vocalist]
+Why so confident if so clueless? And how'd your account survive the market so long?
+If I'm not right there reminding you to size down, you blow up before the opening gong!
+[Male Rapper - Playful, sharp, tongue-in-cheek flow]
+Grow up a little, bro—Wall Street ain't a daycare handing out free bounce-backs
+Never asked my advice when you chased the top, now calling at 3 AM yelling "how do I get my cash back?"
+Quit treating your brokerage like a slot machine begging strangers for free ticker alerts
+Do your homework, respect the stops, and build real conviction in leaders like ${stockListEn}!
+
+[Chorus: Full Bouncy Country-Disco Pop Chorus & Layered Backing Harmonies!]
+[Female Vocalist]
+${hookLineEn}
+Oh my life! Won't you let an innocent trader be?
+Never heard of position sizing, half your brain chasing viral memes!
+Man-child! Why you always come a-running, draining all my patience from me?
+
+[Bridge: Iconic Call-and-Response Gospel-Pop Chant — Hilarious & Super Catchy!]
+[Female Vocalist + Backing Choir]
+Oh, I like my traders playin' hard to read charts
+And I like my bagholders blaming the Fed for every red bar
+And I swear they DM me, I'm not choosin' them!
+Amen, hey, men!
+Oh, I like my traders playin' hard to get (Play hard to get!)
+And I like my leverage kings completely unprepared (Incompetent!)
+And I swear they choose me, I'm not choosin' them (Not choosin' them!)
+Amen (Amen!), hey, men (Hey, men!)
+Learn real discipline with ${stockListEn} and finally graduate!
+
+[Outro: Sassy Singalong Fade Over Twangy Guitar & Retro Synth Groove]
+[Female Vocalist + Choir Ad-Libs]
+Man-child, why you always come a-running to me? (Always come a-running to me!)
+Oh my life, won't you let an innocent trader be? (Amen!)
+Manage your own risk, ride ${stockListEn} like a grown-up!
+Amen... (Hey, men!)
+[End]`;
+
+  return {
+    zh: {
+      title: "股市巨嬰 (Manchild - Market Baby)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI俏皮毒舌神曲】《股市巨嬰》｜致敬 Sabrina Carpenter〈Manchild〉！吐槽不設停損×賺錢吹牛賠錢哭神曲 (${bpm} BPM)`,
+        `《股市巨嬰》Market Baby｜「Man-child! 為什麼賠錢總跑來找我哭？」鄉村 Synth-Pop 台美股爆笑吐槽曲`,
+        `Ha, oh boy... 又來私訊問明牌？🍼🤠 致敬 Sabrina Carpenter〈Manchild〉「Amen, hey, men!」爆笑台美股神曲！`
+      ],
+      ytDesc: `🤠「Ha, oh boy... Man-child! 股市巨嬰！為什麼賠錢總是跑來找我哭？從來不懂設停損，腦袋一半都在追高賭！」
+致敬 Sabrina Carpenter 超俏皮毒舌神曲〈Manchild〉，這首《股市巨嬰 (Market Baby)》以 ${bpm} BPM 輕快復古鄉村融合 80s Synth-Pop 彈跳律動，把「賺錢自稱少年股神、賠錢半夜私訊哭訴怪大盤、永遠不設停損只想伸手要免費明牌」的股市巨嬰吐槽到笑翻！
+搭配超魔性 Bridge 合唱「Amen, hey, men!」與清醒說唱，提醒巨嬰們趕快長大、自己研究像 ${stockList} 這樣真正有護城河的好公司！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 復古鄉村吉他 × 80s 閃耀 Synth-Pop（俏皮毒舌、輕鬆洗腦）
+• 爆笑靈魂副歌：「${hookLineZh}」
+• 招牌互動合唱「Amen, hey, men!」× 犀利說唱，告別巨嬰心態、穩健鎖定 ${stockList}！
+
+💬 你身邊也有這種「賺錢自己神、賠錢怪別人」的股市巨嬰嗎？留言區刷一排「Amen, hey, men 🤠🍼」！
+
+#台股 #美股 #SabrinaCarpenter #Manchild #股市巨嬰 #明牌 #停損 #台積電 #輝達 #SunoAI #AI音樂 #股市吐槽`
+    },
+    en: {
+      title: "股市巨嬰 (Manchild - Market Baby)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Market Baby (Manchild) | Sassy Country Synth-Pop Stock Market Roast (Sabrina Carpenter Style, ${bpm} BPM)`,
+        `"Man-Child! Why You Always Running To My DMs When It Dips?" 🤠🍼 Market Baby | Witty Wall Street Pop`,
+        `Ha, Oh Boy... Another Trader With Zero Stop-Loss! 😂 "Amen, Hey, Men!" Stock Market Parody (${bpm} BPM)`
+      ],
+      ytDesc: `🤠 "Ha, oh boy... Man-child! Why you always come a-running to my DMs when it dips? Never heard of a stop-loss, half your brain chasing hype tips!"
+Inspired by Sabrina Carpenter's witty Country-inflected Synth-Pop smash "Manchild", this ${bpm} BPM cheeky roast anthem calls out every immature FOMO chaser who brags on green days and cries in your inbox on red days — complete with the iconic "Amen, hey, men!" bridge and a playful rap verse pointing back to real discipline with ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM Playful Country-Synth Pop & bouncy retro disco groove
+• Sassy Roast Hook: "${hookLineEn}"
+• Hilarious Call-and-Response Bridge: "Amen, hey, men!" — time to grow up and manage risk with ${stockListEn}!
+
+💬 Tag a friend who still refuses to set a stop-loss 🤠🍼!
+
+#WallStreetPop #SabrinaCarpenter #Manchild #StockMarketHumor #TradingComedy #StopLoss #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildBensonMysticalPackage(p, bpm, flags) {
@@ -9259,6 +9468,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "sabrina-manchild") {
+    return buildSabrinaManchildPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "benson-mystical") {
     return buildBensonMysticalPackage(p, bpm, {
       hasNvda,
@@ -9854,6 +10074,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "sabrina-manchild": "epic-anthem",
   "benson-mystical": "epic-anthem",
   "billie-birds": "ballad-emo",
   "taylor-ophelia": "epic-anthem",
