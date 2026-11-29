@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "V9PVRfjEBTI": {
+    title: "Billie Eilish《BIRDS OF A FEATHER》80s 夢幻 Indie Synth-Pop × 鑽石手死抱到進墳墓",
+    bpm: 105,
+    preset: "billie-birds",
+    vibe: "標誌性 105 BPM 溫暖陽光 80s 復古 New Wave 合成器與清脆吉他撥弦 × Billie 式貼耳氣音層次和聲與催淚高音爆發（「Birds of a feather, we should stick together! 鑽石手死抱到底，I'll hold you 'til the day that I die!」）× 穿插溫暖走心說唱，把長線存股與股市戰友不離不棄的偏執浪漫唱進骨子裡！",
+    dna: ["🪶 105 BPM 80s 夢幻 Indie Synth-Pop", "💎 \"Birds Of A Feather, Stick Together\"", "🕊️ 鑽石手長抱到進墳墓×陽光催淚感", "🎤 貼耳氣音飆高音×走心旋律說唱"]
+  },
   "ko70cExuzZM": {
     title: "Taylor Swift《The Fate of Ophelia》華麗 Synth-Pop 舞曲 × 逃離歐菲莉亞斷頭宿命",
     bpm: 124,
@@ -230,6 +237,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "billie-birds": {
+    nameZh: "Billie Eilish《BIRDS OF A FEATHER》風：80s 夢幻復古 Indie Synth-Pop ×「鑽石手死抱到底」陽光催淚高音 × 走心說唱",
+    defaultBpm: 105,
+    sunoStyleZh:
+      "Warm nostalgic 1980s-inflected Indie Synth-Pop & dreamy New Wave Pop (Billie Eilish 'BIRDS OF A FEATHER' / FINNEAS production style), {BPM} BPM, D major bright shimmering analog synth plucks, jangly clean electric guitar textures, warm bouncy synth bassline, and steady driving vintage drum machine groove, intimate close-mic'd breathy female vocals building into soaring emotional head-voice belt harmonies ('Birds of a feather, we should stick together! I'll hold you 'til the day that I die!') interwoven with a heartfelt melodic male rap verse celebrating long-term diamond-hands conviction and true compounding friendship, sunlit bittersweet euphoria",
+    sunoStyleEn:
+      "Warm nostalgic 1980s-inflected Indie Synth-Pop & dreamy New Wave Pop (Billie Eilish 'BIRDS OF A FEATHER' / FINNEAS style), {BPM} BPM, bright shimmering analog synth chords, jangly sunlit guitar strums, warm driving bassline, and crisp steady retro drum machine pulse, intimate close-mic'd airy female lead vocal stacking into soaring cathartic belting harmonies ('Birds of a feather, we should stick together! I'll hold you 'til the day that I die!') blended with a warm reflective melodic male rap verse about diamond-hands conviction and weathering market storms together, bittersweet golden-hour euphoria",
+    sunoExclude: "heavy metal, harsh distortion, aggressive trap screaming, dark horror drone, club EDM drop, country twang",
+    dnaTags: ["🪶 105 BPM 80s 夢幻 Indie Synth-Pop", "💎 \"Birds Of A Feather, Stick Together\"", "🕊️ 鑽石手長抱到進墳墓×陽光催淚感", "🎤 貼耳氣音飆高音×走心旋律說唱"]
+  },
   "taylor-ophelia": {
     nameZh: "Taylor Swift《The Fate of Ophelia》風：小調鋼琴轉華麗 Synth-Pop 舞曲 ×「逃離歐菲莉亞斷頭宿命」逆轉勝大合唱",
     defaultBpm: 124,
@@ -564,8 +581,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "taylor-ophelia",
-  bpm: 124,
+  preset: "billie-birds",
+  bpm: 105,
   topics: new Set([
     "nvda",
     "tsmc",
@@ -3213,6 +3230,203 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildBillieBirdsPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Birds of a feather, 鑽石手我們一起死抱到底！我說過絕不孤單放手——I'll hold you 'til the day that I die!";
+  const hookLineEn =
+    currentState.customHook ||
+    "Birds of a feather, diamond hands we gotta stick together! I said I'd never sell the core—I'll hold you 'til the day that I die!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Bright 80s Shimmering Analog Synth Plucks & Warm Retro Drum Pulse (${bpm} BPM)]
+[Female Vocalist - Billie Eilish Style, intimate close-mic'd breathy tone]
+(Warm jangly guitar & sunlit synth bass fade in)
+我要這張核心神股留在我庫存裡，直到我進墳墓那天都不賣出
+
+[Verse 1: Breezy Nostalgic Indie Synth-Pop Groove & Intimate Layered Whispers]
+[Female Vocalist]
+我要你一直留在我帳戶裡，直到我老去、直到寫進遺囑傳給下一代
+就算盤中上沖下洗把膽小的人全都嚇跑，我依然握緊這張票不曾放開
+如果大盤真的崩成冰河時期，我也陪你一起扛過所有風雨
+因為從開戶第一天到現在，真正值得長抱的始終只有你
+
+[Pre-Chorus: Warm Rising Synth Harmonies & Driving Bassline]
+[Female Vocalist - Airy voice lifting into sweet emotional resonance]
+別再說這趟多頭已經走完，別在回檔的時候輕易轉身離開
+如果今天把核心籌碼全砍在阿呆谷，我大概會哭著後悔整個未來
+(And I don't know what I'm crying for...)
+我根本不需要為了短線雜訊掉眼淚，因為真正的複利需要時間去發光！
+
+[Chorus: Sunlit Bittersweet Euphoria, Stacked Vocal Harmonies & Shimmering 80s Synths!]
+[Female Vocalist - Soaring, heartfelt, irresistibly catchy]
+${hookLineZh}
+就算市場每天都在喊崩盤、就算震盪把人心洗得發白
+'Til the light leaves my screen, 無論紅Ｋ還是綠Ｋ，我們並肩飛越這片雲海！
+我說過別再當短線客追高殺低——
+Birds of a feather, 鑽石手就該一起死抱到進墳墓，陪彼此看到財富自由的花開！
+
+[Verse 2: Warm Reflective Melodic Male Rap Over Nostalgic Synth-Pop Beat]
+[Male Rapper - Gentle, sincere, conversational flow]
+還記得嗎？那年大跌三千點，群組裡大家安靜得只剩下風聲
+有人砍在最低點刪了看盤軟體，只有我們還一起盯著財報與毛利苦撐
+別人笑我們死抱不懂得做波段，笑我們像傻鳥一樣守著同一個巢
+但三年過去、五年過去，真正把時間變成印鈔機的，正是穩穩抱牢的 ${stockList}
+不用每天猜聯準會明天講什麼、不用半夜盯夜盤盯到心悸失眠
+只要企業護城河還在擴張，這張股票就是我們寫給未來最浪漫的誓言！
+
+[Chorus: Full Golden-Hour Indie-Pop Glow, Driving Beat & Soaring Backing Harmonies!]
+[Female Vocalist]
+${hookLineZh}
+就算空頭新聞天天刷滿版面，我依然把核心部位鎖進最深的抽屜
+'Til I'm in the grave, 陪著 ${stockList} 一起穿越牛熊、見證時代的奇蹟！
+Birds of a feather, 戰友們我們一起撐過寒冬，迎接最溫暖的長紅天際！
+
+[Bridge: Cathartic High-Note Head-Voice Belt — Signature Billie Eilish Emotional Climax!]
+[Female Vocalist - Soaring, raw, goosebump-inducing belt]
+I knew you in another life——彷彿上輩子我就看過這條完美向上的長線斜率！
+你眼裡閃著一樣的光，我們不信一夜暴富的賭局，只信複利與時間的奇蹟！
+(Soaring vocal run: "I'll hold you 'til the day that I die—!")
+就算全世界都叫我獲利了結先落袋，只要基本面沒變壞——
+I want you to stay! (Stay right here in my portfolio!)
+
+[Final Chorus: Sunlit Nostalgic Singalong & Lush Multi-Layered Choir Fade]
+[Female Vocalist + Male Rapper Soft Harmonies]
+${hookLineZh}
+Birds of a feather, we should stick together!
+手握 ${stockList}，穿過每一次洗盤與恐慌，直到複利替我們買下整片晴空！
+I'll hold you 'til the day that I die...
+'Til the light leaves my eyes...
+
+[Outro: Fading 80s Shimmering Synth Chords & Intimate Breathy Whisper]
+[Female Vocalist]
+Birds of a feather, we should stick together...
+(Hold the core, enjoy the ride...)
+I'll hold you 'til the day that I die...
+[End]`;
+
+  const lyricsEn = `[Intro: Bright 80s Shimmering Analog Synth Plucks & Warm Retro Drum Pulse (${bpm} BPM)]
+[Female Vocalist - Billie Eilish Style, intimate close-mic'd breathy tone]
+(Warm jangly guitar & sunlit synth bass fade in)
+I want these core shares to stay, 'til I'm in the grave...
+
+[Verse 1: Breezy Nostalgic Indie Synth-Pop Groove & Intimate Layered Whispers]
+[Female Vocalist]
+I want you to stay, 'til I'm in the grave, 'til I pass this portfolio down to my name
+Even when the intraday whipsaw shakes all the weak hands out of the game
+If the whole index dips, I'm riding through it too, 'cause from the very first trade it was always you
+And if I'm turning blue staring at the red screen, please don't panic-sell the dream
+
+[Pre-Chorus: Warm Rising Synth Harmonies & Driving Bassline]
+[Female Vocalist - Airy voice lifting into sweet emotional resonance]
+And I don't know what I'm crying for, I don't think I could hold you any more
+Wait—it might not be long, baby, before this consolidation breaks through the floor to the sky!
+Don't you ever let the daily noise make you say goodbye!
+
+[Chorus: Sunlit Bittersweet Euphoria, Stacked Vocal Harmonies & Shimmering 80s Synths!]
+[Female Vocalist - Soaring, heartfelt, irresistibly catchy]
+${hookLineEn}
+'Til the light leaves my screen, through the red and the green, we're flying above the noise
+I told you I'd never panic-sell alone when the headlines break our poise
+Birds of a feather, diamond hands together—compounding 'til we're old and gray!
+
+[Verse 2: Warm Reflective Melodic Male Rap Over Nostalgic Synth-Pop Beat]
+[Male Rapper - Gentle, sincere, conversational flow]
+Remember that brutal crash when the whole group chat went ghost?
+Folks dumping at the bottom while we stayed up reading earnings coast to coast
+They laughed and called us stubborn for refusing to swing-trade every little dip
+Said we're crazy holding steady while the market does a backflip
+Three years later, five years later, look who turned patience into gold—
+Quietly compounding with unstoppable leaders like ${stockListEn} that we never sold
+No losing sleep over every midnight headline or guessing every Fed rate tease—
+When the moat keeps growing, time is the wind beneath our wings!
+
+[Chorus: Full Golden-Hour Indie-Pop Glow, Driving Beat & Soaring Backing Harmonies!]
+[Female Vocalist]
+${hookLineEn}
+'Til I'm in the grave, holding ${stockListEn} through every storm and sunlit rally!
+Birds of a feather, we should stick together—watching compounding turn valleys into peaks!
+
+[Bridge: Cathartic High-Note Head-Voice Belt — Signature Billie Eilish Emotional Climax!]
+[Female Vocalist - Soaring, raw, goosebump-inducing belt]
+I knew you in another life—I swear I saw this long-term uptrend in my dreams!
+You had that same spark in your earnings, built to outlast every panic-driven scheme!
+(Soaring vocal run: "I'll hold you 'til the day that I die—!")
+Even when the whole crowd screams to bail out on a tiny red day—
+I want you to stay! (Stay right here in my portfolio!)
+
+[Final Chorus: Sunlit Nostalgic Singalong & Lush Multi-Layered Choir Fade]
+[Female Vocalist + Male Rapper Soft Harmonies]
+${hookLineEn}
+Birds of a feather, we should stick together!
+Holding ${stockListEn} through every shakeout until compounding buys our freedom!
+I'll hold you 'til the day that I die...
+'Til the light leaves my eyes...
+
+[Outro: Fading 80s Shimmering Synth Chords & Intimate Breathy Whisper]
+[Female Vocalist]
+Birds of a feather, we should stick together...
+(Hold the core, enjoy the ride...)
+I'll hold you 'til the day that I die...
+[End]`;
+
+  return {
+    zh: {
+      title: "死抱到進墳墓 (BIRDS OF A FEATHER - Diamond Hands Forever)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI復古夢幻流行】《死抱到進墳墓》｜致敬 Billie Eilish〈BIRDS OF A FEATHER〉！鑽石手長抱神股×陽光催淚複利神曲 (${bpm} BPM)`,
+        `《鑽石手死抱到底》Diamond Hands Forever｜「Birds of a feather, we should stick together!」怪奇比莉風 80s 合成器存股神曲`,
+        `這張核心神股我要留到進墳墓！🪶💎 致敬 Billie Eilish〈BIRDS OF A FEATHER〉獻給每一位不離不棄的股市戰友！`
+      ],
+      ytDesc: `🪶「Birds of a feather, 鑽石手我們一起死抱到底——I'll hold you 'til the day that I die！」
+致敬 Billie Eilish 與 FINNEAS 聯手打造的全球現象級神曲〈BIRDS OF A FEATHER〉，這首《死抱到進墳墓 (Diamond Hands Forever)》以 ${bpm} BPM 溫暖陽光的 80s 復古 Indie Synth-Pop、清脆吉他撥弦與 Billie 式貼耳氣音高音爆發，唱出長線存股人面對盤中洗盤依然不離不棄的「偏執浪漫」！
+獻給所有在熊市寒冬裡沒被洗出場、依然緊握核心護城河標的 ${stockList} 並肩飛越雲海的股市戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 80s 復古夢幻 Indie Synth-Pop / New Wave（陽光溫暖卻帶催淚後勁）
+• 洗腦靈魂副歌：「${hookLineZh}」
+• Bridge 招牌氣音飆高音爆發 × 溫暖走心男聲說唱，用時間與複利鎖定 ${stockList} 的長線奇蹟！
+
+💬 你帳戶裡有沒有一支「死抱到進墳墓都不賣」的傳家寶神股？在留言區寫下代號 🪶💎！
+
+#台股 #美股 #BillieEilish #BirdsOfAFeather #鑽石手 #存股 #長期投資 #台積電 #輝達 #SunoAI #AI音樂 #復古流行`
+    },
+    en: {
+      title: "死抱到進墳墓 (BIRDS OF A FEATHER - Diamond Hands Forever)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Diamond Hands Forever (BIRDS OF A FEATHER) | 80s Dreamy Indie Synth-Pop Stock Anthem (Billie Eilish Style, ${bpm} BPM)`,
+        `"I'll Hold You 'Til The Day That I Die!" 🪶💎 Diamond Hands Forever | Bittersweet Compounding Pop & Rap`,
+        `Birds of a Feather, Diamond Hands Together ✨ Nostalgic 80s Synth-Pop Anthem for Long-Term Investors (${bpm} BPM)`
+      ],
+      ytDesc: `🪶 "Birds of a feather, diamond hands we gotta stick together — I'll hold you 'til the day that I die!"
+Inspired by Billie Eilish & FINNEAS's sunlit 80s-inflected Indie Synth-Pop smash "BIRDS OF A FEATHER", this ${bpm} BPM track blends jangly nostalgic guitars, warm analog synth plucks, and soaring emotional vocals with a heartfelt melodic rap verse — celebrating the bittersweet beauty of compounding and holding core leaders like ${stockListEn} through every storm!
+
+🎧 Track Highlights:
+• ${bpm} BPM Sunlit 1980s Indie Synth-Pop / New Wave with intimate layered vocals & cathartic high-note bridge
+• Addictive Devotion Hook: "${hookLineEn}"
+• Dedicated to every long-term investor who stayed steady with ${stockListEn} when the headlines screamed panic!
+
+💬 Which forever-hold stock are you keeping 'til the grave? Drop the ticker below 🪶💎!
+
+#WallStreetPop #BillieEilish #BirdsOfAFeather #DiamondHands #LongTermInvesting #Compounding #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildTaylorOpheliaPackage(p, bpm, flags) {
@@ -8597,6 +8811,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "billie-birds") {
+    return buildBillieBirdsPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "taylor-ophelia") {
     return buildTaylorOpheliaPackage(p, bpm, {
       hasNvda,
@@ -9170,6 +9395,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "billie-birds": "ballad-emo",
   "taylor-ophelia": "epic-anthem",
   "ariana-hatethatimadeyouloveme": "dark-club",
   "wizh-rap101": "street-cypher",
