@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "0ijm2Xui5N8": {
+    title: "ADÉLA《Ain't In LA》140 BPM Y2K 重低音 Club Pop × 真贏家不在華爾街",
+    bpm: 140,
+    preset: "adela-aintinla",
+    vibe: "標誌性 140 BPM Y2K 潮流重低音碎拍與震撼重低音砲 Refrain（「Uh, back it up! Honda Civic doin' donuts in the rain!」）× 態度爆棚副歌（「It's all a lie! 最強的操盤手根本不在華爾街跟 L.A.！」）× 草根獨立交易員反骨宣言「寧當無名贏家也不當跟風羊群」！",
+    dna: ["🔊 140 BPM Y2K 重低音碎拍 Club Pop", "🏎️ \"Honda Civic Doin' Donuts In The Rain\"", "🔥 \"最強的贏家不在華爾街與 L.A.！\"", "💅 草根反骨宣言×酷帥快嘴說唱"]
+  },
   "366CV87TguE": {
     title: "Bebe Rexha & Faithless《New Religion》128 BPM 霓虹電音 House × Ｋ線新信仰狂潮",
     bpm: 128,
@@ -272,6 +279,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "adela-aintinla": {
+    nameZh: "ADÉLA《Ain't In LA》風：140 BPM Y2K 重低音碎拍 Club Pop ×「真贏家不在華爾街」草根反骨神曲",
+    defaultBpm: 140,
+    sunoStyleZh:
+      "High-energy Y2K-inflected Club Synth-Pop, Broken-Beat R&B & heavy-subwoofer Electronic Pop banger (ADÉLA 'Ain't In LA' style), {BPM} BPM, C# minor trunk-rattling 808 subwoofer drops, gritty lo-fi breakbeat drums, glittering early-2000s synth hooks, and swaggering chant refrain ('Uh, back it up, subwoofers in the trunk! Honda Civic doin' donuts in the rain!'), confident edgy female pop vocalist delivering an addictive rebellious chorus ('It's all a lie, the sharpest traders ain't in L.A.! 最強的操盤手不在華爾街！') trading fire with a slick street-smart male rap verse celebrating independent retail underdogs",
+    sunoStyleEn:
+      "High-energy Y2K-inflected Club Synth-Pop, Broken-Beat R&B & trunk-rattling Electronic Pop banger (ADÉLA 'Ain't In LA' style), {BPM} BPM, C# minor booming subwoofer bass, crisp broken-beat club drums, glossy early-2000s synth stabs, and hypnotic swagger refrain ('Uh, back it up, subwoofers in the trunk! Honda Civic doin' donuts in the rain!'), bold charismatic female vocalist delivering a catchy rebellious hook ('It's all a lie, the sharpest traders ain't in L.A.!') paired with a razor-sharp underdog male rap verse about outperforming Wall Street from a bedroom desk",
+    sunoExclude: "slow country ballad, acoustic folk, classical opera, sluggish sleepy ambient, heavy death metal",
+    dnaTags: ["🔊 140 BPM Y2K 重低音碎拍 Club Pop", "🏎️ \"Honda Civic Doin' Donuts In The Rain\"", "🔥 \"最強的贏家不在華爾街與 L.A.！\"", "💅 草根反骨宣言×酷帥快嘴說唱"]
+  },
   "beberexha-newreligion": {
     nameZh: "Bebe Rexha & Faithless《New Religion》風：128 BPM 霓虹電音 Deep House ×「Ｋ線新信仰」舞池聖歌大合唱",
     defaultBpm: 128,
@@ -666,8 +683,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "beberexha-newreligion",
-  bpm: 128,
+  preset: "adela-aintinla",
+  bpm: 140,
   topics: new Set([
     "nvda",
     "tsmc",
@@ -3532,6 +3549,190 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAdelaAintInLaPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "今晚不需要逃去哪裡！全都是騙局——最強的操盤手根本不在華爾街！(It's all a lie, the sharpest traders ain't in L.A.!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "Maybe tonight we don't gotta run away! It's all a lie, the sharpest traders ain't in L.A. or Wall Street's game!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、鴻海";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Foxconn";
+
+  const lyricsZh = `[Intro / Refrain: Trunk-Rattling Subwoofers & Gritty Y2K Broken-Beat Club Drop (${bpm} BPM)]
+[Female Pop Vocalist - ADÉLA Edgy Swagger Style]
+Uh, back it up! 後車廂低音砲開到最滿！
+Uh, 帳面翻紅亮得像鑽石發光！
+Uh, 點燃盤前戰火直接拉滿油門！
+Uh, Honda Civic doin' donuts in the rain! (老喜美在雨裡甩尾轉彎！)
+
+[Verse 1: Bouncy Early-2000s Synth-Pop & Street-Smart Storytelling]
+[Female Vocalist]
+在台北五坪小套房裡擺著二手雙螢幕，連鍵盤都是從老友那邊接手改造
+沒穿百萬西裝、沒進信義區玻璃大樓，照樣練出全市場獨一無二的節奏與招數
+牆上貼著經典Ｋ線結構圖，配著耳機裡的重低音把每次財報拆解到透徹
+
+[Pre-Chorus: Rising Glittering Synths & Confident Attitude Build]
+[Female Vocalist]
+她天生就夠狠、夠清醒 (Uh!)
+因為她知道真正的實力從不靠濾鏡包裝
+他們總愛灌輸你「財富神話只在遠方名流圈」——
+
+[Chorus: Explosive 140 BPM Y2K Club Synth-Pop Hook & Heavy Bass!]
+[Female Vocalist]
+${hookLineZh}
+Enjoy the ride! 我知道盤勢洗刷時你偶爾也想逃跑
+但看清真相吧——全都是騙局，最強的操盤手根本不在華爾街跟 L.A.！
+
+[Refrain: Heavy Subwoofer Bounce & Hypnotic Chant!]
+Uh, back it up! 低音砲震碎假利空的雜音！
+Uh, 獲利紅Ｋ亮得讓空頭全都看暈！
+Uh, 點燃行情把停損線守得像鋼筋！
+Uh, Honda Civic doin' donuts in the rain!
+
+[Verse 2: Underdog Pride + Razor-Sharp Street-Smart Male Rap Verse]
+[Female Vocalist]
+致所有藏在無名小城、巷口咖啡廳裡默默複盤的交易員
+你的眼光如此獨到，根本不需要去複製任何人的臉
+I'd rather be a nobody than to be like everyone! (我寧願當默默賺錢的無名小卒，也不願跟風當羊群！)
+[Male Rapper - Slick, rebellious, fast-paced Y2K club flow]
+誰說一定要待在華爾街摩天大樓才看得懂全球資金流向？
+我們在自家書桌前盯緊產業趨勢，一樣把核心王者 ${stockList} 抱在最甜的成本區間上！
+穿拖鞋配冰美式照樣抓準突破量能，讓那些收天價會費的西裝名嘴集體看傻
+不用飛去 L.A. 炫富拍短片，對帳單上穩穩向上攀升的曲線就是最狂的勳章！
+
+[Pre-Chorus: Shimmering Y2K Synth Lift]
+[Female Vocalist]
+你早就具備一切實力 (Uh!)
+別再迷信別人的光環，你的主場就在自己手裡——
+
+[Chorus: Full Club Explosion, Heavy 808 Subwoofers & Layered Vocal Harmonies!]
+[Female Vocalist]
+${hookLineZh}
+Enjoy the ride! 手握 ${stockList} 享受這趟行情狂飆！
+It's all a lie! 最強的草根贏家根本不在華爾街跟 L.A.！
+
+[Outro / Final Refrain: Trunk-Rattling Bass Fade & Swagger Ad-Libs]
+Uh, back it up, subwoofers in the trunk!
+Uh, 帳面翻紅亮得像鑽石發光！
+Uh, Honda Civic doin' donuts in the rain!
+It's all a lie... the sharpest traders ain't in L.A.!
+[End]`;
+
+  const lyricsEn = `[Intro / Refrain: Trunk-Rattling Subwoofers & Gritty Y2K Broken-Beat Club Drop (${bpm} BPM)]
+[Female Pop Vocalist - ADÉLA Edgy Swagger Style]
+Uh, back it up, subwoofers in the trunk, and the—
+Uh, green candles glowing bright go dumb, and the—
+Uh, light the pre-market spark with the propane
+Uh, Honda Civic doin' donuts in the rain!
+
+[Verse 1: Bouncy Early-2000s Synth-Pop & Street-Smart Storytelling]
+[Female Vocalist]
+Trading from a tiny bedroom desk with a secondhand monitor screen
+No tailored Wall Street suit, no penthouse office—still built the sharpest edge you've ever seen
+Charts taped to the wall next to classic trading rules, cutting through the noise on her own terms
+
+[Pre-Chorus: Rising Glittering Synths & Confident Attitude Build]
+[Female Vocalist]
+And she's all that, 'cause she knows her edge is real (Uh!)
+Even though the headlines taught her that the big wins only live on Wall Street—
+
+[Chorus: Explosive 140 BPM Y2K Club Synth-Pop Hook & Heavy Bass!]
+[Female Vocalist]
+${hookLineEn}
+Enjoy the ride, I know that you might wanna escape the chop
+It's all a lie—the sharpest traders ain't in L.A., they're winning right from home!
+
+[Refrain: Heavy Subwoofer Bounce & Hypnotic Chant!]
+Uh, back it up, subwoofers in the trunk, and the—
+Uh, green candles glowing bright go dumb, and the—
+Uh, light the pre-market spark with the propane
+Uh, Honda Civic doin' donuts in the rain!
+
+[Verse 2: Underdog Pride + Razor-Sharp Street-Smart Male Rap Verse]
+[Female Vocalist]
+All of the traders in them unknown cities grinding quietly after hours
+Your thesis is unique, you don't chase the crowd—
+I'd rather be a nobody than to be like everyone!
+[Male Rapper - Slick, rebellious, fast-paced Y2K club flow]
+Who said you need a Manhattan corner office just to read the global tape right?
+From a quiet room with iced coffee and clean charts, locking real conviction onto ${stockListEn}
+While loud gurus rent sports cars for clout, we let the audited equity curve do the talking
+No need to fly to L.A. chasing velvet ropes—real alpha is built where nobody's watching!
+
+[Pre-Chorus: Shimmering Y2K Synth Lift]
+[Female Vocalist]
+And you're all that, 'cause your discipline is real (Uh!)
+Your biggest dreams live right where you stand—
+
+[Chorus: Full Club Explosion, Heavy 808 Subwoofers & Layered Vocal Harmonies!]
+[Female Vocalist]
+${hookLineEn}
+Enjoy the ride, riding ${stockListEn} straight into new highs!
+It's all a lie—the sharpest traders ain't in L.A.!
+
+[Outro / Final Refrain: Trunk-Rattling Bass Fade & Swagger Ad-Libs]
+Uh, back it up, subwoofers in the trunk!
+Uh, Honda Civic doin' donuts in the rain!
+It's all a lie... the sharpest traders ain't in L.A.!
+[End]`;
+
+  return {
+    zh: {
+      title: "真贏家不在華爾街 (Ain't In Wall Street / Ain't In LA)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI潮流重低音】《真贏家不在華爾街》｜致敬 ADÉLA〈Ain't In LA〉！草根獨立操盤手×老喜美甩尾反骨神曲 (${bpm} BPM)`,
+        `《真贏家不在華爾街》Ain't In Wall Street｜「Honda Civic doin' donuts in the rain!」140 BPM Y2K 重低音碎拍神曲`,
+        `寧當無名贏家也不當跟風羊群！🔊🏎️ 致敬 ADÉLA〈Ain't In LA〉最帥台美股草根獨立操盤曲！`
+      ],
+      ytDesc: `🔊「Uh, back it up! Honda Civic doin' donuts in the rain! 全都是騙局——最強的操盤手根本不在華爾街跟 L.A.！」
+致敬 ADÉLA 態度爆棚的 140 BPM Y2K 重低音碎拍神曲〈Ain't In LA〉，這首《真贏家不在華爾街 (Ain't In Wall Street)》獻給每一位在自家書桌前、巷口咖啡廳裡默默複盤、不穿西裝卻靠真本事打敗市場雜訊的草根獨立交易員！
+「I'd rather be a nobody than to be like everyone!」手握真正有實力的核心王者 ${stockList}，開著老喜美在雨裡帥氣甩尾！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM Y2K 潮流重低音 Club Synth-Pop / Broken-Beat R&B（低音砲震翻 + 街頭反骨節奏）
+• 洗腦反骨副歌：「${hookLineZh}」
+• 街頭快嘴說唱 × 草根獨立宣言：不追名流濾鏡，用紀律與 ${stockList} 的對帳單說話！
+
+💬 你都是在什麼地方默默看盤複盤的？（套房書桌／咖啡廳／車上？）留言區報到 🔊🏎️！
+
+#台股 #美股 #ADELA #AintInLA #獨立交易員 #草根贏家 #台積電 #輝達 #SunoAI #AI音樂 #Y2K電音`
+    },
+    en: {
+      title: "真贏家不在華爾街 (Ain't In Wall Street / Ain't In LA)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Ain't In Wall Street (Ain't In LA) | 140 BPM Y2K Club Synth-Pop Underdog Trader Anthem (ADÉLA Style)`,
+        `"The Sharpest Traders Ain't In L.A.!" 🔊🏎️ Honda Civic Doin' Donuts In The Rain | Retail Underdog Banger`,
+        `I'd Rather Be a Nobody Than Follow The Herd 🔥 140 BPM Heavy-Subwoofer Club Pop & Rap Anthem`
+      ],
+      ytDesc: `🔊 "Uh, back it up, subwoofers in the trunk! Honda Civic doin' donuts in the rain! It's all a lie—the sharpest traders ain't in L.A.!"
+Inspired by ADÉLA's trunk-rattling 140 BPM Y2K Club Synth-Pop anthem "Ain't In LA", this underdog banger celebrates independent traders quietly beating the noise from bedroom desks and unknown cities—staying original and riding core leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM Y2K Club Synth-Pop & Broken-Beat R&B with heavy 808 subwoofer bounce
+• Rebellious Hook: "${hookLineEn}"
+• Underdog Manifesto ("I'd rather be a nobody than to be like everyone!") paired with a slick rap verse on ${stockListEn}!
+
+💬 Where are you trading from today? Drop your city below 🔊🏎️!
+
+#WallStreetPop #ADELA #AintInLA #IndependentTrader #UnderdogAnthem #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildBebeRexhaNewReligionPackage(p, bpm, flags) {
@@ -10081,6 +10282,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "adela-aintinla") {
+    return buildAdelaAintInLaPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "beberexha-newreligion") {
     return buildBebeRexhaNewReligionPackage(p, bpm, {
       hasNvda,
@@ -10720,6 +10932,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "adela-aintinla": "dark-club",
   "beberexha-newreligion": "dark-club",
   "alexwarren-passenger": "epic-anthem",
   "ashe-stopthewedding": "epic-anthem",
