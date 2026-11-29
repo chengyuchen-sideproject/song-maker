@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "RGq8HhCxYrM": {
+    title: "Alex Warren《PASSENGER》熱血 Pop-Folk Rock × 拒當散戶乘客搶回方向盤",
+    bpm: 136,
+    preset: "alexwarren-passenger",
+    vibe: "標誌性 136 BPM 疾馳民謠流行搖滾鼓點與木吉他推進 × Alex Warren 式沙啞熱血吶喊副歌（「How do I drive from the passenger side? Woop-woop! 坐在副駕駛座我怎麼開這台車？幫主力圓夢那我的夢想呢！」）× 撕心裂肺 Bridge「I try, try, try」後帥氣奪回投資方向盤！",
+    dna: ["🚗 136 BPM 熱血 Pop-Folk 搖滾推進", "🔥 \"Drive From The Passenger Side! (Woop-woop!)\"", "🎯 拒當被動韭菜乘客×奪回操盤方向盤", "🎤 沙啞靈魂吶喊×清醒覺醒說唱"]
+  },
   "DLV8FpyxZPQ": {
     title: "Ashe《Stop The Wedding!》戲劇交響流行 Orchestral Pop × 快撤單別跟爛股結婚！",
     bpm: 134,
@@ -258,6 +265,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "alexwarren-passenger": {
+    nameZh: "Alex Warren《PASSENGER》風：疾馳 Pop-Folk 搖滾 ×「副駕駛座怎麼開車？(Woop-woop!)」搶回操盤方向盤大合唱",
+    defaultBpm: 136,
+    sunoStyleZh:
+      "Anthemic driving Pop-Rock & energetic Indie Pop-Folk stadium banger (Alex Warren 'PASSENGER' style), {BPM} BPM, G minor pulsing acoustic guitar strums, stomping four-on-the-floor kick drums, bright soaring electric guitars, and infectious crowd shout hooks ('Woop-woop!'), raw gritty passionate male vocalist belting emotionally vulnerable yet exhilarating chorus ('How do I drive from the passenger side? 坐在副駕駛座我怎麼開這台車？Living your dream, what about mine?') trading momentum with a fierce awakening male rap verse about taking back control of your own portfolio, massive cathartic singalong finale",
+    sunoStyleEn:
+      "Anthemic driving Pop-Rock & energetic Indie Pop-Folk arena anthem (Alex Warren 'PASSENGER' style), {BPM} BPM, G minor urgent strumming acoustic guitar, stomping driving drums, soaring electric guitar chords, and infectious crowd callouts ('Woop-woop!'), raw gritty impassioned male vocalist delivering a soaring cathartic chorus ('How do I drive from the passenger side? Living your dream, baby, what about mine?') paired with a punchy motivational male rap verse about stepping out of the retail passenger seat and taking back the trading wheel, huge festival energy",
+    sunoExclude: "slow sleepy ballad, monotone mumble rap, dark horror industrial, harsh death metal, elevator jazz",
+    dnaTags: ["🚗 136 BPM 熱血 Pop-Folk 搖滾推進", "🔥 \"Drive From The Passenger Side! (Woop-woop!)\"", "🎯 拒當被動韭菜乘客×奪回操盤方向盤", "🎤 沙啞靈魂吶喊×清醒覺醒說唱"]
+  },
   "ashe-stopthewedding": {
     nameZh: "Ashe《Stop The Wedding!》風：宏大戲劇交響流行 ×「快取消下單！別跟爛股結婚」撤單逃生大合唱",
     defaultBpm: 134,
@@ -632,8 +649,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "ashe-stopthewedding",
-  bpm: 134,
+  preset: "alexwarren-passenger",
+  bpm: 136,
   topics: new Set([
     "nvda",
     "tsmc",
@@ -3498,6 +3515,188 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAlexWarrenPassengerPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "坐在副駕駛座我怎麼開這台車？(Woop-woop!) 死抓著別人的明牌電話線撐著！(Woop-woop!) 幫主力圓夢，那我的財富自由呢？";
+  const hookLineEn =
+    currentState.customHook ||
+    "How do I drive from the passenger side? (Woop-woop!) Been holding on tight to a headline hype line! (Woop-woop!) Funding Wall Street's dream, baby, what about mine?";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Urgent Acoustic Guitar Strums & Driving Pop-Folk Rock Kick Drum (${bpm} BPM)]
+[Male Rock-Pop Vocalist - Alex Warren Gritty Passionate Style]
+(Pulsing rhythm kicks in — bright guitar riff rising)
+我知道這場行情從來不照劇本走，也不想聽起來像在抱怨什麼
+
+[Verse 1: Driving Upbeat Pop-Rock Pulse & Raw Confessional Vocals]
+[Male Vocalist]
+我真希望能鑽進外資跟主力的腦袋裡，看清他們下一步到底要把盤帶去哪裡
+盯著分時走勢一秒一秒跟著節拍器流逝，我在螢幕這頭拿著大聲公狂喊停損
+偏偏每次一跟單就被鎖在副駕駛座動彈不得——
+I try, try, try! 我真的拼命試過了！
+
+[Chorus: Explosive Anthemic Pop-Rock Drop, Soaring Guitars & Crowd "Woop-woop!" Chants!]
+[Male Vocalist + Crowd]
+${hookLineZh}
+Living your dream, baby, what about mine? (Woop-woop!)
+告訴我這份獲利真的屬於我，好想知道自己掌舵是什麼滋味——
+What it feels like! (What it feels like!)
+
+[Verse 2: Racing Folk-Rock Groove + Fierce Awakening Male Rap Verse]
+[Male Vocalist]
+乾脆甩開所有雜訊逃離這場無腦追高遊戲，老天啊，讓我回到真正屬於我的節奏裡！
+盤面上那隻誰都不敢提的風險大象就坐在房間正中央，我不再裝作看不見
+[Male Rapper - Gritty, urgent, high-energy awakening flow]
+聽清楚——別再把帳戶密碼交給新聞標題、投顧老師或聊天室的陌生人！
+你在副駕駛座繫著安全帶，卻讓別人的貪婪跟恐懼踩著你的油門狂奔
+每次跳空震盪就手忙腳亂，因為你從來沒自己畫過支撐壓力線、沒算過風險報酬比
+今天起一把搶回方向盤！把核心資金穩穩錨定在真正有護城河的 ${stockList}
+自己的停損自己設、自己的獲利自己抱——從乘客進化成真正的駕駛員！
+
+[Chorus: Full Stadium Pop-Rock Singalong, Stomping Drums & Loud "Woop-woop!" Callouts!]
+[Male Vocalist + Crowd]
+${hookLineZh}
+Living your dream, baby, what about mine? (Woop-woop!)
+不再聽從雜訊擺布，親手握住 ${stockList} 的方向盤，才懂什麼叫做真正的自由滋味——
+What it feels like!
+
+[Bridge: Raw Emotional Strip-Down Building into Explosive Cathartic Belt!]
+[Male Vocalist - Gritty, tearful determination]
+我曾經把全部本金像放在銀盤上一樣，毫無防備地交給這個市場
+每一次跌倒我都咬牙重來，就算市場從不在乎你的眼淚——
+But I try (Try), I try (Try), I try (Try), I try!
+(Drums crash back in — massive guitar swell!)
+不再當副駕駛座的乘客！今天我自己握緊方向盤！
+
+[Final Chorus: Grand Festival Finale, Soaring Guitars & Full Crowd Chants!]
+[Male Vocalist + Male Rapper Ad-Libs]
+${hookLineZh}
+(Woop-woop!) 甩開假明牌，手握 ${stockList} 開上屬於自己的主升段高速公路！
+Living my own dream! 這一次不再替別人買單，終於知道自己掌舵是什麼滋味——
+What it feels like! (Woop-woop!)
+
+[Outro: Fading Acoustic Strums & Resonant Crowd Echo]
+[Male Vocalist]
+Not a passenger anymore...
+(Hands on the wheel — owning the closing bell!)
+What it feels like...
+[End]`;
+
+  const lyricsEn = `[Intro: Urgent Acoustic Guitar Strums & Driving Pop-Folk Rock Kick Drum (${bpm} BPM)]
+[Male Rock-Pop Vocalist - Alex Warren Gritty Passionate Style]
+(Pulsing rhythm kicks in — bright guitar riff rising)
+I know this market isn't typical, I don't wanna come across difficult...
+
+[Verse 1: Driving Upbeat Pop-Rock Pulse & Raw Confessional Vocals]
+[Male Vocalist]
+I wish I could climb inside the institutional algo's head and see where the next candle's going
+I'm losing my patience to a ticking ticker metronome, yelling through a megaphone at a red screen
+Every time I blindly copy someone else's alert, I'm trapped watching my own account slide—
+I try, try, try!
+
+[Chorus: Explosive Anthemic Pop-Rock Drop, Soaring Guitars & Crowd "Woop-woop!" Chants!]
+[Male Vocalist + Crowd]
+${hookLineEn}
+Tell me this profit's really mine—wonder what it feels like to steer my own ride!
+What it feels like! (What it feels like!)
+
+[Verse 2: Racing Folk-Rock Groove + Fierce Awakening Male Rap Verse]
+[Male Vocalist]
+Let's break out of the hype-cycle noise for the hell of it—God, put me back in my element!
+No more ignoring the leverage elephant sitting right in the middle of the room
+[Male Rapper - Gritty, urgent, high-energy awakening flow]
+Wake up—stop handing your brokerage keys to viral headlines, hype gurus, and midnight panic threads!
+You're buckled in the passenger seat while somebody else's greed floors the gas toward a cliff
+Getting whipsawed on every open because you never mapped your own levels or sized your own risk
+Today you grab the wheel back! Build your own thesis around unstoppable moats like ${stockListEn}
+Your own entries, your own stops, your own conviction—no more riding shotgun on your own future!
+
+[Chorus: Full Stadium Pop-Rock Singalong, Stomping Drums & Loud "Woop-woop!" Callouts!]
+[Male Vocalist + Crowd]
+${hookLineEn}
+Done chasing signals—hands on the wheel riding ${stockListEn}, now I know what real freedom feels like!
+What it feels like!
+
+[Bridge: Raw Emotional Strip-Down Building into Explosive Cathartic Belt!]
+[Male Vocalist - Gritty, tearful determination]
+I put my whole account out on a silver plate, bled for every lesson on this tape
+The market never cared how hard it hurt—
+But I try (Try), I try (Try), I try (Try), I try!
+(Drums crash back in — massive guitar swell!)
+No more sitting in the passenger seat—today I take back the wheel!
+
+[Final Chorus: Grand Festival Finale, Soaring Guitars & Full Crowd Chants!]
+[Male Vocalist + Male Rapper Ad-Libs]
+${hookLineEn}
+(Woop-woop!) Done being exit liquidity—driving ${stockListEn} straight into my own bull run!
+Living my own dream—tell me I'm in control, now I know what it feels like!
+What it feels like! (Woop-woop!)
+
+[Outro: Fading Acoustic Strums & Resonant Crowd Echo]
+[Male Vocalist]
+Not a passenger anymore...
+(Hands on the wheel — owning the closing bell!)
+What it feels like...
+[End]`;
+
+  return {
+    zh: {
+      title: "副駕駛座操盤手 (PASSENGER - Take Back The Wheel)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI熱血民謠搖滾】《副駕駛座操盤手》｜致敬 Alex Warren〈PASSENGER〉！拒當被動韭菜乘客×搶回方向盤神曲 (${bpm} BPM)`,
+        `《拒當股市乘客》Take Back The Wheel｜「How do I drive from the passenger side? (Woop-woop!)」台美股熱血覺醒神曲`,
+        `幫主力圓夢那我的夢想呢？🚗🔥 致敬 Alex Warren〈PASSENGER〉搶回投資方向盤超燃搖滾！`
+      ],
+      ytDesc: `🚗「How do I drive from the passenger side? (Woop-woop!) 坐在副駕駛座我怎麼開這台車？幫主力圓夢，那我的財富自由呢？」
+致敬 Alex Warren 熱血疾馳的民謠流行搖滾神曲〈PASSENGER〉，這首《副駕駛座操盤手 (Take Back The Wheel)》以 ${bpm} BPM 強勁推進木吉他、熱血大鼓與招牌「Woop-woop!」萬人互動呼喊，唱出散戶不再盲從明牌與雜訊、親手搶回投資方向盤的熱血覺醒！
+把核心部位穩穩鎖定在 ${stockList}，自己的停損自己設、自己的趨勢自己掌舵！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 熱血 Pop-Folk Rock（疾馳木吉他 × 沙啞撕裂靈魂吶喊 × Woop-woop! 現場感拉滿）
+• 超燃洗腦副歌：「${hookLineZh}」
+• 覺醒男聲說唱 × 催淚 Bridge「I try, try, try!」大爆發，手握 ${stockList} 成為自己人生的駕駛員！
+
+💬 你是什麼時候決定「不再盲從明牌、自己搶回投資方向盤」的？留言區刷一排「Woop-woop 🚗🔥」！
+
+#台股 #美股 #AlexWarren #PASSENGER #交易覺醒 #獨立思考 #台積電 #輝達 #SunoAI #AI音樂 #流行搖滾`
+    },
+    en: {
+      title: "副駕駛座操盤手 (PASSENGER - Take Back The Wheel)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Take Back The Wheel (PASSENGER) | Anthemic Pop-Folk Rock Trading Awakening (Alex Warren Style, ${bpm} BPM)`,
+        `"How Do I Drive From The Passenger Side? (Woop-woop!)" 🚗🔥 Take Back The Wheel | Wall Street Rock Anthem`,
+        `Funding Wall Street's Dream, What About Mine?! ⚡ High-Energy Pop-Rock Anthem for Independent Traders (${bpm} BPM)`
+      ],
+      ytDesc: `🚗 "How do I drive from the passenger side? (Woop-woop!) Funding Wall Street's dream, baby, what about mine?"
+Inspired by Alex Warren's soaring, high-energy Pop-Rock anthem "PASSENGER", this ${bpm} BPM stadium banger blends driving acoustic guitars, stomping drums, and raw gritty vocals with an empowering rap verse — calling every trader to step out of the retail passenger seat, stop chasing noisy alerts, and take back the wheel with conviction in ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM Anthemic Pop-Folk Rock with driving guitars, gritty vocals & crowd "Woop-woop!" chants
+• Cathartic Chorus: "${hookLineEn}"
+• Empowering Bridge ("I try, try, try!") exploding into full independent mastery with ${stockListEn}!
+
+💬 When did you finally take back the wheel of your own portfolio? Drop a 🚗🔥 below!
+
+#WallStreetRock #AlexWarren #PASSENGER #TradingDiscipline #TakeBackTheWheel #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildAsheStopTheWeddingPackage(p, bpm, flags) {
@@ -9671,6 +9870,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "alexwarren-passenger") {
+    return buildAlexWarrenPassengerPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "ashe-stopthewedding") {
     return buildAsheStopTheWeddingPackage(p, bpm, {
       hasNvda,
@@ -10288,6 +10498,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "alexwarren-passenger": "epic-anthem",
   "ashe-stopthewedding": "epic-anthem",
   "sabrina-manchild": "epic-anthem",
   "benson-mystical": "epic-anthem",
