@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "U8QhB8_0t2g": {
+    title: "Benson Boone《Mystical Magical》80s 復古 Glam Pop-Rock × 魔幻主升段漲停狂歡",
+    bpm: 126,
+    preset: "benson-mystical",
+    vibe: "標誌性 126 BPM 80s 復古華麗搖滾合成器與彈跳電貝斯（化用《Physical》經典洗腦旋律線）× Benson Boone 式高亢假音嘶吼與超戲劇化副歌（「Moonbeam ice cream! 這波主升段簡直 Mystical, Magical!」）× 吐槽盤面冷暴力洗盤後毫無預警噴出漲停的魔幻爽感！",
+    dna: ["✨ 126 BPM 80s 復古 Glam Pop-Rock", "🍦 \"Moonbeam Ice Cream! Mystical Magical!\"", "🚀 橫盤冷暴力→無預警噴出漲停爽感", "🎤 炸裂搖滾假音高音×輕快節奏說唱"]
+  },
   "V9PVRfjEBTI": {
     title: "Billie Eilish《BIRDS OF A FEATHER》80s 夢幻 Indie Synth-Pop × 鑽石手死抱到進墳墓",
     bpm: 105,
@@ -237,6 +244,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "benson-mystical": {
+    nameZh: "Benson Boone《Mystical Magical》風：80s 復古華麗搖滾 ×「Moonbeam Ice Cream! Mystical Magical!」主升段魔幻噴出大合唱",
+    defaultBpm: 126,
+    sunoStyleZh:
+      "Upbeat 1980s-inspired Glam Pop-Rock & energetic Synth-Rock anthem (Benson Boone 'Mystical Magical' style with playful retro 'Physical' melodic bounce), {BPM} BPM, driving retro synth bassline, punchy snappy snare drums, bright electric guitar riffs, and glittering vintage piano stabs, powerhouse charismatic male rock-pop vocalist soaring effortlessly into raspy falsetto belts ('Moonbeam ice cream! Mystical, magical! Oh baby, once you know!') interwoven with a cheeky upbeat rhythmic rap verse celebrating sudden stock-market breakouts after endless sideways chop, joyous arena singalong energy",
+    sunoStyleEn:
+      "Upbeat 1980s-inspired Glam Pop-Rock & energetic Synth-Rock anthem (Benson Boone 'Mystical Magical' style with infectious retro bounce), {BPM} BPM, driving funky synth bassline, punchy arena drums, sparkling electric guitar chords, and retro synth brass stabs, powerhouse theatrical male rock-pop vocalist delivering playful phrasing and soaring raspy falsetto belts ('Moonbeam ice cream! Mystical, magical! Oh baby, once you know!') paired with a slick upbeat rap verse about turning sideways market boredom into an explosive bull-run celebration, huge stadium feel-good energy",
+    sunoExclude: "slow depressing ballad, dark horror ambient, heavy death metal, mumble lo-fi, acoustic folk lullaby",
+    dnaTags: ["✨ 126 BPM 80s 復古 Glam Pop-Rock", "🍦 \"Moonbeam Ice Cream! Mystical Magical!\"", "🚀 橫盤冷暴力→無預警噴出漲停爽感", "🎤 炸裂搖滾假音高音×輕快節奏說唱"]
+  },
   "billie-birds": {
     nameZh: "Billie Eilish《BIRDS OF A FEATHER》風：80s 夢幻復古 Indie Synth-Pop ×「鑽石手死抱到底」陽光催淚高音 × 走心說唱",
     defaultBpm: 105,
@@ -581,8 +598,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "billie-birds",
-  bpm: 105,
+  preset: "benson-mystical",
+  bpm: 126,
   topics: new Set([
     "nvda",
     "tsmc",
@@ -3230,6 +3247,220 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildBensonMysticalPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Mystical, magical! Oh baby, 一旦抓到主升段節奏你就回不去！這波漲停噴出簡直 Mystical, magical!";
+  const hookLineEn =
+    currentState.customHook ||
+    "Mystical, magical! Oh baby, 'cause once you catch the breakout, once you know! This bull run feels so mystical, magical!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、廣達";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Quanta";
+
+  const lyricsZh = `[Intro: Punchy 80s Retro Synth-Bass & Snappy Glam Pop-Rock Groove (${bpm} BPM)]
+[Male Rock-Pop Vocalist - Benson Boone Style, playful charismatic energy]
+(Retro synth stabs & clap groove kick in!)
+沒有什麼比橫盤整理更冷酷，偏偏下一秒又拉出一根紅Ｋ讓人神魂顛倒！
+
+[Verse 1: Bouncy Retro Pop-Rock Beat & Cheeky Playful Phrasing]
+[Male Vocalist]
+沒有什麼比你這張股票給我的冷暴力還要冷
+連跌五天裝死橫盤，硬是把我拖在盤整區間裡磨耐心 (Like you do, like you do!)
+然後毫無預警突然在九點半直接轉強翻紅
+一根帶量長紅Ｋ親上來像熱戀一樣，真是太沒禮貌了 (How rude, how rude!)
+
+[Refrain: Driving Funky Bassline & Catchy Singalong Bounce]
+[Male Vocalist]
+但我偏偏就是吃這一套 (Anyways!)
+就算這場築底要等上一百萬天我也沒在怕
+我知道只要坐穩了、放輕鬆、跟對好公司的節奏 (Join my company, my company!)
+總有一天主升段會親自走回來向我報到！
+
+[Pre-Chorus: Sparkling 80s Synth Rise & Soaring Falsetto Tease]
+[Male Vocalist - Building theatrical excitement]
+一旦你嚐過主升段拉開成本的滋味，其他短線小菜再也不對味！
+感覺就像——
+Moonbeam ice cream! 甩掉緊繃的看盤焦慮、在螢幕前直接跳起勝利之舞！
+'Cause it feels so—
+
+[Chorus: Explosive 80s Glam Pop-Rock Chorus, Raspy High-Note Belts & Arena Claps!]
+[Male Vocalist]
+${hookLineZh}
+Oh, baby, 'cause once you know, once you know!
+帳面獲利翻紅跳動的感覺簡直 Mystical, magical!
+Moonbeam ice cream! 漲停鎖死甜過月光冰淇淋，全場一起嗨翻天！
+
+[Verse 2: Playful Upbeat Rhythmic Rap Interplay Over Driving Synth-Rock]
+[Male Rapper - Slick, joyful, energetic bounce]
+昨天還在問「怎麼都不動？」今天直接跳空開高讓空頭集體看懂！
+別再每天為了兩趴震盪在那邊心碎、被主力假跌破洗到懷疑人生
+看清楚這場魔術背後不是運氣，是實打實的營收與訂單撐腰的 ${stockList}
+量縮整理是在幫你上車繫安全帶，爆量長紅就是魔幻煙火正式點燃！
+Sit back, relax, 拿著你的月光冰淇淋，看對帳單從綠翻紅一路飆上天際！
+
+[Pre-Chorus: Glittering Vintage Piano & Drum Fill Lift]
+[Male Vocalist]
+一旦你體會過趨勢起飛的推背感，再也不想回去追那些空氣題材！
+感覺就像——
+Moonbeam ice cream! 關掉吵雜的群組雜訊，跟著多頭節奏在房間旋轉起舞！
+'Cause it feels so—
+
+[Chorus: Full Stadium Glam-Rock Singalong & Soaring Falsetto Harmonies!]
+[Male Vocalist]
+${hookLineZh}
+Oh, baby, 'cause once you know, once you know!
+手握 ${stockList} 乘風破浪簡直 Mystical, magical!
+Once you catch that wave, you'll never let it go!
+
+[Bridge: Theatrical Benson-Boone Style Sky-High Falsetto Belt Over Chugging Guitars!]
+[Male Vocalist - Raw, ecstatic, roof-blowing high notes]
+洗盤再冷都冷不熄我心裡的火 (Whoa-oh-oh!)
+忍過寂寞的盤整期，才有資格收下這份魔幻的結果！
+鎖定 ${stockList}，把紀律變成最強的魔法棒——
+(Drum roll explodes into key-lift finale!)
+OH, BABY, IT FEELS SO—
+
+[Final Chorus: Grand 80s Arena Finale, Sparkling Synths & Full Crowd Chants!]
+[Male Vocalist + Backing Choir]
+${hookLineZh}
+Moonbeam ice cream! 看著 ${stockList} 創下新高在電影院裡跳起慶功舞！
+Mystical, magical! Oh, baby, 'cause once you know, once you know!
+這波台美股主升段就是這麼 Mystical, magical!
+
+[Outro: Fading Retro Synth-Bass & Playful Falsetto Ad-Libs]
+[Male Vocalist]
+Mystical, magical... (Once you know, once you know!)
+Moonbeam ice cream! Take your profits and enjoy the show!
+[End]`;
+
+  const lyricsEn = `[Intro: Punchy 80s Retro Synth-Bass & Snappy Glam Pop-Rock Groove (${bpm} BPM)]
+[Male Rock-Pop Vocalist - Benson Boone Style, playful charismatic energy]
+(Retro synth stabs & clap groove kick in!)
+Nothing colder than a sideways chart—until that sudden breakout steals your heart!
+
+[Verse 1: Bouncy Retro Pop-Rock Beat & Cheeky Playful Phrasing]
+[Male Vocalist]
+There's nothing colder than your shoulder when you're chopping sideways all month like you do, like you do
+And then you switch up with no warnin', print a massive green candle at the open—how rude, how rude!
+
+[Refrain: Driving Funky Bassline & Catchy Singalong Bounce]
+[Male Vocalist]
+But I kinda like it anyways
+I don't mind if this base takes a million days
+I know this trend'll come around eventually
+If I sit back, relax, and hold great company, great company!
+
+[Pre-Chorus: Sparkling 80s Synth Rise & Soaring Falsetto Tease]
+[Male Vocalist - Building theatrical excitement]
+Once you know what a true breakout feels like, nothing else will ever feel right—you can feel like:
+Moonbeam ice cream, kicking off the market stress, dancing at the closing bell!
+'Cause it feels so—
+
+[Chorus: Explosive 80s Glam Pop-Rock Chorus, Raspy High-Note Belts & Arena Claps!]
+[Male Vocalist]
+${hookLineEn}
+Oh, baby, 'cause once you know, once you know!
+When the portfolio turns bright green it's so mystical, magical!
+Moonbeam ice cream! Sweeter than a limit-up squeeze, lighting up the whole screen!
+
+[Verse 2: Playful Upbeat Rhythmic Rap Interplay Over Driving Synth-Rock]
+[Male Rapper - Slick, joyful, energetic bounce]
+Yesterday bears laughed saying "nothing's moving", today it gaps up ten percent with the volume booming!
+Stop stressing every two-percent shakeout designed to make impatient traders bail out
+Look behind the magic trick—it isn't luck, it's real earnings power driving ${stockListEn}
+Quiet consolidation was just strapping in the seatbelt before the rocket lit up the night!
+Sit back, relax, grab your moonbeam ice cream, and watch that compounding chart take flight!
+
+[Pre-Chorus: Glittering Vintage Piano & Drum Fill Lift]
+[Male Vocalist]
+Once you know what real momentum feels like, you'll never chase empty hype again—you can feel like:
+Moonbeam ice cream, muting all the panic noise, dancing at the movies 'cause we nailed the trend!
+'Cause it feels so—
+
+[Chorus: Full Stadium Glam-Rock Singalong & Soaring Falsetto Harmonies!]
+[Male Vocalist]
+${hookLineEn}
+Oh, baby, 'cause once you know, once you know!
+Riding ${stockListEn} into blue skies feels so mystical, magical!
+Once you catch that wave, you'll never let it go!
+
+[Bridge: Theatrical Benson-Boone Style Sky-High Falsetto Belt Over Chugging Guitars!]
+[Male Vocalist - Raw, ecstatic, roof-blowing high notes]
+No choppy red week can freeze the fire inside (Whoa-oh-oh!)
+We waited through the quiet base to earn this dazzling ride!
+Locked in on ${stockListEn}, turning patience into pure gold magic—
+(Drum roll explodes into key-lift finale!)
+OH, BABY, IT FEELS SO—
+
+[Final Chorus: Grand 80s Arena Finale, Sparkling Synths & Full Crowd Chants!]
+[Male Vocalist + Backing Choir]
+${hookLineEn}
+Moonbeam ice cream! Celebrating new highs with ${stockListEn}, dancing at the movies tonight!
+Mystical, magical! Oh, baby, 'cause once you know, once you know!
+This bull-run breakout feels so mystical, magical!
+
+[Outro: Fading Retro Synth-Bass & Playful Falsetto Ad-Libs]
+[Male Vocalist]
+Mystical, magical... (Once you know, once you know!)
+Moonbeam ice cream! Enjoy the ride!
+[End]`;
+
+  return {
+    zh: {
+      title: "魔幻主升段 (Mystical Magical - Bull Run Magic)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI復古華麗搖滾】《魔幻主升段》｜致敬 Benson Boone〈Mystical Magical〉！橫盤冷暴力→漲停噴出神曲 (${bpm} BPM)`,
+        `《魔幻主升段》Bull Run Magic｜「Moonbeam Ice Cream! Mystical, Magical!」80s 復古 Glam Pop-Rock 台美股狂歡曲`,
+        `連跌五天突然無預警鎖漲停？這波主升段簡直 Mystical Magical！✨🍦 致敬 Benson Boone 超洗腦神曲！`
+      ],
+      ytDesc: `✨「Moonbeam ice cream! 這波主升段簡直 Mystical, magical — Oh baby, once you know, once you know!」
+致敬 Benson Boone 超洗腦 80s 復古華麗搖滾神曲〈Mystical Magical〉，這首《魔幻主升段 (Bull Run Magic)》以 ${bpm} BPM 彈跳復古合成器貝斯、亮麗電吉他與 Benson 式高亢假音嘶吼，把「橫盤冷暴力洗盤後毫無預警噴出漲停」的極致爽感唱得歡樂又炸裂！
+坐穩了、放輕鬆、手握真正有基本面撐腰的 ${stockList}，一起享受月光冰淇淋般的漲停魔幻時刻！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 80s 復古 Glam Pop-Rock / Synth-Rock（超洗腦律動 + 炸裂高音假音嘶吼）
+• 魔性洗腦副歌：「${hookLineZh}」
+• 輕快說唱穿插實戰心法：忍過無聊盤整期，迎接 ${stockList} 的主升段噴出煙火！
+
+💬 你最近哪一支股票上演了「橫盤裝死→突然噴出漲停」的 Mystical Magical 時刻？留言區曬出來 ✨🍦！
+
+#台股 #美股 #BensonBoone #MysticalMagical #MoonbeamIceCream #主升段 #漲停 #台積電 #輝達 #SunoAI #AI音樂 #復古搖滾`
+    },
+    en: {
+      title: "魔幻主升段 (Mystical Magical - Bull Run Magic)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Bull Run Magic (Mystical Magical) | 80s Glam Pop-Rock Stock Breakout Anthem (Benson Boone Style, ${bpm} BPM)`,
+        `"Moonbeam Ice Cream! Mystical, Magical!" ✨🍦 Bull Run Magic | Retro Synth-Rock & Breakout Rap`,
+        `From Sideways Chop to Explosive Breakout 🚀 "Mystical Magical" Wall Street Arena Anthem (${bpm} BPM)`
+      ],
+      ytDesc: `✨ "Moonbeam ice cream! This bull-run breakout feels so mystical, magical — oh baby, once you know, once you know!"
+Inspired by Benson Boone's infectious 80s-infused Glam Pop-Rock smash "Mystical Magical", this ${bpm} BPM arena anthem captures the pure euphoria of surviving weeks of cold sideways chop only to watch core leaders like ${stockListEn} erupt into a dazzling breakout!
+
+🎧 Track Highlights:
+• ${bpm} BPM Upbeat 80s Glam Pop-Rock / Synth-Rock with soaring falsetto belts & infectious retro bassline
+• Addictive Singalong Hook: "${hookLineEn}"
+• Playful Rap Verse + Sky-High Bridge: Patience through the base turns into pure bull-run magic with ${stockListEn}!
+
+💬 Which ticker gave you a "Mystical Magical" breakout moment this week? Drop it below ✨🍦!
+
+#WallStreetRock #BensonBoone #MysticalMagical #MoonbeamIceCream #BullRun #StockBreakout #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildBillieBirdsPackage(p, bpm, flags) {
@@ -8811,6 +9042,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "benson-mystical") {
+    return buildBensonMysticalPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "billie-birds") {
     return buildBillieBirdsPackage(p, bpm, {
       hasNvda,
@@ -9395,6 +9637,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "benson-mystical": "epic-anthem",
   "billie-birds": "ballad-emo",
   "taylor-ophelia": "epic-anthem",
   "ariana-hatethatimadeyouloveme": "dark-club",
