@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "ko70cExuzZM": {
+    title: "Taylor Swift《The Fate of Ophelia》華麗 Synth-Pop 舞曲 × 逃離歐菲莉亞斷頭宿命",
+    bpm: 124,
+    preset: "taylor-ophelia",
+    vibe: "標誌性鼓捲與小調鋼琴開場，瞬間展開 124 BPM Max Martin 級華麗 Synth-Pop / Funk New Wave 重貝斯舞曲律動 × 史詩級救贖副歌（「Saved my heart from the fate of Ophelia! 救我逃離山頂套牢溺水的宿命！」）× 洗腦互動和聲「Keep it 100 on the land, the sea, the sky」與犀利說唱聯手改寫散戶悲劇！",
+    dna: ["👑 124 BPM 華麗 Synth-Pop 舞曲貝斯", "🎭 \"Saved From The Fate of Ophelia\"", "🌊 拒絕山頂套牢溺水×主升段逆轉勝", "✨ \"Keep It 100\" 洗腦互動大合唱"]
+  },
   "82-jTNka3uc": {
     title: "Ariana Grande《hate that i made you love me》絲絨暗黑 Synth-Pop R&B × 飆股女王暈船告誡",
     bpm: 96,
@@ -223,6 +230,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "taylor-ophelia": {
+    nameZh: "Taylor Swift《The Fate of Ophelia》風：小調鋼琴轉華麗 Synth-Pop 舞曲 ×「逃離歐菲莉亞斷頭宿命」逆轉勝大合唱",
+    defaultBpm: 124,
+    sunoStyleZh:
+      "Glittering theatrical Synth-Pop & Dance-Pop anthem with Funk and New Wave groove (Taylor Swift 'The Fate of Ophelia' / Max Martin & Shellback style), {BPM} BPM, opening with a crisp snare drum roll and moody minor-key piano chords before bursting into a buoyant, driving bassline, sparkling retro-modern synthesizers, and bright acoustic strums, expressive storytelling female pop vocalist soaring into an euphoric singalong chorus ('Saved my heart from the fate of Ophelia! Keep it one hundred on the land, the sea, the sky!') paired with a sharp melodic male rap verse breaking down stock-market survival and disciplined comebacks, stadium showgirl finale",
+    sunoStyleEn:
+      "Glittering theatrical Synth-Pop & Dance-Pop anthem infused with Funk and New Wave bounce (Taylor Swift 'The Fate of Ophelia' / Max Martin & Shellback production style), {BPM} BPM, dramatic drum roll and minor-key piano intro erupting into a heavy driving funk-synth bassline, sparkling arpeggios, and crisp four-on-the-floor dance drums, cinematic storytelling female pop vocalist delivering an infectious euphoric chorus ('Saved my heart from the fate of Ophelia! Keep it one hundred on the land, the sea, the sky!') trading energy with a crisp melodic male rap verse about escaping retail bagholding and reclaiming bull-market conviction, grand showgirl chorus climax",
+    sunoExclude: "heavy metal screamo, sluggish lo-fi mumble, dark horror ambient, country twang ballad, harsh dubstep noise",
+    dnaTags: ["👑 124 BPM 華麗 Synth-Pop 舞曲貝斯", "🎭 \"Saved From The Fate of Ophelia\"", "🌊 拒絕山頂套牢溺水×主升段逆轉勝", "✨ \"Keep It 100\" 洗腦互動大合唱"]
+  },
   "ariana-hatethatimadeyouloveme": {
     nameZh: "Ariana Grande《hate that i made you love me》風：絲絨暗黑 Synth-Pop R&B ×「Hate that I made you love me」飆股女王冷豔獨白 × 清醒 Trap 說唱",
     defaultBpm: 96,
@@ -547,8 +564,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "ariana-hatethatimadeyouloveme",
-  bpm: 96,
+  preset: "taylor-ophelia",
+  bpm: 124,
   topics: new Set([
     "nvda",
     "tsmc",
@@ -3196,6 +3213,224 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildTaylorOpheliaPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "這段時間我獨自困在山頂高塔，你卻在默默磨練主升段的力量！深夜那根長紅把我拉出套牢深淵，救我逃離歐菲莉亞斷頭的宿命！(The fate of Ophelia!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "All that time I sat alone in my bagholder tower, while real conviction kept honing its power! Late one night that breakout pulled me out of the red, saved my portfolio from the fate of Ophelia!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、鴻海";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Foxconn";
+
+  const lyricsZh = `[Intro: Dramatic Snare Drum Roll & Moody Minor-Key Piano Chords (${bpm} BPM)]
+[Female Pop Vocalist - Taylor Swift Theatrical Showgirl Style]
+(Drum roll hits — sparkling bassline fades in)
+我聽見市場拿著擴音器在盤前大喊，想把我單獨逼進恐慌的角落
+
+[Verse 1: Buoyant Funk-Synth Groove, Driving Bassline & Crisp Acoustic Strums]
+[Female Vocalist - Vivid, cinematic storytelling delivery]
+我聽見空頭拿著大聲公在喊崩盤，恨不得看我孤立無援全砍在地板
+江湖傳說這市場天生愛點火，劃亮一根利空火柴就想看全場爆炸燃燒
+以前我也曾對著滿江紅的幻想許願，卻被假突破反覆洗盤洗到懷疑人生
+
+[Pre-Chorus: Rising Synth Arpeggios & Snappy Call-and-Response Harmonies]
+[Female Vocalist]
+如果紀律跟趨勢從來沒來救我，我早就溺死在融資追繳的憂鬱長河
+我曾發誓只效忠於我自己——me (Me)、myself (Myself)、and I (I)
+就在這波真正的長紅點亮我整片夜空之前！
+
+[Chorus: Euphoric Glittering Synth-Pop Dance Drop, Heavy Bass & Stadium Singalong!]
+[Female Vocalist]
+${hookLineZh}
+現在我全看清楚了 (See it all!)，不再對著震盪發抖！
+Keep it one hundred on the land (Land), the sea (The sea), the sky!
+對自己的交易紀律、核心部位、與趨勢節奏宣誓忠誠 (Your plan, your stops, your vibes!)
+管他過去套在多深多冷的熊市谷底 (Been)，從今以後主場屬於我 (You're mine!)
+這將是你夢寐以求的不眠翻身之夜——改寫 The fate of Ophelia!
+
+[Verse 2: Sparkling New Wave Beat + Crisp Melodic Male Rap Interplay]
+[Female Vocalist]
+曾經天真以為自己是華爾街貴族的長女，活在「只漲不跌」的童話幻境
+直到發現沒有風控的信仰，不過是鋪滿毒蠍的冰冷床榻，毒液差點偷走我的理智
+[Male Rapper - Sleek, confident rhythmic flow over funky synth bass]
+聽清楚——莎士比亞寫的悲劇，我們偏要在Ｋ線圖上親手翻頁改寫！
+別當那個抱著爛股沉入河底的歐菲莉亞，把槓桿鎖鍊斬斷、把籌碼重新集結
+看準真正掌握算力與全球供應鏈王座的 ${stockList}
+量價齊揚突破前高，這次不再是假戲真做的陷阱，而是主升段真正的加冕典禮！
+
+[Pre-Chorus: Shimmering Synth Lift & Energetic Drum Build]
+[Female Vocalist]
+如果沒學會在風暴裡冷靜設好停損，我早就沉沒在無盡攤平的深淵裡頭
+曾經緊抓著執念——me (Me)、myself (Myself)、and I (I)
+直到我看見資金洪流點亮了整片多頭星空！
+
+[Chorus: Full Max-Martin Style Dance-Pop Explosion & Layered Backing Choir!]
+[Female Vocalist]
+${hookLineZh}
+現在我全看清楚了 (See it all!)，從高塔一步跨進主場舞台！
+Keep it one hundred on the land (Land), the sea (The sea), the sky!
+對自己的交易系統、風控團隊、與節奏頻率宣誓忠誠 (Your hands, your team, your vibes!)
+管他以前跌過幾次停板 (Been)，現在籌碼在我手裡 (Now you're mine!)
+這就是你夢寐以求的狂歡翻倍之夜——告別 The fate of Ophelia!
+
+[Bridge: Theatrical Strip-Down to Piano & Claps, Building into Triumphant Crown Finale]
+[Female Vocalist - Soaring, dramatic reclamation]
+打破高塔的鐵窗，扯斷套牢的鎖鍊與藤蔓
+我不再是等待奇蹟的悲劇配角，我要親手戴上屬於贏家的皇冠！
+盯緊 ${stockList} 的長線護城河，陸海空全線百分之百火力到位——
+(Snare roll builds — explosive brassy synth hit!)
+Tonight, I rewrite the tragedy!
+
+[Final Chorus: Grand Showgirl Stadium Finale, Sparkling Synths & Crowd Chants!]
+[Female Vocalist + Male Rapper Ad-Libs]
+${hookLineZh}
+Keep it one hundred on the land (Land), the sea (The sea), the sky!
+Pledge allegiance to your plan, your team, your vibes!
+管他過去被洗盤洗得多狼狽 (Been)，這一波主升段完全屬於我們 (Now you're mine!)
+手握 ${stockList} 迎接最耀眼的不眠慶功夜——
+不再有悲劇！No more fate of Ophelia!
+
+[Outro: Fading Funk Bass, Minor Piano Echo & Glittering Synth Sparkle]
+[Female Vocalist]
+Saved my heart from the fate of Ophelia...
+Keep it one hundred on the land, the sea, the sky...
+(The showgirl owns the closing bell.)
+[End]`;
+
+  const lyricsEn = `[Intro: Dramatic Snare Drum Roll & Moody Minor-Key Piano Chords (${bpm} BPM)]
+[Female Pop Vocalist - Taylor Swift Theatrical Showgirl Style]
+(Drum roll hits — sparkling bassline fades in)
+I heard the bears callin' on the megaphone, wanting to catch me panicking all alone
+
+[Verse 1: Buoyant Funk-Synth Groove, Driving Bassline & Crisp Acoustic Strums]
+[Female Vocalist - Vivid, cinematic storytelling delivery]
+I heard the headlines callin' on the megaphone, swearing the rally was dead and gone
+As legend has it, this market's quite the pyro—lights a rumor match just to watch the retail blow
+I used to chase every glittering breakout mirage, trapped on a ledge watching red candles grow
+
+[Pre-Chorus: Rising Synth Arpeggios & Snappy Call-and-Response Harmonies]
+[Female Vocalist]
+And if discipline had never come for me, I might've drowned in margin melancholy
+I swore my loyalty to me (Me), myself (Myself), and I (I)
+Right before that breakout lit my whole sky up!
+
+[Chorus: Euphoric Glittering Synth-Pop Dance Drop, Heavy Bass & Stadium Singalong!]
+[Female Vocalist]
+${hookLineEn}
+Now I can see it all (See it all!), crystal clear above the noise!
+Keep it one hundred on the land (Land), the sea (The sea), the sky!
+Pledge allegiance to your plan, your team, your vibes!
+Don't care how deep the drawdown's been (Been) 'cause now (Now), this trend is mine!
+It's 'bout to be the sleepless green-candle night you've been dreamin' of—
+Escaping the fate of Ophelia!
+
+[Verse 2: Sparkling New Wave Beat + Crisp Melodic Male Rap Interplay]
+[Female Vocalist]
+Like the eldest daughter of a Wall Street dream, I lived inside a bull-run fantasy
+Till blind hope turned to a cold bed full of scorpions—the leverage venom nearly stole my sanity
+[Male Rapper - Sleek, confident rhythmic flow over funky synth bass]
+Listen close—Shakespeare wrote the tragedy, we're rewriting the chart on the live tape!
+No sinking to the bottom holding dead weight—cutting the chains, making the clean escape
+Locking real conviction into leaders with unstoppable moats like ${stockListEn}
+Volume surging through resistance, no illusion—this is the comeback coronation!
+
+[Pre-Chorus: Shimmering Synth Lift & Energetic Drum Build]
+[Female Vocalist]
+And if risk control had never come for me, I would've sunk beneath that bearish sea
+I kept my guard up—me (Me), myself (Myself), and I (I)
+Right before the institutional flow lit up my sky!
+
+[Chorus: Full Max-Martin Style Dance-Pop Explosion & Layered Backing Choir!]
+[Female Vocalist]
+${hookLineEn}
+Now I can see it all (See it all!), stepping out the tower to the spotlight floor!
+Keep it one hundred on the land (Land), the sea (The sea), the sky!
+Pledge allegiance to your hands, your team, your vibes!
+Don't care where the hell the bears have been (Been) 'cause now (Now), this run is mine!
+It's 'bout to be the sleepless victory night you've been dreamin' of—
+No more fate of Ophelia!
+
+[Bridge: Theatrical Strip-Down to Piano & Claps, Building into Triumphant Crown Finale]
+[Female Vocalist - Soaring, dramatic reclamation]
+Break down the tower walls, shake off the chains and tangled vines
+I'm not a tragic footnote drifting downstream—I'm claiming the crown that's mine!
+Riding real earnings and unstoppable moats with ${stockListEn}, locked in at a hundred percent—
+(Snare roll builds — explosive brassy synth hit!)
+Tonight, I rewrite the tragedy!
+
+[Final Chorus: Grand Showgirl Stadium Finale, Sparkling Synths & Crowd Chants!]
+[Female Vocalist + Male Rapper Ad-Libs]
+${hookLineEn}
+Keep it one hundred on the land (Land), the sea (The sea), the sky!
+Pledge allegiance to your plan, your team, your vibes!
+Don't care how rough the whipsaw's been (Been) 'cause now (Now), this bull run's mine!
+Holding ${stockListEn} into the brightest closing bell we've been dreamin' of—
+Saved my heart from the fate of Ophelia!
+
+[Outro: Fading Funk Bass, Minor Piano Echo & Glittering Synth Sparkle]
+[Female Vocalist]
+Saved my heart from the fate of Ophelia...
+Keep it one hundred on the land, the sea, the sky...
+(The showgirl owns the closing bell.)
+[End]`;
+
+  return {
+    zh: {
+      title: "逃離歐菲莉亞宿命 (The Fate of Ophelia - Bull Rescue)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI華麗舞曲】《逃離歐菲莉亞宿命》｜致敬 Taylor Swift〈The Fate of Ophelia〉！拒絕山頂套牢溺水×台美股逆轉勝神曲 (${bpm} BPM)`,
+        `《逃離歐菲莉亞宿命》Bull Rescue｜「Keep it 100 on the land, the sea, the sky!」泰勒絲風 Synth-Pop 股市翻身讚歌`,
+        `從山頂高塔到主升段加冕！👑🌊 致敬 Taylor Swift〈The Fate of Ophelia〉台美股最閃耀逆轉神曲！`
+      ],
+      ytDesc: `👑「這段時間我獨自困在山頂高塔，你卻在默默磨練主升段的力量——深夜那根長紅救我逃離歐菲莉亞斷頭的宿命！」
+致敬 Taylor Swift 攜手 Max Martin & Shellback 打造的華麗舞曲神曲〈The Fate of Ophelia〉，這首《逃離歐菲莉亞宿命 (Bull Rescue)》以標誌性小調鋼琴與鼓捲開場，瞬間展開 ${bpm} BPM Funk / New Wave 閃耀重貝斯 Synth-Pop 律動！
+把莎士比亞歐菲莉亞溺水的悲劇宿命，翻轉成散戶告別「滿床毒蠍的盲目槓桿與山頂套牢」，鎖定真正擁有護城河的 ${stockList} 帥氣逆轉勝的 Showgirl 級大合唱！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 華麗 Synth-Pop / Dance-Pop × Funk 重貝斯與閃耀合成器律動
+• 洗腦救贖副歌：「${hookLineZh}」
+• 經典互動和聲「Keep it 100 on the land, the sea, the sky」× 犀利男聲說唱，帶你手握 ${stockList} 改寫悲劇劇本！
+
+💬 你曾經靠哪一波操作把自己從「套牢高塔」救出來？在留言區刷一排「Keep it 100 👑🌊」！
+
+#台股 #美股 #TaylorSwift #TheFateOfOphelia #SynthPop #泰勒絲 #台積電 #輝達 #逆轉勝 #SunoAI #AI音樂 #股市翻身`
+    },
+    en: {
+      title: "逃離歐菲莉亞宿命 (The Fate of Ophelia - Bull Rescue)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Escaping The Fate of Ophelia (Bull Rescue) | Glittering Synth-Pop Stock Market Anthem (Taylor Swift Style, ${bpm} BPM)`,
+        `"Keep It 100 on the Land, the Sea, the Sky!" 👑🌊 Bull Rescue | Theatrical Dance-Pop & Comeback Rap`,
+        `Saved My Portfolio From The Fate of Ophelia! ✨ From Bagholder Tower to Breakout Coronation (${bpm} BPM)`
+      ],
+      ytDesc: `👑 "All that time I sat alone in my bagholder tower, while real conviction kept honing its power — late one night that breakout saved my portfolio from the fate of Ophelia!"
+Inspired by Taylor Swift's glittering Max Martin & Shellback Dance-Pop anthem "The Fate of Ophelia", this ${bpm} BPM track opens with dramatic drum rolls and minor-key piano before erupting into a buoyant Funk-Synth groove — turning Shakespearean tragedy into a triumphant Wall Street comeback powered by discipline and core leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM Theatrical Synth-Pop / Dance-Pop with heavy Funk-New Wave bassline & stadium singalong chorus
+• Euphoric Comeback Hook: "${hookLineEn}"
+• Interactive Chant: "Keep it one hundred on the land, the sea, the sky — pledge allegiance to your plan, your team, your vibes!"
+
+💬 What trade pulled your portfolio out of the tower? Drop it below with 👑🌊!
+
+#WallStreetPop #TaylorSwift #TheFateOfOphelia #SynthPop #DancePop #StockMarketComeback #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildArianaHateThatIMadeYouLoveMePackage(p, bpm, flags) {
@@ -8362,6 +8597,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "taylor-ophelia") {
+    return buildTaylorOpheliaPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "ariana-hatethatimadeyouloveme") {
     return buildArianaHateThatIMadeYouLoveMePackage(p, bpm, {
       hasNvda,
@@ -8924,6 +9170,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "taylor-ophelia": "epic-anthem",
   "ariana-hatethatimadeyouloveme": "dark-club",
   "wizh-rap101": "street-cypher",
   "avril-happyending": "punk-rock",
