@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "QGJuMBdaqIw": {
+    title: "Katy Perry《Firework》124 BPM 交響電音舞曲聖歌 × 帳戶點燃漫天煙火 (漲停爆發聖歌)",
+    bpm: 124,
+    preset: "katy-firework",
+    vibe: "標誌性 124 BPM A♭ 大調璀璨交響弦樂鋪陳轉核爆歐陸電音舞曲副歌 × Katy Perry 式破頂高音大合唱（「'Cause baby, you're a FIREWORK! 你就是劃破夜空的漫天煙火，讓空頭驚呼 Oh, oh, oh!」×「Boom, boom, boom!」引爆全場）× 熱血連押電音說唱點燃突破行情！",
+    dna: ["🎆 124 BPM 交響弦樂×歐陸電音舞曲", "🔥 \"Baby, You're A FIREWORK!\"", "💥 \"Boom, Boom, Boom!\" 突破量能引爆煙火", "🎤 破頂高音女聲×熱血連押 Dance-Rap"]
+  },
   "chXJFjrl-Q4": {
     title: "Bon Jovi《Because We Can》108 BPM 體育館硬漢流行搖滾 × 因為我們做得到 (小散戶逆襲戰歌)",
     bpm: 108,
@@ -349,6 +356,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "katy-firework": {
+    nameZh: "Katy Perry《Firework》風：124 BPM 交響弦樂×歐陸電音舞曲聖歌 ×「帳戶點燃漫天煙火」漲停爆發神曲 (124 BPM)",
+    defaultBpm: 124,
+    sunoStyleZh:
+      "Euphoric Orchestral Dance-Pop, Eurodance & Stadium Empowerment Anthem (Katy Perry 'Firework' style), {BPM} BPM, Ab major shimmering emotional orchestral violin strings building into a massive four-on-the-floor festival EDM synth drop and pounding club kick, powerhouse soaring female pop vocalist belting a sky-shattering chorus ('Cause baby, you're a FIREWORK! 你就是劃破夜空的漫天煙火！讓空頭全都驚呼 Oh, oh, oh!') paired with an uplifting tight-rhyming dance-pop male rap verse and explosive 'Boom, boom, boom!' bridge",
+    sunoStyleEn:
+      "Euphoric Orchestral Dance-Pop, Eurodance & Stadium Empowerment Anthem (Katy Perry 'Firework' style), {BPM} BPM, Ab major shimmering emotional orchestral strings exploding into a massive four-on-the-floor festival Eurodance synth drop, powerhouse soaring female pop vocalist belting the iconic chorus ('Cause baby, you're a FIREWORK, come on show 'em what you're worth, make 'em go Oh, oh, oh!') paired with an uplifting tight-rhyming dance-pop rap verse and huge 'Boom, boom, boom!' fireworks climax",
+    sunoExclude: "slow acoustic folk, dark horror trap, heavy death metal growls, sleepy lo-fi mumble, minimal solo jazz",
+    dnaTags: ["🎆 124 BPM 交響弦樂×歐陸電音舞曲", "🔥 \"Baby, You're A FIREWORK!\"", "💥 \"Boom, Boom, Boom!\" 突破量能引爆煙火", "🎤 破頂高音女聲×熱血連押 Dance-Rap"]
+  },
   "bonjovi-becausewecan": {
     nameZh: "Bon Jovi《Because We Can》風：108 BPM 體育館硬漢流行搖滾 ×「因為我們做得到」小散戶逆襲聖歌 (108 BPM)",
     defaultBpm: 108,
@@ -853,8 +870,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "bonjovi-becausewecan",
-  bpm: 108,
+  preset: "katy-firework",
+  bpm: 124,
   topics: new Set([
     "buffettFarewell",
     "jensenHearing",
@@ -3842,6 +3859,182 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildKatyFireworkPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "因為寶貝，你就是劃破夜空的漫天煙火！(Baby, you're a FIREWORK!) 站出來證明實力，別再退縮閃躲！讓空頭全都驚呼「Oh, oh, oh!」看長紅衝破雲朵！";
+  const hookLineEn =
+    currentState.customHook ||
+    "'Cause baby, you're a FIREWORK! Come on, show 'em what you're worth! Make 'em go 'Oh, oh, oh!' as your breakout shoots across the sky!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、波克夏";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Berkshire";
+
+  const lyricsZh = `[Intro: Shimmering Ab-Major Orchestral Violin Strings & Pulsing Dance-Pop Heartbeat (${bpm} BPM)]
+[Female Pop Vocalist - Katy Perry Soaring Powerhouse Style]
+(Emotional sweeping strings & gentle rhythmic synth pulse)
+
+[Verse 1: Intimate Vulnerable Vocals Building Over Sweeping Strings]
+[Female Vocalist]
+你是否曾覺得自己像股海裡漂泊的塑膠袋
+隨便一根長黑洗盤就被吹得東倒西歪
+你是否曾覺得自己薄得像張紙一碰就碎開
+被套在冰冷谷底，以為再也等不到陽光到來
+
+[Pre-Chorus: Rising Four-on-the-Floor Snare Build & Sparkling Synths!]
+[Female Vocalist]
+你知道嗎？暴風雨過後總會迎來彩虹綻放
+你心裡早就藏著一道還沒點燃的火光
+只要守住紀律把膽怯全都埋葬
+今晚就讓整座交易大廳抬頭仰望！
+
+[Chorus: Explosive 124 BPM Eurodance Synth Drop & Sky-Shattering Vocal Belt!]
+[Female Vocalist]
+${hookLineZh}
+寶貝，你就是點亮帳戶的漫天煙火！
+盡情釋放你最耀眼的本事與執著 (Come on, let your colors burst!)
+讓全場全都驚呼「Oh, oh, oh!」看得目瞪口呆、無話可說！(All in awe, awe, awe!)
+
+[Verse 2: Driving Dance-Pop Pulse + Uplifting Tight-Rhyming Male Rap Verse]
+[Female Vocalist]
+不需要羨慕別人對帳單上短暫的煙花
+你心裡這股複利火花，註定會把整片星空照亮無暇！
+[Male Rapper - Uplifting, punchy, tight-rhyming dance-pop rap flow]
+過去在盤整裡默默耕耘，別人笑我太傻不懂追高
+我卻把每一筆風控與 ${stockList} 的籌碼暗中佈局備好
+就像跨年倒數前的引線，靜靜蓄勢等待量能引爆
+一旦突破關鍵頸線，紅棒直衝雲霄把所有質疑震掉
+不靠運氣賭博、不當盲目跟風的配角
+屬於我們的煙火盛典，今晚就在華爾街夜空全面閃耀！
+
+[Chorus: Full Festival EDM Explosion & Layered Orchestral Strings!]
+[Female Vocalist]
+${hookLineZh}
+寶貝，你就是點亮帳戶的漫天煙火！
+讓全場全都驚呼「Oh, oh, oh!」看得目瞪口呆、無話可說！
+
+[Bridge: Iconic Stomping "Boom, Boom, Boom!" Breakdown & Fireworks Climax!]
+[Female Vocalist + Stadium Choir]
+Boom, boom, boom! 比滿月還要耀眼的光芒 (Even brighter than the moon, moon, moon!)
+它一直藏在你心裡最深的地方 (It's always been inside of you, you, you!)
+別再壓抑，把這股熱血與紀律全面釋放
+讓整片多頭夜空因為你而發亮發燙！
+
+[Final Chorus: Maximum Sky-High Diva Belt, Crashing Synths & Fireworks Roar!]
+[Female Vocalist]
+${hookLineZh}
+手握 ${stockList} 點燃漫天煙火，照亮整片多頭夜空！
+Make 'em go "Oh, oh, oh!" You're gonna leave 'em all in awe, awe, awe!
+
+[Outro: Sparkling Synth Echo & Final Fireworks Boom]
+Boom, boom, boom! Even brighter than the moon, moon, moon!
+[End]`;
+
+  const lyricsEn = `[Intro: Shimmering Ab-Major Orchestral Violin Strings & Pulsing Dance-Pop Heartbeat (${bpm} BPM)]
+[Female Pop Vocalist - Katy Perry Soaring Powerhouse Style]
+(Emotional sweeping strings & gentle rhythmic synth pulse)
+
+[Verse 1: Intimate Vulnerable Vocals Building Over Sweeping Strings]
+[Female Vocalist]
+Do you ever feel like a plastic bag, drifting through the market wind wanting to bounce back?
+Do you ever feel, feel so paper thin, like a house of cards one red candle caves right in?
+Do you ever feel already buried deep, six feet under while the bears start to creep?
+
+[Pre-Chorus: Rising Four-on-the-Floor Snare Build & Sparkling Synths!]
+[Female Vocalist]
+You know that there's still a chance for you, 'cause there's a spark in you!
+You just gotta ignite the light and let it shine—just own the tape like the Fourth of July!
+
+[Chorus: Explosive 124 BPM Eurodance Synth Drop & Sky-Shattering Vocal Belt!]
+[Female Vocalist]
+${hookLineEn}
+Baby, you're a FIREWORK! Come on, let your colors burst!
+Make 'em go "Oh, oh, oh!" You're gonna leave 'em all in awe, awe, awe!
+
+[Verse 2: Driving Dance-Pop Pulse + Uplifting Tight-Rhyming Male Rap Verse]
+[Female Vocalist]
+You don't have to feel like a wasted space—you're original, nobody can take your place!
+[Male Rapper - Uplifting, punchy, tight-rhyming dance-pop rap flow]
+Yeah, I built my patience in a quiet range, studying the charts and getting ready for change
+Now ${stockListEn} ignite the second that the volume hits, watch the breakout fuse light and the rocket lifts
+No reckless gambling, just a steady plan, planting both feet firmly right where I stand
+When the market gets loud I become the brightest spark, turning every green candle into fire in the dark!
+
+[Chorus: Full Festival EDM Explosion & Layered Orchestral Strings!]
+[Female Vocalist]
+${hookLineEn}
+Baby, you're a FIREWORK! Come on, let your colors burst!
+You're gonna leave 'em all in awe, awe, awe!
+
+[Bridge: Iconic Stomping "Boom, Boom, Boom!" Breakdown & Fireworks Climax!]
+[Female Vocalist + Stadium Choir]
+Boom, boom, boom! Even brighter than the moon, moon, moon!
+It's always been inside of you, you, you—and now it's time to let it through!
+
+[Final Chorus: Maximum Sky-High Diva Belt, Crashing Synths & Fireworks Roar!]
+[Female Vocalist]
+${hookLineEn}
+Riding ${stockListEn} straight across the midnight sky!
+Make 'em go "Oh, oh, oh!" You're gonna leave 'em all in awe, awe, awe!
+
+[Outro: Sparkling Synth Echo & Final Fireworks Boom]
+Boom, boom, boom! Even brighter than the moon, moon, moon!
+[End]`;
+
+  return {
+    zh: {
+      title: "帳戶點燃漫天煙火 (Firework / 漲停爆發交響電音聖歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI交響電音聖歌】《帳戶點燃漫天煙火》｜致敬 Katy Perry〈Firework〉！突破量能引爆「Boom Boom Boom」(${bpm} BPM)`,
+        `《帳戶點燃漫天煙火》Firework｜「你就是劃破夜空的漫天煙火，讓空頭全都驚呼 Oh oh oh！」124 BPM 舞曲神曲`,
+        `點燃你心裡的複利火種！🎆🚀 致敬 Katy Perry〈Firework〉最炸台美股漲停煙火聖歌！`
+      ],
+      ytDesc: `🎆🚀「'Cause baby, you're a FIREWORK! 因為寶貝，你就是劃破夜空的漫天煙火，讓空頭全都驚呼 Oh, oh, oh!」
+致敬 Katy Perry 史上最璀璨的 124 BPM 交響電音舞曲聖歌〈Firework〉，這首《帳戶點燃漫天煙火》獻給每一位在枯燥盤整裡默默蓄勢、終於等到 ${stockList} 量能引爆「Boom, boom, boom!」劃破夜空的投資戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM A♭ 大調璀璨交響小提琴弦樂 × 核爆歐陸電音舞曲 Drop
+• 全篇工整連押破頂副歌：「${hookLineZh}」
+• 熱血連押電音說唱 ×「Boom, boom, boom!」高潮煙火爆發！
+
+💬 哪一檔股票曾讓你的帳戶「點燃漫天煙火」？留言區放個煙火 🎆🚀！
+
+#台股 #美股 #KatyPerry #Firework #漫天煙火 #漲停聖歌 #台積電 #輝達 #SunoAI #AI音樂 #交響電音`
+    },
+    en: {
+      title: "帳戶點燃漫天煙火 (Firework / Breakout Sky-High Dance Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Firework (Breakout Sky-High Dance Anthem) | 124 BPM Orchestral Eurodance Trader Banger (Katy Perry Style)`,
+        `"Baby, You're A FIREWORK!" 🎆🚀 Ignite Your Trading Edge & Shoot Across the Market Sky`,
+        `Boom, Boom, Boom! 💥 124 BPM Orchestral Strings, Dance-Pop & Tight-Rhyming Breakout Rap`
+      ],
+      ytDesc: `🎆🚀 "'Cause baby, you're a FIREWORK! Come on, show 'em what you're worth—make 'em go 'Oh, oh, oh!' as your breakout shoots across the sky!"
+Inspired by Katy Perry's dazzling 124 BPM orchestral Eurodance anthem "Firework", this uplifting banger celebrates building patience in quiet ranges until leaders like ${stockListEn} ignite and light up the night sky!
+
+🎧 Track Highlights:
+• ${bpm} BPM Ab-major sweeping orchestral strings slamming into an explosive Eurodance synth drop
+• Sky-High Hook: "${hookLineEn}"
+• Uplifting tight-rhyming dance-pop rap verse & massive "Boom, boom, boom!" climax!
+
+💬 Which breakout trade lit up your portfolio like a firework? Drop a 🎆 below!
+
+#WallStreetEDM #KatyPerry #Firework #BreakoutAnthem #TradingDiscipline #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildBonJoviBecauseWeCanPackage(p, bpm, flags) {
@@ -12456,6 +12649,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "katy-firework") {
+    return buildKatyFireworkPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "bonjovi-becausewecan") {
     return buildBonJoviBecauseWeCanPackage(p, bpm, {
       hasNvda,
@@ -13216,6 +13420,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "katy-firework": "epic-anthem",
   "bonjovi-becausewecan": "punk-rock",
   "katy-teenagedream": "epic-anthem",
   "katy-roar": "epic-anthem",
