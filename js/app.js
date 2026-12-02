@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "chXJFjrl-Q4": {
+    title: "Bon Jovi《Because We Can》108 BPM 體育館硬漢流行搖滾 × 因為我們做得到 (小散戶逆襲戰歌)",
+    bpm: 108,
+    preset: "bonjovi-becausewecan",
+    vibe: "標誌性 108 BPM F 大調熱血體育館電吉他推進與重踏戰鼓 × Jon Bon Jovi 式沙啞硬漢萬人大合唱（「I don't wanna be another wave in the ocean, I am a rock! 我是屹立不搖的磐石，因為我們做得到！'Cause we can!」）× 底層逆襲熱血 Rap-Rock 說唱獻給不甘領死薪水的小散戶！",
+    dna: ["🎸 108 BPM 體育館硬漢 Arena Pop-Rock", "🪨 \"I Am A Rock, Not Just A Grain Of Sand!\"", "🔥 \"因為我們做得到！\" 小散戶逆襲戰歌", "🎤 沙啞硬漢搖滾大合唱×熱血 Rap-Rock"]
+  },
   "98WtmW-lfeE": {
     title: "Katy Perry《Teenage Dream》120 BPM 加州陽光電音流行搖滾 × 少年股神之夢 (主升段青春狂飆)",
     bpm: 120,
@@ -342,6 +349,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "bonjovi-becausewecan": {
+    nameZh: "Bon Jovi《Because We Can》風：108 BPM 體育館硬漢流行搖滾 ×「因為我們做得到」小散戶逆襲聖歌 (108 BPM)",
+    defaultBpm: 108,
+    sunoStyleZh:
+      "Anthemic Stadium Arena Pop-Rock & Working-Class Heartfelt Hard-Rock anthem (Bon Jovi 'Because We Can' style), {BPM} BPM, F major driving distorted electric guitar power chords, stomping stadium drums, soaring warm organ pads, gritty passionate raspy male rock vocalist belting a massive fist-pumping singalong chorus ('I don't wanna be another wave in the ocean, I am a rock! 我是屹立不搖的磐石，因為我們做得到！'Cause we can!') paired with a fierce underdog Rap-Rock verse about rising from a nine-to-five grind to market mastery",
+    sunoStyleEn:
+      "Anthemic Stadium Arena Pop-Rock & Working-Class Heartfelt Hard-Rock anthem (Bon Jovi 'Because We Can' style), {BPM} BPM, F major driving crunchy electric guitar chords, stomping stadium drums, soaring arena backing harmonies, gritty passionate raspy male rock vocalist delivering the huge triumphant hook ('I don't wanna be another wave in the ocean, I am a rock, not just another grain of sand! 'Cause we can, 'cause we can!') paired with a determined underdog Rap-Rock verse and roaring guitar solo",
+    sunoExclude: "sleepy lo-fi ambient, dark horror trap, slow weeping acoustic solo, hyperpop autotune, elevator jazz",
+    dnaTags: ["🎸 108 BPM 體育館硬漢 Arena Pop-Rock", "🪨 \"I Am A Rock, Not Just A Grain Of Sand!\"", "🔥 \"因為我們做得到！\" 小散戶逆襲戰歌", "🎤 沙啞硬漢搖滾大合唱×熱血 Rap-Rock"]
+  },
   "katy-teenagedream": {
     nameZh: "Katy Perry《Teenage Dream》風：120 BPM 加州陽光電音流行搖滾 ×「少年股神之夢」主升段狂飆神曲 (120 BPM)",
     defaultBpm: 120,
@@ -836,8 +853,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "katy-teenagedream",
-  bpm: 120,
+  preset: "bonjovi-becausewecan",
+  bpm: 108,
   topics: new Set([
     "buffettFarewell",
     "jensenHearing",
@@ -3825,6 +3842,190 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildBonJoviBecauseWeCanPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "我不想只是股海裡隨波逐流的一道浪！我是屹立不搖的磐石，絕不當隨風飄散的細沙迷惘！因為我們做得到！('Cause we can, 'cause we can!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "I don't wanna be another wave in the ocean! I am a rock, not just another grain of sand! 'Cause we can, 'cause we can!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、波克夏";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Berkshire";
+
+  const lyricsZh = `[Intro: Driving F-Major Arena Electric Guitar Riff & Stomping Stadium Drums (${bpm} BPM)]
+[Male Rock Vocalist - Jon Bon Jovi Gritty Heartfelt Style]
+(Crunchy power chords & fist-pumping arena rock drum groove)
+
+[Verse 1: Working-Class Storytelling Over Chugging Electric Guitars]
+[Male Vocalist]
+下班站在窗前望著城市灰白的天空
+受夠了只領死薪水把人生困在牢籠
+鏡子裡映著疲憊眼神與心裡的惶恐
+卻有一團不服輸的火，在胸口越燒越濃
+
+[Pre-Chorus: Rising Guitar Swell & Passionate Lift!]
+[Male Vocalist]
+無論這條複利之路多麼遙遠
+我們並肩同行，看看如今站上高點的容顏！(Look at us now!)
+
+[Chorus: Explosive Stadium Arena Rock Singalong & Crowd Backing Vocals!]
+[Male Vocalist + Stadium Choir]
+${hookLineZh}
+我要當風暴裡最穩的舵手，把希望點亮
+就算跌倒也能一起重新站起、迎風闖蕩
+因為我們做得到！('Cause we can, 'cause we can!)
+
+[Verse 2: Rebellious Acoustic-Electric Build + Gritty Underdog Rap-Rock Verse]
+[Male Vocalist]
+他站在巷口望著夜色裡穿梭的車流
+滿腦子夢想、口袋卻還空空如也一無所有
+那就擦亮火柴，把過去的畏懼全都燒個精透
+我們從零出發，在谷底重新奪回主導權在手！
+[Male Rapper - Gritty, passionate, tight-rhyming arena Rap-Rock flow]
+沒有富爸爸的靠山，也沒有華爾街內線替我撐腰
+我靠著下班熬夜讀財報，把每一檔 ${stockList} 的基本面看透摸牢
+別人笑小散戶只配當韭菜，隨便一根長黑就會嚇到逃跑
+我卻像岩石死守關鍵支撐，用紀律把每波主升段穩穩抓好
+就算滿身灰塵從地下室起步，眼神依然鎖定雲端最高
+為什麼敢跟巨鱷同台較量？答案很簡單——因為我們做得到！
+
+[Chorus: Full-Throttle Crunchy Guitars & Thunderous Stadium Snare!]
+[Male Vocalist + Stadium Choir]
+${hookLineZh}
+我要當風暴裡最穩的舵手，把希望點亮
+因為我們做得到！('Cause we can, 'cause we can!)
+
+[Bridge: Emotional Stripped-Back Guitar Arpeggio Building Into Soaring Rock Solo!]
+[Male Vocalist]
+這首歌獻給曾被市場傷透心的兄弟 (This is for the brokenhearted!)
+獻給那些以為奇蹟早已將自己遺棄 (The ones that faith has left behind!)
+看吧，屬於我們的星辰已經對齊
+翻身的時刻分秒不差，就在這裡！(Right on time!)
+(Roaring Arena Electric Guitar Solo!)
+
+[Final Chorus: Maximum Stadium Climax, Layered Choir & Fist-Pumping Roar!]
+[Male Vocalist + Stadium Choir]
+${hookLineZh}
+手握 ${stockList} 穩步向前，把命運牢牢握在手上！
+'Cause we can! Yeah, because we can!
+
+[Outro: Ringing Arena Guitar Chord & Passionate Sign-Off]
+'Cause we can... 因為我們做得到！
+[End]`;
+
+  const lyricsEn = `[Intro: Driving F-Major Arena Electric Guitar Riff & Stomping Stadium Drums (${bpm} BPM)]
+[Male Rock Vocalist - Jon Bon Jovi Gritty Heartfelt Style]
+(Crunchy power chords & fist-pumping arena rock drum groove)
+
+[Verse 1: Working-Class Storytelling Over Chugging Electric Guitars]
+[Male Vocalist]
+Staring out the window tired of living life in black and white
+Dreaming of a breakout when the city turns down all the lights
+Staring in the mirror fighting every doubt and broken trade
+One promise left inside his chest—tonight he stands unafraid!
+
+[Pre-Chorus: Rising Guitar Swell & Passionate Lift!]
+[Male Vocalist]
+Wherever this road leads, yeah we're gonna climb together
+Baby, look at us now!
+
+[Chorus: Explosive Stadium Arena Rock Singalong & Crowd Backing Vocals!]
+[Male Vocalist + Stadium Choir]
+${hookLineEn}
+I wanna be the steady hand when the panic hits the street
+Stand my ground through every storm and never taste defeat
+'Cause we can, 'cause we can!
+
+[Verse 2: Rebellious Acoustic-Electric Build + Gritty Underdog Rap-Rock Verse]
+[Male Vocalist]
+Out on the front porch staring at the highway turning fuel to gold
+Head full of conviction and a comeback story left to be told
+So light a match up, burn the old fear down—we'll rise up from the underground!
+[Male Rapper - Gritty, passionate, tight-rhyming arena Rap-Rock flow]
+Started from a nine-to-five grind, refusing to be left behind
+Studying the tape after dark, building up a steady climb
+Locking onto real leaders like ${stockListEn} every single time
+Like a rock in a stormy sea, claiming what was meant to be
+No silver spoon, just discipline—taking a bold stand
+Why do we beat the odds? One reason—because we can!
+
+[Chorus: Full-Throttle Crunchy Guitars & Thunderous Stadium Snare!]
+[Male Vocalist + Stadium Choir]
+${hookLineEn}
+Stand my ground through every storm and never taste defeat
+'Cause we can, 'cause we can!
+
+[Bridge: Emotional Stripped-Back Guitar Arpeggio Building Into Soaring Rock Solo!]
+[Male Vocalist]
+This is for the brokenhearted, the ones that luck has left behind
+The stars are lining up tonight—our breakout's right on time!
+(Roaring Arena Electric Guitar Solo!)
+
+[Final Chorus: Maximum Stadium Climax, Layered Choir & Fist-Pumping Roar!]
+[Male Vocalist + Stadium Choir]
+${hookLineEn}
+Riding ${stockListEn} with an iron will—standing tall across the land!
+'Cause we can! Yeah, because we can!
+
+[Outro: Ringing Arena Guitar Chord & Passionate Sign-Off]
+'Cause we can... yeah, because we can!
+[End]`;
+
+  return {
+    zh: {
+      title: "因為我們做得到 (Because We Can / 小散戶硬骨頭逆襲搖滾聖歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI體育館硬漢搖滾】《因為我們做得到》｜致敬 Bon Jovi〈Because We Can〉！小散戶拒當細沙×逆襲戰歌 (${bpm} BPM)`,
+        `《因為我們做得到》Because We Can｜「我是屹立不搖的磐石，絕不當隨風飄散的細沙！」108 BPM 熱血搖滾聖歌`,
+        `不甘只領死薪水！🪨🎸 致敬 Bon Jovi〈Because We Can〉獻給從零起步的小散戶逆襲戰歌！`
+      ],
+      ytDesc: `🪨🎸「I don't wanna be another wave in the ocean, I am a rock! 我是屹立不搖的磐石，絕不當隨風飄散的細沙迷惘！因為我們做得到！」
+致敬 Bon Jovi 經典 108 BPM 體育館硬漢搖滾聖歌〈Because We Can〉，這首《因為我們做得到》獻給每一位從死薪水起步、熬夜讀財報、鎖定 ${stockList} 用紀律逆轉人生的硬骨頭小散戶！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM F 大調熱血體育館失真電吉他 × 重踏戰鼓與萬人大合唱
+• 全篇工整連押副歌：「${hookLineZh}」
+• 硬漢逆襲 Rap-Rock 說唱 × 飆速電吉他 Solo：為什麼敢跟巨鱷同台較量？因為我們做得到！
+
+💬 你在投資路上最引以為傲的一次「硬骨頭逆襲」是什麼？留言區一起熱血 🪨🎸！
+
+#台股 #美股 #BonJovi #BecauseWeCan #因為我們做得到 #小散戶逆襲 #台積電 #輝達 #SunoAI #AI音樂 #體育館搖滾`
+    },
+    en: {
+      title: "因為我們做得到 (Because We Can / Underdog Rock Trader Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Because We Can (Underdog Rock Trader Anthem) | 108 BPM Stadium Arena Pop-Rock Banger (Bon Jovi Style)`,
+        `"I Am A Rock, Not Just Another Grain of Sand!" 🪨🎸 Working-Class Trader Comeback Rock Anthem`,
+        `From Nine-to-Five Grind to Market Mastery 🔥 108 BPM Bon Jovi-Style Arena Rock & Rap-Rock`
+      ],
+      ytDesc: `🪨🎸 "I don't wanna be another wave in the ocean—I am a rock, not just another grain of sand! 'Cause we can!"
+Inspired by Bon Jovi's fist-pumping 108 BPM arena rock anthem "Because We Can", this working-class battle cry celebrates everyday traders rising from the underground with discipline and quality leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM F-major driving electric guitar power chords & stomping stadium drums
+• Fist-Pumping Hook: "${hookLineEn}"
+• Gritty Rap-Rock underdog verse + roaring arena guitar solo!
+
+💬 Why do you keep showing up and grinding every session? Because we can! Drop a 🪨 below!
+
+#WallStreetRock #BonJovi #BecauseWeCan #UnderdogTrader #ArenaRock #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildKatyTeenageDreamPackage(p, bpm, flags) {
@@ -12255,6 +12456,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "bonjovi-becausewecan") {
+    return buildBonJoviBecauseWeCanPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "katy-teenagedream") {
     return buildKatyTeenageDreamPackage(p, bpm, {
       hasNvda,
@@ -13004,6 +13216,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "bonjovi-becausewecan": "punk-rock",
   "katy-teenagedream": "epic-anthem",
   "katy-roar": "epic-anthem",
   "oned-midnight": "punk-rock",
