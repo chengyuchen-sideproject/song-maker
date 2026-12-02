@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "Xn676-fLq7I": {
+    title: "Kelly Clarkson《Stronger (What Doesn't Kill You)》116 BPM 核爆流行搖滾電音 × 殺不死我的崩盤只會讓我更強大",
+    bpm: 116,
+    preset: "kelly-stronger",
+    vibe: "標誌性 116 BPM 動感 Electropop 合成器推進轉炸裂 Pop-Rock 電吉他音牆 × Kelly Clarkson 式鐵肺女高音爆發副歌（「What doesn't kill you makes you stronger! 殺不死我的暴跌洗盤只會讓我更強大！空手等待不代表孤單！」）× Bridge「你把我洗下車的那天，正是我逆襲的開始」× 硬派逆襲說唱！",
+    dna: ["💪 116 BPM Electropop×Pop-Rock 鐵肺戰歌", "🔥 \"What Doesn't Kill You Makes You Stronger!\"", "🛡️ 殺不死我的暴跌洗盤→紀律戰士覺醒", "🎸 炸裂失真吉他副歌×熱血逆襲快嘴 Rap"]
+  },
   "0ijm2Xui5N8": {
     title: "ADÉLA《Ain't In LA》140 BPM Y2K 重低音 Club Pop × 真贏家不在華爾街",
     bpm: 140,
@@ -279,6 +286,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "kelly-stronger": {
+    nameZh: "Kelly Clarkson《Stronger (What Doesn't Kill You)》風：116 BPM 核爆流行搖滾電音 ×「殺不死我的崩盤只會讓我更強大」逆襲戰歌 (116 BPM)",
+    defaultBpm: 116,
+    sunoStyleZh:
+      "Anthemic high-energy Electropop, Dance-Rock & Powerhouse Pop-Rock comeback banger (Kelly Clarkson 'Stronger (What Doesn't Kill You)' style), {BPM} BPM, A minor pulsing synth-pop verse building into explosive crunchy distorted electric guitars and pounding four-on-the-floor stadium drums, powerhouse soaring female pop-rock belt vocalist delivering an unforgettable empowering chorus ('What doesn't kill you makes you stronger! Stand a little taller! 殺不死我的暴跌洗盤只會讓我更強大！空手等待不代表孤單！') paired with a fierce resilient male rap verse about surviving market crashes and coming back swinging",
+    sunoStyleEn:
+      "Anthemic high-energy Electropop, Dance-Rock & Powerhouse Pop-Rock comeback anthem (Kelly Clarkson 'Stronger (What Doesn't Kill You)' style), {BPM} BPM, A minor driving synth-pop pulse exploding into crunchy distorted power-chord electric guitars and thunderous stadium drums, powerhouse soaring female pop-rock belter delivering the iconic triumphant chorus ('What doesn't kill you makes you stronger, stand a little taller, doesn't mean I'm lonely when I'm alone!') paired with a fiery comeback male rap verse about surviving brutal market drawdowns and standing taller than ever",
+    sunoExclude: "slow acoustic ballad, sleepy lo-fi ambient, sluggish mumble rap, classical opera, heavy death metal growls",
+    dnaTags: ["💪 116 BPM Electropop×Pop-Rock 鐵肺戰歌", "🔥 \"What Doesn't Kill You Makes You Stronger!\"", "🛡️ 殺不死我的暴跌洗盤→紀律戰士覺醒", "🎸 炸裂失真吉他副歌×熱血逆襲快嘴 Rap"]
+  },
   "adela-aintinla": {
     nameZh: "ADÉLA《Ain't In LA》風：140 BPM Y2K 重低音碎拍 Club Pop ×「真贏家不在華爾街」草根反骨神曲",
     defaultBpm: 140,
@@ -683,8 +700,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "adela-aintinla",
-  bpm: 140,
+  preset: "kelly-stronger",
+  bpm: 116,
   topics: new Set([
     "buffettFarewell",
     "jensenHearing",
@@ -3652,6 +3669,199 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildKellyStrongerPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "殺不死我的暴跌只會讓我更強大！(What doesn't kill you makes you stronger!) 腰桿挺得更直，空手等待不代表孤單！";
+  const hookLineEn =
+    currentState.customHook ||
+    "What doesn't kill you makes you stronger! Stand a little taller! Doesn't mean I'm lonely when I'm sitting in cash alone!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、波克夏";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Berkshire";
+
+  const lyricsZh = `[Intro: Pulsing A-Minor Electropop Synth Bass & Crisp Four-on-the-Floor Kick (${bpm} BPM)]
+[Female Pop-Rock Vocalist - Kelly Clarkson Powerhouse Style]
+(Driving dance-pop synth arpeggio building momentum)
+
+[Verse 1: Cool Confident Electropop Groove & Waking Up Clear-Headed]
+[Female Vocalist]
+你知道嗎？清掉爛倉位之後，今晚的枕頭睡起來反而更暖和
+不再半夜驚醒盯著美股夜盤發抖，我的夢境重新亮起鮮豔的顏色
+你以為那波千點大洗盤已經把我徹底擊垮？
+以為你笑到了最後，以為我的信心全都被空頭吞噬精光？
+你以為斷頭追繳會讓我潰不成軍、乖乖哭著認輸交出籌碼？
+寶貝，你根本不了解我——因為你大錯特錯！(Baby, you don't know me, 'cause you're dead wrong!)
+
+[Chorus: Explosive Pop-Rock Distorted Guitars, Stadium Drums & Soaring Powerhouse Belt!]
+[Female Vocalist]
+${hookLineZh}
+洗不掉我的主力只會逼出一個戰士！(What doesn't kill you makes a fighter!)
+倉位更輕、腳步更快，少了一堆雜訊我照樣滿血復活！
+殺不死我的只會讓我更強大、更強大！(Stronger, stronger!)
+Just me, myself, and my trading plan! (只靠我自己與鐵血紀律！)
+What doesn't kill you makes you stronger! Stand a little taller!
+Doesn't mean I'm lonely when I'm alone!
+
+[Verse 2: Bouncing Synth-Rock Drive + Fierce Comeback Male Rap Verse]
+[Female Vocalist]
+聽說你打聽到我換了一套全新的交易系統重新出發
+他們告訴你我已經徹底放下過去的執念，不再替爛股流淚
+你壓根沒想到我會強勢回歸——而且是帶著滿格火力重拳反擊！(I'd come back swinging!)
+[Male Rapper - Fiery, sharp, rhythmic pop-rock rap comeback flow]
+上次你用千點急殺跟假利空把我掃出停損，以為我會從此退出市場去睡公園？
+沒錯，我吃過虧、繳過學費，但每一條傷疤都刻進我的風控紀律裡面！
+現在我不再盲目歐印、不再聽名嘴畫大餅，精準鎖定 ${stockList} 的核心趨勢起漲點
+空手時冷靜像狙擊手、出手時果斷像閃電，這一次換我看著空頭在軋空浪潮裡求饒喊冤！
+
+[Chorus: Full-Throttle Crunchy Guitars & Layered Anthemic Harmonies!]
+[Female Vocalist]
+${hookLineZh}
+What doesn't kill you makes a fighter! Footsteps even lighter!
+Doesn't mean I'm over 'cause that drawdown came and went!
+殺不死我的只會讓我更強大、更強大！(Stronger, stronger!)
+Just me, myself and I!
+
+[Bridge: Emotional Stripped-Back Synth Swell Building to a Massive Belted Climax!]
+[Female Vocalist]
+多虧了你，我開啟了全新的人生與複利篇章 (Thanks to you I got a new thing started!)
+多虧了你，我再也不是那個心碎套牢的韭菜 (Thanks to you I'm not the broken-hearted!)
+多虧了你，我終於學會把風控與自己放在第一位！
+你知道嗎？走到最後回頭看——
+你把我洗下車的那一天，其實正是我逆襲的起點！(The day you shook me out was just my beginning!)
+In the end...
+
+[Final Chorus: Maximum Stadium Powerhouse Belt, Soaring Ad-Libs & Crashing Cymbals!]
+[Female Vocalist]
+${hookLineZh}
+手握 ${stockList} 穩健出擊，腰桿挺得比誰都直！
+What doesn't kill you makes a fighter! Footsteps even lighter!
+What doesn't kill you makes you stronger, stronger!
+Just me, myself and I!
+Doesn't mean I'm lonely when I'm alone!
+
+[Outro: Triumphant Electric Guitar Ring-Out & Confident Vocal Fade]
+Stronger, stronger! (殺不死我的，只會讓我更強大！)
+[End]`;
+
+  const lyricsEn = `[Intro: Pulsing A-Minor Electropop Synth Bass & Crisp Four-on-the-Floor Kick (${bpm} BPM)]
+[Female Pop-Rock Vocalist - Kelly Clarkson Powerhouse Style]
+(Driving dance-pop synth arpeggio building momentum)
+
+[Verse 1: Cool Confident Electropop Groove & Waking Up Clear-Headed]
+[Female Vocalist]
+You know the sleep feels warmer when you cut dead weight and trade alone
+You know I dream in green now, building discipline I finally own
+You think you've got the best of me, think that flash crash had the last laugh
+Bet you think my edge is gone, left me broken on the aftermath
+Think that I'd come chasing tops, begging for a lucky bounce back
+Baby, you don't know me, 'cause you're dead wrong!
+
+[Chorus: Explosive Pop-Rock Distorted Guitars, Stadium Drums & Soaring Powerhouse Belt!]
+[Female Vocalist]
+${hookLineEn}
+What doesn't kill you makes a fighter, footsteps even lighter!
+Doesn't mean I'm over 'cause the bear trap came and went!
+What doesn't kill you makes you stronger, stronger!
+Just me, myself and I!
+What doesn't kill you makes you stronger, stand a little taller!
+Doesn't mean I'm lonely when I'm alone!
+
+[Verse 2: Bouncing Synth-Rock Drive + Fierce Comeback Male Rap Verse]
+[Female Vocalist]
+You heard that I was starting over with a cleaner system and a brand-new plan
+They told you I was moving on, never marrying a losing bag again
+You didn't think that I'd come back—I'd come back swinging!
+You tried to shake me out, but look who's standing here!
+[Male Rapper - Fiery, sharp, rhythmic pop-rock rap comeback flow]
+Yeah, that thousand-point whipsaw hunted my stop and tried to knock me off the board
+Paid my tuition in red candles, forged my risk rules like a sharpened sword
+Now I don't chase headlines or panic on a dip, tracking real leaders like ${stockListEn}
+Patience in cash when the noise gets loud, striking clean when the breakout kicks back in!
+
+[Chorus: Full-Throttle Crunchy Guitars & Layered Anthemic Harmonies!]
+[Female Vocalist]
+${hookLineEn}
+What doesn't kill you makes a fighter, footsteps even lighter!
+What doesn't kill you makes you stronger, stronger!
+Just me, myself and I!
+
+[Bridge: Emotional Stripped-Back Synth Swell Building to a Massive Belted Climax!]
+[Female Vocalist]
+Thanks to you I got a new edge started
+Thanks to you I'm not the broken-hearted
+Thanks to you I'm finally protecting my capital and me!
+You know in the end, the day you shook me out was just my beginning!
+In the end...
+
+[Final Chorus: Maximum Stadium Powerhouse Belt, Soaring Ad-Libs & Crashing Cymbals!]
+[Female Vocalist]
+${hookLineEn}
+Riding ${stockListEn} with iron rules and standing taller!
+What doesn't kill you makes a fighter, footsteps even lighter!
+What doesn't kill you makes you stronger, stronger!
+Just me, myself and I!
+Doesn't mean I'm lonely when I'm alone!
+
+[Outro: Triumphant Electric Guitar Ring-Out & Confident Vocal Fade]
+Stronger, stronger!
+[End]`;
+
+  return {
+    zh: {
+      title: "殺不死我的只會讓我更強大 (Stronger / 崩盤逆襲戰歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI鐵肺逆襲戰歌】《殺不死我的只會讓我更強大》｜致敬 Kelly Clarkson〈Stronger〉！千點洗盤×爆倉重生必聽 (${bpm} BPM)`,
+        `《殺不死我的只會讓我更強大》Stronger｜「你把我洗下車的那天，正是我逆襲的開始！」116 BPM Electropop 流行搖滾神曲`,
+        `空手等待不代表孤單！💪🔥 致敬 Kelly Clarkson〈Stronger〉最燃台美股逆襲戰歌！`
+      ],
+      ytDesc: `💪「What doesn't kill you makes you stronger! 殺不死我的暴跌洗盤，只會讓我更強大！」
+致敬 Kelly Clarkson 經典 116 BPM 核爆流行搖滾神曲〈Stronger (What Doesn't Kill You)〉，這首《殺不死我的只會讓我更強大》獻給每一位經歷過千點大洗盤、停損震撼教育，卻沒有被打倒、反而煉出鋼鐵紀律重返戰場的交易戰士！
+「你把我洗下車的那天，正是我逆襲的開始！」手握核心王者 ${stockList}，昂首挺胸強勢回歸！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 動感 Electropop 合成器推進 × 副歌核爆 Pop-Rock 失真電吉他音牆
+• 鐵肺女高音熱血副歌：「${hookLineZh}」
+• 硬派逆襲說唱 × 紀律覺醒宣言：告別追高殺低，鎖定 ${stockList} 穩健反擊！
+
+💬 你在哪一次大震盪裡學到了最珍貴的操盤紀律？留言區分享你的逆襲故事 💪🔥！
+
+#台股 #美股 #KellyClarkson #Stronger #殺不死我的只會讓我更強大 #交易紀律 #台積電 #輝達 #SunoAI #AI音樂 #流行搖滾`
+    },
+    en: {
+      title: "殺不死我的只會讓我更強大 (Stronger / Market Comeback Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Stronger (What Doesn't Kill You) | 116 BPM Pop-Rock Trader Comeback Anthem (Kelly Clarkson Style)`,
+        `"The Day You Shook Me Out Was Just My Beginning!" 💪🔥 116 BPM Electropop-Rock Market Resilience Banger`,
+        `What Doesn't Kill You Makes A Fighter 🚀 Surviving Market Whipsaws & Coming Back Swinging`
+      ],
+      ytDesc: `💪 "What doesn't kill you makes you stronger, stand a little taller—doesn't mean I'm lonely when I'm sitting in cash alone!"
+Inspired by Kelly Clarkson's powerhouse 116 BPM Electropop / Pop-Rock anthem "Stronger (What Doesn't Kill You)", this comeback banger celebrates every trader who survived brutal drawdowns, forged iron risk management, and came back swinging with leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM driving A-minor Electropop synths exploding into stadium Pop-Rock guitars
+• Powerhouse Hook: "${hookLineEn}"
+• Fiery comeback rap verse + emotional bridge ("The day you shook me out was just my beginning!") featuring ${stockListEn}!
+
+💬 What market drawdown made you a stronger trader? Drop your story below 💪🔥!
+
+#WallStreetPop #KellyClarkson #Stronger #TradingDiscipline #ComebackAnthem #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildAdelaAintInLaPackage(p, bpm, flags) {
@@ -10385,6 +10595,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "kelly-stronger") {
+    return buildKellyStrongerPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "adela-aintinla") {
     return buildAdelaAintInLaPackage(p, bpm, {
       hasNvda,
@@ -11035,6 +11256,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "kelly-stronger": "epic-anthem",
   "adela-aintinla": "dark-club",
   "beberexha-newreligion": "dark-club",
   "alexwarren-passenger": "epic-anthem",
