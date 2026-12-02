@@ -686,6 +686,10 @@ let currentState = {
   preset: "adela-aintinla",
   bpm: 140,
   topics: new Set([
+    "buffettFarewell",
+    "jensenHearing",
+    "taiex42kShock",
+    "tsmc2350",
     "nvda",
     "tsmc",
     "whipsaw",
@@ -704,6 +708,12 @@ let currentState = {
 };
 
 const ALL_TOPIC_KEYS = [
+  "buffettFarewell",
+  "jensenHearing",
+  "taiex42kShock",
+  "tsmc2350",
+  "anthropicIpo",
+  "soxMarvell",
   "nvda",
   "tsmc",
   "whipsaw",
@@ -794,8 +804,11 @@ const ALL_TOPIC_KEYS = [
 ];
 
 const RANDOM_STOCK_POOL = [
-  { zh: "台積電 (2330) CoWoS 晶圓", en: "TSMC 2330 CoWoS wafers", tag: "#台積電2330" },
-  { zh: "輝達 (NVDA) Blackwell 算力", en: "NVIDIA Blackwell GPU cluster", tag: "#輝達NVDA" },
+  { zh: "波克夏海瑟威 (BRK.B) 股神巴菲特價值投資傳奇", en: "Berkshire Hathaway BRK.B Buffett value legacy", tag: "#巴菲特傳奇" },
+  { zh: "台積電 (2330) 衝 2,350 元新天價 CoWoS 神山", en: "TSMC 2330 record 2350 TWD CoWoS shield", tag: "#台積電2330" },
+  { zh: "輝達 (NVDA) 黃仁勳國會質詢與 AI 算力風暴", en: "NVIDIA NVDA Capitol Hill hearing & AI compute", tag: "#輝達NVDA" },
+  { zh: "Anthropic (ANT) 破紀錄那斯達克 AI 獨角獸 IPO", en: "Anthropic ANT record Nasdaq AI unicorn IPO", tag: "#Anthropic上市" },
+  { zh: "邁威爾 (MRVL) 光通訊財報爆發與重磅收購", en: "Marvell MRVL optical earnings & mega buyout", tag: "#邁威爾MRVL" },
   { zh: "鴻海 (2317) GB200 伺服器機櫃", en: "Foxconn GB200 AI server racks", tag: "#鴻海2317" },
   { zh: "聯發科 (2454) 邊緣 AI 旗艦晶片", en: "MediaTek edge-AI flagship silicon", tag: "#聯發科2454" },
   { zh: "廣達 (2382) 雲端資料中心大單", en: "Quanta cloud data-center orders", tag: "#廣達2382" },
@@ -829,6 +842,90 @@ const RANDOM_STOCK_POOL = [
 ];
 
 const TRADING_KEYWORD_ENGINE = {
+  buffettFarewell: {
+    zh: [
+      "九十六載奧馬哈傳奇謝幕，股神巴菲特留下的滿手現金與複利哲學還在華爾街發光",
+      "賠錢可以理解但失掉商譽絕不手軟，致敬巴菲特用一輩子寫下的價值投資教科書",
+      "市場還在追逐AI狂潮的泡沫，奧馬哈先知轉身離場，只留下別人恐懼我貪婪的經典背影"
+    ],
+    en: [
+      "Ninety-six years of the Omaha legend taking a final bow, Buffett's cash fortress and compounding ethos still echoing loud",
+      "Lose money and I'll understand, lose a shred of reputation and I'll be ruthless, saluting Warren Buffett's timeless value rulebook",
+      "While Wall Street chases wild AI hype, the Oracle of Omaha leaves behind the ultimate blueprint of patience and moat"
+    ],
+    tagZh: "#巴菲特辭世 #股神傳奇 #價值投資",
+    tagEn: "#WarrenBuffett #OracleOfOmaha #ValueInvesting"
+  },
+  jensenHearing: {
+    zh: [
+      "黃仁勳脫下皮衣換上西裝走進國會山莊，十一個小時閉門質詢把晶片流向全場拷問",
+      "一句我不記得我不清楚硬扛兩黨議員，晶片走私疑雲跟參院公開聽證會讓費半心跳狂飆",
+      "從國安風暴到閃電復職再上國會證人席，皮衣刀客的一舉一動牽動全球兆元算力神經"
+    ],
+    en: [
+      "Jensen trades the leather jacket for a Capitol Hill suit, eleven hours of closed-door grilling on where the chips went",
+      "Pleading 'I don't remember' under bipartisan fire, smuggling probes and Senate hearings sending chip stocks on a wire",
+      "From national-security storms to the witness chair, every syllable from Nvidia's chief shakes trillion-dollar AI shares"
+    ],
+    tagZh: "#黃仁勳國會質詢 #輝達風暴 #晶片流向",
+    tagEn: "#JensenHuangHearing #CapitolHill #NvidiaProbe"
+  },
+  taiex42kShock: {
+    zh: [
+      "台股早盤狂飆千點衝破四萬二千六，十點過後賣壓傾巢而出上下急震一千六百點",
+      "兆元巨量把大盤沖成大怒神，剛喊著歷史新高一轉眼翻黑洗到多空雙巴頭暈",
+      "四萬二關卡前人氣沸騰又居高思危，只有紀律控倉的人能在千點震盪裡全身而退"
+    ],
+    en: [
+      "TAIEX blasting up a thousand points past 42,655, then flipping red in a brutal 1,600-point intraday dive",
+      "Trillion-dollar turnover turning the index into a free-fall ride, bulls cheering records before profit-taking floods the tide",
+      "High-altitude euphoria colliding with year-end fear, only disciplined sizing survives a 1,600-point whipsaw here"
+    ],
+    tagZh: "#台股42655點 #千點急震 #兆元巨量",
+    tagEn: "#TAIEX42K #IntradayWhipsaw #TrillionVolume"
+  },
+  tsmc2350: {
+    zh: [
+      "台積電盤中衝上兩千三百五十元新天價，護國神山一根紅棒撐住整座台北股市的脊梁",
+      "二三三零再創里程碑，光通訊跟載板四雄輪動接棒，AI與ASIC雙線成長看到明年",
+      "當大盤急殺千點大家腿軟，台積電硬是力守平盤之上證明什麼叫真正的矽盾信仰"
+    ],
+    en: [
+      "TSMC 2330 tagging a record 2,350 intraday peak, the Silicon Shield holding up the entire Taipei tape",
+      "2330 setting fresh highs while optical and ABF substrate plays rotate, dual AI and ASIC growth locked into next year",
+      "When the index swings a thousand points and weak hands fold, TSMC stands green proving real silicon gold"
+    ],
+    tagZh: "#台積電2350元 #護國神山 #光通訊載板",
+    tagEn: "#TSMC2350 #SiliconShield #TaiwanSemis"
+  },
+  anthropicIpo: {
+    zh: [
+      "AI獨角獸Anthropic破紀錄掛牌那斯達克，代號ANT上市暴漲暴跌吸乾全場熱錢目光",
+      "Claude母公司IPO寫下華爾街新頁，模型大戰正式搬上二級市場天天用K線見真章",
+      "新股蜜月期劇烈震盪牽動整個AI族群評價，追高怕接盤不買又怕錯過下個時代巨頭"
+    ],
+    en: [
+      "AI unicorn Anthropic shattering Nasdaq IPO records, ticker ANT swinging wild and pulling every Wall Street dollar in",
+      "Claude's maker goes public in a historic debut, now the frontier-model war is scored live on the ticker tape",
+      "Post-IPO volatility repricing the entire AI pack, afraid to chase the top yet terrified of missing the next tech giant"
+    ],
+    tagZh: "#Anthropic上市 #ANT #AI獨角獸IPO",
+    tagEn: "#AnthropicIPO #ANT #AIUnicorn"
+  },
+  soxMarvell: {
+    zh: [
+      "費半單日強彈四點七趴吹響反攻號角，邁威爾亮眼財報加碼重磅收購點燃光通訊狂潮",
+      "十二月對沖基金忙著鎖獲利保收益，貝萊德反手喊話科技股回檔正是逢低布局好買點",
+      "光通訊、PA與低軌衛星資金火速輪動，年底法人作帳跟結帳交錯就在這波反彈裡決勝負"
+    ],
+    en: [
+      "PHLX Semiconductor surging 4.7 percent on a furious rebound, Marvell's blowout earnings and mega deal lighting up optical plays",
+      "Hedge funds locking in year-end gains to protect the book, while BlackRock calls tech pullbacks the golden dip to scoop",
+      "Capital rotating fast through optics, PA chips, and LEO satellites, year-end window dressing colliding with profit-taking fights"
+    ],
+    tagZh: "#費半大漲 #邁威爾光通訊 #年底法人作帳",
+    tagEn: "#SOXRally #MarvellOptics #YearEndRotation"
+  },
   nvda: {
     zh: [
       "皮衣男黃仁勳再次登台點火，輝達 Blackwell 算力把空頭防線徹底踏破",
@@ -2131,8 +2228,11 @@ function pickNonRepeatingIndex(maxLen, prevIdx) {
 }
 
 function randomizeSongKeywords(notify = true) {
-  // 每個分類（含時事與股市迷因）至少隨機挑 1~2 個，總共隨機挑 7~11 個不同關鍵字
+  // 每個分類（含最新即時時事與股市迷因）至少隨機挑 1~2 個，總共隨機挑 7~11 個不同關鍵字
   const groups = [
+    [
+      "buffettFarewell", "jensenHearing", "taiex42kShock", "tsmc2350", "anthropicIpo", "soxMarvell"
+    ],
     [
       "nvda", "tsmc", "whipsaw", "tariff", "etf", "BBU", "robot", "cpi", "aiAgent",
       "usDebt", "yenCarry", "cryptoBtc", "deepseek", "goldRush", "trumpTrade",
@@ -2287,7 +2387,10 @@ function bindEvents() {
   const clearBtn = document.getElementById("btn-clear-tags");
   if (clearBtn) {
     clearBtn.addEventListener("click", () => {
-      const defaults = new Set(["nvda", "tsmc", "whipsaw", "tariff", "squeeze", "daytrade", "margincall", "wick", "options", "wendys", "inverse"]);
+      const defaults = new Set([
+        "buffettFarewell", "jensenHearing", "taiex42kShock", "tsmc2350",
+        "nvda", "tsmc", "whipsaw", "tariff", "squeeze", "daytrade", "margincall", "wick", "options", "wendys", "inverse"
+      ]);
       currentState.topics = new Set(defaults);
       document.querySelectorAll(".topic-chips .chip").forEach((chip) => {
         if (defaults.has(chip.dataset.topic)) {
