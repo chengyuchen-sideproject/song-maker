@@ -861,37 +861,37 @@ const RANDOM_STOCK_POOL = [
 const TRADING_KEYWORD_ENGINE = {
   buffettFarewell: {
     zh: [
-      "九十六載奧馬哈傳奇謝幕，股神巴菲特留下的滿手現金與複利哲學還在華爾街發光",
-      "賠錢可以理解但失掉商譽絕不手軟，致敬巴菲特用一輩子寫下的價值投資教科書",
-      "市場還在追逐AI狂潮的泡沫，奧馬哈先知轉身離場，只留下別人恐懼我貪婪的經典背影"
+      "九十六載奧馬哈傳奇謝幕離場，股神巴菲特的滿手現金與複利哲學依然在華爾街發光",
+      "賠錢可以理解但失掉商譽絕不退讓，致敬巴菲特用一輩子寫下的價值投資信仰",
+      "市場還在追逐AI狂潮的泡沫幻想，奧馬哈先知轉身留下一句別人恐懼我貪婪的絕響"
     ],
     en: [
-      "Ninety-six years of the Omaha legend taking a final bow, Buffett's cash fortress and compounding ethos still echoing loud",
-      "Lose money and I'll understand, lose a shred of reputation and I'll be ruthless, saluting Warren Buffett's timeless value rulebook",
-      "While Wall Street chases wild AI hype, the Oracle of Omaha leaves behind the ultimate blueprint of patience and moat"
+      "Ninety-six years of the Omaha legend taking his final bow, Buffett's cash fortress and compounding wisdom still ringing loud",
+      "Lose money I'll understand, lose a shred of honor I'll draw the line, saluting Warren Buffett's timeless value design",
+      "While Wall Street chases wild AI hype across the floor, the Oracle of Omaha leaves a blueprint that echoes forevermore"
     ],
     tagZh: "#巴菲特辭世 #股神傳奇 #價值投資",
     tagEn: "#WarrenBuffett #OracleOfOmaha #ValueInvesting"
   },
   jensenHearing: {
     zh: [
-      "黃仁勳脫下皮衣換上西裝走進國會山莊，十一個小時閉門質詢把晶片流向全場拷問",
-      "一句我不記得我不清楚硬扛兩黨議員，晶片走私疑雲跟參院公開聽證會讓費半心跳狂飆",
-      "從國安風暴到閃電復職再上國會證人席，皮衣刀客的一舉一動牽動全球兆元算力神經"
+      "黃仁勳脫下皮衣換上西裝走進國會殿堂，十一個小時閉門質詢把晶片流向全場翻找",
+      "一句我不記得我不清楚硬扛議員圍剿，晶片走私疑雲跟參院聽證會讓費半心跳狂飆",
+      "從國安風暴到閃電復職再坐上證人席中央，皮衣刀客一句話就能掀起全球兆元算力巨浪"
     ],
     en: [
-      "Jensen trades the leather jacket for a Capitol Hill suit, eleven hours of closed-door grilling on where the chips went",
-      "Pleading 'I don't remember' under bipartisan fire, smuggling probes and Senate hearings sending chip stocks on a wire",
-      "From national-security storms to the witness chair, every syllable from Nvidia's chief shakes trillion-dollar AI shares"
+      "Jensen swaps the leather jacket for a Capitol Hill suit, eleven hours under oath while lawmakers chase the chip route",
+      "Pleading 'I don't remember' beneath bipartisan fire, smuggling probes and Senate hearings sending chip stocks on a wire",
+      "From national-security storms straight to the witness chair, every syllable from Nvidia's chief shakes trillion-dollar shares"
     ],
     tagZh: "#黃仁勳國會質詢 #輝達風暴 #晶片流向",
     tagEn: "#JensenHuangHearing #CapitolHill #NvidiaProbe"
   },
   taiex42kShock: {
     zh: [
-      "台股早盤狂飆千點衝破四萬二千六，十點過後賣壓傾巢而出上下急震一千六百點",
-      "兆元巨量把大盤沖成大怒神，剛喊著歷史新高一轉眼翻黑洗到多空雙巴頭暈",
-      "四萬二關卡前人氣沸騰又居高思危，只有紀律控倉的人能在千點震盪裡全身而退"
+      "台股早盤狂飆千點衝破四萬二千六百點大關，十點過後賣壓湧現急震千六點把浮額洗翻",
+      "兆元巨量把大盤沖成失速的大怒神雲端，剛喊著歷史新高轉眼翻黑殺到多空都心寒",
+      "四萬二關卡前人氣沸騰卻又居高思危不安，只有紀律控倉的狠角色才能在千點震盪裡過關"
     ],
     en: [
       "TAIEX blasting up a thousand points past 42,655, then flipping red in a brutal 1,600-point intraday dive",
@@ -903,42 +903,42 @@ const TRADING_KEYWORD_ENGINE = {
   },
   tsmc2350: {
     zh: [
-      "台積電盤中衝上兩千三百五十元新天價，護國神山一根紅棒撐住整座台北股市的脊梁",
-      "二三三零再創里程碑，光通訊跟載板四雄輪動接棒，AI與ASIC雙線成長看到明年",
-      "當大盤急殺千點大家腿軟，台積電硬是力守平盤之上證明什麼叫真正的矽盾信仰"
+      "台積電盤中衝上兩千三百五十元歷史新高峰，護國神山一根紅棒撐住整座台北股市的脈動",
+      "二三三零再創里程碑帶起光通訊與載板輪動，AI與ASIC雙線成長把明年行情點燃升空",
+      "當大盤急殺千點全場散戶嚇到腳軟放空，台積電力守平盤之上證明什麼叫真正的矽盾英雄"
     ],
     en: [
-      "TSMC 2330 tagging a record 2,350 intraday peak, the Silicon Shield holding up the entire Taipei tape",
-      "2330 setting fresh highs while optical and ABF substrate plays rotate, dual AI and ASIC growth locked into next year",
-      "When the index swings a thousand points and weak hands fold, TSMC stands green proving real silicon gold"
+      "TSMC 2330 tagging a record 2,350 intraday peak, the Silicon Shield standing strong when the whole tape turns weak",
+      "2330 setting fresh highs while optical and substrate plays rotate, dual AI and ASIC growth locked in for next year's slate",
+      "When the index swings a thousand points and paper hands fold, TSMC holds the green line proving real silicon gold"
     ],
     tagZh: "#台積電2350元 #護國神山 #光通訊載板",
     tagEn: "#TSMC2350 #SiliconShield #TaiwanSemis"
   },
   anthropicIpo: {
     zh: [
-      "AI獨角獸Anthropic破紀錄掛牌那斯達克，代號ANT上市暴漲暴跌吸乾全場熱錢目光",
-      "Claude母公司IPO寫下華爾街新頁，模型大戰正式搬上二級市場天天用K線見真章",
-      "新股蜜月期劇烈震盪牽動整個AI族群評價，追高怕接盤不買又怕錯過下個時代巨頭"
+      "AI獨角獸Anthropic破紀錄掛牌那斯達克登場，代號ANT上市暴漲暴跌吸乾全場熱錢目光",
+      "Claude母公司IPO在華爾街寫下全新篇章，模型大戰正式搬上二級市場天天用K線較量",
+      "新股蜜月期劇烈震盪重估整個AI板塊動向，追高怕接盤不買又怕錯過下個時代的超級股王"
     ],
     en: [
-      "AI unicorn Anthropic shattering Nasdaq IPO records, ticker ANT swinging wild and pulling every Wall Street dollar in",
-      "Claude's maker goes public in a historic debut, now the frontier-model war is scored live on the ticker tape",
-      "Post-IPO volatility repricing the entire AI pack, afraid to chase the top yet terrified of missing the next tech giant"
+      "AI unicorn Anthropic shattering Nasdaq IPO fame, ticker ANT swinging wild and pulling every dollar into the game",
+      "Claude's maker goes public in a historic market debut, now the frontier-model war is scored live in red and blue",
+      "Post-IPO volatility repricing the entire AI pack, afraid to chase the top yet scared to miss the next big breakout track"
     ],
     tagZh: "#Anthropic上市 #ANT #AI獨角獸IPO",
     tagEn: "#AnthropicIPO #ANT #AIUnicorn"
   },
   soxMarvell: {
     zh: [
-      "費半單日強彈四點七趴吹響反攻號角，邁威爾亮眼財報加碼重磅收購點燃光通訊狂潮",
-      "十二月對沖基金忙著鎖獲利保收益，貝萊德反手喊話科技股回檔正是逢低布局好買點",
-      "光通訊、PA與低軌衛星資金火速輪動，年底法人作帳跟結帳交錯就在這波反彈裡決勝負"
+      "費半單日強彈四點七趴吹響反攻的號角，邁威爾財報爆發加碼收購點燃光通訊狂潮",
+      "十二月對沖基金忙著鎖獲利把收益顧牢，貝萊德反手喊話科技回檔正是逢低布局好目標",
+      "光通訊與PA跟低軌衛星資金火速輪動狂飆，年底法人作帳跟結帳交錯就在這波反彈揭曉"
     ],
     en: [
-      "PHLX Semiconductor surging 4.7 percent on a furious rebound, Marvell's blowout earnings and mega deal lighting up optical plays",
-      "Hedge funds locking in year-end gains to protect the book, while BlackRock calls tech pullbacks the golden dip to scoop",
-      "Capital rotating fast through optics, PA chips, and LEO satellites, year-end window dressing colliding with profit-taking fights"
+      "PHLX Semiconductor surging 4.7 percent on a furious rebound, Marvell's blowout earnings and mega deal shaking the ground",
+      "Hedge funds locking in year-end gains to protect the book, while BlackRock calls tech pullbacks the golden dip to hook",
+      "Capital rotating fast through optics, PA chips, and satellites bright, year-end window dressing colliding in a profit-taking fight"
     ],
     tagZh: "#費半大漲 #邁威爾光通訊 #年底法人作帳",
     tagEn: "#SOXRally #MarvellOptics #YearEndRotation"
@@ -3694,32 +3694,32 @@ function buildKellyStrongerPackage(p, bpm, flags) {
 
 [Verse 1: Cool Confident Electropop Groove & Waking Up Clear-Headed]
 [Female Vocalist]
-你知道嗎？清掉爛倉位之後，今晚的枕頭睡起來反而更暖和
-不再半夜驚醒盯著美股夜盤發抖，我的夢境重新亮起鮮豔的顏色
-你以為那波千點大洗盤已經把我徹底擊垮？
-以為你笑到了最後，以為我的信心全都被空頭吞噬精光？
-你以為斷頭追繳會讓我潰不成軍、乖乖哭著認輸交出籌碼？
-寶貝，你根本不了解我——因為你大錯特錯！(Baby, you don't know me, 'cause you're dead wrong!)
+你知道嗎？清掉爛倉以後，今晚的枕頭睡起來特別暖和
+不再半夜驚醒盯著夜盤發抖，夢裡重新亮起鮮豔的顏色
+你以為那波千點急殺已經把我徹底擊垮？
+以為你笑到了最後，把我的信心全都吞噬消化？
+以為斷頭追繳會讓我潰不成軍、哭著交出所有籌碼？
+寶貝，你根本不懂我——這一次你大錯特錯啦！(Baby, you don't know me, 'cause you're dead wrong!)
 
 [Chorus: Explosive Pop-Rock Distorted Guitars, Stadium Drums & Soaring Powerhouse Belt!]
 [Female Vocalist]
 ${hookLineZh}
 洗不掉我的主力只會逼出一個戰士！(What doesn't kill you makes a fighter!)
-倉位更輕、腳步更快，少了一堆雜訊我照樣滿血復活！
+倉位更輕、腳步更快，把雜訊甩開我滿血重來！
 殺不死我的只會讓我更強大、更強大！(Stronger, stronger!)
-Just me, myself, and my trading plan! (只靠我自己與鐵血紀律！)
+Just me, myself, and my trading plan! (只靠我自己與紀律王牌！)
 What doesn't kill you makes you stronger! Stand a little taller!
 Doesn't mean I'm lonely when I'm alone!
 
 [Verse 2: Bouncing Synth-Rock Drive + Fierce Comeback Male Rap Verse]
 [Female Vocalist]
-聽說你打聽到我換了一套全新的交易系統重新出發
-他們告訴你我已經徹底放下過去的執念，不再替爛股流淚
-你壓根沒想到我會強勢回歸——而且是帶著滿格火力重拳反擊！(I'd come back swinging!)
+聽說你打聽到我換了一套全新系統重新出發
+他們告訴你我已經放下執念，不再替爛股牽掛
+你壓根沒想到我會強勢回歸——而且是帶著滿格火力重拳還擊！(I'd come back swinging!)
 [Male Rapper - Fiery, sharp, rhythmic pop-rock rap comeback flow]
-上次你用千點急殺跟假利空把我掃出停損，以為我會從此退出市場去睡公園？
-沒錯，我吃過虧、繳過學費，但每一條傷疤都刻進我的風控紀律裡面！
-現在我不再盲目歐印、不再聽名嘴畫大餅，精準鎖定 ${stockList} 的核心趨勢起漲點
+上次你用千點急殺跟假利空把我掃出停損線，以為我會從此退場去睡公園？
+沒錯，我吃過虧、繳過學費，但每道傷疤都刻進我的風控紀律裡面！
+現在我不再盲目歐印、不聽名嘴畫大餅，精準鎖定 ${stockList} 的突破起漲點
 空手時冷靜像狙擊手、出手時果斷像閃電，這一次換我看著空頭在軋空浪潮裡求饒喊冤！
 
 [Chorus: Full-Throttle Crunchy Guitars & Layered Anthemic Harmonies!]
@@ -3732,17 +3732,17 @@ Just me, myself and I!
 
 [Bridge: Emotional Stripped-Back Synth Swell Building to a Massive Belted Climax!]
 [Female Vocalist]
-多虧了你，我開啟了全新的人生與複利篇章 (Thanks to you I got a new thing started!)
-多虧了你，我再也不是那個心碎套牢的韭菜 (Thanks to you I'm not the broken-hearted!)
-多虧了你，我終於學會把風控與自己放在第一位！
-你知道嗎？走到最後回頭看——
-你把我洗下車的那一天，其實正是我逆襲的起點！(The day you shook me out was just my beginning!)
+多虧了你，我開啟了全新的複利起點 (Thanks to you I got a new thing started!)
+多虧了你，我再也不當心碎套牢的韭菜演員 (Thanks to you I'm not the broken-hearted!)
+多虧了你，我終於把風控與自己擺在最前面！
+你知道嗎？走到最後回頭看見——
+你把我洗下車的那一天，其實正是我逆襲的開篇！(The day you shook me out was just my beginning!)
 In the end...
 
 [Final Chorus: Maximum Stadium Powerhouse Belt, Soaring Ad-Libs & Crashing Cymbals!]
 [Female Vocalist]
 ${hookLineZh}
-手握 ${stockList} 穩健出擊，腰桿挺得比誰都直！
+手握 ${stockList} 穩健出擊，把所有失地全部討回！
 What doesn't kill you makes a fighter! Footsteps even lighter!
 What doesn't kill you makes you stronger, stronger!
 Just me, myself and I!
@@ -3759,11 +3759,11 @@ Stronger, stronger! (殺不死我的，只會讓我更強大！)
 [Verse 1: Cool Confident Electropop Groove & Waking Up Clear-Headed]
 [Female Vocalist]
 You know the sleep feels warmer when you cut dead weight and trade alone
-You know I dream in green now, building discipline I finally own
+You know I dream in green now, with a sharper edge I finally own
 You think you've got the best of me, think that flash crash had the last laugh
-Bet you think my edge is gone, left me broken on the aftermath
+Bet you think my spark is gone, left me broken on the aftermath
 Think that I'd come chasing tops, begging for a lucky bounce back
-Baby, you don't know me, 'cause you're dead wrong!
+Baby, you don't know me, 'cause you're dead wrong—I'm right back on track!
 
 [Chorus: Explosive Pop-Rock Distorted Guitars, Stadium Drums & Soaring Powerhouse Belt!]
 [Female Vocalist]
@@ -3780,11 +3780,11 @@ Doesn't mean I'm lonely when I'm alone!
 You heard that I was starting over with a cleaner system and a brand-new plan
 They told you I was moving on, never marrying a losing bag again
 You didn't think that I'd come back—I'd come back swinging!
-You tried to shake me out, but look who's standing here!
+You tried to shake me out, but now the victory bell is ringing!
 [Male Rapper - Fiery, sharp, rhythmic pop-rock rap comeback flow]
 Yeah, that thousand-point whipsaw hunted my stop and tried to knock me off the board
 Paid my tuition in red candles, forged my risk rules like a sharpened sword
-Now I don't chase headlines or panic on a dip, tracking real leaders like ${stockListEn}
+Now I don't chase hype or panic on a dip, locking onto leaders like ${stockListEn}
 Patience in cash when the noise gets loud, striking clean when the breakout kicks back in!
 
 [Chorus: Full-Throttle Crunchy Guitars & Layered Anthemic Harmonies!]
@@ -3798,8 +3798,8 @@ Just me, myself and I!
 [Female Vocalist]
 Thanks to you I got a new edge started
 Thanks to you I'm not the broken-hearted
-Thanks to you I'm finally protecting my capital and me!
-You know in the end, the day you shook me out was just my beginning!
+Thanks to you I'm putting risk control and capital first today!
+You know in the end, the day you shook me out was just my brand-new runway!
 In the end...
 
 [Final Chorus: Maximum Stadium Powerhouse Belt, Soaring Ad-Libs & Crashing Cymbals!]
