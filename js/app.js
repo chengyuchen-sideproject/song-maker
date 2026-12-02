@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "LjhCEhWiKXk": {
+    title: "Bruno Mars《Just The Way You Are》109 BPM 浪漫鋼琴 R&B Pop × 就愛你這支飆股本來的樣子",
+    bpm: 109,
+    preset: "bruno-justtheway",
+    vibe: "標誌性 109 BPM F 大調清脆鋼琴節奏和弦與輕快 Hip-Hop 鼓點 × Bruno Mars 式溫柔深情流行 R&B 告白副歌（「When I see your chart, there's not a thing that I would change! 就愛你這支飆股本來的樣子！」）× 絲滑浪漫 R&B 說唱獻給長抱核心績優股的鑽石手真愛！",
+    dna: ["🎹 109 BPM F大調清脆鋼琴×R&B Pop", "💖 \"Just The Way You Are!\" 鑽石手告白", "📈 不追妖股一夜情×偏愛穩健績優股", "🎤 溫柔靈魂男聲×絲滑浪漫 R&B 說唱"]
+  },
   "hLQl3WQQoQ0": {
     title: "Adele《Someone Like You》135 BPM 催淚純鋼琴靈魂抒情 × 賣飛千金股的釋懷告別",
     bpm: 135,
@@ -293,6 +300,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "bruno-justtheway": {
+    nameZh: "Bruno Mars《Just The Way You Are》風：109 BPM 浪漫鋼琴 R&B Pop ×「就愛你這支飆股本來的樣子」鑽石手情歌 (109 BPM)",
+    defaultBpm: 109,
+    sunoStyleZh:
+      "Warm romantic R&B Pop & Uplifting Piano Pop-Soul serenade (Bruno Mars 'Just The Way You Are' style), {BPM} BPM, F major bright percussive staccato acoustic piano chords, crisp hip-hop snare and bouncing kick groove, lush warm synth pads, charismatic silky tenor male pop vocalist singing a heartfelt sweet chorus ('When I see your chart, there's not a thing that I would change! 就愛你這支飆股本來的樣子！Just the way you are!') paired with a smooth charming melodic R&B rap verse celebrating diamond-hand love for quality blue-chip stocks",
+    sunoStyleEn:
+      "Warm romantic R&B Pop & Uplifting Piano Pop-Soul serenade (Bruno Mars 'Just The Way You Are' style), {BPM} BPM, F major bright percussive staccato grand piano chords, crisp hip-hop snare and bouncing kick groove, lush warm synth pads, charismatic silky tenor male pop vocalist delivering the sweet singalong hook ('Cause you're amazing, just the way you are! When you climb, the whole street stops and stares for a while!') paired with a smooth charming melodic R&B rap verse about loving steady compounding leaders",
+    sunoExclude: "heavy distorted metal, dark horror trap, aggressive screaming, sluggish funeral ballad, harsh industrial noise",
+    dnaTags: ["🎹 109 BPM F大調清脆鋼琴×R&B Pop", "💖 \"Just The Way You Are!\" 鑽石手告白", "📈 不追妖股一夜情×偏愛穩健績優股", "🎤 溫柔靈魂男聲×絲滑浪漫 R&B 說唱"]
+  },
   "adele-someonelikeyou": {
     nameZh: "Adele《Someone Like You》風：催淚純鋼琴靈魂抒情 ×「下一檔飆股像你一樣」賣飛釋懷神曲 (135 BPM / 68 Half-Time)",
     defaultBpm: 135,
@@ -717,8 +734,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "adele-someonelikeyou",
-  bpm: 135,
+  preset: "bruno-justtheway",
+  bpm: 109,
   topics: new Set([
     "buffettFarewell",
     "jensenHearing",
@@ -3686,6 +3703,184 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildBrunoJustTheWayPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "每當我看見你的Ｋ線，沒有任何一點我想改變！因為你本就如此耀眼，就愛你這支飆股本來的容顏！(Just the way you are!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "When I see your chart, there's not a thing that I would change! 'Cause you're amazing, just the way you are!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、波克夏";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Berkshire";
+
+  const lyricsZh = `[Intro: Bright F-Major Staccato Piano Chords & Crisp Hip-Hop Snare Groove (${bpm} BPM)]
+[Male Pop-R&B Vocalist - Bruno Mars Silky Tenor Style]
+(Bouncing warm piano riff & upbeat drum pocket)
+
+[Verse 1: Sweet Charming R&B Pop Melody Over Rhythmic Piano]
+[Male Vocalist]
+喔，你的Ｋ線、你的Ｋ線，亮得讓滿天星光都退讓
+你的均線、你的均線，多頭排列天生就漂亮流暢
+你如此迷人，我每天開盤都要為你歌唱
+我知道、我知道，空頭唱衰時你偶爾也會迷惘
+真遺憾他們看不懂我眼裡的寶藏
+每次洗盤你問我「還抱得住嗎」，我只看緊你的方向
+然後對你唱——
+
+[Chorus: Uplifting Singalong R&B Pop Hook With Warm Synth Swell!]
+[Male Vocalist]
+${hookLineZh}
+當你跳空開高微笑，整個市場都停下來為你傾倒 (The whole world stops and stares for a while!)
+因為你本就如此閃耀，就愛你本來的樣子剛剛好！(Just the way you are!)
+Yeah!
+
+[Verse 2: Bouncy Piano Groove + Smooth Romantic R&B Male Rap Verse]
+[Male Vocalist]
+你的股息、你的股息，像午後暖陽照進帳戶裡頭
+你的財報、你的財報，每一季成長都讓我心動點頭
+你如此耀眼，我只想長抱陪你一起白頭
+[Male Rapper - Silky, rhythmic, charming R&B pop rap flow]
+別人愛追一天漲停隔天跌停的妖股心跳狂飆
+我卻偏愛 ${stockList} 穩穩墊高底部的優雅步調
+不需要天花亂墜的假新聞替你大肆吹捧包裝
+扎實的營收跟毛利率就是你最迷人的光芒萬丈
+就算偶爾大盤吹冷風，我照樣把你緊緊抱牢
+因為真正的價值從不靠濾鏡，時間會證明你最閃耀！
+
+[Chorus: Full Warm Harmony & Bouncing Hip-Hop Pop Groove!]
+[Male Vocalist]
+${hookLineZh}
+當你跳空開高微笑，整個市場都停下來為你傾倒
+因為你本就如此閃耀，就愛你本來的樣子剛剛好！(Just the way you are!)
+
+[Bridge: Iconic Chant & Handclap Breakdown Building Back Up!]
+[Male Vocalist]
+The way you are, the way you are! (就是你原本的模樣！)
+手握 ${stockList} 穩穩向上，你本就如此耀眼——
+Just the way you are!
+
+[Final Chorus: Maximum Feel-Good Singalong & Soaring Tenor Ad-Libs!]
+[Male Vocalist]
+${hookLineZh}
+當你跳空開高微笑，整個市場都停下來為你傾倒
+因為你本就如此閃耀，就愛你本來的樣子剛剛好！
+Just the way you are!
+
+[Outro: Crisp Piano Riff Fade & Warm Vocal Smile]
+Yeah, just the way you are... (就愛你本來的樣子剛剛好！)
+[End]`;
+
+  const lyricsEn = `[Intro: Bright F-Major Staccato Piano Chords & Crisp Hip-Hop Snare Groove (${bpm} BPM)]
+[Male Pop-R&B Vocalist - Bruno Mars Silky Tenor Style]
+(Bouncing warm piano riff & upbeat drum pocket)
+
+[Verse 1: Sweet Charming R&B Pop Melody Over Rhythmic Piano]
+[Male Vocalist]
+Oh, your candles, your candles make the whole exchange look like it's not shining
+Your moving lines, your moving lines climb up so clean without even trying
+You're so dependable, and I hold you every day
+Yeah, I know, I know when the bears talk loud you think they won't believe me
+And it's so, it's so sad to think the crowd don't see what I see
+Every pullback when you ask me, "Do I look okay?"
+I say—
+
+[Chorus: Uplifting Singalong R&B Pop Hook With Warm Synth Swell!]
+[Male Vocalist]
+${hookLineEn}
+And when you climb, the whole street stops and stares for a while!
+'Cause you're amazing, just the way you are!
+Yeah!
+
+[Verse 2: Bouncy Piano Groove + Smooth Romantic R&B Male Rap Verse]
+[Male Vocalist]
+Your earnings, your earnings beat the street without a single flashy show
+Your compound curve, your compound curve is the sweetest rhythm that I know
+You're so remarkable, I'll never let you go
+[Male Rapper - Silky, rhythmic, charming R&B pop rap flow]
+Everybody else is chasing meme-stock fireworks overnight
+While I'm right here with ${stockListEn}, watching steady candles climb
+Don't need loud hype or flashy headlines just to prove your worth
+Real free cash flow and widening moats outlast every storm on earth
+Even when the macro shakes and headlines try to scare the crowd
+I'm holding tight because you're shining like the brightest star around!
+
+[Chorus: Full Warm Harmony & Bouncing Hip-Hop Pop Groove!]
+[Male Vocalist]
+${hookLineEn}
+And when you climb, the whole street stops and stares for a while!
+'Cause you're amazing, just the way you are!
+
+[Bridge: Iconic Chant & Handclap Breakdown Building Back Up!]
+[Male Vocalist]
+The way you are, the way you are!
+Holding ${stockListEn} through every season—you're amazing
+Just the way you are!
+
+[Final Chorus: Maximum Feel-Good Singalong & Soaring Tenor Ad-Libs!]
+[Male Vocalist]
+${hookLineEn}
+And when you climb, the whole street stops and stares for a while!
+'Cause you're amazing, just the way you are!
+
+[Outro: Crisp Piano Riff Fade & Warm Vocal Smile]
+Yeah, just the way you are...
+[End]`;
+
+  return {
+    zh: {
+      title: "就愛你這支飆股本來的樣子 (Just The Way You Are / 鑽石手甜蜜情歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI甜蜜鋼琴R&B】《就愛你這支飆股本來的樣子》｜致敬 Bruno Mars〈Just The Way You Are〉！鑽石手長抱績優股告白神曲 (${bpm} BPM)`,
+        `《就愛你這支飆股本來的樣子》Just The Way You Are｜「每當我看見你的Ｋ線，沒有任何一點我想改變！」109 BPM 浪漫鋼琴情歌`,
+        `不追妖股一夜情！💖📈 致敬 Bruno Mars〈Just The Way You Are〉獻給最穩健的核心績優股！`
+      ],
+      ytDesc: `🎹💖「每當我看見你的Ｋ線，沒有任何一點我想改變！因為你本就如此耀眼，就愛你這支飆股本來的容顏！」
+致敬 Bruno Mars 經典 109 BPM F 大調浪漫鋼琴 R&B 神曲〈Just The Way You Are〉，這首《就愛你這支飆股本來的樣子》獻給每一位不追短線妖股、專情長抱 ${stockList} 等優質護城河龍頭的鑽石手投資人！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM F 大調清脆斷奏鋼琴 × 輕快 Hip-Hop 鼓組與溫暖 R&B 合成器
+• 工整連押甜蜜副歌：「${hookLineZh}」
+• 絲滑浪漫 R&B 說唱：扎實營收與毛利率就是最迷人的光芒，時間會證明你最閃耀！
+
+💬 你投資組合裡最想長抱一輩子的「真愛股」是哪一檔？留言區告白 💖📈！
+
+#台股 #美股 #BrunoMars #JustTheWayYouAre #鑽石手 #價值投資 #台積電 #輝達 #SunoAI #AI音樂 #浪漫RnB`
+    },
+    en: {
+      title: "就愛你這支飆股本來的樣子 (Just The Way You Are / Diamond Hands Serenade)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Just The Way You Are (Diamond Hands Serenade) | 109 BPM Romantic Piano R&B Pop for Long-Term Investors (Bruno Mars Style)`,
+        `"When I See Your Chart, There's Not a Thing That I Would Change!" 💖📈 Feel-Good R&B Pop Stock Anthem`,
+        `Skipping Meme Hype for True Compounders 🎹✨ 109 BPM Bruno Mars-Style Piano Pop & Melodic Rap`
+      ],
+      ytDesc: `🎹💖 "When I see your chart, there's not a thing that I would change—'cause you're amazing, just the way you are!"
+Inspired by Bruno Mars' timeless 109 BPM F-major piano R&B pop classic "Just The Way You Are", this feel-good serenade celebrates long-term investors staying loyal to quality compounders like ${stockListEn} instead of chasing short-lived meme hype!
+
+🎧 Track Highlights:
+• ${bpm} BPM bright F-major staccato piano chords & crisp hip-hop drum groove
+• Sweet Singalong Hook: "${hookLineEn}"
+• Smooth R&B rap verse celebrating free cash flow, wide moats, and steady compounding!
+
+💬 Which stock in your portfolio are you holding forever? Drop its ticker below 💖📈!
+
+#WallStreetPop #BrunoMars #JustTheWayYouAre #DiamondHands #Compounding #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildAdeleSomeoneLikeYouPackage(p, bpm, flags) {
@@ -10826,6 +11021,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "bruno-justtheway") {
+    return buildBrunoJustTheWayPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "adele-someonelikeyou") {
     return buildAdeleSomeoneLikeYouPackage(p, bpm, {
       hasNvda,
@@ -11498,6 +11704,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "bruno-justtheway": "epic-anthem",
   "adele-someonelikeyou": "ballad-emo",
   "kelly-stronger": "epic-anthem",
   "adela-aintinla": "dark-club",
