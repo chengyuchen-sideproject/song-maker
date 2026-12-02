@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "bkx9kCdaaMg": {
+    title: "One Direction《Midnight Memories》155 BPM 80s 體育館拍手硬式搖滾 × 午夜夜盤回憶錄",
+    bpm: 155,
+    preset: "oned-midnight",
+    vibe: "標誌性 155 BPM（78 Half-Time）F♯ 小調 80 年代體育館重踏鼓點與萬人拍手硬式搖滾吉他 Riff × 男團熱血嘶吼大合唱（「Midnight Memories, oh-oh-oh! 午夜夜盤的回憶！Do it, do it, do it, do it!」）× 熬夜盯美股夜盤與兄弟並肩作戰的熱血搖滾說唱！",
+    dna: ["🎸 155 BPM 80s 體育館拍手硬式搖滾", "🌙 \"Midnight Memories, Oh-Oh-Oh!\"", "☕ 凌晨兩點盯美股夜盤×戰友不睡覺狂歡", "🎤 男團熱血大合唱×疾馳 Pop-Rock 說唱"]
+  },
   "PstrAfoMKlc": {
     title: "Christina Aguilera《Fighter》95 BPM 交響弦樂×硬核電吉他戰歌 × 感謝主力把我練成戰士",
     bpm: 95,
@@ -321,6 +328,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "oned-midnight": {
+    nameZh: "One Direction《Midnight Memories》風：155 BPM 80s 體育館拍手硬式搖滾 ×「午夜夜盤回憶錄」不睡覺狂歡戰歌 (155 BPM)",
+    defaultBpm: 155,
+    sunoStyleZh:
+      "High-energy 80s-inspired Arena Pop-Rock, Glam-Rock Clap-Along & Anthemic Boyband Rock banger (One Direction 'Midnight Memories' style), {BPM} BPM half-time stomp feel, F# minor crunchy distorted power-chord electric guitar riff, thunderous stomping stadium drums and rhythmic crowd handclaps, energetic youthful male rock-pop group vocals shouting an explosive singalong chorus ('Midnight Memories, oh-oh-oh! 午夜夜盤的回憶！Do it, do it, do it, do it!') paired with a fiery fast-paced rock-rap verse celebrating midnight US-market trading sessions",
+    sunoStyleEn:
+      "High-energy 80s-inspired Arena Pop-Rock, Glam-Rock Clap-Along & Anthemic Boyband Rock banger (One Direction 'Midnight Memories' style), {BPM} BPM half-time stomp feel, F# minor crunchy distorted power-chord electric guitar riff, thunderous stomping stadium drums and crowd handclaps, energetic male rock-pop group vocals belting the huge singalong hook ('Midnight Memories, oh-oh-oh! Baby you and me, chasing green candles on the screen! Do it, do it, do it, do it!') paired with an adrenaline-pumped rock-rap verse about late-night Wall Street sessions",
+    sunoExclude: "slow acoustic folk, sleepy lo-fi ambient, sad piano ballad, classical opera, minimal jazz",
+    dnaTags: ["🎸 155 BPM 80s 體育館拍手硬式搖滾", "🌙 \"Midnight Memories, Oh-Oh-Oh!\"", "☕ 凌晨兩點盯美股夜盤×戰友不睡覺狂歡", "🎤 男團熱血大合唱×疾馳 Pop-Rock 說唱"]
+  },
   "christina-fighter": {
     nameZh: "Christina Aguilera《Fighter》風：95 BPM 交響弦樂×狂暴電吉他靈魂搖滾 ×「感謝主力把我練成戰士」覺醒戰歌 (95 BPM)",
     defaultBpm: 95,
@@ -785,8 +802,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "christina-fighter",
-  bpm: 95,
+  preset: "oned-midnight",
+  bpm: 155,
   topics: new Set([
     "buffettFarewell",
     "jensenHearing",
@@ -3754,6 +3771,189 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildOneDMidnightPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "午夜夜盤的回憶！(Midnight Memories, oh-oh-oh!) 凌晨兩點戰友並肩盯盤不曾放棄！(Do it, do it, do it, do it!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "Midnight Memories, oh-oh-oh! Baby you and me, chasing green candles on the screen! Never saying no, just do it, do it, do it, do it!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、波克夏";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Berkshire";
+
+  const lyricsZh = `[Intro: Stomping 80s Arena Drums, Rhythmic Handclaps & Crunchy F#-Minor Electric Guitar Riff (${bpm} BPM)]
+[Male Rock-Pop Group Vocals - One Direction Arena Anthem Style]
+(Heavy stomp-stomp-clap arena rock beat & roaring guitar chords)
+
+[Verse 1: Driving Glam-Rock Beat & Rebellious Midnight Energy]
+[Male Vocalist 1 & 2]
+剛下班就衝回房間把雙螢幕點亮
+美股開盤鐘聲響起全場熱血滾燙
+群組裡名嘴吵翻天像擠爆的派對現場
+閒言閒語滿天飛，我們戴起耳機全都不放在心上
+說我太瘋狂，但我只照自己的劇本出招
+咖啡一杯接一杯，現在的我最清楚自己要什麼目標！(Ooh!)
+
+[Chorus: Explosive Stadium Clap-Along Rock Anthem & Group Shout!]
+[Full Male Group Harmony]
+${hookLineZh}
+高聲唱著——
+午夜夜盤的回憶！(Midnight Memories, oh-oh-oh!)
+不管多空行情走到哪裡都全力出擊
+絕不說放棄，直接——Do it, do it, do it, do it!
+
+[Verse 2: Bouncing Arena Guitar + High-Energy Rock-Rap Male Verse]
+[Male Vocalist 3]
+穿著帽踢配冰美式，眼神鎖定前高不回頭
+不管明天大盤怎麼演，今晚先抓準這波節奏！
+[Male Rapper - Fiery, energetic, tight-rhyming arena rock-rap flow]
+台北時間半夜一點半，整座城市早就熄燈入眠
+我們還在盯著費半跟 ${stockList} 的跳空Ｋ線眼神發電
+聯準會鮑爾還沒開口，夜盤已經先演完三場大戲上演
+別人笑我們熬夜盯盤太癡狂，卻不懂我們抓準趨勢的快感無限
+設好停損、控制倉位，每個午夜都寫成最狂的複利詩篇
+等到天亮台股開盤跳空直衝，就是我們舉杯慶功的時間！
+
+[Chorus: Full-Throttle Crunchy Guitars & Crowd Handclaps!]
+[Full Male Group Harmony]
+${hookLineZh}
+午夜夜盤的回憶！(Midnight Memories, oh-oh-oh!)
+不管多空行情走到哪裡都全力出擊
+Do it, do it, do it, do it!
+
+[Bridge: Stripped-Back Stomping Drums & Crowd Singalong Build!]
+[Male Vocalist 4 + Group]
+你和我還有這群操盤兄弟
+熬過多少夜盤震盪從沒說過放棄
+寶貝，這才是黑夜存在的意義！
+管它盤面瘋得多麼不可思議
+今晚就讓腎上腺素衝破天際
+我還不想停下，再來一波漲停奇蹟！(Give me more!)
+
+[Final Chorus: Maximum Arena Explosion, Soaring High Notes & Stadium Roar!]
+[Full Male Group Harmony]
+${hookLineZh}
+手握 ${stockList} 熬過長夜，迎向破曉的勝利！
+Midnight Memories, oh-oh-oh!
+Anywhere we go, never saying no—just do it, do it, do it, do it!
+
+[Outro: Final Stomping Guitar Chord & Crowd Cheer]
+Midnight Memories! Do it, do it, do it, do it!
+[End]`;
+
+  const lyricsEn = `[Intro: Stomping 80s Arena Drums, Rhythmic Handclaps & Crunchy F#-Minor Electric Guitar Riff (${bpm} BPM)]
+[Male Rock-Pop Group Vocals - One Direction Arena Anthem Style]
+(Heavy stomp-stomp-clap arena rock beat & roaring guitar chords)
+
+[Verse 1: Driving Glam-Rock Beat & Rebellious Midnight Energy]
+[Male Vocalist 1 & 2]
+Straight off the commute to the opening bell
+Charts lit up bright, yeah you could never tell
+Big trading room with a crowded chat
+Gurus talk loud but we ain't listening to that
+Tell me that I'm wild, still I trade how I please
+Cold iced coffee in the midnight breeze
+Now I'm at the stage when I know what I need—ooh!
+
+[Chorus: Explosive Stadium Clap-Along Rock Anthem & Group Shout!]
+[Full Male Group Harmony]
+${hookLineEn}
+Singing Midnight Memories, oh-oh-oh!
+Anywhere we go, never saying no—just do it, do it, do it, do it!
+
+[Verse 2: Bouncing Arena Guitar + High-Energy Rock-Rap Male Verse]
+[Male Vocalist 3]
+Hoodie pulled up with the ticker feed glow
+Don't look back baby, watch this breakout go!
+[Male Rapper - Fiery, energetic, tight-rhyming arena rock-rap flow]
+Two A.M. on the clock while the whole city's asleep
+We got eyes on the futures and promises to keep
+Watching ${stockListEn} as the after-hours candles ignite
+Riding momentum with discipline straight through the night
+No reckless FOMO, just a tight risk plan and a steady hand
+By the time the morning sun hits the floor, we've already won the stand!
+
+[Chorus: Full-Throttle Crunchy Guitars & Crowd Handclaps!]
+[Full Male Group Harmony]
+${hookLineEn}
+Singing Midnight Memories, oh-oh-oh!
+Do it, do it, do it, do it!
+
+[Bridge: Stripped-Back Stomping Drums & Crowd Singalong Build!]
+[Male Vocalist 4 + Group]
+You and me and all our trading friends
+Never backing down before the session ends
+Baby, this is what the night is for!
+Even when the tape ain't making sense
+Keep the stops tight, cut out the suspense
+I don't wanna stop, so give me more!
+
+[Final Chorus: Maximum Arena Explosion, Soaring High Notes & Stadium Roar!]
+[Full Male Group Harmony]
+${hookLineEn}
+Riding ${stockListEn} straight into the sunrise!
+Midnight Memories, oh-oh-oh!
+Anywhere we go, never saying no—just do it, do it, do it, do it!
+
+[Outro: Final Stomping Guitar Chord & Crowd Cheer]
+Midnight Memories! Do it, do it, do it, do it!
+[End]`;
+
+  return {
+    zh: {
+      title: "午夜夜盤回憶錄 (Midnight Market Memories / 美股夜盤搖滾狂歡)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI體育館拍手搖滾】《午夜夜盤回憶錄》｜致敬 One Direction〈Midnight Memories〉！凌晨兩點盯美股夜盤熱血戰歌 (${bpm} BPM)`,
+        `《午夜夜盤回憶錄》Midnight Memories｜「凌晨兩點戰友並肩盯盤不曾放棄！」80s 硬式搖滾大合唱`,
+        `誰半夜不睡覺在盯美股夜盤？🌙🎸 致敬 One Direction〈Midnight Memories〉最燃夜盤狂歡曲！`
+      ],
+      ytDesc: `🌙🎸「Midnight Memories, oh-oh-oh! 凌晨兩點戰友並肩盯盤不曾放棄！Do it, do it, do it, do it!」
+致敬 One Direction 經典 80s 體育館拍手硬式搖滾神曲〈Midnight Memories〉，這首《午夜夜盤回憶錄》獻給每一位在台北深夜點亮雙螢幕、守著美股開盤、聯準會與 ${stockList} 跳空行情的熱血夜盤戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM（78 Half-Time）F♯ 小調 80s 體育館重踏戰鼓 × 萬人拍手失真電吉他 Riff
+• 工整連押熱血副歌：「${hookLineZh}」
+• 疾馳搖滾說唱 × 兄弟大合唱 Bridge：設好停損、控制倉位，每個午夜都寫成最狂的複利詩篇！
+
+💬 你最難忘的一次「熬夜盯美股夜盤」是哪一天？留言區分享你的午夜回憶 🌙🎸！
+
+#台股 #美股 #OneDirection #MidnightMemories #午夜夜盤 #美股夜盤 #台積電 #輝達 #SunoAI #AI音樂 #硬式搖滾`
+    },
+    en: {
+      title: "午夜夜盤回憶錄 (Midnight Market Memories / Late-Night Futures Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Midnight Market Memories | 155 BPM 80s Arena Clap-Rock Late-Night Trader Anthem (One Direction Style)`,
+        `"Midnight Memories, Oh-Oh-Oh!" 🌙🎸 Chasing Green Candles at 2 A.M. | Stadium Pop-Rock Banger`,
+        `Trading After Hours While The City Sleeps 🔥 80s Glam-Rock Handclap Anthem & Rock-Rap`
+      ],
+      ytDesc: `🌙🎸 "Midnight Memories, oh-oh-oh! Baby you and me, chasing green candles on the screen! Do it, do it, do it, do it!"
+Inspired by One Direction's stomping 80s arena clap-rock anthem "Midnight Memories", this high-voltage banger celebrates late-night traders watching futures, earnings, and leaders like ${stockListEn} while the rest of the city sleeps!
+
+🎧 Track Highlights:
+• ${bpm} BPM (78 Half-Time stomp) F# minor crunchy power-chord guitars & stadium crowd handclaps
+• Shout-Along Hook: "${hookLineEn}"
+• High-energy rock-rap verse & brotherhood bridge made for midnight market sessions!
+
+💬 What's your wildest 2 A.M. market memory? Drop it below 🌙🎸!
+
+#WallStreetRock #OneDirection #MidnightMemories #AfterHoursTrading #NightFutures #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildChristinaFighterPackage(p, bpm, flags) {
@@ -11615,6 +11815,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "oned-midnight") {
+    return buildOneDMidnightPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "christina-fighter") {
     return buildChristinaFighterPackage(p, bpm, {
       hasNvda,
@@ -12331,6 +12542,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "oned-midnight": "punk-rock",
   "christina-fighter": "punk-rock",
   "bastille-pompeii": "epic-anthem",
   "bruno-lazysong": "jazz-chill",
