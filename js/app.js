@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "CevxZvSJLk8": {
+    title: "Katy Perry《Roar》90 BPM 叢林戰鼓力量流行聖歌 × 聽見我的多頭怒吼 (散戶王者覺醒)",
+    bpm: 90,
+    preset: "katy-roar",
+    vibe: "標誌性 90 BPM B♭ 大調震撼重踏戰鼓與清脆節奏鋼琴 × Katy Perry 式高亢爆發女聲大合唱（「I got the eye of the tiger, a fighter, dancing through the fire! 因為我才是最後的王者，你將聽見我的多頭怒哮！ROAR!」）× 霸氣覺醒說唱宣告從溫順韭菜蛻變為叢林王者！",
+    dna: ["🦁 90 BPM 叢林戰鼓×力量流行 Power-Pop", "🔥 \"You're Gonna Hear Me ROAR!\"", "🐯 猛虎之眼×火海起舞→散戶王者覺醒", "🎤 高亢爆發女聲×霸氣體育館說唱"]
+  },
   "bkx9kCdaaMg": {
     title: "One Direction《Midnight Memories》155 BPM 80s 體育館拍手硬式搖滾 × 午夜夜盤回憶錄",
     bpm: 155,
@@ -328,6 +335,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "katy-roar": {
+    nameZh: "Katy Perry《Roar》風：90 BPM 叢林戰鼓力量流行聖歌 ×「聽見我的多頭怒吼」散戶王者覺醒戰歌 (90 BPM)",
+    defaultBpm: 90,
+    sunoStyleZh:
+      "Empowering Arena Power-Pop, Stomping Stadium Drum Anthem & Pop-Rock banger (Katy Perry 'Roar' style), {BPM} BPM, Bb major pounding tribal stadium drums, bright rhythmic piano chords, soaring shimmering synth swells, powerhouse commanding female pop vocalist belting a massive triumphant chorus ('I got the eye of the tiger, a fighter, dancing through the fire! 因為我才是最後的王者，你將聽見我的勝利怒哮！You're gonna hear me ROAR!') paired with a fierce confident arena pop-rap verse about rising from retail sheep to market champion",
+    sunoStyleEn:
+      "Empowering Arena Power-Pop, Stomping Stadium Drum Anthem & Pop-Rock banger (Katy Perry 'Roar' style), {BPM} BPM, Bb major pounding tribal stadium drums, bright rhythmic piano chords, soaring anthemic synths, powerhouse commanding female pop vocalist delivering the huge triumphant hook ('I got the eye of the tiger, a fighter, dancing through the fire, 'cause I am a champion and you're gonna hear me ROAR!') paired with a fierce confident arena pop-rap verse celebrating total market transformation",
+    sunoExclude: "sad crying ballad, sleepy lo-fi chill, dark horror trap, heavy death metal growls, minimal solo flute",
+    dnaTags: ["🦁 90 BPM 叢林戰鼓×力量流行 Power-Pop", "🔥 \"You're Gonna Hear Me ROAR!\"", "🐯 猛虎之眼×火海起舞→散戶王者覺醒", "🎤 高亢爆發女聲×霸氣體育館說唱"]
+  },
   "oned-midnight": {
     nameZh: "One Direction《Midnight Memories》風：155 BPM 80s 體育館拍手硬式搖滾 ×「午夜夜盤回憶錄」不睡覺狂歡戰歌 (155 BPM)",
     defaultBpm: 155,
@@ -802,8 +819,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "oned-midnight",
-  bpm: 155,
+  preset: "katy-roar",
+  bpm: 90,
   topics: new Set([
     "buffettFarewell",
     "jensenHearing",
@@ -3771,6 +3788,196 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildKatyRoarPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "我擁有猛虎般的雙眼，在熊市火海裡無畏燃燒！因為我才是這場戰役的冠軍，你將聽見我的勝利怒哮！(You're gonna hear me ROAR!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "I got the eye of the tiger, a fighter, dancing through the fire! 'Cause I am a champion, and you're gonna hear me ROAR!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、波克夏";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Berkshire";
+
+  const lyricsZh = `[Intro: Stomping Bb-Major Tribal Stadium Drums & Bright Rhythmic Piano Chords (${bpm} BPM)]
+[Female Pop Vocalist - Katy Perry Powerhouse Anthem Style]
+(Heavy pounding tom drums & crisp rhythmic piano pulse)
+
+[Verse 1: Restrained Confident Build Over Pulsing Piano & Drums]
+[Female Vocalist]
+過去我總是屏住呼吸，乖乖聽信群組的風向
+怕錯過行情不敢反抗，只能默默點頭退讓
+忘了自己也能主宰方向，任由主力推到斷頭邊緣搖晃
+沒有自己的交易信仰，才會每波陷阱都往裡頭撞
+
+[Pre-Chorus: Rising Thunderous Snare Roll & Empowering Lift!]
+[Female Vocalist]
+你把我壓在地板洗盤，但我拍拍灰塵重新站起來 (You held me down, but I got up!)
+你聽見突破帶量的雷鳴，正把空頭防線震得崩壞 (Like thunder, gonna shake your ground!)
+你把我壓在地板洗盤，這一次我徹底清醒過來
+一切局勢我看得明明白白！(I see it all, I see it now!)
+
+[Chorus: Explosive Stadium Power-Pop Hook & Layered Arena Choir!]
+[Female Vocalist]
+${hookLineZh}
+比叢林雄獅更加響亮，把所有雜訊全都震掉！(Louder, louder than a lion!)
+因為我才是最後的王者，你將聽見我的多頭怒哮！(You're gonna hear me ROAR!)
+Oh-oh-oh-oh-oh-oh-oh!
+Oh-oh-oh-oh-oh-oh-oh!
+You're gonna hear me ROAR!
+
+[Verse 2: Triumphant Groove + Fierce Arena Pop-Rap Male Verse]
+[Female Vocalist]
+現在我像蝴蝶般輕盈閃過誘多圈套
+又像蜜蜂般精準出擊，從谷底一路殺回最高榮耀！(Went from zero to my own hero!)
+[Male Rapper - Confident, stomping, tight-rhyming arena pop-rap flow]
+曾經我是任人宰割的溫順羊群，隨便一根黑棒就心驚膽戰
+如今我煉出猛虎的眼神，用紀律跟風控把勝率徹底翻轉
+精準鎖定 ${stockList} 的突破量能，絕不再跟風盲目追單
+就算大盤千點震盪風聲鶴唳，我的倉位依然穩如泰山
+從零開始一步步踩碎質疑，把過去的學費連本帶利討還
+叢林戰鼓已經敲響，準備好聽見這聲震動華爾街的吶喊！
+
+[Chorus: Full Stadium Synth Swell & Thunderous Drum Climax!]
+[Female Vocalist]
+${hookLineZh}
+比叢林雄獅更加響亮，把所有雜訊全都震掉！
+Oh-oh-oh-oh-oh-oh-oh!
+You're gonna hear me ROAR!
+
+[Bridge: Iconic Tribal Drum Breakdown & Crowd Chant!]
+[Female Vocalist + Stadium Choir]
+Roar! Roar! Roar! Roar! Roar!
+拍落身上的灰塵，點燃心裡的火焰——
+手握 ${stockList} 迎風破浪，全場準備好聽見我的怒哮！
+
+[Final Chorus: Maximum Arena Powerhouse Belt & Soaring High Notes!]
+[Female Vocalist]
+${hookLineZh}
+Louder, louder than a lion!
+'Cause I am a champion, and you're gonna hear me ROAR!
+Oh-oh-oh-oh-oh-oh-oh!
+You're gonna hear me ROAR!
+
+[Outro: Final Stomping Drum Hit & Triumphant Vocal Echo]
+You're gonna hear me roar... (聽見我的多頭怒吼！)
+[End]`;
+
+  const lyricsEn = `[Intro: Stomping Bb-Major Tribal Stadium Drums & Bright Rhythmic Piano Chords (${bpm} BPM)]
+[Female Pop Vocalist - Katy Perry Powerhouse Anthem Style]
+(Heavy pounding tom drums & crisp rhythmic piano pulse)
+
+[Verse 1: Restrained Confident Build Over Pulsing Piano & Drums]
+[Female Vocalist]
+I used to bite my tongue and hold my breath, scared to cut a loser and clean the mess
+So I sat quietly, followed the herd politely
+I guess that I forgot I had a choice, let the market noise drown out my voice
+I stood for nothing, so I fell for every hype and trap!
+
+[Pre-Chorus: Rising Thunderous Snare Roll & Empowering Lift!]
+[Female Vocalist]
+You held me down, but I got up—already brushing off the dust!
+You hear my voice, you hear that sound—like thunder, gonna shake your ground!
+You held me down, but I got up—get ready 'cause I've had enough!
+I see it all, I see it now!
+
+[Chorus: Explosive Stadium Power-Pop Hook & Layered Arena Choir!]
+[Female Vocalist]
+${hookLineEn}
+Louder, louder than a lion!
+'Cause I am a champion, and you're gonna hear me ROAR!
+Oh-oh-oh-oh-oh-oh-oh!
+Oh-oh-oh-oh-oh-oh-oh!
+You're gonna hear me ROAR!
+
+[Verse 2: Triumphant Groove + Fierce Arena Pop-Rap Male Verse]
+[Female Vocalist]
+Now I'm floating like a butterfly, stinging like a bee—I earned my stripes!
+I went from zero to my own trading hero!
+[Male Rapper - Confident, stomping, tight-rhyming arena pop-rap flow]
+Used to follow panic headlines living in fear, now my charts and my thesis are crystal clear
+No more chasing fake breakouts or trading blind, locking onto ${stockListEn} with a disciplined mind
+Built an iron risk plan and I know where I stand, holding cash with composure till the setup's in hand
+When the breakout thunder gets rolling loud, watch the market champion rise above the crowd!
+
+[Chorus: Full Stadium Synth Swell & Thunderous Drum Climax!]
+[Female Vocalist]
+${hookLineEn}
+Louder, louder than a lion!
+Oh-oh-oh-oh-oh-oh-oh!
+You're gonna hear me ROAR!
+
+[Bridge: Iconic Tribal Drum Breakdown & Crowd Chant!]
+[Female Vocalist + Stadium Choir]
+Roar! Roar! Roar! Roar! Roar!
+Brushing off the drawdowns, riding ${stockListEn} into the light!
+
+[Final Chorus: Maximum Arena Powerhouse Belt & Soaring High Notes!]
+[Female Vocalist]
+${hookLineEn}
+Louder, louder than a lion!
+'Cause I am a champion, and you're gonna hear me ROAR!
+Oh-oh-oh-oh-oh-oh-oh!
+You're gonna hear me ROAR!
+
+[Outro: Final Stomping Drum Hit & Triumphant Vocal Echo]
+You're gonna hear me roar!
+[End]`;
+
+  return {
+    zh: {
+      title: "聽見我的多頭怒吼 (Roar / 散戶王者覺醒聖歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI叢林戰鼓聖歌】《聽見我的多頭怒吼》｜致敬 Katy Perry〈Roar〉！從溫順羊群蛻變為市場王者 (${bpm} BPM)`,
+        `《聽見我的多頭怒吼》Roar｜「猛虎之眼×火海起舞！你將聽見我的勝利怒哮！」90 BPM 力量流行大合唱`,
+        `拍拍灰塵重新站起來！🦁🔥 致敬 Katy Perry〈Roar〉最燃台美股王者覺醒戰歌！`
+      ],
+      ytDesc: `🦁🔥「I got the eye of the tiger, a fighter, dancing through the fire! 因為我才是最後的王者，你將聽見我的勝利怒哮！ROAR!」
+致敬 Katy Perry 經典 90 BPM 叢林戰鼓力量流行聖歌〈Roar〉，這首《聽見我的多頭怒吼》獻給每一位告別盲從跟風、拍落震盪灰塵、鎖定 ${stockList} 蛻變為市場王者的覺醒交易員！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM B♭ 大調震撼叢林戰鼓 × 清脆節奏鋼琴與體育館力量流行合成器
+• 工整連押爆發副歌：「${hookLineZh}」
+• 霸氣體育館說唱 × 萬人齊吼 Bridge：從零開始踩碎質疑，準備好聽見這聲震動華爾街的吶喊！
+
+💬 你是從哪一刻開始「不再盲從群組、建立自己系統」的？留言區發出你的怒吼 🦁🔥！
+
+#台股 #美股 #KatyPerry #Roar #多頭怒吼 #交易覺醒 #台積電 #輝達 #SunoAI #AI音樂 #力量流行`
+    },
+    en: {
+      title: "聽見我的多頭怒吼 (Roar / Market Champion Awakening Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Roar (Market Champion Awakening) | 90 BPM Stadium Power-Pop & Arena Rap Anthem (Katy Perry Style)`,
+        `"You're Gonna Hear Me ROAR!" 🦁🔥 Rising From Retail Sheep to Disciplined Market Champion`,
+        `Eye of the Tiger, Dancing Through Market Fire 🏆 90 BPM Tribal Drum Power-Pop Banger`
+      ],
+      ytDesc: `🦁🔥 "I got the eye of the tiger, a fighter, dancing through the fire—'cause I am a champion, and you're gonna hear me ROAR!"
+Inspired by Katy Perry's stadium-shaking 90 BPM Power-Pop anthem "Roar", this empowerment banger celebrates brushing off drawdowns, muting herd noise, and conquering the tape with leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM Bb-major pounding tribal stadium drums & bright rhythmic piano chords
+• Triumphant Singalong Hook: "${hookLineEn}"
+• Confident arena pop-rap verse + roaring crowd breakdown!
+
+💬 Ready to leave the herd behind and trade like a champion? Drop a 🦁 below!
+
+#WallStreetPop #KatyPerry #Roar #MarketChampion #TradingMindset #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildOneDMidnightPackage(p, bpm, flags) {
@@ -11815,6 +12022,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "katy-roar") {
+    return buildKatyRoarPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "oned-midnight") {
     return buildOneDMidnightPackage(p, bpm, {
       hasNvda,
@@ -12542,6 +12760,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "katy-roar": "epic-anthem",
   "oned-midnight": "punk-rock",
   "christina-fighter": "punk-rock",
   "bastille-pompeii": "epic-anthem",
