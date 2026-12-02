@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "fLexgOxsZu0": {
+    title: "Bruno Mars《The Lazy Song》88 BPM 陽光雷鬼口哨 Pop × 今天我不想看盤佛系躺平神曲",
+    bpm: 88,
+    preset: "bruno-lazysong",
+    vibe: "標誌性 88 BPM B 大調海島雷鬼反拍烏克麗麗與俏皮吹口哨前奏 × Bruno Mars 式慵懶幽默大合唱副歌（「Today I don't feel like trading anything! 今天我真的不想下任何一筆單，關掉軟體躺平最舒坦！」）× 佛系雷鬼說唱道出「不手賤亂沖反而賺最多」的最高境界！",
+    dna: ["🏝️ 88 BPM 海島雷鬼×俏皮吹口哨 Pop", "🛌 \"Today I Don't Feel Like Trading Anything!\"", "😎 關掉看盤軟體躺平×不手賤反而賺最多", "🎤 慵懶幽默男聲×輕鬆海島雷鬼說唱"]
+  },
   "LjhCEhWiKXk": {
     title: "Bruno Mars《Just The Way You Are》109 BPM 浪漫鋼琴 R&B Pop × 就愛你這支飆股本來的樣子",
     bpm: 109,
@@ -300,6 +307,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "bruno-lazysong": {
+    nameZh: "Bruno Mars《The Lazy Song》風：88 BPM 陽光海島雷鬼口哨 Pop ×「今天我不想看盤」佛系躺平神曲 (88 BPM)",
+    defaultBpm: 88,
+    sunoStyleZh:
+      "Sunny laid-back Reggae-Pop, Hawaiian Island Pop & Playful Acoustic Groove (Bruno Mars 'The Lazy Song' style), {BPM} BPM, B major cheerful catchy whistling hook, bouncy offbeat reggae ukulele and acoustic guitar skank, warm groovy bassline and relaxed rimshot drums, playful humorous male pop vocalist singing a super catchy lazy anthem ('Today I don't feel like trading anything! 今天我真的不想下任何一筆單！關掉軟體躺平最舒坦！Nothing at all!') paired with a breezy island reggae-rap verse celebrating hands-off long-term chilling",
+    sunoStyleEn:
+      "Sunny laid-back Reggae-Pop, Hawaiian Island Pop & Playful Acoustic Groove (Bruno Mars 'The Lazy Song' style), {BPM} BPM, B major cheerful catchy whistling hook, bouncy offbeat reggae ukulele and clean guitar skank, warm groovy bassline and relaxed drums, playful charismatic male pop vocalist delivering the iconic carefree hook ('Today I don't feel like trading anything, I just wanna lay in my bed, leave a message at the tone!') paired with a breezy humorous reggae-rap verse about skipping intraday noise and letting compounders chill",
+    sunoExclude: "heavy distorted metal, dark horror trap, sad crying ballad, aggressive industrial EDM, fast techno",
+    dnaTags: ["🏝️ 88 BPM 海島雷鬼×俏皮吹口哨 Pop", "🛌 \"Today I Don't Feel Like Trading Anything!\"", "😎 關掉看盤軟體躺平×不手賤反而賺最多", "🎤 慵懶幽默男聲×輕鬆海島雷鬼說唱"]
+  },
   "bruno-justtheway": {
     nameZh: "Bruno Mars《Just The Way You Are》風：109 BPM 浪漫鋼琴 R&B Pop ×「就愛你這支飆股本來的樣子」鑽石手情歌 (109 BPM)",
     defaultBpm: 109,
@@ -734,8 +751,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "bruno-justtheway",
-  bpm: 109,
+  preset: "bruno-lazysong",
+  bpm: 88,
   topics: new Set([
     "buffettFarewell",
     "jensenHearing",
@@ -3703,6 +3720,192 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildBrunoLazySongPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "今天我真的不想下任何一單！我只想賴在床上吹冷氣放空耍懶！(Today I don't feel like trading anything!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "Today I don't feel like trading anything! I just wanna lay in my bed and let my winners run!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、波克夏";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Berkshire";
+
+  const lyricsZh = `[Intro: Cheerful B-Major Whistling Melody & Bouncy Offbeat Reggae Ukulele Skank (${bpm} BPM)]
+[Male Pop-Reggae Vocalist - Bruno Mars Playful Laid-Back Style]
+(Whistling hook: doo-doo-doo-doo-doo-doo! Relaxed island rimshot groove)
+
+[Chorus: Super Catchy Carefree Reggae-Pop Singalong!]
+[Male Vocalist]
+${hookLineZh}
+不想盯著五檔跳動把眼睛看穿
+乾脆關掉看盤軟體躺平最舒坦
+因為今天我發誓，我連一張都不想換！
+Nothing at all! (Woo-hoo, woo-hoo, ooh!)
+Nothing at all! (Woo-hoo, woo-hoo, ooh!)
+
+[Verse 1: Playful Bouncing Reggae Guitar & Humorous Storytelling]
+[Male Vocalist]
+明天再去研究什麼技術線型跟量價
+今天我要把所有群組通知全都靜音退下
+穿著居家睡衣躺在沙發翹腳喝冰紅茶
+管它千點洗盤多空雙巴愛怎麼殺就怎麼殺
+反正只要不手賤亂沖就不會賠到回老家
+偶爾放自己一天公休，才是最高級的操盤兵法！
+
+[Chorus: Upbeat Whistle & Group Harmony Clap-Along!]
+[Male Vocalist]
+${hookLineZh}
+不想盯著五檔跳動把眼睛看穿
+乾脆關掉看盤軟體躺平最舒坦
+因為今天我發誓，我連一張都不想換！
+Nothing at all!
+
+[Verse 2: Breezy Island Groove + Laid-Back Reggae-Pop Male Rap Verse]
+[Male Vocalist]
+我明天一定會認真複盤整理選股清單
+也會把停損線畫得清清楚楚絕不偷懶
+但今天太陽這麼好，別逼我盯著紅綠閃個不完！
+[Male Rapper - Breezy, humorous, sun-soaked island reggae rap flow]
+交易圈有句老話說得超級實在：越勤勞亂按越容易被主力收割打敗
+我早就把 ${stockList} 穩穩買在低檔放著蓋牌
+管它盤中消息滿天飛、名嘴在電視上吼到破音失態
+我戴上墨鏡吹著口哨去海邊喝椰子水多麼自在
+有時候「什麼都不做」才是投資裡最頂尖的姿態
+睡飽醒來帳戶照樣長大，佛系躺平才是真王牌！
+
+[Bridge: Playful Spoken-Sung Breakdown With Finger Snaps]
+[Male Vocalist]
+Oh, yes I said it, I said it! (對啦，我今天就是要放假！)
+不當沖、不追高、不看夜盤發抖——
+把 ${stockList} 交給時間複利，老子先去睡午覺！
+
+[Final Chorus: Full Sunny Island Singalong, Whistling & Feel-Good Vibes!]
+[Male Vocalist]
+${hookLineZh}
+不想盯著五檔跳動把眼睛看穿
+乾脆關掉看盤軟體躺平最舒坦
+因為今天我發誓，我連一張都不想換！
+Nothing at all! (Woo-hoo, woo-hoo, ooh!)
+
+[Outro: Cheerful Whistling Fade-Out & Acoustic Ukulele Strum]
+(Whistling gently into the sunset) Nothing at all... 今天就是不看盤！
+[End]`;
+
+  const lyricsEn = `[Intro: Cheerful B-Major Whistling Melody & Bouncy Offbeat Reggae Ukulele Skank (${bpm} BPM)]
+[Male Pop-Reggae Vocalist - Bruno Mars Playful Laid-Back Style]
+(Whistling hook: doo-doo-doo-doo-doo-doo! Relaxed island rimshot groove)
+
+[Chorus: Super Catchy Carefree Reggae-Pop Singalong!]
+[Male Vocalist]
+${hookLineEn}
+Don't feel like checking my brokerage phone
+So leave a price alert at the tone
+'Cause today I swear I'm not trading anything!
+Nothing at all! (Woo-hoo, woo-hoo, ooh!)
+Nothing at all! (Woo-hoo, woo-hoo, ooh!)
+
+[Verse 1: Playful Bouncing Reggae Guitar & Humorous Storytelling]
+[Male Vocalist]
+Tomorrow I'll wake up and study every moving line
+Today I'm kicking back in my chair feeling totally fine
+Flip the phone on airplane mode, mute the panic screen
+Sipping iced coffee in my pajamas living the dream
+Chasing every noisy tick only makes a trader sick
+Taking one whole day off is my smartest market trick!
+
+[Chorus: Upbeat Whistle & Group Harmony Clap-Along!]
+[Male Vocalist]
+${hookLineEn}
+Don't feel like checking my brokerage phone
+So leave a price alert at the tone
+'Cause today I swear I'm not trading anything!
+Nothing at all!
+
+[Verse 2: Breezy Island Groove + Laid-Back Reggae-Pop Male Rap Verse]
+[Male Vocalist]
+Tomorrow I'll journal my entries and update my plan
+Watch the macro headlines like a disciplined fan
+But right now the sunshine's calling, catch me if you can!
+[Male Rapper - Breezy, humorous, sun-soaked island reggae rap flow]
+Funny how the busiest hands watch their profits fade
+The best money I ever made was the trade I never made
+Already parked my core in ${stockListEn} and locked the door
+Let the day-trade gladiators wrestle on the floor
+Shades on, whistling through the whipsaw noise
+Doing nothing with conviction takes the sharpest poise!
+
+[Bridge: Playful Spoken-Sung Breakdown With Finger Snaps]
+[Male Vocalist]
+Oh, yes I said it, I said it! I'm sitting on my hands today!
+Letting ${stockListEn} compound in peace while I drift away!
+
+[Final Chorus: Full Sunny Island Singalong, Whistling & Feel-Good Vibes!]
+[Male Vocalist]
+${hookLineEn}
+Don't feel like checking my brokerage phone
+So leave a price alert at the tone
+'Cause today I swear I'm not trading anything!
+Nothing at all! (Woo-hoo, woo-hoo, ooh!)
+
+[Outro: Cheerful Whistling Fade-Out & Acoustic Ukulele Strum]
+(Whistling gently into the sunset) Nothing at all...
+[End]`;
+
+  return {
+    zh: {
+      title: "今天我不想看盤 (The Lazy Trader Song / 佛系躺平存股神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI陽光雷鬼口哨】《今天我不想看盤》｜致敬 Bruno Mars〈The Lazy Song〉！關掉軟體佛系躺平反賺更多 (${bpm} BPM)`,
+        `《今天我不想看盤》The Lazy Trader Song｜「今天我發誓連一張都不想換！」88 BPM 海島雷鬼超洗腦神曲`,
+        `不手賤亂沖才是最高級兵法！🏝️🛌 致敬 Bruno Mars〈The Lazy Song〉最鬆弛台美股躺平戰歌！`
+      ],
+      ytDesc: `🏝️🛌「今天我真的不想下任何一單！我只想賴在床上吹冷氣放空耍懶！Nothing at all!」
+致敬 Bruno Mars 超經典 88 BPM 海島雷鬼口哨神曲〈The Lazy Song〉，這首《今天我不想看盤》獻給每一位看透「越勤勞亂沖越容易賠錢」、乾脆把 ${stockList} 核心部位抱牢後關掉軟體去睡午覺的佛系贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM B 大調海島雷鬼反拍烏克麗麗 × 超洗腦俏皮吹口哨 Hook
+• 工整連押慵懶副歌：「${hookLineZh}」
+• 輕鬆海島雷鬼說唱：有時候「什麼都不做」才是投資裡最頂尖的姿態，睡飽醒來帳戶照樣長大！
+
+💬 你最長曾經「多久沒打開看盤軟體」？留言區分享你的佛系戰績 🏝️🛌！
+
+#台股 #美股 #BrunoMars #TheLazySong #今天不想看盤 #佛系存股 #台積電 #輝達 #SunoAI #AI音樂 #雷鬼流行`
+    },
+    en: {
+      title: "今天我不想看盤 (The Lazy Trader Song / Hands-Off Compounding Groove)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `The Lazy Trader Song | 88 BPM Sunny Reggae-Pop Whistle Anthem for Hands-Off Investors (Bruno Mars Style)`,
+        `"Today I Swear I'm Not Trading Anything!" 🏝️🛌 Skip the Intraday Noise & Let Compounders Run`,
+        `The Best Trade Is Doing Nothing At All 😎✨ 88 BPM Island Reggae-Pop & Breezy Rap`
+      ],
+      ytDesc: `🏝️🛌 "Today I don't feel like trading anything—I just wanna lay in my bed and let my winners run!"
+Inspired by Bruno Mars' iconic 88 BPM B-major whistling reggae-pop classic "The Lazy Song", this feel-good anthem celebrates sitting on your hands, muting market noise, and letting core positions like ${stockListEn} compound in peace!
+
+🎧 Track Highlights:
+• ${bpm} BPM sunny island reggae ukulele skank & catchy whistling hook
+• Carefree Singalong Chorus: "${hookLineEn}"
+• Breezy reggae-rap verse reminding traders that sometimes doing nothing is the smartest edge!
+
+💬 How often do you force yourself to close the brokerage app? Drop your rule below 🏝️🛌!
+
+#WallStreetPop #BrunoMars #TheLazySong #LazyInvestor #Compounding #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildBrunoJustTheWayPackage(p, bpm, flags) {
@@ -11021,6 +11224,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "bruno-lazysong") {
+    return buildBrunoLazySongPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "bruno-justtheway") {
     return buildBrunoJustTheWayPackage(p, bpm, {
       hasNvda,
@@ -11704,6 +11918,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "bruno-lazysong": "jazz-chill",
   "bruno-justtheway": "epic-anthem",
   "adele-someonelikeyou": "ballad-emo",
   "kelly-stronger": "epic-anthem",
