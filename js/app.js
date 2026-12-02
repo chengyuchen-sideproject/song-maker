@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "hLQl3WQQoQ0": {
+    title: "Adele《Someone Like You》135 BPM 催淚純鋼琴靈魂抒情 × 賣飛千金股的釋懷告別",
+    bpm: 135,
+    preset: "adele-someonelikeyou",
+    vibe: "標誌性 A 大調流淌鋼琴分解和弦（135 BPM 雙倍拍／68 BPM 慢板靈魂張力）× Adele 式極致沙啞催淚女中音爆發副歌（「Never mind, I'll find a winner just like you! 沒關係，我會找到下一檔飆股像你一樣！」）× 細膩走心說唱道盡賣飛飆股的遺憾與成熟釋懷！",
+    dna: ["🎹 A大調催淚純鋼琴分解和弦", "😭 \"Never Mind, I'll Find Someone Like You\"", "💔 賣飛翻倍千金股×含淚祝福與釋懷", "🎤 沙啞靈魂女高音×深夜走心敘事 Rap"]
+  },
   "Xn676-fLq7I": {
     title: "Kelly Clarkson《Stronger (What Doesn't Kill You)》116 BPM 核爆流行搖滾電音 × 殺不死我的崩盤只會讓我更強大",
     bpm: 116,
@@ -286,6 +293,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "adele-someonelikeyou": {
+    nameZh: "Adele《Someone Like You》風：催淚純鋼琴靈魂抒情 ×「下一檔飆股像你一樣」賣飛釋懷神曲 (135 BPM / 68 Half-Time)",
+    defaultBpm: 135,
+    sunoStyleZh:
+      "Heartbreaking minimalist Soul Pop Piano Ballad & Emotional Storytelling Rap-Ballad (Adele 'Someone Like You' style), {BPM} BPM half-time 68 BPM feel, A major flowing melancholic acoustic grand piano arpeggio accompaniment, raw deeply emotional husky powerhouse female soul vocalist soaring into a cathartic tearjerking chorus ('Never mind, I'll find a winner just like you! 沒關係，我會找到下一檔飆股像你一樣！有時行情能長留，有時卻只剩難受！') paired with an intimate reflective male melodic rap verse about selling a ten-bagger too early and finding peace, subtle warm cello swell at climax",
+    sunoStyleEn:
+      "Heartbreaking minimalist Soul Pop Piano Ballad & Emotional Storytelling Ballad (Adele 'Someone Like You' style), {BPM} BPM half-time 68 BPM feel, A major flowing melancholic grand piano arpeggios, raw deeply emotional husky powerhouse female soul vocalist building from intimate vulnerability to a soaring cathartic chorus ('Never mind, I'll find a winner just like you, I wish nothing but new highs for you too, sometimes it lasts in green, sometimes it hurts instead!') paired with a heartfelt reflective male rap verse about selling a legendary stock too early and growing wiser",
+    sunoExclude: "heavy EDM drops, aggressive metal guitars, fast club techno, trap airhorns, hyperpop autotune",
+    dnaTags: ["🎹 A大調催淚純鋼琴分解和弦", "😭 \"Never Mind, I'll Find Someone Like You\"", "💔 賣飛翻倍千金股×含淚祝福與釋懷", "🎤 沙啞靈魂女高音×深夜走心敘事 Rap"]
+  },
   "kelly-stronger": {
     nameZh: "Kelly Clarkson《Stronger (What Doesn't Kill You)》風：116 BPM 核爆流行搖滾電音 ×「殺不死我的崩盤只會讓我更強大」逆襲戰歌 (116 BPM)",
     defaultBpm: 116,
@@ -700,8 +717,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "kelly-stronger",
-  bpm: 116,
+  preset: "adele-someonelikeyou",
+  bpm: 135,
   topics: new Set([
     "buffettFarewell",
     "jensenHearing",
@@ -3669,6 +3686,220 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAdeleSomeoneLikeYouPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "沒關係，我會找到下一檔飆股像你一樣！(Never mind, I'll find a winner just like you!) 祝你一路長紅，也祝我不再迷惘！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Never mind, I'll find a winner just like you! I wish nothing but new highs for you, too!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、波克夏";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Berkshire";
+
+  const lyricsZh = `[Intro: Iconic Flowing A-Major Acoustic Grand Piano Arpeggios (${bpm} BPM / 68 Half-Time Feel)]
+[Female Soul Vocalist - Adele Raw Emotional Husky Tone]
+(Intimate solo piano rippling softly in a quiet midnight room)
+
+[Verse 1: Vulnerable Storytelling Over Gentle Rolling Piano]
+[Female Vocalist]
+聽說你早已突破前高穩穩啟航
+外資與投信排隊把你捧在手上
+聽說你站上歷史天價閃閃發光
+他們給得起耐心，而我卻太早離場
+老朋友，為什麼量縮回測時我會心慌？
+錯過你，才懂什麼叫最痛的遺忘
+
+[Pre-Chorus: Piano Swelling Gently, Voice Trembling With Emotion]
+[Female Vocalist]
+我討厭自己又偷偷點開你的自選報價
+明明早已清倉，心卻怎麼也放不下
+總盼著回檔能再見你一面
+提醒我這段故事還沒畫下句點
+
+[Chorus: Soaring Cathartic Adele-Style Soulful Belt Over Rich Piano Chords!]
+[Female Vocalist]
+${hookLineZh}
+別忘了曾陪你築底的我，在低檔守候 ("Don't forget me," I beg)
+你像風一樣奔向天際，從不為誰停留 ("I remember," you said)
+有時行情能長留，有時卻只剩難受 (Sometimes it lasts in green, sometimes it hurts instead!)
+有時行情能長留，有時卻只剩難受
+
+[Verse 2: Nostalgic Piano Pulse + Intimate Reflective Male Melodic Rap Verse]
+[Female Vocalist]
+你知道行情飛得多快
+彷彿昨天才剛一起站上起漲舞台
+我們誕生在多頭狂歡的盛夏霧靄
+沉醉在連拉漲停的榮耀時代
+[Male Rapper - Soft, heartfelt, tight-rhyming midnight confessional flow]
+曾經我在起漲點握著 ${stockList} 的籌碼卻被震跑
+眼看它一根長紅衝破天際，我卻站在場外苦笑
+螢幕上紅字跳得像針扎進我心裡最軟的死角
+怪不了主力洗盤太狠，只怪當初的自己太容易動搖
+如今我學會關掉雜訊，不再對錯過的飆股拼命追高
+把賣飛的眼淚寫進交易日誌，換成下一波起飛的門票
+
+[Pre-Chorus: Rising Emotional Tension]
+[Female Vocalist]
+我不再半夜偷偷刷著你的Ｋ線報價
+雖然曾痛徹心扉，今天終於決定放下
+謝謝你教會我看懂趨勢與時間
+讓我的下一筆買進不再留戀
+
+[Chorus: Full Heart-Wrenching Vocal Power & Warm Subtle Cello Swell!]
+[Female Vocalist]
+${hookLineZh}
+別忘了曾陪你築底的我，在低檔守候
+有時行情能長留，有時卻只剩難受
+
+[Bridge: Raw Acapella-Like Piano Break Building to Emotional Climax]
+[Female Vocalist]
+沒有誰能替代，沒有誰能重演 (Nothing compares, no worries or cares)
+遺憾與失誤，全都刻進我的紀律裡面 (Regrets and mistakes, they're memories made)
+誰會想到這口行情的滋味，竟如此又苦又甜？(Who would have known how bittersweet this would taste?)
+
+[Final Chorus: Maximum Soulful Powerhouse Climax Then Pulling Back to Tender Peace]
+[Female Vocalist]
+${hookLineZh}
+帶著 ${stockList} 教會我的耐心，迎向下一道曙光！
+別忘了曾陪你築底的我，在低檔守候
+有時行情能長留，有時卻只剩難受
+
+[Outro: Solo Piano Arpeggio Fading Gently Into Silence]
+沒關係，我會找到下一檔飆股像你一樣...
+Sometimes it lasts in green, sometimes it hurts instead...
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic Flowing A-Major Acoustic Grand Piano Arpeggios (${bpm} BPM / 68 Half-Time Feel)]
+[Female Soul Vocalist - Adele Raw Emotional Husky Tone]
+(Intimate solo piano rippling softly in a quiet midnight room)
+
+[Verse 1: Vulnerable Storytelling Over Gentle Rolling Piano]
+[Female Vocalist]
+I heard that you broke out and settled high
+Found stronger diamond hands beneath a brighter sky
+I heard that all your bull-case dreams came true
+Guess they gave you patience I didn't give to you
+Old chart, why did I blink when you tested the line?
+Letting go right before your finest shine
+
+[Pre-Chorus: Piano Swelling Gently, Voice Trembling With Emotion]
+[Female Vocalist]
+I hate to check your ticker out of the blue, uninvited
+But I couldn't look away, I couldn't fight it
+I had hoped you'd pull back to my price again
+Just to remind me that our run didn't have to end
+
+[Chorus: Soaring Cathartic Adele-Style Soulful Belt Over Rich Piano Chords!]
+[Female Vocalist]
+${hookLineEn}
+"Don't forget me," I beg
+"I remember," you said
+"Sometimes it lasts in green, but sometimes it hurts instead"
+Sometimes it lasts in green, but sometimes it hurts instead
+
+[Verse 2: Nostalgic Piano Pulse + Intimate Reflective Male Melodic Rap Verse]
+[Female Vocalist]
+You know how fast a bull run flies
+Only yesterday was the trade of our lives
+We were born and raised in a breakout haze
+Bound by the wonder of our glory days
+[Male Rapper - Soft, heartfelt, tight-rhyming midnight confessional flow]
+Yeah, I held ${stockListEn} on the ground floor, then I sold way too soon
+Watched the weekly candle rocket straight past the moon
+Every green print stinging as I watched you climb
+Promised myself I'd hold my winners next time
+No more blaming the market for shaking my pride
+I'm writing down the lesson for the next breakout ride!
+
+[Pre-Chorus: Rising Emotional Tension]
+[Female Vocalist]
+I won't keep chasing shadows out of the blue, uninvited
+I learned to let you run, no longer fighting it
+I'll keep the wisdom that you left inside my plan
+Until the next great leader lands right in my hand
+
+[Chorus: Full Heart-Wrenching Vocal Power & Warm Subtle Cello Swell!]
+[Female Vocalist]
+${hookLineEn}
+"Don't forget me," I beg
+"I remember," you said
+"Sometimes it lasts in green, but sometimes it hurts instead"
+
+[Bridge: Raw Piano Break Building to Emotional Climax]
+[Female Vocalist]
+Nothing compares, no worries or cares
+Missed trades and mistakes, they're lessons we made
+Who would have known how bittersweet this would taste?
+
+[Final Chorus: Maximum Soulful Powerhouse Climax Then Pulling Back to Tender Peace]
+[Female Vocalist]
+${hookLineEn}
+Carrying the lessons of ${stockListEn} into a brand-new view!
+"Don't forget me," I beg
+"I remember," you said
+"Sometimes it lasts in green, but sometimes it hurts instead"
+
+[Outro: Solo Piano Arpeggio Fading Gently Into Silence]
+Never mind, I'll find a winner just like you...
+Sometimes it lasts in green, sometimes it hurts instead...
+[End]`;
+
+  return {
+    zh: {
+      title: "下一檔飆股像你一樣 (Someone Like You / 賣飛千金股催淚鋼琴抒情)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI催淚純鋼琴】《下一檔飆股像你一樣》｜致敬 Adele〈Someone Like You〉！賣飛翻倍飆股的含淚告別與釋懷`,
+        `《下一檔飆股像你一樣》Someone Like You｜「有時行情能長留，有時卻只剩難受…」全網最催淚股市鋼琴抒情`,
+        `賣飛在起漲點有多痛？🎹😭 致敬 Adele〈Someone Like You〉獻給每個把翻倍股賣早的交易員！`
+      ],
+      ytDesc: `🎹「沒關係，我會找到下一檔飆股像你一樣！祝你一路長紅，也祝我不再迷惘……」
+致敬 Adele 史上最催淚純鋼琴靈魂神曲〈Someone Like You〉，這首《下一檔飆股像你一樣》獻給每一位曾經在起漲點買過 ${stockList} 等千金神股、卻因為洗盤震盪太早賣飛，只能含淚看著它一路創高的交易員。
+把遺憾寫進交易日誌，學會釋懷與耐心，下一檔翻倍飆股就在前方等你！
+
+🎧 曲風與編曲亮點：
+• A 大調流淌純鋼琴分解和弦 × Adele 式沙啞靈魂女高音催淚爆發
+• 工整連押催淚副歌：「${hookLineZh}」
+• 深夜走心敘事說唱 × 成熟釋懷 Bridge：把賣飛的眼淚換成下一波起飛的門票！
+
+💬 你這輩子最痛的一次「賣飛」是哪一檔股票？留言區一起取暖 🎹😭！
+
+#台股 #美股 #Adele #SomeoneLikeYou #賣飛 #千金股 #台積電 #輝達 #SunoAI #AI音樂 #催淚鋼琴`
+    },
+    en: {
+      title: "下一檔飆股像你一樣 (Someone Like You / Sold Too Soon Piano Ballad)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Someone Like You (A Winner Just Like You) | Heartbreaking Piano Soul Ballad for Traders Who Sold Too Soon (Adele Style)`,
+        `"Sometimes It Lasts In Green, Sometimes It Hurts Instead" 🎹😭 Adele-Style Stock Market Piano Ballad`,
+        `When You Sell a Ten-Bagger Right Before the Breakout 💔 Emotional Piano Soul & Melodic Rap Tribute`
+      ],
+      ytDesc: `🎹 "Never mind, I'll find a winner just like you—I wish nothing but new highs for you, too..."
+Inspired by Adele's timeless A-major piano soul ballad "Someone Like You", this heartfelt tribute is for every trader who bought leaders like ${stockListEn} early, got shaken out right before the historic breakout, and learned to turn regret into patience.
+
+🎧 Track Highlights:
+• Flowing A-major solo grand piano arpeggios & raw husky soul vocals
+• Cathartic Hook: "${hookLineEn}"
+• Tight-rhyming midnight confessional rap verse + bittersweet bridge turning missed trades into future mastery!
+
+💬 Which stock hurts the most to remember selling too early? Share it below 🎹😭!
+
+#WallStreetBallad #Adele #SomeoneLikeYou #SoldTooSoon #TradingPsychology #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildKellyStrongerPackage(p, bpm, flags) {
@@ -10595,6 +10826,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "adele-someonelikeyou") {
+    return buildAdeleSomeoneLikeYouPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "kelly-stronger") {
     return buildKellyStrongerPackage(p, bpm, {
       hasNvda,
@@ -11256,6 +11498,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "adele-someonelikeyou": "ballad-emo",
   "kelly-stronger": "epic-anthem",
   "adela-aintinla": "dark-club",
   "beberexha-newreligion": "dark-club",
