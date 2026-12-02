@@ -826,9 +826,9 @@ let currentState = {
     "jensenHearing",
     "taiex42kShock",
     "tsmc2350",
+    "anthropicIpo",
     "nvda",
     "tsmc",
-    "whipsaw",
     "tariff",
     "squeeze",
     "daytrade",
@@ -850,27 +850,21 @@ const ALL_TOPIC_KEYS = [
   "tsmc2350",
   "anthropicIpo",
   "soxMarvell",
+  "opticalAbf",
+  "yearEndFunds",
   "nvda",
   "tsmc",
-  "whipsaw",
   "tariff",
-  "etf",
   "BBU",
   "robot",
   "cpi",
   "aiAgent",
-  "usDebt",
-  "yenCarry",
   "cryptoBtc",
-  "deepseek",
   "goldRush",
-  "trumpTrade",
   "quantum",
   "droneDefense",
   "nuclearAI",
-  "appleEdge",
   "evPriceWar",
-  "chinaStimulus",
   "semiconWar",
   "squeeze",
   "daytrade",
@@ -949,21 +943,19 @@ const RANDOM_STOCK_POOL = [
   { zh: "聯發科 (2454) 邊緣 AI 旗艦晶片", en: "MediaTek edge-AI flagship silicon", tag: "#聯發科2454" },
   { zh: "廣達 (2382) 雲端資料中心大單", en: "Quanta cloud data-center orders", tag: "#廣達2382" },
   { zh: "奇鋐 (3017) 雙相水冷散熱模組", en: "AVC liquid-cooling thermal modules", tag: "#水冷散熱" },
-  { zh: "長榮 (2603) 紅海運價報價", en: "Evergreen Red-Sea container freight rates", tag: "#航海王貨櫃" },
-  { zh: "世芯-KY (3661) ASIC 客製化晶片", en: "Alchip custom ASIC silicon", tag: "#千金股ASIC" },
+  { zh: "光聖 (6442) 光通訊矽光子飆股", en: "Ezconn optical silicon photonics leader", tag: "#光通訊CPO" },
+  { zh: "世芯-KY (3661) AI 與 ASIC 客製化晶片", en: "Alchip custom AI ASIC silicon", tag: "#千金股ASIC" },
   { zh: "特斯拉 (TSLA) FSD 自駕與機器人", en: "Tesla FSD & Optimus robotics", tag: "#特斯拉TSLA" },
-  { zh: "超微 (AMD) MI300 算力挑戰者", en: "AMD MI300 compute challenger", tag: "#AMD超微" },
+  { zh: "欣興 (3037) IC 載板四雄輪動領軍", en: "Unimicron ABF substrate turnaround leader", tag: "#IC載板四雄" },
   { zh: "微策略 (MSTR) 比特幣槓桿狂潮", en: "MicroStrategy Bitcoin leverage wave", tag: "#比特幣概念" },
-  { zh: "美超微 (SMCI) 液冷機櫃妖股行情", en: "Supermicro liquid-cooled server volatility", tag: "#美超微SMCI" },
+  { zh: "聯亞 (3081) 矽光子 CPO 雷射磊晶王者", en: "LandMark CPO laser wafer powerhouse", tag: "#矽光子CPO" },
   { zh: "聯鈞 (3450) 矽光子 CPO 光通訊", en: "Sigurd CPO silicon photonics transceiver", tag: "#矽光子CPO" },
   { zh: "AES-KY (6781) BBU 伺服器備援電池", en: "AES-KY BBU server battery backup unit", tag: "#BBU概念股" },
   { zh: "所羅門 (2359) AI 視覺人形機器人", en: "Solomon 3D-vision humanoid robotics", tag: "#機器人概念股" },
   { zh: "帕蘭泰爾 (PLTR) 國防 AI 大數據神股", en: "Palantir defense AI ontology engine", tag: "#PLTR" },
   { zh: "元大台灣50正2 (00631L) 槓桿教主", en: "Yuanta Taiwan 50 Daily 2X Leverage ETF", tag: "#正2教派" },
-  { zh: "遊戲驛站 (GME) 咆哮小貓迷因軋空", en: "GameStop Roaring Kitty meme short squeeze", tag: "#GME迷因股" },
   { zh: "博通 (AVGO) 客製化 AI 晶片 ASIC", en: "Broadcom custom AI ASIC powerhouse", tag: "#博通AVGO" },
   { zh: "微軟 (MSFT) Azure 雲端與 AI Agent", en: "Microsoft Azure cloud & AI Agents", tag: "#微軟MSFT" },
-  { zh: "元大美債20年 (00679B) 債蛙送分題", en: "20-Year US Treasury Bond ETF 00679B", tag: "#美債ETF債蛙" },
   { zh: "緯穎 (6669) AI 液冷伺服器千金股", en: "Wiwynn AI liquid-cooled server leader", tag: "#緯穎6669" },
   { zh: "華城 (1519) 重電綠能變壓器飆股", en: "Fortune Electric power-grid transformer rocket", tag: "#重電華城" },
   { zh: "富邦金 (2881) 金融存股護盤主力", en: "Fubon Financial dividend fortress", tag: "#金融存股" },
@@ -1061,6 +1053,34 @@ const TRADING_KEYWORD_ENGINE = {
     ],
     tagZh: "#費半大漲 #邁威爾光通訊 #年底法人作帳",
     tagEn: "#SOXRally #MarvellOptics #YearEndRotation"
+  },
+  opticalAbf: {
+    zh: [
+      "光通訊矽光子與載板四雄火力全開輪動起飛，當權值股高檔喘息就看中小型題材股搶眼突圍",
+      "高速傳輸把算力瓶頸打通，PA與IC測試資金湧進誰能擋得住這波多頭衝鋒",
+      "盤面熱錢像接力賽一棒接著一棒狂飆，看懂族群輪動節奏才不會追高套在半山腰"
+    ],
+    en: [
+      "Optical photonics and ABF substrates rotating straight to the sky, picking up the baton whenever mega-caps pause high",
+      "High-speed interconnects breaking every compute bottleneck wide, fresh capital flooding testing and PA names on the tide",
+      "Hot money running a relay race across the Taipei tape, read the sector rotation clean so you never chase too late"
+    ],
+    tagZh: "#光通訊CPO #IC載板四雄 #族群輪動",
+    tagEn: "#SiliconPhotonics #ABFSubstrates #SectorRotation"
+  },
+  yearEndFunds: {
+    zh: [
+      "十二月對沖基金滿腦子鎖獲利保收益不敢亂追，機構法人逢高減碼讓盤面每波反彈都帶著防備",
+      "年底結帳賣壓跟集團作帳在盤中正面交鋒，貝萊德卻反向喊出科技回檔正是明年行情的最佳進攻",
+      "當市場居高思危吵得沸沸揚揚，唯有嚴控槓桿盯緊基本面才能把全年獲利穩穩收進口袋裡藏"
+    ],
+    en: [
+      "December hedge funds locking in profits to guard the yearly score, trimming rips with caution across the trading floor",
+      "Year-end profit-taking clashing with window-dressing plays, while BlackRock calls tech dips the setup for next year's blaze",
+      "When high-altitude nerves shake weak hands out of the trade, strict sizing and clean fundamentals keep your annual gains safe"
+    ],
+    tagZh: "#年底法人保收益 #機構結帳 #AI逢低布局",
+    tagEn: "#YearEndFlows #HedgeFundDefense #BuyTheAIDip"
   },
   nvda: {
     zh: [
@@ -2367,12 +2387,12 @@ function randomizeSongKeywords(notify = true) {
   // 每個分類（含最新即時時事與股市迷因）至少隨機挑 1~2 個，總共隨機挑 7~11 個不同關鍵字
   const groups = [
     [
-      "buffettFarewell", "jensenHearing", "taiex42kShock", "tsmc2350", "anthropicIpo", "soxMarvell"
+      "buffettFarewell", "jensenHearing", "taiex42kShock", "tsmc2350",
+      "anthropicIpo", "soxMarvell", "opticalAbf", "yearEndFunds"
     ],
     [
-      "nvda", "tsmc", "whipsaw", "tariff", "etf", "BBU", "robot", "cpi", "aiAgent",
-      "usDebt", "yenCarry", "cryptoBtc", "deepseek", "goldRush", "trumpTrade",
-      "quantum", "droneDefense", "nuclearAI", "appleEdge", "evPriceWar", "chinaStimulus", "semiconWar"
+      "nvda", "tsmc", "tariff", "BBU", "robot", "cpi", "aiAgent",
+      "cryptoBtc", "goldRush", "quantum", "droneDefense", "nuclearAI", "evPriceWar", "semiconWar"
     ],
     [
       "squeeze", "daytrade", "margincall", "settlement", "limitlock", "pledge",
@@ -2524,8 +2544,8 @@ function bindEvents() {
   if (clearBtn) {
     clearBtn.addEventListener("click", () => {
       const defaults = new Set([
-        "buffettFarewell", "jensenHearing", "taiex42kShock", "tsmc2350",
-        "nvda", "tsmc", "whipsaw", "tariff", "squeeze", "daytrade", "margincall", "wick", "options", "wendys", "inverse"
+        "buffettFarewell", "jensenHearing", "taiex42kShock", "tsmc2350", "anthropicIpo",
+        "nvda", "tsmc", "tariff", "squeeze", "daytrade", "margincall", "wick", "options", "wendys", "inverse"
       ]);
       currentState.topics = new Set(defaults);
       document.querySelectorAll(".topic-chips .chip").forEach((chip) => {
