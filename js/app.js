@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "F90Cw4l-8NY": {
+    title: "Bastille《Pompeii》127 BPM 史詩英倫電音搖滾聖歌 × 閉上眼就沒賠錢 (股災古城樂觀主義)",
+    bpm: 127,
+    preset: "bastille-pompeii",
+    vibe: "標誌性 127 BPM A 大調萬人部落合唱開場（「Eh, eh, oh, eh, oh!」）與疾馳英倫 Indie Synth-Pop 戰鼓 × 史詩級洗腦副歌（「But if you close your eyes, does it almost feel like nothing changed at all? 只要閉上雙眼，是不是感覺一切都沒改變！」）× 龐貝古城史詩說唱唱出在股災廢墟裡重建紀律！",
+    dna: ["🌋 127 BPM 英倫 Indie Synth-Pop 聖歌", "🗣️ \"Eh, Eh, Oh, Eh, Oh!\" 萬人合唱", "🙈 \"只要閉上雙眼，就感覺一切都沒改變\"", "🥁 疾馳體育館戰鼓×股災廢墟重建說唱"]
+  },
   "fLexgOxsZu0": {
     title: "Bruno Mars《The Lazy Song》88 BPM 陽光雷鬼口哨 Pop × 今天我不想看盤佛系躺平神曲",
     bpm: 88,
@@ -307,6 +314,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "bastille-pompeii": {
+    nameZh: "Bastille《Pompeii》風：127 BPM 史詩英倫電音搖滾聖歌 ×「閉上眼就沒賠錢」股災樂觀主義大合唱 (127 BPM)",
+    defaultBpm: 127,
+    sunoStyleZh:
+      "Anthemic British Indie Synth-Pop, Stadium Pop-Rock & Cinematic Choral Anthem (Bastille 'Pompeii' style), {BPM} BPM, A major iconic rhythmic male choir chant intro ('Eh, eh, oh, eh, oh!'), driving four-on-the-floor festival tom drums, sparkling soaring synth arpeggios, emotional resonant British indie tenor vocals delivering the huge euphoric singalong chorus ('But if you close your eyes, does it almost feel like nothing changed at all? 只要你閉上雙眼，是不是感覺一切都沒改變！') paired with an urgent cinematic indie-rock rap verse about surviving a market Pompeii and rebuilding with discipline",
+    sunoStyleEn:
+      "Anthemic British Indie Synth-Pop, Stadium Pop-Rock & Cinematic Choral Anthem (Bastille 'Pompeii' style), {BPM} BPM, A major iconic rhythmic male choir chant ('Eh, eh, oh, eh, oh!'), driving festival tom drums, soaring shimmering synth hooks and orchestral strings, emotive British indie tenor vocalist delivering the massive euphoric chorus ('But if you close your eyes, does it almost feel like nothing changed at all? How am I gonna be an optimist about this?') paired with a cinematic indie-rock rap verse about rising from market ashes",
+    sunoExclude: "slow country acoustic, sleepy lo-fi mumble, harsh death metal growls, aggressive dark drill, minimal solo flute",
+    dnaTags: ["🌋 127 BPM 英倫 Indie Synth-Pop 聖歌", "🗣️ \"Eh, Eh, Oh, Eh, Oh!\" 萬人合唱", "🙈 \"只要閉上雙眼，就感覺一切都沒改變\"", "🥁 疾馳體育館戰鼓×股災廢墟重建說唱"]
+  },
   "bruno-lazysong": {
     nameZh: "Bruno Mars《The Lazy Song》風：88 BPM 陽光海島雷鬼口哨 Pop ×「今天我不想看盤」佛系躺平神曲 (88 BPM)",
     defaultBpm: 88,
@@ -751,8 +768,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "bruno-lazysong",
-  bpm: 88,
+  preset: "bastille-pompeii",
+  bpm: 127,
   topics: new Set([
     "buffettFarewell",
     "jensenHearing",
@@ -3720,6 +3737,185 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildBastillePompeiiPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "但如果你閉上雙眼，是不是感覺一切都沒改變？(But if you close your eyes, does it almost feel like nothing changed at all?)";
+  const hookLineEn =
+    currentState.customHook ||
+    "But if you close your eyes, does it almost feel like nothing changed at all? And if you close your eyes, does it almost feel like you've been here before?";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、波克夏";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Berkshire";
+
+  const lyricsZh = `[Intro: Iconic A-Major Male Choir Tribal Chant & Driving Festival Tom Drums (${bpm} BPM)]
+[Stadium Choir Chant]
+Eh, eh, oh, eh, oh!
+Eh, eh, oh, eh, oh!
+Eh, eh, oh, eh, oh!
+Eh, eh, oh, eh, oh!
+
+[Verse 1: Sparkling British Indie Synth-Pop Pulse & Dramatic Storytelling]
+[Male Indie Tenor Vocalist - Bastille Cinematic Style]
+高牆一道道崩塌在我們深愛的多頭城邦
+烏雲翻湧越過指數山頭，黑天鵝從天而降
+螢幕上紅字轉綠像火山灰落滿整條街巷
+我們站在風暴正中央，緊抓著最後一點希望
+
+[Chorus: Explosive Euphoric Stadium Synth-Pop Hook & Layered Choir!]
+[Male Indie Tenor Vocalist]
+${hookLineZh}
+只要你閉上雙眼，是不是就像回到牛市那一天？(You've been here before!)
+面對這場暴跌洗盤，我該怎麼當個樂觀的少年？(How am I gonna be an optimist about this?)
+面對這片綠油油的Ｋ線，我該怎麼笑著迎接明天？
+(Choir: Eh, eh, oh, eh, oh! Eh, eh, oh, eh, oh!)
+
+[Verse 2: Urgent Driving Synths + Cinematic Indie-Rock Male Rap Verse]
+[Male Indie Tenor Vocalist]
+我們曾迷失在槓桿與貪婪的迷霧
+直到火山灰落滿帳戶才看清退路
+[Male Rapper - Urgent, anthemic, tight-rhyming cinematic indie-rock flow]
+歷史像龐貝古城一樣總在最狂熱時響起警鐘
+昨天才剛喊著財富自由，今天就面臨千點急殺的寒冬
+可是塵埃落定後仔細看，真正的王者從不會被淹沒其中
+像 ${stockList} 的護城河與現金流，依舊在廢墟裡閃耀著霓虹
+別只會刪掉軟體閉眼逃避，把這次教訓刻進風控系統
+只要保留子彈活過風暴，下一次鐘聲響起我們照樣稱雄！
+
+[Chorus: Full Stadium Synth Explosion & Thunderous Tom Drums!]
+[Male Indie Tenor Vocalist]
+${hookLineZh}
+只要你閉上雙眼，是不是就像回到牛市那一天？
+面對這場暴跌洗盤，我該怎麼當個樂觀的少年？
+How am I gonna be an optimist about this?
+
+[Bridge: Stripped-Back Dramatic Choral Echoes Building to Climax!]
+[Male Indie Tenor Vocalist]
+喔，我們該從哪裡重新開盤？(Oh, where do we begin?)
+先清理斷頭的瓦礫，還是先戒掉心裡的貪婪？(The rubble or our sins?)
+喔，我們該從哪裡重新開盤？
+留住紀律與子彈，才配得上真正的逆轉！
+
+[Final Chorus: Maximum Festival Anthem Climax, Soaring Strings & Choir!]
+[Male Indie Tenor Vocalist + Stadium Choir]
+${hookLineZh}
+手握 ${stockList} 熬過這片火山灰，迎向破曉的藍天！
+面對這場暴跌洗盤，我們依然是最清醒的樂觀少年！
+Eh, eh, oh, eh, oh! Eh, eh, oh, eh, oh!
+
+[Outro: Iconic Choir Chant Fading Over Shimmering Synths]
+Eh, eh, oh, eh, oh... 只要閉上眼，彷彿一切都沒改變...
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic A-Major Male Choir Tribal Chant & Driving Festival Tom Drums (${bpm} BPM)]
+[Stadium Choir Chant]
+Eh, eh, oh, eh, oh!
+Eh, eh, oh, eh, oh!
+Eh, eh, oh, eh, oh!
+Eh, eh, oh, eh, oh!
+
+[Verse 1: Sparkling British Indie Synth-Pop Pulse & Dramatic Storytelling]
+[Male Indie Tenor Vocalist - Bastille Cinematic Style]
+And the bids kept tumbling down in the bull-market town that we love
+Great red clouds roll over the hills, bringing margin calls from above
+We were caught up and lost in all of our greed and pride
+Watch the ash settle down on the tape with nowhere left to hide
+
+[Chorus: Explosive Euphoric Stadium Synth-Pop Hook & Layered Choir!]
+[Male Indie Tenor Vocalist]
+${hookLineEn}
+How am I gonna be an optimist about this?
+How am I gonna be an optimist about this?
+(Choir: Eh, eh, oh, eh, oh! Eh, eh, oh, eh, oh!)
+
+[Verse 2: Urgent Driving Synths + Cinematic Indie-Rock Male Rap Verse]
+[Male Indie Tenor Vocalist]
+We were staring at the screen as the candles started to fall
+Promised ourselves that we'd somehow still be standing tall
+[Male Rapper - Urgent, anthemic, tight-rhyming cinematic indie-rock flow]
+Every bull cycle builds a Pompeii right before the sirens sound
+One day we're calling new highs, next day the floor caves to the ground
+But when the panic dust clears out, real value shines without a doubt
+True compounders like ${stockListEn} keep their fortress standing proud
+Don't just close your eyes and pray away the lessons that you paid
+Protect your cash, survive the storm—that's how every legend's made!
+
+[Chorus: Full Stadium Synth Explosion & Thunderous Tom Drums!]
+[Male Indie Tenor Vocalist]
+${hookLineEn}
+How am I gonna be an optimist about this?
+How am I gonna be an optimist about this?
+
+[Bridge: Stripped-Back Dramatic Choral Echoes Building to Climax!]
+[Male Indie Tenor Vocalist]
+Oh, where do we begin? The rubble or our sins?
+Oh, where do we begin? The rubble or our sins?
+
+[Final Chorus: Maximum Festival Anthem Climax, Soaring Strings & Choir!]
+[Male Indie Tenor Vocalist + Stadium Choir]
+${hookLineEn}
+Holding strong with ${stockListEn} when the sky turns bright again!
+How am I gonna be an optimist about this?
+Eh, eh, oh, eh, oh! Eh, eh, oh, eh, oh!
+
+[Outro: Iconic Choir Chant Fading Over Shimmering Synths]
+If you close your eyes, does it almost feel like nothing changed at all?
+[End]`;
+
+  return {
+    zh: {
+      title: "閉上眼就沒賠錢 (Pompeii / 股災古城樂觀主義聖歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI史詩英倫聖歌】《閉上眼就沒賠錢》｜致敬 Bastille〈Pompeii〉！股災古城×萬人合唱「Eh eh oh eh oh」(${bpm} BPM)`,
+        `《閉上眼就沒賠錢》Pompeii｜「只要你閉上雙眼，是不是感覺一切都沒改變？」127 BPM 史詩電音搖滾神曲`,
+        `大盤崩盤該怎麼當個樂觀少年？🌋🙈 致敬 Bastille〈Pompeii〉最燃股災廢墟重建聖歌！`
+      ],
+      ytDesc: `🌋🙈「Eh, eh, oh, eh, oh! 但如果你閉上雙眼，是不是感覺一切都沒改變？」
+致敬 Bastille 經典 127 BPM 英倫 Indie Synth-Pop 體育館聖歌〈Pompeii〉，這首《閉上眼就沒賠錢》用龐貝古城的史詩視角，唱出大盤高牆崩塌時的震撼，以及塵埃落定後手握 ${stockList}、保留子彈重建紀律的真正樂觀主義！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM A 大調萬人部落合唱「Eh, eh, oh, eh, oh!」× 疾馳體育館戰鼓與璀璨英倫合成器
+• 工整連押史詩副歌：「${hookLineZh}」
+• 史詩級說唱 × 廢墟重生宣言：別只會閉眼逃避，保留子彈活過風暴，下一次鐘聲響起我們照樣稱雄！
+
+💬 遇到大盤急殺時，你都是「閉眼蓋牌」還是「撿鑽石加碼」？留言區報到 🌋🙈！
+
+#台股 #美股 #Bastille #Pompeii #閉上眼就沒賠錢 #股災聖歌 #台積電 #輝達 #SunoAI #AI音樂 #英倫搖滾`
+    },
+    en: {
+      title: "閉上眼就沒賠錢 (Pompeii / Market Ashes Optimist Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Pompeii (Close Your Eyes Market Anthem) | 127 BPM British Indie Synth-Pop Stadium Banger (Bastille Style)`,
+        `"If You Close Your Eyes, Does It Feel Like Nothing Changed At All?" 🌋🙈 Market Crash Optimist Anthem`,
+        `Eh, Eh, Oh, Eh, Oh! 🔥 Rising From Market Ashes With Discipline & Conviction (127 BPM Indie Rock)`
+      ],
+      ytDesc: `🌋🙈 "Eh, eh, oh, eh, oh! But if you close your eyes, does it almost feel like nothing changed at all?"
+Inspired by Bastille's euphoric 127 BPM British Indie Synth-Pop stadium anthem "Pompeii", this cinematic track captures the chaos of sudden market sell-offs—and the grit it takes to rebuild smarter around quality leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM A-major iconic tribal choir chant ("Eh, eh, oh, eh, oh!") & thunderous festival drums
+• Euphoric Singalong Hook: "${hookLineEn}"
+• Cinematic indie-rock rap verse on surviving drawdowns and rising stronger from the rubble!
+
+💬 How do you stay optimistic during a brutal market crash? Share your rule below 🌋🙈!
+
+#WallStreetAnthem #Bastille #Pompeii #MarketCrash #TradingMindset #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildBrunoLazySongPackage(p, bpm, flags) {
@@ -11224,6 +11420,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "bastille-pompeii") {
+    return buildBastillePompeiiPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "bruno-lazysong") {
     return buildBrunoLazySongPackage(p, bpm, {
       hasNvda,
@@ -11918,6 +12125,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "bastille-pompeii": "epic-anthem",
   "bruno-lazysong": "jazz-chill",
   "bruno-justtheway": "epic-anthem",
   "adele-someonelikeyou": "ballad-emo",
