@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "PstrAfoMKlc": {
+    title: "Christina Aguilera《Fighter》95 BPM 交響弦樂×硬核電吉他戰歌 × 感謝主力把我練成戰士",
+    bpm: 95,
+    preset: "christina-fighter",
+    vibe: "標誌性 95 BPM E 小調巴洛克緊張弦樂開場轉狂暴硬式搖滾失真電吉他 Riff × Christina Aguilera 式炸裂鐵肺靈魂高音怒吼（「Makes me that much stronger! 謝謝你的洗盤背叛，把我練成真正的戰士 Fighter！」）× 硬派 Rap-Rock 說唱痛快反擊！",
+    dna: ["🎸 95 BPM 交響弦樂×硬式搖滾電吉他", "🔥 \"Thanks For Making Me A FIGHTER!\"", "⚔️ 感謝主力洗盤背叛→煉出鋼鐵交易戰士", "🎤 炸裂鐵肺靈魂怒吼×硬核 Rap-Rock 說唱"]
+  },
   "F90Cw4l-8NY": {
     title: "Bastille《Pompeii》127 BPM 史詩英倫電音搖滾聖歌 × 閉上眼就沒賠錢 (股災古城樂觀主義)",
     bpm: 127,
@@ -314,6 +321,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "christina-fighter": {
+    nameZh: "Christina Aguilera《Fighter》風：95 BPM 交響弦樂×狂暴電吉他靈魂搖滾 ×「感謝主力把我練成戰士」覺醒戰歌 (95 BPM)",
+    defaultBpm: 95,
+    sunoStyleZh:
+      "Fierce Arena Pop-Rock, Soul-Rock & Hard-Rock Rap-Rock anthem (Christina Aguilera 'Fighter' style), {BPM} BPM, E minor dramatic classical baroque string stabs exploding into heavy distorted hard-rock electric guitar riffs and thunderous stomping arena drums, powerhouse raspy diva female soul-rock belter unleashing a fierce triumphant chorus ('Makes me that much stronger! Thanks for making me a FIGHTER! 謝謝你的洗盤背叛，把我練成真正的戰士！') paired with a razor-sharp aggressive Rap-Rock verse about turning brutal market traps into iron trading mastery",
+    sunoStyleEn:
+      "Fierce Arena Pop-Rock, Soul-Rock & Hard-Rock anthem (Christina Aguilera 'Fighter' style), {BPM} BPM, E minor dramatic classical string stabs slamming into crunchy distorted electric guitar riffs and heavy stomping stadium drums, powerhouse raspy diva female soul-rock belter delivering the iconic defiant chorus ('Makes me that much stronger, makes me work a little bit harder, makes me that much wiser, so thanks for making me a FIGHTER!') paired with a gritty Rap-Rock comeback verse and blistering electric guitar solo",
+    sunoExclude: "soft lullaby, sleepy lo-fi chill, cheerful ukulele pop, gentle elevator jazz, slow acoustic folk",
+    dnaTags: ["🎸 95 BPM 交響弦樂×硬式搖滾電吉他", "🔥 \"Thanks For Making Me A FIGHTER!\"", "⚔️ 感謝主力洗盤背叛→煉出鋼鐵交易戰士", "🎤 炸裂鐵肺靈魂怒吼×硬核 Rap-Rock 說唱"]
+  },
   "bastille-pompeii": {
     nameZh: "Bastille《Pompeii》風：127 BPM 史詩英倫電音搖滾聖歌 ×「閉上眼就沒賠錢」股災樂觀主義大合唱 (127 BPM)",
     defaultBpm: 127,
@@ -768,8 +785,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "bastille-pompeii",
-  bpm: 127,
+  preset: "christina-fighter",
+  bpm: 95,
   topics: new Set([
     "buffettFarewell",
     "jensenHearing",
@@ -3737,6 +3754,184 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildChristinaFighterPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "因為這一切讓我變得更堅強，讓我複盤更拼命、眼光更雪亮！(Makes me that much stronger!) 所以謝謝你把我練成無畏的戰將！(Thanks for making me a FIGHTER!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "Makes me that much stronger, makes me work a little bit harder, makes me that much wiser—so thanks for making me a FIGHTER!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、波克夏";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Berkshire";
+
+  const lyricsZh = `[Intro: Dramatic E-Minor Baroque Classical Strings Building Into Heavy Distorted Guitar Riff (${bpm} BPM)]
+[Female Soul-Rock Diva - Christina Aguilera Fierce Raspy Style]
+經歷過你設下的所有陷阱與洗盤，你以為我會恨你一輩子——
+其實到頭來我還真想謝謝你，因為你讓我變得無比強大！(Let's go!)
+
+[Verse 1: Stomping Arena Drums, Tense Strings & Defiant Soul-Rock Vocals]
+[Female Vocalist]
+當初我也曾單純相信你吹的利多神話
+以為跟著你進場就能一路躺著起飛發達
+直到高檔爆量你反手倒貨把我一刀砍殺
+看著帳面腰斬的紅轉綠，痛到眼淚流下
+你以為這次陷阱會讓我從此認輸退場？
+抱歉，反而讓我徹底看穿這座資本的戰場！
+
+[Chorus: Explosive Hard-Rock Electric Guitars & Powerhouse Diva Belt!]
+[Female Vocalist]
+${hookLineZh}
+讓我變得更清醒、不再輕易慌張 (Makes me that much wiser!)
+讓我學會更果斷、步伐更鏗鏘 (Made me learn a little bit faster!)
+讓我練出鋼鐵神經、扛得住風浪 (Made my skin a little bit thicker!)
+謝謝你的洗盤背叛，把我練成真正的戰士！(Thanks for making me a FIGHTER!)
+
+[Verse 2: Crunchy Guitar Groove + Ferocious Rap-Rock Male Verse]
+[Female Vocalist]
+如今你又想用假利多吹響誘多號角
+可惜我早已練就火眼金睛看穿你的圈套！
+[Male Rapper - Ferocious, gritty, tight-rhyming Rap-Rock flow]
+謝謝你當初用無情長黑把我從美夢裡狠狠敲醒
+逼我把每套籌碼與風控紀律都練到爐火純青
+不再盲目聽信消息面，只看 ${stockList} 的硬核基本面與量能反應
+當全場恐慌殺盤血流成河，我卻冷靜鎖定最甜的進場路徑
+過去的傷疤沒有擊垮我，反而鑄成我身上最硬的盔甲與本領
+這次換我主導節奏，看誰才是這片市場裡真正的精英！
+
+[Chorus: Full-Throttle Distorted Guitar Wall & Soaring Soulful Growls!]
+[Female Vocalist]
+${hookLineZh}
+讓我學會更果斷、步伐更鏗鏘
+讓我練出鋼鐵神經、扛得住風浪
+Thanks for making me a FIGHTER!
+
+[Bridge: Blistering Electric Guitar Solo & High-Note Diva Belting Climax!]
+[Female Vocalist]
+曾經你以為我會就此倒下痛哭失聲
+其實我是在廢墟裡磨利爪牙等待重生
+謝謝你給我這場最殘酷的震撼課程
+如今站上擂台，我迎向屬於我的完勝！
+(Guitar Solo Roars — High-Note Soul Scream: "FIGHTER!!")
+
+[Final Chorus: Maximum Stadium Power, Crashing Cymbals & Layered Harmonies!]
+[Female Vocalist]
+${hookLineZh}
+手握 ${stockList} 鐵血出擊，再也不怕任何風浪！
+Made me learn a little bit faster! Made my skin a little bit thicker!
+謝謝你的洗盤背叛，把我練成真正的戰士！(Thanks for making me a FIGHTER!)
+
+[Outro: Final Heavy Power Chord & Fierce Whispered Sign-Off]
+I'm a fighter... 謝謝你，把我練成戰士！
+[End]`;
+
+  const lyricsEn = `[Intro: Dramatic E-Minor Baroque Classical Strings Building Into Heavy Distorted Guitar Riff (${bpm} BPM)]
+[Female Soul-Rock Diva - Christina Aguilera Fierce Raspy Style]
+After all the bull traps you put me through, you'd think I'd despise you—
+But in the end, I wanna thank you, 'cause you made me that much stronger!
+
+[Verse 1: Stomping Arena Drums, Tense Strings & Defiant Soul-Rock Vocals]
+[Female Vocalist]
+When I started out I was blind to see how those hype headlines were fooling me
+Chased the green candle and took the bait, thought a quick breakout had sealed my fate
+Then you dumped at the top and left me red, with every margin siren screaming inside my head
+Thought you broke my nerve and cleared my seat—now look who's standing undefeated on Wall Street!
+
+[Chorus: Explosive Hard-Rock Electric Guitars & Powerhouse Diva Belt!]
+[Female Vocalist]
+${hookLineEn}
+Made me learn a little bit faster, made my skin a little bit thicker
+Makes me that much smarter—so thanks for making me a FIGHTER!
+
+[Verse 2: Crunchy Guitar Groove + Ferocious Rap-Rock Male Verse]
+[Female Vocalist]
+Heard you're spinning fresh fake-outs trying to lure me back in
+Too bad I read every trick in your playbook and I'm playing to win!
+[Male Rapper - Ferocious, gritty, tight-rhyming Rap-Rock flow]
+Yeah, I took my bruises early, paid the market's heaviest cost
+Turned every brutal stop-out into armor that can never be lost
+Now my risk plan cuts like the sharpest blade on every single trade
+Tracking real conviction in ${stockListEn} while the noisy rumors fade
+When the panic drops and hunts the stops, I don't flinch or run away
+You forged a steel-nerved fighter—now I'm built to last and here to stay!
+
+[Chorus: Full-Throttle Distorted Guitar Wall & Soaring Soulful Growls!]
+[Female Vocalist]
+${hookLineEn}
+Made me learn a little bit faster, made my skin a little bit thicker
+So thanks for making me a FIGHTER!
+
+[Bridge: Blistering Electric Guitar Solo & High-Note Diva Belting Climax!]
+[Female Vocalist]
+Thought I would forget, thought I'd fold under the pain
+Instead I sharpened my edge standing right inside the rain!
+(Blistering Electric Guitar Solo — Soaring Diva Belt: "I'M A FIGHTER!!")
+
+[Final Chorus: Maximum Stadium Power, Crashing Cymbals & Layered Harmonies!]
+[Female Vocalist]
+${hookLineEn}
+Riding ${stockListEn} with iron nerve—nothing shakes my stride!
+Made me learn a little bit faster, made my skin a little bit thicker
+Thanks for making me a FIGHTER!
+
+[Outro: Final Heavy Power Chord & Fierce Sign-Off]
+Thanks for making me a fighter!
+[End]`;
+
+  return {
+    zh: {
+      title: "感謝主力把我練成戰士 (Fighter / 鐵血操盤戰士覺醒戰歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI硬核搖滾女戰神】《感謝主力把我練成戰士》｜致敬 Christina Aguilera〈Fighter〉！交響弦樂×狂暴電吉他反擊戰歌 (${bpm} BPM)`,
+        `《感謝主力把我練成戰士》Fighter｜「謝謝你的洗盤背叛，把我練成真正的戰士！」95 BPM 鐵肺靈魂搖滾神曲`,
+        `被倒貨洗盤反而練成鋼鐵戰神！⚔️🎸 致敬 Christina Aguilera〈Fighter〉最炸台美股覺醒戰歌！`
+      ],
+      ytDesc: `⚔️🎸「經歷過你設下的所有陷阱與洗盤，其實到頭來我還真想謝謝你——Thanks for making me a FIGHTER!」
+致敬 Christina Aguilera 經典 95 BPM 巴洛克弦樂×硬式搖滾神曲〈Fighter〉，這首《感謝主力把我練成戰士》獻給每一位曾被主力倒貨洗盤、卻把傷疤煉成盔甲，鎖定 ${stockList} 強勢反攻的鐵血操盤戰士！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM E 小調巴洛克緊張弦樂開場 × 狂暴失真電吉他 Riff 與體育館戰鼓
+• 工整連押炸裂副歌：「${hookLineZh}」
+• 硬核 Rap-Rock 說唱 × 飆速電吉他 Solo：過去的傷疤鑄成最硬盔甲，這次換我主導節奏！
+
+💬 哪一次主力洗盤讓你徹底蛻變成「操盤戰士」？留言區分享你的覺醒時刻 ⚔️🎸！
+
+#台股 #美股 #ChristinaAguilera #Fighter #操盤戰士 #主力洗盤 #台積電 #輝達 #SunoAI #AI音樂 #硬式搖滾`
+    },
+    en: {
+      title: "感謝主力把我練成戰士 (Fighter / Iron-Nerved Trader Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Fighter (Iron-Nerved Trader Anthem) | 95 BPM Orchestral Hard-Rock & Diva Soul Comeback Banger (Christina Aguilera Style)`,
+        `"Thanks For Making Me A FIGHTER!" ⚔️🎸 Turning Market Traps Into Steel Trading Discipline`,
+        `From Retail Traps to Arena Victory 🔥 95 BPM Distorted Guitar Rap-Rock & Powerhouse Soul`
+      ],
+      ytDesc: `⚔️🎸 "Makes me that much stronger, makes me work a little bit harder, makes me that much wiser—so thanks for making me a FIGHTER!"
+Inspired by Christina Aguilera's ferocious 95 BPM orchestral hard-rock classic "Fighter", this defiant anthem celebrates every trader who turned brutal market traps into iron risk discipline and came back swinging with leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM E-minor baroque string stabs slamming into distorted hard-rock guitar riffs
+• Defiant Powerhouse Hook: "${hookLineEn}"
+• Gritty Rap-Rock verse + blistering guitar solo built for comeback trading sessions!
+
+💬 What market trap forged you into a stronger fighter? Drop your lesson below ⚔️🎸!
+
+#WallStreetRock #ChristinaAguilera #Fighter #TradingDiscipline #ComebackAnthem #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildBastillePompeiiPackage(p, bpm, flags) {
@@ -11420,6 +11615,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "christina-fighter") {
+    return buildChristinaFighterPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "bastille-pompeii") {
     return buildBastillePompeiiPackage(p, bpm, {
       hasNvda,
@@ -12125,6 +12331,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "christina-fighter": "punk-rock",
   "bastille-pompeii": "epic-anthem",
   "bruno-lazysong": "jazz-chill",
   "bruno-justtheway": "epic-anthem",
