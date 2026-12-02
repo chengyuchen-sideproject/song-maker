@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "98WtmW-lfeE": {
+    title: "Katy Perry《Teenage Dream》120 BPM 加州陽光電音流行搖滾 × 少年股神之夢 (主升段青春狂飆)",
+    bpm: 120,
+    preset: "katy-teenagedream",
+    vibe: "標誌性 120 BPM B♭ 大調閃耀電吉他前奏與 Max Martin 級陽光 Synth-Pop 律動 × Katy Perry 式極致暢快青春爆發副歌（「You make me feel like I'm living a Teenage Dream! 你讓我感覺活在最狂的少年股神夢境，帶著籌碼一路狂飆永遠別回頭看！」）× 陽光疾馳說唱唱出主升段翻倍的純粹快樂！",
+    dna: ["🌅 120 BPM 加州陽光 Synth-Pop×Pop-Rock", "✨ \"Living A Teenage Dream!\" 少年股神夢", "🚀 主升段突破起飛×永遠別再回頭看", "🎤 暢快青春女高音×陽光連押流行說唱"]
+  },
   "CevxZvSJLk8": {
     title: "Katy Perry《Roar》90 BPM 叢林戰鼓力量流行聖歌 × 聽見我的多頭怒吼 (散戶王者覺醒)",
     bpm: 90,
@@ -335,6 +342,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "katy-teenagedream": {
+    nameZh: "Katy Perry《Teenage Dream》風：120 BPM 加州陽光電音流行搖滾 ×「少年股神之夢」主升段狂飆神曲 (120 BPM)",
+    defaultBpm: 120,
+    sunoStyleZh:
+      "Euphoric sun-drenched Synth-Pop, Electropop & Power-Pop Rock anthem (Katy Perry 'Teenage Dream' style), {BPM} BPM, Bb major shimmering palm-muted electric guitar intro exploding into lush Max Martin-style pulsing synths and driving four-on-the-floor pop drums, radiant soaring female pop vocalist delivering an ecstatic nostalgic chorus ('You make me feel like I'm living a Teenage Dream! 你讓我感覺活在最狂的少年股神夢境，永遠別再回頭看！') paired with a sunny upbeat tight-rhyming male pop-rap verse celebrating a golden bull-run breakout",
+    sunoStyleEn:
+      "Euphoric sun-drenched Synth-Pop, Electropop & Power-Pop Rock anthem (Katy Perry 'Teenage Dream' style), {BPM} BPM, Bb major shimmering electric guitar riff exploding into lush Max Martin-style pulsing synths and driving four-on-the-floor pop drums, radiant soaring female pop vocalist belting the iconic ecstatic hook ('You make me feel like I'm living a Teenage Dream! Let's run away and don't ever look back!') paired with a sunny upbeat tight-rhyming pop-rap verse about catching a dream bull run",
+    sunoExclude: "dark horror trap, heavy death metal growls, sad funeral ballad, sleepy lo-fi ambient, sluggish acoustic folk",
+    dnaTags: ["🌅 120 BPM 加州陽光 Synth-Pop×Pop-Rock", "✨ \"Living A Teenage Dream!\" 少年股神夢", "🚀 主升段突破起飛×永遠別再回頭看", "🎤 暢快青春女高音×陽光連押流行說唱"]
+  },
   "katy-roar": {
     nameZh: "Katy Perry《Roar》風：90 BPM 叢林戰鼓力量流行聖歌 ×「聽見我的多頭怒吼」散戶王者覺醒戰歌 (90 BPM)",
     defaultBpm: 90,
@@ -819,8 +836,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "katy-roar",
-  bpm: 90,
+  preset: "katy-teenagedream",
+  bpm: 120,
   topics: new Set([
     "buffettFarewell",
     "jensenHearing",
@@ -3808,6 +3825,202 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildKatyTeenageDreamPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "你讓我感覺活在最狂的少年股神夢境！(Teenage Dream!) 跳空長紅點燃心跳，興奮得雙眼亮晶晶！帶著籌碼一路狂飆，永遠別再回頭看！(Don't ever look back!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "You make me feel like I'm living a Teenage Dream! The way this breakout runs, I can't sleep! Let's ride the trend and don't ever look back!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、波克夏";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Berkshire";
+
+  const lyricsZh = `[Intro: Shimmering Bb-Major Electric Guitar Riff & Sun-Drenched Pulsing Synth-Pop Groove (${bpm} BPM)]
+[Female Pop Vocalist - Katy Perry Radiant Euphoric Style]
+(Bright palm-muted guitar chords & sparkling 120 BPM summer pop beat)
+
+[Verse 1: Breezy Nostalgic Synth-Pop Melody & Warm Storytelling]
+[Female Vocalist]
+就算不靠內線包裝，你依然覺得我的選股最漂亮
+就算偶爾看錯節奏，你也懂我守住風控的倔強
+遇見這波主升段前，我的帳戶沉重得像背著鐵箱
+是你把沉睡的複利喚醒，從此每個交易日都像春天一樣閃亮
+
+[Pre-Chorus: Soaring Shimmering Synth Riser & Euphoric Heartbeat Build!]
+[Female Vocalist]
+今晚就讓多頭火力全開 (Let's go all the way tonight!)
+沒有遺憾，只有純粹熱愛 (No regrets, just love!)
+跟著Ｋ線舞動直到破曉到來
+你和我的複利青春永遠不老不敗！
+
+[Chorus: Explosive Max-Martin-Style Euphoric Synth-Pop Hook & Soaring Belt!]
+[Female Vocalist]
+${hookLineZh}
+永遠別再回頭看！(Don't ever look back!)
+當你突破前高那一秒，我的心跳幾乎暫停 (My heart stops when you break out clean!)
+只要一根帶量紅棒，我就徹底相信這不是幻影 (Just one surge, now baby I believe!)
+這是真的主升段，勇敢抓住這份浪漫
+永遠別再回頭看！(Don't ever look back!)
+
+[Verse 2: Coastal Highway Pop-Rock Drive + Sunny Tight-Rhyming Male Rap Verse]
+[Female Vocalist]
+我們開著敞篷跑車迎著加州海風狂飆
+終於找到投資組合裡那塊最完美的拼圖主角！(I'm complete!)
+[Male Rapper - Sunny, upbeat, tight-rhyming euphoric pop-rap flow]
+曾幾何時我也只是個對著螢幕做夢的熱血年少
+熬過無數次盤整與震盪，終於等到 ${stockList} 聯手發動狂潮
+沒有內線捷徑、不靠運氣瞎猜，每筆進出都像交響樂一樣精準美妙
+看著均線多頭排列像海岸公路一路衝上雲端最高
+帳面獲利翻倍那一刻，所有熬夜複盤的辛苦全都一筆勾銷
+緊緊握住這場少年股神的黃金夢境，讓複利把未來點燃閃耀！
+
+[Pre-Chorus: Sparkling Synth Lift!]
+[Female Vocalist]
+今晚就讓多頭火力全開
+沒有遺憾，只有純粹熱愛
+你和我的複利青春永遠不老不敗！
+
+[Chorus: Full Sun-Drenched Stadium Synth Explosion & Layered Harmonies!]
+[Female Vocalist]
+${hookLineZh}
+當你突破前高那一秒，我的心跳幾乎暫停
+只要一根帶量紅棒，我就徹底相信這不是幻影！
+
+[Bridge: Dreamy Pulsing Breakdown Building Into Radiant Climax!]
+[Female Vocalist]
+心跳跟著成交量一路直衝雲端
+所有的等待都在突破這刻有了答案
+這不是曇花一現的短暫狂歡
+抓住屬於我們的時代，永遠別再回頭看！(My heart stops!)
+
+[Final Chorus: Maximum Euphoric Pop-Rock Climax & Sparkling High Notes!]
+[Female Vocalist]
+${hookLineZh}
+手握 ${stockList} 迎著夕陽起飛，永遠別再回頭看！
+This is real, so take a chance—and don't ever look back!
+
+[Outro: Shimmering Guitar Echo & Radiant Vocal Fade]
+Living a Teenage Dream... 永遠別再回頭看！
+[End]`;
+
+  const lyricsEn = `[Intro: Shimmering Bb-Major Electric Guitar Riff & Sun-Drenched Pulsing Synth-Pop Groove (${bpm} BPM)]
+[Female Pop Vocalist - Katy Perry Radiant Euphoric Style]
+(Bright palm-muted guitar chords & sparkling 120 BPM summer pop beat)
+
+[Verse 1: Breezy Nostalgic Synth-Pop Melody & Warm Storytelling]
+[Female Vocalist]
+You love my thesis clean without a flashy headline on
+You stay right by my side even when a timing call goes wrong
+I know you get my edge, so I let the doubts come down, down
+Before this bull run hit, the choppy range was kinda heavy
+You brought my book to life—now every breakout feels so steady!
+
+[Pre-Chorus: Soaring Shimmering Synth Riser & Euphoric Heartbeat Build!]
+[Female Vocalist]
+Let's go all the way tonight—no regrets, just conviction!
+We can ride this trend until we fly—you and I, young forever!
+
+[Chorus: Explosive Max-Martin-Style Euphoric Synth-Pop Hook & Soaring Belt!]
+[Female Vocalist]
+${hookLineEn}
+Don't ever look back!
+My heart stops when the breakout hits the screen
+Just one green surge, now baby I believe
+This is real, so take a chance—and don't ever look back!
+Don't ever look back!
+
+[Verse 2: Coastal Highway Pop-Rock Drive + Sunny Tight-Rhyming Male Rap Verse]
+[Female Vocalist]
+Cruising down the coast with the summer breeze
+Finally found my missing puzzle piece—I'm complete!
+[Male Rapper - Sunny, upbeat, tight-rhyming euphoric pop-rap flow]
+Used to sit up late staring at an empty screen, chasing after my wildest dream
+Now ${stockListEn} are lighting up the board with a breakout glow, watching every quarter grow
+No panic, no chasing, riding the coastal breeze, letting compounding work with ease
+Account hitting all-time highs beneath the golden sky—never letting this momentum pass me by!
+
+[Pre-Chorus: Sparkling Synth Lift!]
+[Female Vocalist]
+Let's go all the way tonight—no regrets, just conviction!
+You and I, we'll be young forever!
+
+[Chorus: Full Sun-Drenched Stadium Synth Explosion & Layered Harmonies!]
+[Female Vocalist]
+${hookLineEn}
+My heart stops when the breakout hits the screen
+Just one green surge, now baby I believe
+Don't ever look back!
+
+[Bridge: Dreamy Pulsing Breakdown Building Into Radiant Climax!]
+[Female Vocalist]
+Volume rising, feel the summer heat
+Every patient lesson finally feels complete!
+
+[Final Chorus: Maximum Euphoric Pop-Rock Climax & Sparkling High Notes!]
+[Female Vocalist]
+${hookLineEn}
+Riding ${stockListEn} straight into the sun—don't ever look back!
+Don't ever look back!
+
+[Outro: Shimmering Guitar Echo & Radiant Vocal Fade]
+Living a Teenage Dream... don't ever look back!
+[End]`;
+
+  return {
+    zh: {
+      title: "少年股神之夢 (Teenage Bull-Run Dream / 主升段青春狂飆神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI加州陽光電音】《少年股神之夢》｜致敬 Katy Perry〈Teenage Dream〉！主升段狂飆×青春複利神曲 (${bpm} BPM)`,
+        `《少年股神之夢》Teenage Dream｜「帶著籌碼一路狂飆，永遠別再回頭看！」120 BPM 陽光 Synth-Pop 神曲`,
+        `抓到主升段就像談了一場青春戀愛！🌅🚀 致敬 Katy Perry〈Teenage Dream〉最暢快台美股神曲！`
+      ],
+      ytDesc: `🌅🚀「You make me feel like I'm living a Teenage Dream! 你讓我感覺活在最狂的少年股神夢境，帶著籌碼一路狂飆，永遠別再回頭看！」
+致敬 Katy Perry 史上最陽光暢快的 120 BPM 電音流行搖滾經典〈Teenage Dream〉，這首《少年股神之夢》獻給每一位熬過枯燥盤整、終於等到 ${stockList} 主升段突破狂飆的追夢交易員！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM B♭ 大調閃耀悶音電吉他 × Max Martin 級陽光 Synth-Pop 爆發副歌
+• 全篇工整連押副歌：「${hookLineZh}」
+• 加州陽光連押說唱：熬夜複盤的辛苦全都一筆勾銷，讓複利把未來點燃閃耀！
+
+💬 哪一波主升段曾讓你覺得自己「活在少年股神的夢境裡」？留言區分享你的爽感 🌅🚀！
+
+#台股 #美股 #KatyPerry #TeenageDream #少年股神 #主升段 #台積電 #輝達 #SunoAI #AI音樂 #陽光電音`
+    },
+    en: {
+      title: "少年股神之夢 (Teenage Bull-Run Dream / Golden Breakout Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Teenage Bull-Run Dream | 120 BPM Sun-Drenched Synth-Pop Breakout Anthem (Katy Perry Style)`,
+        `"You Make Me Feel Like I'm Living A Teenage Dream!" 🌅🚀 Riding a Golden Bull Run Without Looking Back`,
+        `Catching the Breakout of a Lifetime ✨ 120 BPM California Synth-Pop & Upbeat Rap`
+      ],
+      ytDesc: `🌅🚀 "You make me feel like I'm living a Teenage Dream—let's ride the trend and don't ever look back!"
+Inspired by Katy Perry's radiant 120 BPM sun-drenched Synth-Pop classic "Teenage Dream", this euphoric anthem captures the pure rush of watching your patient thesis and leaders like ${stockListEn} break out into blue skies!
+
+🎧 Track Highlights:
+• ${bpm} BPM Bb-major shimmering electric guitars & euphoric Max Martin-style synth-pop chorus
+• Ecstatic Singalong Hook: "${hookLineEn}"
+• Sunny tight-rhyming pop-rap verse celebrating compounding freedom and golden breakouts!
+
+💬 What's the dreamiest breakout trade you've ever caught? Drop it below 🌅🚀!
+
+#WallStreetPop #KatyPerry #TeenageDream #BullRun #BreakoutTrading #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildKatyRoarPackage(p, bpm, flags) {
@@ -12042,6 +12255,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "katy-teenagedream") {
+    return buildKatyTeenageDreamPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "katy-roar") {
     return buildKatyRoarPackage(p, bpm, {
       hasNvda,
@@ -12780,6 +13004,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "katy-teenagedream": "epic-anthem",
   "katy-roar": "epic-anthem",
   "oned-midnight": "punk-rock",
   "christina-fighter": "punk-rock",
