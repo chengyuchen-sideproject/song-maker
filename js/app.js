@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "ZbZSe6N_BXs": {
+    title: "Pharrell Williams《Happy》160 BPM 復古放克拍手靈魂樂 × 帳戶全紅好開心 (漲停數錢拍手神曲)",
+    bpm: 160,
+    preset: "pharrell-happy",
+    vibe: "標誌性 160 BPM（80 Half-Time 搖擺律動）F 小調復古 Neo-Soul 拍手鼓組、溫暖風琴和弦與彈跳放克貝斯 × Pharrell 式陽光假音與福音大合唱（「Because I'm HAPPY! 帳戶衝破天花板像沒有屋頂的高樓，跟著節奏拍拍手！」）× 歡樂放克饒舌與「Bring me down? 門都沒有！」慶功洗腦神曲！",
+    dna: ["👏 160 BPM 復古放克×Neo-Soul 拍手律動", "😄 \"Because I'm HAPPY!\" 帳戶全紅大合唱", "🎈 衝破天花板×空軍拉不動我半分毫", "🎤 陽光假音男聲×歡樂放克連押饒舌"]
+  },
   "RBumgq5yVrA": {
     title: "Passenger《Let Her Go》76 BPM 指彈木吉他民謠搖滾 × 賣飛以後才懂她多好 (紙手心碎催淚神曲)",
     bpm: 76,
@@ -370,6 +377,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "pharrell-happy": {
+    nameZh: "👏 Pharrell Williams《Happy》風：160 BPM 復古放克拍手靈魂樂 ×「帳戶全紅好開心」漲停數錢慶功神曲 (160 BPM)",
+    defaultBpm: 160,
+    sunoStyleZh:
+      "Joyful retro Neo-Soul, Funk-Pop & Gospel-Clap Feel-Good Anthem (Pharrell Williams 'Happy' style), {BPM} BPM upbeat shuffle groove, F minor crispy rhythmic handclaps, warm vintage Hammond organ chords, bouncy walking funk bassline and bright Motown drums, infectious sunny male falsetto lead vocalist backed by an ecstatic gospel-pop choir ('Because I'm HAPPY! 帳戶衝破天花板像沒有屋頂的高樓，跟著節奏拍拍手！') paired with a playful call-and-response 'Bring me down? Can't nothing bring me down!' bridge and an upbeat tight-rhyming funk-rap verse celebrating a green bull-market celebration",
+    sunoStyleEn:
+      "Joyful retro Neo-Soul, Funk-Pop & Gospel-Clap Feel-Good Anthem (Pharrell Williams 'Happy' style), {BPM} BPM upbeat shuffle groove, F minor crisp handclaps, warm vintage organ stabs, bouncy funk bassline and lively Motown-style drums, bright charismatic male falsetto vocalist and jubilant gospel backing choir delivering the iconic singalong chorus ('Because I'm HAPPY! Clap along if you feel like a chart without a roof!') alongside a cheeky 'Can't nothing bring me down!' breakdown and an upbeat tight-rhyming funk-rap verse",
+    sunoExclude: "dark horror trap, sad crying ballad, heavy death metal growls, gloomy industrial noise, sleepy ambient",
+    dnaTags: ["👏 160 BPM 復古放克×Neo-Soul 拍手律動", "😄 \"Because I'm HAPPY!\" 帳戶全紅大合唱", "🎈 衝破天花板×空軍拉不動我半分毫", "🎤 陽光假音男聲×歡樂放克連押饒舌"]
+  },
   "passenger-lethergo": {
     nameZh: "🍂 Passenger《Let Her Go》風：76 BPM 指彈木吉他民謠搖滾 ×「賣飛以後才懂她多好」紙手心碎催淚神曲 (76 BPM)",
     defaultBpm: 76,
@@ -904,8 +921,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "passenger-lethergo",
-  bpm: 76,
+  preset: "pharrell-happy",
+  bpm: 160,
   topics: new Set([
     "taiex42kRebound",
     "tsmc14nmExDiv",
@@ -3893,6 +3910,176 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildPharrellHappyPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "(Because I'm HAPPY!) 帳戶衝破天花板像沒有屋頂的高樓，跟著節奏拍拍手！(Clap along if you feel like a chart without a roof!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "(Because I'm HAPPY!) Clap along if you feel like a chart without a roof! Clap along if you feel like green candles are the truth!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、聯發科";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, MediaTek";
+
+  const lyricsZh = `[Intro: Crispy Retro Handclaps, Warm Vintage Organ & Bouncy Funk Shuffle Drums (${bpm} BPM)]
+[Male Pop-Soul Vocalist - Sunny Pharrell Falsetto Style]
+(Upbeat Motown-style clap groove & walking funk bass)
+
+[Verse 1: Playful Bouncy Neo-Soul Vocals Over Funk Groove]
+[Male Vocalist]
+聽起來也許有點狂，但今天開盤真的超爽 (It might seem crazy what I'm 'bout to say)
+多頭暖陽照進來，就算去度假帳戶照樣漲
+我像熱氣球突破前高，直接飛上外太空去闖
+管他空軍怎麼唱衰，我連眉頭都懶得慌張
+
+[Chorus: Explosive Gospel-Pop Handclap Singalong!]
+[Male Vocalist + Joyful Gospel Choir]
+${hookLineZh}
+(Because I'm HAPPY!) 紅K連發讓你懂什麼叫財富自由的節奏，跟著節奏拍拍手！
+(Because I'm HAPPY!) 紀律複利才是你在股海裡最爽的出口，跟著節奏拍拍手！
+(Because I'm HAPPY!) 滿倉獲利就想這樣一路飛到最後，跟著節奏拍拍手！
+
+[Verse 2: Groovy Organ Stabs & Confident Bounce]
+[Male Vocalist]
+盤前利空排隊來，新聞標題寫得滿天飛 (Here come bad news talking this and that)
+管你喊崩喊衰退，我照樣把風控防線守到位
+勸你最好別擋路，看 ${stockList} 買盤瘋狂猛追
+洗盤震盪我照樣微笑，沒有什麼能把我擊退！
+
+[Chorus: Full Neo-Soul Handclap Party!]
+[Male Vocalist + Joyful Gospel Choir]
+${hookLineZh}
+(Because I'm HAPPY!) 紅K連發讓你懂什麼叫財富自由的節奏，跟著節奏拍拍手！
+(Because I'm HAPPY!) 紀律複利才是你在股海裡最爽的出口，跟著節奏拍拍手！
+(Because I'm HAPPY!) 滿倉獲利就想這樣一路飛到最後，跟著節奏拍拍手！
+
+[Bridge: Iconic "Bring Me Down" Call-and-Response + Funky Soul-Rap!]
+[Choir + Male Vocalist]
+(Hey, come on!) 想把我心情拉下來？(Bring me down!)
+門都沒有，空軍根本拉不動我半分毫！(Can't nothing bring me down!)
+我的成本夠低、紀律夠高，誰都別想害我心情變糟！(Can't nothing bring me down!)
+[Male Funk Rapper - Bouncy, joyful, tight-rhyming neo-soul rap flow]
+不追高殺低，也不聽明牌群組到處亂繞
+盯緊 ${stockList} 的量能與趨勢，逢低分批悄悄買好
+盤中震盪就當幫我按摩，洗掉浮額更好起跑
+打開對帳單一片紅通通，今天全場跟著我拍手歡笑！
+
+[Final Chorus: Maximum Euphoric Gospel-Funk Celebration & Handclaps!]
+[Male Vocalist + Full Choir]
+${hookLineZh}
+(Because I'm HAPPY!) 手握 ${stockList} 一路紅到收盤不回頭，跟著節奏拍拍手！
+(Because I'm HAPPY!) 紀律複利才是你在股海裡最爽的出口，跟著節奏拍拍手！
+(Because I'm HAPPY!) Clap along if you feel like that's what you wanna do!
+
+[Outro: Fading Handclaps & Sunny Falsetto Ad-Libs]
+(Happy, happy, happy!) 跟著節奏拍拍手！Yeah!
+[End]`;
+
+  const lyricsEn = `[Intro: Crispy Retro Handclaps, Warm Vintage Organ & Bouncy Funk Shuffle Drums (${bpm} BPM)]
+[Male Pop-Soul Vocalist - Sunny Pharrell Falsetto Style]
+(Upbeat Motown-style clap groove & walking funk bass)
+
+[Verse 1: Playful Bouncy Neo-Soul Vocals Over Funk Groove]
+[Male Vocalist]
+It might seem crazy what I'm 'bout to say
+Bull-market sunshine's here, you can take a holiday
+I'm a hot-air balloon that could rocket to space
+With the bears talking loud, I just smile in their face!
+
+[Chorus: Explosive Gospel-Pop Handclap Singalong!]
+[Male Vocalist + Joyful Gospel Choir]
+${hookLineEn}
+(Because I'm HAPPY!) Clap along if you know what compounding means to you!
+(Because I'm HAPPY!) Clap along if you feel like letting winners run through!
+
+[Verse 2: Groovy Organ Stabs & Confident Bounce]
+[Male Vocalist]
+Here come bad news talking doom and gloom
+Well, give me all you got, I got plenty of room
+Well, I should probably warn you, I'll be just fine
+Riding ${stockListEn} past the breakout line!
+
+[Chorus: Full Neo-Soul Handclap Party!]
+[Male Vocalist + Joyful Gospel Choir]
+${hookLineEn}
+(Because I'm HAPPY!) Clap along if you know what compounding means to you!
+(Because I'm HAPPY!) Clap along if you feel like letting winners run through!
+
+[Bridge: Iconic "Bring Me Down" Call-and-Response + Funky Soul-Rap!]
+[Choir + Male Vocalist]
+(Hey, come on!) Bring me down—can't nothing bring me down!
+My stop-loss is locked and my entries are crowned! (Can't nothing bring me down!)
+[Male Funk Rapper - Upbeat joyful neo-soul groove rap]
+No panic in the red, no FOMO at the top
+Watching ${stockListEn} climb while the short sellers drop
+Every dip is a gift when your sizing is clean
+Clap your hands to the beat, whole portfolio green!
+
+[Final Chorus: Maximum Euphoric Gospel-Funk Celebration & Handclaps!]
+[Male Vocalist + Full Choir]
+${hookLineEn}
+(Because I'm HAPPY!) Riding ${stockListEn} all the way up to the roof!
+(Because I'm HAPPY!) Clap along if you feel like green candles are the truth!
+(Because I'm HAPPY!) Clap along if you feel like that's what you wanna do!
+
+[Outro: Fading Handclaps & Sunny Falsetto Ad-Libs]
+(Happy, happy, happy!) Clap along, yeah!
+[End]`;
+
+  return {
+    zh: {
+      title: "帳戶全紅好開心 (Happy / 漲停數錢拍手復古放克神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI復古放克拍手神曲】《帳戶全紅好開心》｜致敬 Pharrell Williams〈Happy〉！漲停數錢跟著拍手 (${bpm} BPM)`,
+        `《帳戶全紅好開心》Happy｜「帳戶衝破天花板像沒有屋頂的高樓，跟著節奏拍拍手！」160 BPM 慶功神曲`,
+        `空軍拉不動我半分毫！👏😄 致敬 Pharrell Williams〈Happy〉最歡樂台美股賺錢神曲！`
+      ],
+      ytDesc: `👏😄「Because I'm HAPPY! 帳戶衝破天花板像沒有屋頂的高樓，跟著節奏拍拍手！」
+致敬 Pharrell Williams 史上最洗腦的 160 BPM 復古放克靈魂拍手神曲〈Happy〉，這首《帳戶全紅好開心》獻給每一位穩守紀律、看著 ${stockList} 帶動對帳單一片紅通通的快樂贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 復古 Neo-Soul 拍手鼓組 × 溫暖風琴和弦與彈跳放克貝斯
+• 全篇工整連押洗腦副歌：「${hookLineZh}」
+• 經典「Bring me down? 門都沒有！」互動合唱 × 歡樂放克連押饒舌！
+
+💬 今天你的對帳單讓你「Happy」嗎？留言區拍手慶祝 👏😄🚀！
+
+#台股 #美股 #PharrellWilliams #Happy #帳戶全紅好開心 #漲停慶功 #台積電 #輝達 #SunoAI #AI音樂 #復古放克`
+    },
+    en: {
+      title: "帳戶全紅好開心 (Happy / All-Green Portfolio Funk-Clap Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Happy (All-Green Portfolio Funk-Clap Anthem) | 160 BPM Neo-Soul Trader Banger (Pharrell Williams Style)`,
+        `"Because I'm HAPPY!" 👏😄 Clap Along If Your Chart Has No Roof & Every Candle Is Green`,
+        `Can't Nothing Bring Me Down! 🎈🚀 160 BPM Retro Funk-Pop & Joyful Bull-Market Rap`
+      ],
+      ytDesc: `👏😄 "(Because I'm HAPPY!) Clap along if you feel like a chart without a roof! Clap along if you feel like green candles are the truth!"
+Inspired by Pharrell Williams' iconic 160 BPM retro neo-soul clap anthem "Happy", this feel-good celebration salutes disciplined traders riding ${stockListEn} with a smile!
+
+🎧 Track Highlights:
+• ${bpm} BPM upbeat Motown-funk shuffle, crisp handclaps & warm vintage organ
+• Infectious Feel-Good Hook: "${hookLineEn}"
+• Classic "Can't nothing bring me down!" breakdown & tight-rhyming funk-rap verse!
+
+💬 What green trade made you feel like a room without a roof today? Clap it up below 👏😄!
+
+#WallStreetFunk #PharrellWilliams #Happy #GreenPortfolio #TradingJoy #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildPassengerLetHerGoPackage(p, bpm, flags) {
@@ -13082,6 +13269,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "pharrell-happy") {
+    return buildPharrellHappyPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "passenger-lethergo") {
     return buildPassengerLetHerGoPackage(p, bpm, {
       hasNvda,
@@ -13875,6 +14073,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "pharrell-happy": "epic-anthem",
   "passenger-lethergo": "ballad-emo",
   "maroon5-girlslikeyou": "epic-anthem",
   "katy-firework": "epic-anthem",
