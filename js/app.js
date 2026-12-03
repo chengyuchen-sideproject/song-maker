@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "kOkQ4T5WO9E": {
+    title: "Calvin Harris ft. Rihanna《This Is What You Came For》124 BPM 閃電電音 House × 這就是你進場的理由",
+    bpm: 124,
+    preset: "calvin-whatyoucamefor",
+    vibe: "標誌性 124 BPM A 小調璀璨 EDM House 合成器與經典「You, ooh-ooh!」人聲切片 Drop × Rihanna 式冷豔霸氣女聲（「寶貝，這就是你進場守候的感動！每次這檔飆股一發動，就像閃電劃破多頭夜空！」）× 高能電音連押說唱引爆突破瞬間！",
+    dna: ["⚡ 124 BPM 音樂節 EDM House 舞曲", "🔥 \"Baby, This Is What You Came For!\"", "💥 \"You, Ooh-Ooh!\" 標誌性人聲切片 Drop", "🎤 冷豔霸氣女聲×高能電音連押說唱"]
+  },
   "HCjNJDNzw8Y": {
     title: "Camila Cabello ft. Young Thug《Havana》105 BPM 拉丁爵士鋼琴 Pop × 那斯達克 Ooh Na-Na (半顆心在華爾街)",
     bpm: 105,
@@ -398,6 +405,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "calvin-whatyoucamefor": {
+    nameZh: "⚡ Calvin Harris ft. Rihanna《This Is What You Came For》風：124 BPM 閃電電音 House ×「這就是你進場的理由」突破神曲 (124 BPM)",
+    defaultBpm: 124,
+    sunoStyleZh:
+      "Electrifying Festival EDM House & Dance-Pop Club Anthem (Calvin Harris ft. Rihanna 'This Is What You Came For' style), {BPM} BPM, A minor shimmering pulsing synth chords, pounding four-on-the-floor festival house kick, crisp sidechained bassline and iconic pitched vocal-chop drop ('You, ooh-ooh! You, ooh-ooh!'), cool commanding powerhouse female pop vocalist singing an unforgettable hook ('寶貝，這就是你進場守候的感動！每次這檔飆股一發動，就像閃電劃破多頭夜空！Lightning strikes every time she moves!') paired with a high-voltage tight-rhyming festival EDM male rap verse celebrating explosive volume breakouts",
+    sunoStyleEn:
+      "Electrifying Festival EDM House & Dance-Pop Club Anthem (Calvin Harris ft. Rihanna 'This Is What You Came For' style), {BPM} BPM, A minor glittering synth stabs, pounding four-on-the-floor house kick, bouncy sub-bass and iconic euphoric vocal-chop drop ('You, ooh-ooh! You, ooh-ooh!'), cool charismatic powerhouse female pop vocalist delivering the anthem hook ('Baby, this is what you came for! Lightning strikes every time she moves!') alongside a crisp high-voltage EDM-rap verse celebrating sudden breakout trades",
+    sunoExclude: "slow acoustic folk, sleepy lo-fi ambient, heavy death metal growls, country twang, sad weeping ballad",
+    dnaTags: ["⚡ 124 BPM 音樂節 EDM House 舞曲", "🔥 \"Baby, This Is What You Came For!\"", "💥 \"You, Ooh-Ooh!\" 標誌性人聲切片 Drop", "🎤 冷豔霸氣女聲×高能電音連押說唱"]
+  },
   "camila-havana": {
     nameZh: "💃 Camila Cabello ft. Young Thug《Havana》風：105 BPM 拉丁爵士鋼琴 Pop ×「那斯達克 Ooh Na-Na」華爾街夜盤神曲 (105 BPM)",
     defaultBpm: 105,
@@ -972,8 +989,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "camila-havana",
-  bpm: 105,
+  preset: "calvin-whatyoucamefor",
+  bpm: 124,
   topics: new Set([
     "taiex42kRebound",
     "tsmc14nmExDiv",
@@ -3961,6 +3978,174 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildCalvinWhatYouCameForPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "寶貝，這就是你進場守候的感動！(Baby, this is what you came for!) 每次這檔飆股一發動，就像閃電劃破多頭夜空！(Lightning strikes every time she moves!) 全場資金目光全都聚焦在它身上沸騰翻湧，而這波翻倍行情，正鎖定懂紀律的你！You, ooh-ooh!";
+  const hookLineEn =
+    currentState.customHook ||
+    "Baby, this is what you came for! Lightning strikes every time she moves! And everybody's watching her breakout, but she's looking at you, ooh-ooh!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、聯發科";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, MediaTek";
+
+  const lyricsZh = `[Intro: Shimmering A-Minor EDM House Synth Chords & Rising Snare Pulse (${bpm} BPM)]
+[Female Pop Vocalist - Cool, Commanding Rihanna Style]
+(Pulsing club synths & four-on-the-floor kick build-up)
+
+[Chorus: Electrifying Dance-Pop Hook]
+[Female Vocalist]
+${hookLineZh}
+
+[Drop: Explosive 124 BPM Festival House Synth Plucks & Iconic "You, Ooh-Ooh!" Vocal Chops!]
+You, ooh-ooh! You, ooh-ooh! You, ooh-ooh!
+You, ooh-ooh! You, ooh-ooh! You, ooh-ooh, ooh!
+(Massive sidechained synth bass & festival club groove!)
+
+[Verse 1: High-Voltage 124 BPM Festival EDM-Rap Verse]
+[Male Rapper - Crisp, energetic, 6-bar tight-rhyming dance-rap flow]
+等了三個禮拜盤整量縮，全場無聊到快睡著
+只有我看見 ${stockList} 籌碼暗中集中、均線悄悄勾好
+就在開盤鐘響那一秒，外資買盤瞬間把賣牆炸掉
+紅K一根貫穿前高壓力，整座交易室心跳直接狂飆
+別問我為什麼敢重倉進場，因為趨勢早就發出訊號
+這一刻的腎上腺素，就是我們熬夜做功課最好的回報！
+
+[Verse 2: Iconic Minimalist Chanted Build & Pre-Chorus]
+[Female Vocalist]
+我們節奏超快，籌碼一鎖就不甩閒言與阻礙
+我們抓準節拍，量能一點火就讓全場空軍潰敗
+每次這檔神股一發動，就像閃電把整片天際劈開！
+Lightning strikes every time she moves!
+
+[Chorus: Full Club EDM Vocal Hook]
+[Female Vocalist]
+${hookLineZh}
+
+[Drop 2: Massive Festival EDM Drop & Vocal Chops!]
+You, ooh-ooh! You, ooh-ooh! You, ooh-ooh!
+You, ooh-ooh! You, ooh-ooh! You, ooh-ooh, ooh!
+
+[Bridge: Euphoric Riser & Club-Rap Climax]
+[Male Rapper + Female Diva Ad-libs]
+霓虹燈閃爍在螢幕中央，這波主升段沒有終點站與圍牆
+守住你的停損、放大你的格局，讓獲利在電音節拍裡盡情綻放
+抬起雙手迎接這場閃電風暴，今晚全場都在為 ${stockList} 瘋狂！
+
+[Final Chorus & Drop: Maximum Mainstage Fireworks Climax!]
+[Female Vocalist]
+${hookLineZh}
+You, ooh-ooh! You, ooh-ooh! You, ooh-ooh!
+Baby, this is what you came for! Lightning strikes every time she moves!
+
+[Outro: Echoing Synth Plucks & Final Vocal Chop]
+You, ooh-ooh... Yeah!
+[End]`;
+
+  const lyricsEn = `[Intro: Shimmering A-Minor EDM House Synth Chords & Rising Snare Pulse (${bpm} BPM)]
+[Female Pop Vocalist - Cool, Commanding Rihanna Style]
+(Pulsing club synths & four-on-the-floor kick build-up)
+
+[Chorus: Electrifying Dance-Pop Hook]
+[Female Vocalist]
+${hookLineEn}
+
+[Drop: Explosive 124 BPM Festival House Synth Plucks & Iconic "You, Ooh-Ooh!" Vocal Chops!]
+You, ooh-ooh! You, ooh-ooh! You, ooh-ooh!
+You, ooh-ooh! You, ooh-ooh! You, ooh-ooh, ooh!
+(Massive sidechained synth bass & festival club groove!)
+
+[Verse 1: High-Voltage 124 BPM Festival EDM-Rap Verse]
+[Male Rapper - Crisp, energetic, tight-rhyming dance-rap flow]
+Weeks of tight consolidation, bored traders walking out the door
+While I tracked ${stockListEn} loading volume right across the floor
+Opening bell rings, sudden breakout hits like thunder in the night
+Massive green candle slicing through resistance in a flash of light
+Disciplined sizing, clean conviction, never chasing blind
+When lightning strikes the chart, that's the edge you came to find!
+
+[Verse 2: Iconic Minimalist Chanted Build & Pre-Chorus]
+[Female Vocalist]
+We go fast with the game we play, who knows why it's gotta be this way
+We say nothing more than we need to say—lightning strikes every time she moves!
+
+[Chorus: Full Club EDM Vocal Hook]
+[Female Vocalist]
+${hookLineEn}
+
+[Drop 2: Massive Festival EDM Drop & Vocal Chops!]
+You, ooh-ooh! You, ooh-ooh! You, ooh-ooh!
+You, ooh-ooh! You, ooh-ooh! You, ooh-ooh, ooh!
+
+[Bridge: Euphoric Riser & Club-Rap Climax]
+[Male Rapper + Female Diva Ad-libs]
+Hands up high when the volume drops, riding ${stockListEn} straight past the tops!
+Baby, this is what you came for!
+
+[Final Chorus & Drop: Maximum Mainstage Fireworks Climax!]
+[Female Vocalist]
+${hookLineEn}
+You, ooh-ooh! You, ooh-ooh! You, ooh-ooh!
+Baby, this is what you came for! Lightning strikes every time she moves!
+
+[Outro: Echoing Synth Plucks & Final Vocal Chop]
+You, ooh-ooh... Yeah!
+[End]`;
+
+  return {
+    zh: {
+      title: "這就是你進場的理由 (This Is What You Came For / 閃電突破電音舞曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI閃電電音 House】《這就是你進場的理由》｜致敬 Calvin Harris & Rihanna〈This Is What You Came For〉！突破量能炸場 (${bpm} BPM)`,
+        `《這就是你進場的理由》This Is What You Came For｜「每次飆股一發動，就像閃電劃破夜空！」124 BPM 電音神曲`,
+        `You, Ooh-Ooh! ⚡💥 致敬 Calvin Harris & Rihanna 最炸台美股量能突破電音舞曲！`
+      ],
+      ytDesc: `⚡💥「寶貝，這就是你進場守候的感動！每次這檔飆股一發動，就像閃電劃破多頭夜空！(Baby, this is what you came for!)」
+致敬 Calvin Harris ft. Rihanna 席捲音樂節的 124 BPM 閃電電音 House 神曲〈This Is What You Came For〉，這首《這就是你進場的理由》獻給每一位在盤整裡耐心等待、終於等到 ${stockList} 閃電突破的熱血操盤手！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM A 小調璀璨 EDM House 合成器 × 標誌性「You, ooh-ooh!」人聲切片 Drop
+• 全篇工整連押電音副歌：「${hookLineZh}」
+• 冷豔霸氣女聲 × 高能音樂節電音六連押饒舌，腎上腺素瞬間拉滿！
+
+💬 哪一檔股票的「閃電突破」讓你覺得等待全都值得？留言區刷個閃電 ⚡🚀！
+
+#台股 #美股 #CalvinHarris #Rihanna #ThisIsWhatYouCameFor #閃電突破 #台積電 #輝達 #SunoAI #AI音樂 #EDMHouse`
+    },
+    en: {
+      title: "這就是你進場的理由 (This Is What You Came For / Breakout Festival House)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `This Is What You Came For (Breakout Festival House Parody) | 124 BPM EDM Trader Anthem (Calvin Harris Style)`,
+        `"Lightning Strikes Every Time She Moves!" ⚡💥 124 BPM Vocal-Chop Drop & Breakout Rap`,
+        `You, Ooh-Ooh! 🚀🔥 High-Voltage EDM House Banger for Volume Breakout Traders`
+      ],
+      ytDesc: `⚡💥 "Baby, this is what you came for! Lightning strikes every time she moves—and everybody's watching her breakout, but she's looking at you, ooh-ooh!"
+Inspired by Calvin Harris ft. Rihanna's iconic 124 BPM festival house anthem "This Is What You Came For", this club banger celebrates catching explosive breakouts on leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM A-minor festival EDM house synth chords & iconic "You, ooh-ooh!" vocal-chop drop
+• Commanding Hook: "${hookLineEn}"
+• High-voltage tight-rhyming dance-rap verse built for mainstage breakout adrenaline!
+
+💬 Which lightning-strike breakout trade made your whole week? Drop a ⚡ below!
+
+#WallStreetEDM #CalvinHarris #Rihanna #ThisIsWhatYouCameFor #BreakoutTrading #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildCamilaHavanaPackage(p, bpm, flags) {
@@ -13860,6 +14045,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "calvin-whatyoucamefor") {
+    return buildCalvinWhatYouCameForPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "camila-havana") {
     return buildCamilaHavanaPackage(p, bpm, {
       hasNvda,
@@ -14697,6 +14893,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "calvin-whatyoucamefor": "dark-club",
   "camila-havana": "jazz-chill",
   "onerepublic-countingstars": "epic-anthem",
   "bieber-loveyourself": "jazz-chill",
