@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "RBumgq5yVrA": {
+    title: "Passenger《Let Her Go》76 BPM 指彈木吉他民謠搖滾 × 賣飛以後才懂她多好 (紙手心碎催淚神曲)",
+    bpm: 76,
+    preset: "passenger-lethergo",
+    vibe: "標誌性 76 BPM G 大調清脆木吉他指彈與星光鐵琴前奏 × Passenger 式脆弱沙啞民謠男聲開場副歌（「只有在把飆股賣飛，才懂愛她有多煎熬！Only know you loved that stock when you let her go...」）× 溫柔走心民謠說唱與弦樂鼓組層層堆疊，唱盡砍在阿呆谷的撕心裂肺！",
+    dna: ["🎸 76 BPM 指彈木吉他×星光鐵琴民謠", "💔 \"Only Know You Loved Her When You Let Her Go\"", "😢 砍在阿呆谷賣飛神股×深夜走心說唱", "🎻 沙啞脆弱男聲×溫暖弦樂漸強大合唱"]
+  },
   "aJOTlE1K90k": {
     title: "Maroon 5 ft. Cardi B《Girls Like You》125 BPM 暖吉他 Pop-R&B × 就愛像你這樣的飆股 (鑽石手遇上女王饒舌)",
     bpm: 125,
@@ -363,6 +370,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "passenger-lethergo": {
+    nameZh: "🍂 Passenger《Let Her Go》風：76 BPM 指彈木吉他民謠搖滾 ×「賣飛以後才懂她多好」紙手心碎催淚神曲 (76 BPM)",
+    defaultBpm: 76,
+    sunoStyleZh:
+      "Heartbreaking Indie Folk-Pop Ballad & Acoustic Folk-Rock with Intimate Storytelling Rap (Passenger 'Let Her Go' style), {BPM} BPM, delicate fingerpicked acoustic guitar and shimmering glockenspiel intro, raw fragile raspy male folk vocalist opening with an unforgettable tearjerking chorus ('只有在賣飛那刻，才懂她曾讓你多驕傲！Only know you loved that stock when you let her go!'), gradually building with warm acoustic drums, gentle cello strings, and a deeply sincere acoustic folk-rap verse about paper-handing a ten-bagger right before the breakout, soaring bittersweet singalong finale",
+    sunoStyleEn:
+      "Heartbreaking Indie Folk-Pop Ballad & Acoustic Folk-Rock with Gentle Melodic Rap Interlude (Passenger 'Let Her Go' style), {BPM} BPM, delicate fingerpicked steel-string acoustic guitar and twinkling glockenspiel chime intro, raw fragile raspy male folk tenor delivering the iconic bittersweet chorus ('Only need the green when the candles burn low, only miss the bull run when the bear starts to snow, only know you loved that stock when you let her go!'), swelling with warm acoustic percussion, sweeping strings, and a heartfelt conversational acoustic rap verse about selling a legendary winner too early",
+    sunoExclude: "heavy EDM drops, aggressive death metal, loud trap airhorns, hyperpop autotune, fast club techno",
+    dnaTags: ["🎸 76 BPM 指彈木吉他×星光鐵琴民謠", "💔 \"Only Know You Loved Her When You Let Her Go\"", "😢 砍在阿呆谷賣飛神股×深夜走心說唱", "🎻 沙啞脆弱男聲×溫暖弦樂漸強大合唱"]
+  },
   "maroon5-girlslikeyou": {
     nameZh: "Maroon 5 ft. Cardi B《Girls Like You》風：125 BPM 暖吉他輕快 Pop-R&B ×「就愛像你這樣的飆股」鑽石手遇上霸氣女饒舌 (125 BPM)",
     defaultBpm: 125,
@@ -887,8 +904,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "maroon5-girlslikeyou",
-  bpm: 125,
+  preset: "passenger-lethergo",
+  bpm: 76,
   topics: new Set([
     "taiex42kRebound",
     "tsmc14nmExDiv",
@@ -3876,6 +3893,202 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildPassengerLetHerGoPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "只有在行情熄火，才懂那道紅光有多好！只有在股災飄雪，才懷念多頭的暖陽照！只有在把飆股放手，才懂愛她有多煎熬！(Only know you loved that stock when you let her go!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "Well, you only need the green when the candles burn low, only miss the bull run when the bear starts to snow, only know you loved that stock when you let her go!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、聯發科";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, MediaTek";
+
+  const lyricsZh = `[Intro: Delicate Fingerpicked Acoustic Guitar & Shimmering Glockenspiel Chimes (${bpm} BPM)]
+[Male Folk Vocalist - Raw, Fragile, Raspy Passenger Style]
+(Intimate solo acoustic guitar arpeggio, quiet midnight atmosphere)
+
+[Opening Chorus: Stripped-Back Heartfelt Acoustic Vocals]
+[Male Folk Vocalist]
+${hookLineZh}
+只有在跌落谷底，才明白當初站在山頂有多高
+只有在孤單盯盤，才痛恨這條漫長當沖道
+只有在賣飛那刻，才懂她曾讓你多驕傲
+而你卻親手把她賣掉 (And you let her go)
+
+[Verse 1: Gentle Fingerpicked Guitar & Subtle Piano Swell]
+[Male Folk Vocalist]
+盯著冰冷螢幕上的未實現虧損單
+盼著有天翻倍美夢能夠永遠不散
+可行情來得太慢，賣飛卻只需要一瞬間
+閉上雙眼全都是 ${stockList} 漲停的模樣
+也許有天你會明白為什麼每次都慌張
+因為只要一進場，所有信仰全都碎滿地傷
+
+[Chorus: Warm Acoustic Drums & Bass Gently Enter]
+[Male Folk Vocalist]
+${hookLineZh}
+只有在跌落谷底，才明白當初站在山頂有多高
+只有在孤單盯盤，才痛恨這條漫長當沖道
+只有在賣飛那刻，才懂她曾讓你多驕傲
+
+[Verse 2: Swelling Strings + Heartfelt Acoustic Folk-Rap Interlude]
+[Male Folk Vocalist]
+深夜盯著天花板，在黑暗裡獨自發呆
+心裡還是那股賣飛後的空虛與無奈
+因為財富來得太慢，洗盤卻總是來得太快
+[Male Melodic Rapper - Gentle, sincere, tight-rhyming acoustic folk-rap flow]
+其實早就知道 ${stockList} 是這波行情的真愛
+偏偏一根長黑回測就嚇到把籌碼全部甩賣
+隔天跳空鎖死漲停，眼淚掉在鍵盤上怎麼也擦不開
+總以為還有更低點能接回來，結果卻目送她直奔雲端再不回頭來
+
+[Chorus: Full Emotional Folk-Rock Band & Sweeping Cello Strings]
+[Male Folk Vocalist]
+${hookLineZh}
+只有在跌落谷底，才明白當初站在山頂有多高
+只有在孤單盯盤，才痛恨這條漫長當沖道
+只有在把飆股放手，才懂愛她有多煎熬
+而你卻親手把她賣掉 (And you let her go)
+
+[Bridge: Iconic Soaring Backing Harmonies "Ooh, Ooh, Ooh"]
+[Male Folk Vocalist + Warm Choir]
+(Ooh, ooh, ooh) 而你卻親手把她賣掉 (And you let her go)
+(Ooh, ooh, ooh) 就在主升段起飛前一秒 (When you let her go)
+下一次遇見屬於你的神股，別再被洗盤嚇跑
+守住紀律抱緊籌碼，別再等到賣飛才懂她的好！
+
+[Final Chorus: Cathartic Acoustic Singalong Fading Into Quiet Guitar]
+[Male Folk Vocalist]
+${hookLineZh}
+只有在跌落谷底，才明白當初站在山頂有多高
+看著 ${stockList} 衝上雲霄，才懂當初放手有多煎熬
+Only know you loved that stock when you let her go...
+
+[Outro: Solo Fingerpicked Acoustic Guitar & Final Glockenspiel Note]
+And you let her go...
+[End]`;
+
+  const lyricsEn = `[Intro: Delicate Fingerpicked Acoustic Guitar & Shimmering Glockenspiel Chimes (${bpm} BPM)]
+[Male Folk Vocalist - Raw, Fragile, Raspy Passenger Style]
+(Intimate solo acoustic guitar arpeggio, quiet midnight atmosphere)
+
+[Opening Chorus: Stripped-Back Heartfelt Acoustic Vocals]
+[Male Folk Vocalist]
+${hookLineEn}
+Only know you caught the wave when you're stuck down low
+Only hate the day-trade grind when you're trading alone
+Only know you loved that winner when you let her go
+And you let her go
+
+[Verse 1: Gentle Fingerpicked Guitar & Subtle Piano Swell]
+[Male Folk Vocalist]
+Staring at the red screen with an empty glass
+Hoping one day you'll make a bull run last
+'Cause gains come slow, and they vanish so fast
+You see ${stockListEn} when you close your eyes
+Maybe one day you'll understand why
+Every weak hand folds right before the skies
+
+[Chorus: Warm Acoustic Drums & Bass Gently Enter]
+[Male Folk Vocalist]
+${hookLineEn}
+Only know you caught the wave when you're stuck down low
+Only hate the day-trade grind when you're trading alone
+Only know you loved that winner when you let her go
+
+[Verse 2: Swelling Strings + Heartfelt Acoustic Folk-Rap Interlude]
+[Male Folk Vocalist]
+Staring at the ceiling in the midnight dark
+Same old paper-hand regret inside your heart
+'Cause conviction builds slow, yet fear tears it apart
+[Male Melodic Rapper - Gentle, sincere, tight-rhyming acoustic folk-rap flow]
+Yeah, you held through the boredom, you studied the chart
+Then one red flush made you fold from the start
+Next morning ${stockListEn} gapped up into the sky
+You watched it double from the sidelines asking yourself why
+Never chase the noise, never panic in the dip
+Hold the real leaders tight and never let 'em slip!
+
+[Chorus: Full Emotional Folk-Rock Band & Sweeping Cello Strings]
+[Male Folk Vocalist]
+${hookLineEn}
+Only know you caught the wave when you're stuck down low
+Only hate the day-trade grind when you're trading alone
+Only know you loved that winner when you let her go
+And you let her go
+
+[Bridge: Iconic Soaring Backing Harmonies "Ooh, Ooh, Ooh"]
+[Male Folk Vocalist + Warm Choir]
+(Ooh, ooh, ooh) And you let her go
+(Ooh, ooh, ooh) Right before the breakout glow
+When you let her go
+
+[Final Chorus: Cathartic Acoustic Singalong Fading Into Quiet Guitar]
+[Male Folk Vocalist]
+${hookLineEn}
+Only know you caught the wave when you're stuck down low
+Watching ${stockListEn} fly away after you let her go
+Only know you loved that stock when you let her go...
+
+[Outro: Solo Fingerpicked Acoustic Guitar & Final Glockenspiel Note]
+And you let her go...
+[End]`;
+
+  return {
+    zh: {
+      title: "賣飛以後才懂她多好 (Let Her Go / 紙手心碎指彈民謠催淚神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI催淚民謠說唱】《賣飛以後才懂她多好》｜致敬 Passenger〈Let Her Go〉！砍在阿呆谷必聽心碎神曲 (${bpm} BPM)`,
+        `《賣飛以後才懂她多好》Let Her Go｜「只有在把飆股放手，才懂愛她有多煎熬！」76 BPM 指彈木吉他神曲`,
+        `一賣就噴漲停板！🍂💔 致敬 Passenger〈Let Her Go〉最催淚台美股紙手賣飛抒情歌！`
+      ],
+      ytDesc: `🍂💔「只有在行情熄火，才懂那道紅光有多好！只有在把飆股放手，才懂愛她有多煎熬！(Only know you loved that stock when you let her go!)」
+致敬 Passenger 經典 76 BPM 指彈木吉他民謠神曲〈Let Her Go〉，這首《賣飛以後才懂她多好》唱給每一位曾在洗盤時把 ${stockList} 砍在阿呆谷、隔天卻目送她鎖死漲停的紙手戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 清脆指彈木吉他 × 星光鐵琴前奏，層層疊加溫暖鼓組與大提琴弦樂
+• 全篇工整連押催淚副歌：「${hookLineZh}」
+• 脆弱沙啞民謠男聲 × 深夜走心民謠說唱，唱盡賣飛神股的遺憾與成長！
+
+💬 你賣飛過最痛心的一檔飆股是哪一支？留言區互相取暖 🍂💔！
+
+#台股 #美股 #Passenger #LetHerGo #賣飛以後才懂她多好 #砍在阿呆谷 #台積電 #輝達 #SunoAI #AI音樂 #民謠搖滾`
+    },
+    en: {
+      title: "賣飛以後才懂她多好 (Let Her Go / Paper-Hand Heartbreak Folk Ballad)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Let Her Go (Paper-Hand Heartbreak Folk Ballad) | 76 BPM Acoustic Guitar Trader Song (Passenger Style)`,
+        `"Only Know You Loved That Stock When You Let Her Go!" 🍂💔 The Ultimate Selling-Too-Early Anthem`,
+        `Sold Right Before the Breakout! 🎸😢 76 BPM Indie Folk-Rock & Heartfelt Acoustic Rap`
+      ],
+      ytDesc: `🍂💔 "Well, you only need the green when the candles burn low, only miss the bull run when the bear starts to snow, only know you loved that stock when you let her go!"
+Inspired by Passenger's timeless 76 BPM acoustic folk ballad "Let Her Go", this emotional tribute is for every trader who paper-handed leaders like ${stockListEn} right before they doubled!
+
+🎧 Track Highlights:
+• ${bpm} BPM fingerpicked steel-string acoustic guitar & glockenspiel intro building into lush strings
+• Iconic Bittersweet Hook: "${hookLineEn}"
+• Fragile raspy folk vocals paired with a sincere, tight-rhyming acoustic rap interlude!
+
+💬 Which winning stock hurts the most to have sold too early? Share your story below 🍂💔!
+
+#WallStreetFolk #Passenger #LetHerGo #PaperHands #TradingRegret #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildMaroon5GirlsLikeYouPackage(p, bpm, flags) {
@@ -12869,6 +13082,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "passenger-lethergo") {
+    return buildPassengerLetHerGoPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "maroon5-girlslikeyou") {
     return buildMaroon5GirlsLikeYouPackage(p, bpm, {
       hasNvda,
@@ -13651,6 +13875,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "passenger-lethergo": "ballad-emo",
   "maroon5-girlslikeyou": "epic-anthem",
   "katy-firework": "epic-anthem",
   "bonjovi-becausewecan": "punk-rock",
