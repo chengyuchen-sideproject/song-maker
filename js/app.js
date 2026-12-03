@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "OPf0YbXqDm0": {
+    title: "Mark Ronson ft. Bruno Mars《Uptown Funk》115 BPM 復古銅管放克 × 華爾街放克狂潮 (別不信，盯著紅K看！)",
+    bpm: 115,
+    preset: "bruno-uptownfunk",
+    vibe: "標誌性 115 BPM D 小調 80s 復古 Slap Bass、炸裂銅管齊奏與機器人聲和聲 × Bruno Mars 式超狂傲放克互動唱腔（「我這波太燙！Hot damn! 連空頭巨龍都想直接退休不玩！別不信我，睜大眼睛盯著看！Don't believe me, just watch!」）× 霸氣放克連押說唱把空軍直接軋爆！",
+    dna: ["🎺 115 BPM D小調 80s 銅管放克 Slap Bass", "🔥 \"I'm Too Hot! Hot Damn!\"", "😎 \"Don't Believe Me, Just Watch!\" 盯著紅K看", "🎤 狂傲放克男聲×炸場銅管連押說唱"]
+  },
   "pRpeEdMmmQ0": {
     title: "Shakira ft. Freshlyground《Waka Waka》127 BPM 世界盃非洲拉丁戰鼓聖歌 × 跌倒站起來！",
     bpm: 127,
@@ -412,6 +419,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "bruno-uptownfunk": {
+    nameZh: "🕶️ Mark Ronson ft. Bruno Mars《Uptown Funk》風：115 BPM 復古銅管放克 ×「華爾街放克狂潮」別不信盯著紅K看神曲 (115 BPM)",
+    defaultBpm: 115,
+    sunoStyleZh:
+      "Swaggering 1980s Minneapolis Funk-Pop, Boogie & Blazing Brass-Horn Dance Anthem (Mark Ronson ft. Bruno Mars 'Uptown Funk' style), {BPM} BPM, D minor punchy slap bassline, crisp snare and handclaps, infectious vocoder bass chants ('Doh! Doh-doh-doh!'), explosive funky brass horn stabs, charismatic electric male funk-soul vocalist delivering cocky call-and-response hooks ('我這波太燙！Hot damn! 別不信我，睜大眼睛盯著看！Don't believe me, just watch!') paired with a slick tight-rhyming funk-rap verse celebrating unstoppable bull-market breakouts",
+    sunoStyleEn:
+      "Swaggering 1980s Minneapolis Funk-Pop, Boogie & Blazing Brass-Horn Party Anthem (Mark Ronson ft. Bruno Mars 'Uptown Funk' style), {BPM} BPM, D minor groovy slap bass, crisp snare, vocoder chants ('Doh! Doh-doh-doh!'), explosive funky horn section stabs, charismatic high-energy male funk vocalist belting the iconic call-and-response hooks ('I'm too hot! Hot damn! Don't believe me, just watch! Bull-market funk gon' give it to ya!') alongside a tight funky swagger rap verse",
+    sunoExclude: "slow sad acoustic ballad, sleepy lo-fi ambient, heavy death metal growls, dark horror trap, classical opera",
+    dnaTags: ["🎺 115 BPM D小調 80s 銅管放克 Slap Bass", "🔥 \"I'm Too Hot! Hot Damn!\"", "😎 \"Don't Believe Me, Just Watch!\" 盯著紅K看", "🎤 狂傲放克男聲×炸場銅管連押說唱"]
+  },
   "shakira-wakawaka": {
     nameZh: "🥁 Shakira ft. Freshlyground《Waka Waka》風：127 BPM 世界盃非洲拉丁戰鼓聖歌 ×「跌倒站起來」多頭狂歡神曲 (127 BPM)",
     defaultBpm: 127,
@@ -1006,8 +1023,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "shakira-wakawaka",
-  bpm: 127,
+  preset: "bruno-uptownfunk",
+  bpm: 115,
   topics: new Set([
     "taiex42kRebound",
     "tsmc14nmExDiv",
@@ -3995,6 +4012,180 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildBrunoUptownFunkPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "華爾街放克直接點燃漲停板！(Uptown Funk gon' give it to ya!) 星期一開盤一路紅到星期五收盤！別不信我，睜大眼睛盯著看！(Don't believe me, just watch!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "Bull-market funk gon' give it to ya! Monday bell to Friday close, we're in the spot! Don't believe me, just watch!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、聯發科";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, MediaTek";
+
+  const lyricsZh = `[Intro: Iconic 80s Vocoder Chant, Slap Bass & Crisp Snare Groove (${bpm} BPM)]
+[Choir & Male Funk Vocalist - Charismatic Bruno Mars Style]
+Doh! Doh-doh-doh, doh-doh-doh, doh-doh!
+(Tight Minneapolis funk bassline & rhythmic handclaps!)
+
+[Verse 1: Swaggering Funk-Pop Delivery Over Bouncy Slap Bass]
+[Male Vocalist]
+這根長紅冰冷銳利，像黃金一樣閃耀
+獻給全場懂紀律的狠角色，籌碼佈局精準到位絕不胡鬧
+在信義區跟華爾街踩著節拍狂飆
+打開對帳單紅到發亮，帥到連我都想親自己一秒！
+
+[Pre-Chorus: Iconic "I'm Too Hot! Hot Damn!" Call-and-Response]
+[Male Vocalist + Crowd]
+我這波太燙！(Hot damn!) 快叫警察跟消防隊來現場看！
+我這波太燙！(Hot damn!) 連空頭巨龍看了都想直接退休不玩！
+我這波太燙！(Hot damn!) 報上我的籌碼代號，全場都知道誰稱王這關！
+我這波太燙！(Hot damn!) 說到賺錢我從不手軟，節奏直接放下來算！(Break it down!)
+
+[Chorus: Explosive Blazing Brass Horn Drop & Funky Dance Floor!]
+[Male Vocalist + Blazing Brass Section]
+${hookLineZh}
+(Blazing funk brass horn stab! Come on!)
+別不信我，睜大眼睛盯著看！(Don't believe me, just watch! HEY!)
+
+[Verse 2: Iconic "Stop, Wait A Minute!" Breakdown + Tight Funk-Rap]
+[Male Funk Rapper - Razor-tight 115 BPM swaggering funk-rap flow]
+停一下！先別急著追高，等我把咖啡倒滿杯再上場 (Stop, wait a minute!)
+鎖定 ${stockList} 突破關鍵頸線，成交量炸開氣勢最張揚
+財經台名嘴還在吵多空方向
+我早把停損設好、部位拉滿，笑看空軍在平倉線旁發慌
+別人追題材追到心臟快停擺，我抱著真龍頭穩穩吃主升段波浪
+今天收盤直接慶功開香檳，華爾街霓虹全為這波放克閃亮！
+
+[Pre-Chorus: High-Energy Call-and-Response]
+[Male Vocalist + Crowd]
+我這波太燙！(Hot damn!) 快叫警察跟消防隊來現場看！
+我這波太燙！(Hot damn!) 連空頭巨龍看了都想直接退休不玩！
+
+[Chorus: Full Brass Section & Funk Guitar Jam!]
+[Male Vocalist + Choir]
+${hookLineZh}
+別不信我，睜大眼睛盯著看！(Don't believe me, just watch! HEY!)
+
+[Bridge: Iconic Vocoder "Uptown Funk You Up!" Dance Breakdown!]
+[Choir + Vocoder]
+Uptown Funk you up, Uptown Funk you up!
+Uptown Funk you up, Uptown Funk you up!
+手握 ${stockList} 把空軍軋上天，別不信我，睜大眼睛盯著看！(Don't believe me, just watch!)
+
+[Final Chorus & Outro: Maximum 80s Funk Brass Fiesta!]
+[Male Vocalist + Full Brass Band]
+${hookLineZh}
+Uptown Funk you up! Uptown Funk you up! (Ow!)
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic 80s Vocoder Chant, Slap Bass & Crisp Snare Groove (${bpm} BPM)]
+[Choir & Male Funk Vocalist - Charismatic Bruno Mars Style]
+Doh! Doh-doh-doh, doh-doh-doh, doh-doh!
+(Tight Minneapolis funk bassline & rhythmic handclaps!)
+
+[Verse 1: Swaggering Funk-Pop Delivery Over Bouncy Slap Bass]
+[Male Vocalist]
+This chart, that ice cold, breakout leaders like pure gold
+This one for the sharp bulls, stacking green like real gold
+Stylin', smilin', watching ${stockListEn} unfold
+Gotta check my P&L, looking way too bold!
+
+[Pre-Chorus: Iconic "I'm Too Hot! Hot Damn!" Call-and-Response]
+[Male Vocalist + Crowd]
+I'm too hot! (Hot damn!) Call the floor and the fireman!
+I'm too hot! (Hot damn!) Make a short-seller wanna retire, man!
+I'm too hot! (Hot damn!) Check my ticker, you know who I am!
+I'm too hot! (Hot damn!) Am I sharp 'bout that money? Break it down!
+
+[Chorus: Explosive Blazing Brass Horn Drop & Funky Dance Floor!]
+[Male Vocalist + Blazing Brass Section]
+${hookLineEn}
+(Blazing funk brass horn stab! Come on!)
+Don't believe me, just watch! HEY!
+
+[Verse 2: Iconic "Stop, Wait A Minute!" Breakdown + Tight Funk-Rap]
+[Male Funk Rapper - Razor-tight 115 BPM swaggering funk-rap flow]
+Stop—wait a minute! Fill my cup, put some espresso in it!
+Check the bids, lock the trend—${stockListEn} breaking out again!
+Bears tried to fade the rip, now they're scrambling for the door
+Uptown bull-market funk shaking up the trading floor!
+
+[Pre-Chorus: High-Energy Call-and-Response]
+[Male Vocalist + Crowd]
+I'm too hot! (Hot damn!) Call the floor and the fireman!
+I'm too hot! (Hot damn!) Make a short-seller wanna retire, man!
+
+[Chorus: Full Brass Section & Funk Guitar Jam!]
+[Male Vocalist + Choir]
+${hookLineEn}
+Don't believe me, just watch! HEY!
+
+[Bridge: Iconic Vocoder "Uptown Funk You Up!" Dance Breakdown!]
+[Choir + Vocoder]
+Uptown Funk you up, Uptown Funk you up!
+Riding ${stockListEn} straight to the top—don't believe me, just watch!
+
+[Final Chorus & Outro: Maximum 80s Funk Brass Fiesta!]
+[Male Vocalist + Full Brass Band]
+${hookLineEn}
+Uptown Funk you up! Uptown Funk you up! (Ow!)
+[End]`;
+
+  return {
+    zh: {
+      title: "華爾街放克狂潮 (Uptown Funk / 別不信，盯著紅K看！復古銅管神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI復古銅管放克】《華爾街放克狂潮》｜致敬 Bruno Mars〈Uptown Funk〉！我這波太燙、盯著紅K看 (${bpm} BPM)`,
+        `《華爾街放克狂潮》Uptown Funk｜「連空頭巨龍都想直接退休不玩！Don't believe me, just watch!」115 BPM 放克神曲`,
+        `Stop! Wait a minute! 🕶️🎺 致敬 Mark Ronson & Bruno Mars〈Uptown Funk〉最狂傲台美股軋空神曲！`
+      ],
+      ytDesc: `🕶️🎺「我這波太燙！(Hot damn!) 連空頭巨龍都想直接退休不玩！別不信我，睜大眼睛盯著看！(Don't believe me, just watch!)」
+致敬 Mark Ronson ft. Bruno Mars 史上最狂傲的 115 BPM 復古銅管放克神曲〈Uptown Funk〉，這首《華爾街放克狂潮》用炸裂銅管與 Slap Bass 唱出抱緊 ${stockList} 帥氣軋空的滿格氣場！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM D 小調 80s 復古 Slap Bass × 炸裂銅管齊奏與機器人聲和聲
+• 全篇工整連押洗腦副歌：「${hookLineZh}」
+• 經典「I'm too hot! Hot damn!」與「Stop, wait a minute!」橋段 × 霸氣放克六連押說唱！
+
+💬 哪一檔讓你忍不住對空頭大喊「Don't believe me, just watch!」的飆股？留言區亮牌 🕶️🔥！
+
+#台股 #美股 #BrunoMars #UptownFunk #華爾街放克 #軋空神曲 #台積電 #輝達 #SunoAI #AI音樂 #復古放克`
+    },
+    en: {
+      title: "華爾街放克狂潮 (Uptown Bull-Market Funk / Don't Believe Me Just Watch)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Uptown Bull-Market Funk (Uptown Funk Parody) | 115 BPM Brass-Horn Trader Anthem (Bruno Mars Style)`,
+        `"I'm Too Hot! Make A Short-Seller Wanna Retire!" 🕶️🎺 Don't Believe Me, Just Watch!`,
+        `Stop, Wait A Minute! 🔥🚀 115 BPM 80s Slap-Bass Funk & Swaggering Breakout Rap`
+      ],
+      ytDesc: `🕶️🎺 "I'm too hot! (Hot damn!) Make a short-seller wanna retire, man! Don't believe me, just watch!"
+Inspired by Mark Ronson ft. Bruno Mars' iconic 115 BPM brass-horn funk smash "Uptown Funk", this high-swagger anthem celebrates riding breakout leaders like ${stockListEn} all week long!
+
+🎧 Track Highlights:
+• ${bpm} BPM D-minor 80s slap bass, vocoder chants & blazing brass horn stabs
+• Iconic Swagger Hook: "${hookLineEn}"
+• Classic "Stop, wait a minute!" breakdown & tight-rhyming funk-rap verse!
+
+💬 Which breakout trade had you telling the bears "Don't believe me, just watch"? Drop it below 🕶️🎺!
+
+#WallStreetFunk #BrunoMars #UptownFunk #ShortSqueeze #TradingSwagger #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildShakiraWakaWakaPackage(p, bpm, flags) {
@@ -14227,6 +14418,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "bruno-uptownfunk") {
+    return buildBrunoUptownFunkPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "shakira-wakawaka") {
     return buildShakiraWakaWakaPackage(p, bpm, {
       hasNvda,
@@ -15086,6 +15288,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "bruno-uptownfunk": "epic-anthem",
   "shakira-wakawaka": "epic-anthem",
   "calvin-whatyoucamefor": "dark-club",
   "camila-havana": "jazz-chill",
