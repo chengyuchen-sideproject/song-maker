@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "kJQP7kiw5Fk": {
+    title: "Luis Fonsi ft. Daddy Yankee《Despacito》89 BPM 拉丁雷鬼頓 × 慢慢來，複利滾雪球 (慢就是快神曲)",
+    bpm: 89,
+    preset: "fonsi-despacito",
+    vibe: "標誌性 89 BPM B 小調波多黎各木吉他前奏轉魔性 Reggaeton Dembow 雷鬼頓律動 × Luis Fonsi 絲滑深情副歌（「Des-pa-ci-to! 慢慢來！想要順著趨勢慢慢把部位建好，讓複利雪球一圈一圈悄悄越滾越高！」）× Daddy Yankee 式機關槍雷鬼頓八連押快嘴！",
+    dna: ["🌴 89 BPM 波多黎各木吉他×Reggaeton 雷鬼頓", "🔥 \"Des-pa-ci-to!\" 慢就是快複利副歌", "⚡ \"Pasito a Pasito!\" 一步一步滾雪球", "🎤 絲滑拉丁男聲×Daddy Yankee 機關槍快嘴"]
+  },
   "OPf0YbXqDm0": {
     title: "Mark Ronson ft. Bruno Mars《Uptown Funk》115 BPM 復古銅管放克 × 華爾街放克狂潮 (別不信，盯著紅K看！)",
     bpm: 115,
@@ -419,6 +426,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "fonsi-despacito": {
+    nameZh: "🌴 Luis Fonsi ft. Daddy Yankee《Despacito》風：89 BPM 拉丁雷鬼頓 ×「慢慢來，複利滾雪球」慢就是快神曲 (89 BPM)",
+    defaultBpm: 89,
+    sunoStyleZh:
+      "Sensual Latin-Pop & Infectious Reggaeton Dembow Smash (Luis Fonsi ft. Daddy Yankee 'Despacito' style), {BPM} BPM, B minor iconic Puerto Rican cuatro acoustic guitar riff intro exploding into a hypnotic bouncy reggaeton dembow drum beat and warm deep Latin bassline, smooth charismatic romantic male Latin-pop vocalist delivering the signature dramatic pause hook ('Des-pa-ci-to! 慢慢來！讓複利雪球一圈一圈悄悄越滾越高！') paired with a fiery rapid-fire Daddy Yankee-style reggaeton rap verse ('Pasito a pasito, suave suavecito!') celebrating slow-and-steady compounding wealth",
+    sunoStyleEn:
+      "Sensual Latin-Pop & Infectious Reggaeton Dembow Anthem (Luis Fonsi ft. Daddy Yankee 'Despacito' style), {BPM} BPM, B minor signature Puerto Rican acoustic cuatro guitar intro slamming into a hypnotic reggaeton dembow groove and warm sub-bass, smooth charismatic male Latin-pop vocalist belting the iconic hook ('Des-pa-ci-to! Build my position slow and clean, let compounding snowballs roll!') contrasted with an explosive rapid-fire Daddy Yankee-style reggaeton rap verse ('Pasito a pasito, suave suavecito!')",
+    sunoExclude: "heavy death metal growls, fast hardcore techno, sad weeping funeral organ, country twang, dark horror noise",
+    dnaTags: ["🌴 89 BPM 波多黎各木吉他×Reggaeton 雷鬼頓", "🔥 \"Des-pa-ci-to!\" 慢就是快複利副歌", "⚡ \"Pasito a Pasito!\" 一步一步滾雪球", "🎤 絲滑拉丁男聲×Daddy Yankee 機關槍快嘴"]
+  },
   "bruno-uptownfunk": {
     nameZh: "🕶️ Mark Ronson ft. Bruno Mars《Uptown Funk》風：115 BPM 復古銅管放克 ×「華爾街放克狂潮」別不信盯著紅K看神曲 (115 BPM)",
     defaultBpm: 115,
@@ -1023,8 +1040,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "bruno-uptownfunk",
-  bpm: 115,
+  preset: "fonsi-despacito",
+  bpm: 89,
   topics: new Set([
     "taiex42kRebound",
     "tsmc14nmExDiv",
@@ -4012,6 +4029,172 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildFonsiDespacitoPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Des-pa-ci-to! (慢慢來！) 想要順著趨勢慢慢把部位建好，絕不急躁！聽我在你耳邊輕聲提醒風控口號，讓複利雪球一圈一圈悄悄越滾越高！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Des-pa-ci-to! I wanna build my position slow and clean, no chasing the top! Let the compounding snowballs roll and never stop!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、聯發科";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, MediaTek";
+
+  const lyricsZh = `[Intro: Iconic Puerto Rican Cuatro Acoustic Guitar Riff & Tropical Sunset Vibe (${bpm} BPM)]
+[Male Latin-Pop Vocalist - Smooth Luis Fonsi Style]
+(Spoken warmly over solo nylon acoustic guitar: "Sí, sabes que ya llevo un rato mirándote... 盯著這張K線圖我早看透！")
+
+[Verse 1: Smooth Sensual Vocals Over Bouncy 89 BPM Reggaeton Dembow Beat]
+[Male Vocalist]
+盯著這張K線圖，我早已經研究好久
+別人愛衝短線當沖，急著追高卻總是落後
+今天我要踩著雷鬼頓的節拍，跟多頭慢慢跳支舞走
+看見你的量能跟財報都在閃爍，準備溫柔牽起你的手
+
+[Chorus: Dramatic Pause & Iconic "Des-pa-ci-to!" Reggaeton Drop!]
+[Male Vocalist]
+${hookLineZh}
+就算大盤震盪也能穩穩把本金顧牢
+Des-pa-ci-to! (慢慢來！)
+在每一條均線上寫下我們的榮耀
+把 ${stockList} 抱成財富自由最狂的樂章引爆！(Sube, sube, sube!)
+
+[Verse 2: Daddy Yankee-Style Rapid-Fire Reggaeton Rap Feature!]
+[Male Reggaeton Rapper - Rapid-fire, crisp 89 BPM 8-bar tight-rhyming dembow flow]
+(Come on!) 一步一步慢慢走，溫柔穩健不慌張 (Pasito a pasito, suave suavecito!)
+別人一天沖十趟，手續費繳到快要抓狂
+我卻像加勒比海風，抱緊 ${stockList} 穩穩領航
+籌碼一點一點收進口袋，等著時間幫我發光發亮
+追高殺低的噪音全擋在耳機外面的遠方
+每次回測季線都是老天送來的加碼溫床
+慢就是快，這才是滾出百萬千萬的超級寶藏
+跟著雷鬼頓鼓點搖擺，今晚我們在多頭海灘舉杯歡唱！
+
+[Chorus: Full Tropical Reggaeton Groove & Layered Latin Harmonies!]
+[Male Vocalist + Rapper Ad-libs]
+${hookLineZh}
+就算大盤震盪也能穩穩把本金顧牢
+Des-pa-ci-to! (Sube, sube, sube!)
+
+[Bridge: Iconic "Pasito a Pasito, Suave Suavecito!" Crowd Chant]
+[Both Vocalists + Crowd]
+Pasito a pasito, suave suavecito!
+一步一步慢慢來，複利穩穩累積不嫌慢
+看著帳戶曲線一路優雅往上攀
+慢就是快，這場牛市我們笑到最後這關！
+
+[Final Chorus: Maximum Latin Fiesta Dembow Climax!]
+[Male Vocalist + Reggaeton Rapper]
+${hookLineZh}
+手握 ${stockList} 一步一步登頂閃耀—Des-pa-ci-to!
+
+[Outro: Fading Puerto Rican Acoustic Guitar Riff]
+Pasito a pasito, suave suavecito... Des-pa-ci-to!
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic Puerto Rican Cuatro Acoustic Guitar Riff & Tropical Sunset Vibe (${bpm} BPM)]
+[Male Latin-Pop Vocalist - Smooth Luis Fonsi Style]
+(Warm solo acoustic guitar riff kicking into the reggaeton dembow groove)
+
+[Verse 1: Smooth Sensual Vocals Over Bouncy 89 BPM Reggaeton Dembow Beat]
+[Male Vocalist]
+Yeah, you know I've been watching this chart for a while
+No need to rush the entry, I trade in my own style
+Every dip is a rhythm, every breakout a sign
+Slow and steady compounding makes the whole bull run mine
+
+[Chorus: Dramatic Pause & Iconic "Des-pa-ci-to!" Reggaeton Drop!]
+[Male Vocalist]
+${hookLineEn}
+Keep the stop-loss tight so the panic noise drops
+Des-pa-ci-to!
+Stacking ${stockListEn} on the dips with patience and grace
+Winning the marathon while day-traders lose the race! (Sube, sube, sube!)
+
+[Verse 2: Daddy Yankee-Style Rapid-Fire Reggaeton Rap Feature!]
+[Male Reggaeton Rapper - Rapid-fire, crisp 89 BPM tight-rhyming dembow flow]
+Pasito a pasito, suave suavecito—step by step I scale in clean
+While the FOMO crowd chases every hype stock on the screen
+Holding ${stockListEn} steady through the midnight wave
+Letting real earnings compound every dollar that I save
+No reckless leverage, no panic when the headlines roar
+Slow is smooth and smooth is fast across the trading floor
+Dembow drums pumping, green candles shining bright
+Despacito to the top, we're winning every night!
+
+[Chorus: Full Tropical Reggaeton Groove & Layered Latin Harmonies!]
+[Male Vocalist + Rapper Ad-libs]
+${hookLineEn}
+Stacking ${stockListEn} on the dips with patience and grace!
+
+[Bridge: Iconic "Pasito a Pasito, Suave Suavecito!" Crowd Chant]
+[Both Vocalists + Crowd]
+Pasito a pasito, suave suavecito!
+Step by step, let the compounding snowball roll!
+
+[Final Chorus: Maximum Latin Fiesta Dembow Climax!]
+[Male Vocalist + Reggaeton Rapper]
+${hookLineEn}
+Riding ${stockListEn} slow and steady to the top—Des-pa-ci-to!
+
+[Outro: Fading Puerto Rican Acoustic Guitar Riff]
+Pasito a pasito, suave suavecito... Des-pa-ci-to!
+[End]`;
+
+  return {
+    zh: {
+      title: "慢慢來，複利滾雪球 (Despacito / 慢就是快拉丁雷鬼頓神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI拉丁雷鬼頓】《慢慢來，複利滾雪球》｜致敬 Luis Fonsi & Daddy Yankee〈Despacito〉！慢就是快存股神曲 (${bpm} BPM)`,
+        `《慢慢來，複利滾雪球》Despacito｜「Pasito a Pasito！一步一步把複利滾成百萬千萬！」89 BPM 拉丁神曲`,
+        `別再當沖瞎忙了！🌴🔥 致敬〈Despacito〉最洗腦台美股「慢就是快」複利神曲！`
+      ],
+      ytDesc: `🌴🔥「Des-pa-ci-to! 慢慢來！想要順著趨勢慢慢把部位建好，讓複利雪球一圈一圈悄悄越滾越高！」
+致敬 Luis Fonsi ft. Daddy Yankee 破 80 億點擊的 89 BPM 拉丁雷鬼頓神曲〈Despacito〉，這首《慢慢來，複利滾雪球》獻給每一位不急不躁、用「慢就是快」哲學分批佈局 ${stockList} 的長線贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 波多黎各木吉他前奏 × 魔性 Reggaeton Dembow 雷鬼頓律動
+• 全篇工整連押洗腦副歌：「${hookLineZh}」
+• 絲滑拉丁男聲 × Daddy Yankee 風格機關槍八連押雷鬼頓說唱！
+
+💬 你最相信「慢慢來反而最快」的長線複利神股是哪一檔？留言區分享 🌴📈！
+
+#台股 #美股 #Despacito #LuisFonsi #DaddyYankee #慢就是快 #複利滾雪球 #台積電 #輝達 #SunoAI #AI音樂 #雷鬼頓`
+    },
+    en: {
+      title: "慢慢來，複利滾雪球 (Despacito / Slow & Steady Compounding Reggaeton)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Despacito (Slow & Steady Compounding Reggaeton Parody) | 89 BPM Latin Trader Anthem (Luis Fonsi Style)`,
+        `"Pasito a Pasito!" 🌴🔥 Stacking Quality Leaders Slowly While Day-Traders Burn Out`,
+        `Slow Is Smooth & Smooth Is Fast! 🎸📈 89 BPM Dembow Groove & Rapid-Fire Reggaeton Rap`
+      ],
+      ytDesc: `🌴🔥 "Des-pa-ci-to! I wanna build my position slow and clean, no chasing the top—let the compounding snowballs roll and never stop!"
+Inspired by Luis Fonsi ft. Daddy Yankee's global 89 BPM reggaeton smash "Despacito", this infectious anthem celebrates scaling into leaders like ${stockListEn} step by step!
+
+🎧 Track Highlights:
+• ${bpm} BPM Puerto Rican cuatro guitar intro dropping into a hypnotic reggaeton dembow beat
+• Iconic Slow-Compound Hook: "${hookLineEn}"
+• Smooth Latin vocals paired with a rapid-fire Daddy Yankee-style reggaeton rap verse!
+
+💬 Which long-term compounder are you stacking "pasito a pasito"? Drop your ticker below 🌴📈!
+
+#WallStreetLatin #Despacito #CompoundingWealth #LongTermInvesting #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildBrunoUptownFunkPackage(p, bpm, flags) {
@@ -14418,6 +14601,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "fonsi-despacito") {
+    return buildFonsiDespacitoPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "bruno-uptownfunk") {
     return buildBrunoUptownFunkPackage(p, bpm, {
       hasNvda,
@@ -15288,6 +15482,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "fonsi-despacito": "jazz-chill",
   "bruno-uptownfunk": "epic-anthem",
   "shakira-wakawaka": "epic-anthem",
   "calvin-whatyoucamefor": "dark-club",
