@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "aJOTlE1K90k": {
+    title: "Maroon 5 ft. Cardi B《Girls Like You》125 BPM 暖吉他 Pop-R&B × 就愛像你這樣的飆股 (鑽石手遇上女王饒舌)",
+    bpm: 125,
+    preset: "maroon5-girlslikeyou",
+    vibe: "標誌性 125 BPM C 大調溫暖悶音清音電吉他分解和弦與彈跳鼓組 × Adam Levine 式絲滑假音副歌（「'Cause stocks like you run 'round with bulls like me! 因為像你這樣的飆股，只配像我這樣的多頭！I need a stock like you, yeah yeah!」）× Cardi B 式超霸氣連押女聲快嘴饒舌點燃漲停行情！",
+    dna: ["🎸 125 BPM C大調暖吉他 Pop-R&B", "💎 \"I Need A Stock Like You, Yeah Yeah!\"", "👑 Cardi B 式霸氣女聲八連押快嘴", "🎤 絲滑假音男聲×火辣女王饒舌對撞"]
+  },
   "QGJuMBdaqIw": {
     title: "Katy Perry《Firework》124 BPM 交響電音舞曲聖歌 × 帳戶點燃漫天煙火 (漲停爆發聖歌)",
     bpm: 124,
@@ -356,6 +363,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "maroon5-girlslikeyou": {
+    nameZh: "Maroon 5 ft. Cardi B《Girls Like You》風：125 BPM 暖吉他輕快 Pop-R&B ×「就愛像你這樣的飆股」鑽石手遇上霸氣女饒舌 (125 BPM)",
+    defaultBpm: 125,
+    sunoStyleZh:
+      "Warm radio-ready Pop-R&B & Soft Pop-Rock Crossover with Fierce Female Hip-Hop Feature (Maroon 5 ft. Cardi B 'Girls Like You' style), {BPM} BPM, C major iconic clean palm-muted electric guitar arpeggio loop, crisp finger snaps, bouncy subtle bassline and bright four-on-the-floor pop drums, smooth charismatic high-tenor male pop vocalist with silky falsetto hooks ('Cause stocks like you run 'round with bulls like me! 因為像你這樣的飆股，只配像我這樣的多頭！I need a stock like you, yeah yeah!') building through a heartfelt 'Maybe it's 6:45' bridge into an explosive, sassy, razor-tight Cardi B-style female rap verse celebrating breakout leaders",
+    sunoStyleEn:
+      "Warm radio-ready Pop-R&B & Soft Pop-Rock Crossover with Fierce Female Rap Feature (Maroon 5 ft. Cardi B 'Girls Like You' style), {BPM} BPM, C major signature clean palm-muted electric guitar arpeggio riff, crisp claps, warm bouncy bass and upbeat pop drums, smooth charismatic high-tenor male vocalist delivering an effortless falsetto singalong chorus ('Cause stocks like you run 'round with bulls like me, 'til the closing bell when I come through, I need a stock like you, yeah yeah!) contrasted with a fiery, swaggering Cardi B-style female hip-hop rap verse that lights up the final chorus",
+    sunoExclude: "heavy death metal growls, dark horror trap, slow funeral ballad, harsh industrial noise, sleepy lo-fi mumble",
+    dnaTags: ["🎸 125 BPM C大調暖吉他 Pop-R&B", "💎 \"I Need A Stock Like You, Yeah Yeah!\"", "👑 Cardi B 式霸氣女聲八連押快嘴", "🎤 絲滑假音男聲×火辣女王饒舌對撞"]
+  },
   "katy-firework": {
     nameZh: "Katy Perry《Firework》風：124 BPM 交響弦樂×歐陸電音舞曲聖歌 ×「帳戶點燃漫天煙火」漲停爆發神曲 (124 BPM)",
     defaultBpm: 124,
@@ -870,8 +887,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "katy-firework",
-  bpm: 124,
+  preset: "maroon5-girlslikeyou",
+  bpm: 125,
   topics: new Set([
     "taiex42kRebound",
     "tsmc14nmExDiv",
@@ -3859,6 +3876,209 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildMaroon5GirlsLikeYouPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "因為像你這樣的飆股，只配像我這樣的多頭！('Cause stocks like you run 'round with bulls like me!) 從開盤紅到收盤鐘響，鑽石手緊抱絕不鬆手！(I need a stock like you, yeah yeah!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "'Cause stocks like you run 'round with bulls like me! 'Til the closing bell when I come through, I need a stock like you, yeah yeah!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、聯發科";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, MediaTek";
+
+  const lyricsZh = `[Intro: Warm C-Major Clean Palm-Muted Electric Guitar Arpeggio & Crisp Finger Snaps (${bpm} BPM)]
+[Male Pop Vocalist - Smooth Adam Levine Falsetto Style]
+(Clean sunlit electric guitar loop, gentle upbeat pop groove)
+
+[Verse 1: Smooth Intimate Pop-R&B Vocals Over Warm Guitar Loop]
+[Male Vocalist]
+盯盤二十四小時，我還想多看你幾眼 (Spent 24 hours, I need more hours with you)
+週末都在畫線覆盤，把情緒收進心裡面
+熬了無數個夜盤，只想抓準起漲那瞬間
+現在一切都到位，寶貝
+籌碼都就位，寶貝
+陪我抱緊主升段絕對不累
+
+[Chorus: Upbeat 125 BPM Pop-R&B Bounce & Iconic Falsetto Singalong!]
+[Male Vocalist]
+${hookLineZh}
+像你這樣的飆股愛突破，剛好我也懂這波節奏！(Stocks like you love runs, and yeah, me too!)
+只要你帶量衝出整理區，就愛你這檔神股陪我走到最後！(I need a stock like you, yeah yeah!)
+(Yeah yeah yeah, yeah yeah yeah!) 我就要像你這樣的飆股，Yeah yeah!
+(Yeah yeah yeah, yeah yeah yeah!) I need a stock like you!
+
+[Verse 2: Bouncy Drums Kick In + Crisp Guitar Groove]
+[Male Vocalist]
+昨晚守著美股夜盤，盯著 ${stockList} 衝出新高牆
+就算早盤急殺洗盤，我也穩住呼吸不慌張
+我們花了一整天覆盤，把每個支撐壓力都看透亮
+現在一切都到位，寶貝
+風控都就位，寶貝
+陪我收割翻倍行情絕對不累
+
+[Chorus: Full Warm Pop-R&B Groove & Layered Harmonies!]
+[Male Vocalist]
+${hookLineZh}
+像你這樣的飆股愛突破，剛好我也懂這波節奏！
+(Yeah yeah yeah, yeah yeah yeah!) 我就要像你這樣的飆股，Yeah yeah!
+(Yeah yeah yeah, yeah yeah yeah!) I need a stock like you!
+
+[Bridge: Iconic Stripped-Back "Maybe It's 6:45" Build-Up]
+[Male Vocalist]
+也許現在清晨六點四十五 (Maybe it's 6:45)
+也許我盯盤盯到快撐不住 (Maybe I'm barely alive)
+也許這次假跌破我絕不認輸，Yeah
+也許外資在背後瘋狂倒貨嚇唬
+也許我早認定你就是那檔天選神股
+也許今晚換你接手方向盤，帶我衝上財富高速路！
+
+[Verse 3: Fierce Cardi B-Style Female Rap Feature — Heavy 808 Beat Drop!]
+[Female Rapper - Sassy, bold, razor-tight 8-bar rhyming flow]
+不久之前我還在盤中搶帽當沖胡鬧 (Not too long ago!)
+現在打開對帳單紅通通，連我媽都替我感到驕傲
+你駕馭不了我這脾氣，我進場從不拖泥帶水亂繞
+那些畫大餅的妖股全都是假貨，別想來跟我套招
+穩健定存當然不錯，但你更需要強勢龍頭來加料
+所以突破你要找誰？找女王進場帶隊全場尖叫！(Who you gonna call?)
+引擎轟鳴像哈雷重機，把 ${stockList} 買盤油門踩爆
+拉響警報像消防車衝鋒，今晚紅棒全場最閃耀！(Ring the alarm, I'm 'bout to light up!)
+
+[Final Chorus: Maximum Euphoric Pop-R&B Climax & Ad-Lib Harmonies!]
+[Male Vocalist + Female Rapper Ad-libs]
+${hookLineZh}
+像你這樣的飆股愛突破，剛好我也懂這波節奏！(Yeah, me too!)
+手握 ${stockList} 一路紅到收盤，我就要像你這樣的飆股，Yeah yeah!
+(Yeah yeah yeah, yeah yeah yeah!) 我就要像你這樣的飆股，Yeah yeah!
+(Yeah yeah yeah, yeah yeah yeah!) I need a stock like you!
+
+[Outro: Warm Clean Guitar Loop Fade & Soft Falsetto]
+Yeah yeah yeah, yeah yeah yeah... I need a stock like you!
+[End]`;
+
+  const lyricsEn = `[Intro: Warm C-Major Clean Palm-Muted Electric Guitar Arpeggio & Crisp Finger Snaps (${bpm} BPM)]
+[Male Pop Vocalist - Smooth Adam Levine Falsetto Style]
+(Clean sunlit electric guitar loop, gentle upbeat pop groove)
+
+[Verse 1: Smooth Intimate Pop-R&B Vocals Over Warm Guitar Loop]
+[Male Vocalist]
+Spent twenty-four hours staring at the candles with you
+Spent the whole weekend checking every chart breakthrough, ooh
+We spent the late nights making every entry right between us
+Now the trend's all good, babe
+Risk is understood, babe
+Keep that stop-loss close
+
+[Chorus: Upbeat 125 BPM Pop-R&B Bounce & Iconic Falsetto Singalong!]
+[Male Vocalist]
+${hookLineEn}
+Stocks like you love runs, and yeah, me too!
+What I want when the volume breaks through, I need a stock like you, yeah yeah!
+(Yeah yeah yeah, yeah yeah yeah!) I need a stock like you, yeah yeah!
+(Yeah yeah yeah, yeah yeah yeah!) I need a stock like you!
+
+[Verse 2: Bouncy Drums Kick In + Crisp Guitar Groove]
+[Male Vocalist]
+Spent last night on the night desk watching ${stockListEn} shine
+Took a whole week just to break above that heavy resistance line, ooh
+We spent the daylight sizing up the bids and keeping calm
+Now the setup's good, babe
+Conviction understood, babe
+Hold that breakout close
+
+[Chorus: Full Warm Pop-R&B Groove & Layered Harmonies!]
+[Male Vocalist]
+${hookLineEn}
+Stocks like you love runs, and yeah, me too!
+(Yeah yeah yeah, yeah yeah yeah!) I need a stock like you, yeah yeah!
+(Yeah yeah yeah, yeah yeah yeah!) I need a stock like you!
+
+[Bridge: Iconic Stripped-Back "Maybe It's 6:45" Build-Up]
+[Male Vocalist]
+Maybe it's 6:45
+Maybe my margin's barely alive
+Maybe you shook out the weak hands for the last time, yeah
+Maybe I know that I'm bold
+Maybe I know you're pure gold
+Maybe you're taking the wheel while I let the winners ride!
+
+[Verse 3: Fierce Cardi B-Style Female Rap Feature — Heavy 808 Beat Drop!]
+[Female Rapper - Sassy, bold, razor-tight rhyming flow]
+Not too long ago, I was scalping ticks for spare change
+Now my green P&L got Wall Street checking out my range
+You can't handle a boss like me, my breakout moves too bold
+Every other hype stock out there is fool's gold, already sold
+Sure, slow bonds are nice enough, they play it super safe
+But you need a real leader like ${stockListEn} to set the pace
+So who you gonna call? Queen of the tape, revving up like a Harley
+Ring the alarm like a fire truck, watch me light up the whole bull-market party!
+
+[Final Chorus: Maximum Euphoric Pop-R&B Climax & Ad-Lib Harmonies!]
+[Male Vocalist + Female Rapper Ad-libs]
+${hookLineEn}
+Stocks like you love runs, and yeah, me too!
+Riding ${stockListEn} all the way through, I need a stock like you, yeah yeah!
+(Yeah yeah yeah, yeah yeah yeah!) I need a stock like you, yeah yeah!
+(Yeah yeah yeah, yeah yeah yeah!) I need a stock like you!
+
+[Outro: Warm Clean Guitar Loop Fade & Soft Falsetto]
+Yeah yeah yeah, yeah yeah yeah... I need a stock like you!
+[End]`;
+
+  return {
+    zh: {
+      title: "就愛像你這樣的飆股 (Girls Like You / 暖吉他 Pop-R&B × 女王饒舌神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI暖吉他 Pop-R&B】《就愛像你這樣的飆股》｜致敬 Maroon 5 ft. Cardi B〈Girls Like You〉！絲滑假音×霸氣女王八連押 (${bpm} BPM)`,
+        `《就愛像你這樣的飆股》Girls Like You｜「像你這樣的飆股，只配像我這樣的多頭！」125 BPM 鑽石手告白神曲`,
+        `Ring The Alarm 漲停引爆！🎸👑 致敬 Maroon 5 & Cardi B〈Girls Like You〉最洗腦台美股飆股神曲！`
+      ],
+      ytDesc: `🎸👑「'Cause stocks like you run 'round with bulls like me! 因為像你這樣的飆股，只配像我這樣的多頭！I need a stock like you, yeah yeah!」
+致敬 Maroon 5 ft. Cardi B 全球爆紅 125 BPM 暖吉他 Pop-R&B 神曲〈Girls Like You〉，這首《就愛像你這樣的飆股》用絲滑假音唱出鑽石手對 ${stockList} 的真愛，更加入超炸 Cardi B 式霸氣女饒舌八連押點燃主升段！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM C 大調標誌性清音悶音電吉他分解和弦 × 輕快彈跳 Pop-R&B 鼓組
+• 全篇工整連押洗腦副歌：「${hookLineZh}」
+• 經典「Maybe it's 6:45」Bridge 層層堆疊 × Cardi B 風格霸氣女聲八連押饒舌炸場！
+
+💬 你最想大喊「I need a stock like you!」的本命神股是哪一檔？留言區曬出來 🎸💎！
+
+#台股 #美股 #Maroon5 #CardiB #GirlsLikeYou #就愛像你這樣的飆股 #台積電 #輝達 #SunoAI #AI音樂 #PopRnB`
+    },
+    en: {
+      title: "就愛像你這樣的飆股 (Stocks Like You / Warm Pop-R&B & Boss Female Rap)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Stocks Like You (Girls Like You Parody) | 125 BPM Warm Guitar Pop-R&B & Cardi B-Style Rap (Maroon 5 Style)`,
+        `"I Need A Stock Like You, Yeah Yeah!" 🎸👑 Smooth Falsetto Hook Meets Boss Female Breakout Rap`,
+        `Ring The Alarm! 🔥 125 BPM C-Major Pop-R&B Anthem for Diamond-Hands Bull Runs`
+      ],
+      ytDesc: `🎸👑 "'Cause stocks like you run 'round with bulls like me! 'Til the closing bell when I come through, I need a stock like you, yeah yeah!"
+Inspired by Maroon 5 ft. Cardi B's iconic 125 BPM warm guitar Pop-R&B smash "Girls Like You", this upbeat banger pairs silky falsetto hooks with a fiery Cardi B-style female rap verse celebrating leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM C-major clean palm-muted electric guitar arpeggios & bouncy Pop-R&B groove
+• Silky Singalong Hook: "${hookLineEn}"
+• Classic "Maybe it's 6:45" bridge build-up exploding into a razor-tight boss female rap feature!
+
+💬 Which market leader makes you sing "I need a stock like you, yeah yeah"? Drop your ticker below 🎸💎!
+
+#WallStreetPop #Maroon5 #CardiB #GirlsLikeYou #StocksLikeYou #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildKatyFireworkPackage(p, bpm, flags) {
@@ -12649,6 +12869,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "maroon5-girlslikeyou") {
+    return buildMaroon5GirlsLikeYouPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "katy-firework") {
     return buildKatyFireworkPackage(p, bpm, {
       hasNvda,
@@ -13420,6 +13651,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "maroon5-girlslikeyou": "epic-anthem",
   "katy-firework": "epic-anthem",
   "bonjovi-becausewecan": "punk-rock",
   "katy-teenagedream": "epic-anthem",
