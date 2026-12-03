@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "hT_nvWreIhg": {
+    title: "OneRepublic《Counting Stars》122 BPM 民謠電音搖滾聖歌 × 不再數零錢，我們數漲停星光",
+    bpm: 122,
+    preset: "onerepublic-countingstars",
+    vibe: "標誌性 122 BPM C♯ 小調木吉他鋼琴漸強轉狂飆四拍民謠搖滾舞曲鼓點 × Ryan Tedder 式穿透力高音副歌（「別再數著碎銀零錢，我們數著滿天星光閃耀！No more counting pennies, we'll be counting stars!」）×「Take that tuition, watch it burn!」熱血戰鼓與疾馳說唱！",
+    dna: ["🌟 122 BPM C♯小調民謠×四拍搖滾舞曲", "✨ \"No More Counting Pennies, Counting Stars!\"", "🔥 暴跌讓我活得更痛快×學費化作燃料", "🎤 穿透高音男聲×疾馳體育館民謠說唱"]
+  },
   "oyEuk8j8imI": {
     title: "Justin Bieber《Love Yourself》100 BPM 極簡電吉他×爵士小號 Pop-R&B × 爛股請你去愛你自己 (果斷停損毒舌神曲)",
     bpm: 100,
@@ -384,6 +391,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "onerepublic-countingstars": {
+    nameZh: "🌟 OneRepublic《Counting Stars》風：122 BPM 民謠電音搖滾聖歌 ×「不再數零錢，我們數漲停星光」翻倍戰歌 (122 BPM)",
+    defaultBpm: 122,
+    sunoStyleZh:
+      "Anthemic Folk-Pop, Arena Pop-Rock & Four-on-the-Floor Disco-Folk Banger (OneRepublic 'Counting Stars' style), {BPM} BPM, C# minor brooding acoustic guitar and piano intro erupting into urgent stomping four-on-the-floor kick drums, rhythmic acoustic strumming, handclaps and soaring orchestral cello swells, passionate high-tenor male vocalist belting the iconic chorus ('別再數著碎銀零錢，我們數著滿天星光閃耀！No more counting pennies, we'll be counting stars!') paired with a driving fast-flow folk-rock rap verse and a fierce 'Take that tuition, watch it burn!' drum-chant bridge",
+    sunoStyleEn:
+      "Anthemic Folk-Pop, Arena Pop-Rock & Four-on-the-Floor Disco-Folk Anthem (OneRepublic 'Counting Stars' style), {BPM} BPM, C# minor intimate acoustic guitar and piano opening exploding into pounding stomping drums, frantic strummed acoustic guitar, handclaps and dramatic strings, soaring impassioned male tenor vocalist delivering the iconic hook ('Lately I've been losing sleep, no more counting pennies, we'll be counting stars!') alongside a high-energy tight-rhyming folk-rock rap verse and explosive 'Take that tuition, watch it burn!' chant bridge",
+    sunoExclude: "sleepy lo-fi ambient, slow weeping lullaby, heavy death metal growls, dark horror trap, elevator jazz",
+    dnaTags: ["🌟 122 BPM C♯小調民謠×四拍搖滾舞曲", "✨ \"No More Counting Pennies, Counting Stars!\"", "🔥 暴跌讓我活得更痛快×學費化作燃料", "🎤 穿透高音男聲×疾馳體育館民謠說唱"]
+  },
   "bieber-loveyourself": {
     nameZh: "🎺 Justin Bieber《Love Yourself》風：100 BPM 極簡電吉他×爵士小號 Pop-R&B ×「爛股請你去愛你自己」果斷停損毒舌神曲 (100 BPM)",
     defaultBpm: 100,
@@ -938,8 +955,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "bieber-loveyourself",
-  bpm: 100,
+  preset: "onerepublic-countingstars",
+  bpm: 122,
   topics: new Set([
     "taiex42kRebound",
     "tsmc14nmExDiv",
@@ -3927,6 +3944,179 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildOneRepublicCountingStarsPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "最近我一直、一直在失眠，夢見帳戶翻倍、自由的那一天！寶貝我一直、一直在祈禱：別再數著碎銀零錢，我們數著滿天星光閃耀！(No more counting pennies, we'll be counting stars!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "Lately, I've been, I've been losing sleep, dreaming about the gains that we could keep! Said, 'No more counting pennies, we'll be counting stars!' Yeah, we'll be counting stars!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、聯發科";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, MediaTek";
+
+  const lyricsZh = `[Intro: Brooding C#-Minor Acoustic Guitar & Emotional Piano Swell (${bpm} BPM)]
+[Male Pop-Rock Vocalist - Soaring Ryan Tedder Style]
+(Intimate acoustic guitar & hushed vocal opening before the stomping beat explodes!)
+
+[Opening Chorus: Quiet Build Exploding Into 122 BPM Stomping Four-on-the-Floor Beat!]
+[Male Vocalist]
+${hookLineZh}
+是的，我們一起數著漲停星光閃耀！(Yeah, we'll be counting stars!)
+
+[Verse 1: Driving Acoustic Strums, Handclaps & Urgent Arena Energy]
+[Male Vocalist]
+我看這股海就像高空搖晃的藤蔓一樣
+盪過震盪洗盤的紅線，守住心中的方向
+螢幕上紅綠訊號閃爍，把每個機會照亮
+只要你肯用心尋找，主升段就在前方
+不算太老，但也早被市場教訓明白
+不算衝動，卻也不再盲目聽信明牌
+我感覺做著反人性的佈局反而超痛快
+所有差點把我洗出場的暴跌，都讓我活得更自在！(Everything that kills me makes me feel alive!)
+
+[Chorus: Explosive 122 BPM Disco-Folk Stadium Singalong!]
+[Male Vocalist]
+${hookLineZh}
+是的，我們一起數著漲停星光閃耀！(Yeah, we'll be counting stars!)
+
+[Verse 2: Urgent Stomping Percussion + High-Energy Folk-Rock Rap]
+[Male Vocalist]
+看這盤面總愛把散戶情緒牽著走
+追高怕套牢，砍在低點又悔恨難受
+我不再跟著群眾恐慌亂丟籌碼低頭
+[Male Rapper - High-energy, driving 122 BPM tight-rhyming folk-rock rap flow]
+以前天天數著小額當沖幾百塊，忙到半夜根本賺不夠
+現在鎖定 ${stockList} 走波段大局，把趨勢與基本面全看透
+每次大盤急殺回測都是老天給的禮物，我笑著逢低接手
+不再數著幾塊零錢提心吊膽，我們要數的是漫天星光直到最後！
+
+[Chorus: Full Soaring Tenor Belt & Orchestral Strings!]
+[Male Vocalist]
+${hookLineZh}
+是的，我們一起數著漲停星光閃耀！(Yeah, we'll be counting stars!)
+
+[Bridge: Iconic Stomping Tribal Drum Breakdown "Take That Money, Watch It Burn!"]
+[Male Vocalist + Stadium Choir]
+把過去繳的學費全燒掉，把每個教訓刻進腦！(Take that tuition, watch it burn! Sink in the river the lessons I learned!)
+別再為了一點蠅頭小利，把整座金山輕易賣掉！
+那些差點把我們擊垮的股災風暴
+如今全都化作我們飛向星空的燃料！(Everything that drowns me makes me wanna fly!)
+
+[Final Chorus: Maximum Euphoric Arena Climax & Gang Vocals!]
+[Male Vocalist + Choir]
+${hookLineZh}
+手握 ${stockList} 迎向主升段破曉，我們數著滿天星光閃耀！
+Yeah, we'll be counting stars!
+
+[Outro: Final Stomping Chant & Fading Acoustic Guitar]
+Take that tuition, watch it burn... sink in the river the lessons I've learned!
+[End]`;
+
+  const lyricsEn = `[Intro: Brooding C#-Minor Acoustic Guitar & Emotional Piano Swell (${bpm} BPM)]
+[Male Pop-Rock Vocalist - Soaring Ryan Tedder Style]
+(Intimate acoustic guitar & hushed vocal opening before the stomping beat explodes!)
+
+[Opening Chorus: Quiet Build Exploding Into 122 BPM Stomping Four-on-the-Floor Beat!]
+[Male Vocalist]
+${hookLineEn}
+
+[Verse 1: Driving Acoustic Strums, Handclaps & Urgent Arena Energy]
+[Male Vocalist]
+I see this market like a swinging vine
+Swing my conviction right across the line
+On my screen are flashing breakout signs
+Seek out the leaders and ye shall find
+Buying the fear feels so wrong, yet turns out so right
+Everything that kills me makes me feel alive tonight!
+
+[Chorus: Explosive 122 BPM Disco-Folk Stadium Singalong!]
+[Male Vocalist]
+${hookLineEn}
+
+[Verse 2: Urgent Stomping Percussion + High-Energy Folk-Rock Rap]
+[Male Vocalist]
+I feel the tape moving faster than the news can tell
+Weak hands panic at the opening bell
+[Male Rapper - High-energy, driving 122 BPM tight-rhyming folk-rock rap flow]
+Used to scalp for spare change, stressed out on every tick
+Now I ride ${stockListEn} when the breakout candles click
+No more chasing headlines, no more trading blind
+Compounding real leaders leaves the noise behind!
+
+[Chorus: Full Soaring Tenor Belt & Orchestral Strings!]
+[Male Vocalist]
+${hookLineEn}
+
+[Bridge: Iconic Stomping Tribal Drum Breakdown "Take That Tuition, Watch It Burn!"]
+[Male Vocalist + Stadium Choir]
+Take that tuition, watch it burn—sink in the river the lessons I've learned!
+Everything that kills me makes me feel alive!
+Everything that drowns me makes me wanna fly!
+
+[Final Chorus: Maximum Euphoric Arena Climax & Gang Vocals!]
+[Male Vocalist + Choir]
+${hookLineEn}
+Riding ${stockListEn} straight into the sky—yeah, we'll be counting stars!
+
+[Outro: Final Stomping Chant & Fading Acoustic Guitar]
+Take that tuition, watch it burn... sink in the river the lessons I've learned!
+[End]`;
+
+  return {
+    zh: {
+      title: "不再數零錢，我們數漲停星光 (Counting Stars / 民謠電音搖滾翻倍聖歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI民謠搖滾聖歌】《不再數零錢，我們數漲停星光》｜致敬 OneRepublic〈Counting Stars〉！波段翻倍熱血戰歌 (${bpm} BPM)`,
+        `《不再數零錢，我們數漲停星光》Counting Stars｜「所有差點把我洗出場的暴跌，都讓我活得更自在！」122 BPM 史詩神曲`,
+        `把繳過的學費全燒成燃料！🌟🔥 致敬 OneRepublic〈Counting Stars〉最燃台美股波段聖歌！`
+      ],
+      ytDesc: `🌟🔥「別再數著碎銀零錢，我們數著滿天星光閃耀！(No more counting pennies, we'll be counting stars!)」
+致敬 OneRepublic 席捲全球的 122 BPM 民謠電音搖滾聖歌〈Counting Stars〉，這首《不再數零錢，我們數漲停星光》獻給每一位告別瞎忙當沖、鎖定 ${stockList} 大波段格局的熱血投資人！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM C♯ 小調木吉他與鋼琴漸強 × 四拍民謠搖滾舞曲重鼓點與弦樂齊鳴
+• 全篇工整連押熱血副歌：「${hookLineZh}」
+• 經典「Take that tuition, watch it burn!」戰鼓吶喊 × 疾馳連押民謠說唱！
+
+💬 你正準備靠哪一檔神股告別數零錢、一起「Counting Stars」？留言區許願 🌟🚀！
+
+#台股 #美股 #OneRepublic #CountingStars #數著漲停星光 #波段翻倍 #台積電 #輝達 #SunoAI #AI音樂 #民謠搖滾`
+    },
+    en: {
+      title: "不再數零錢，我們數漲停星光 (Counting Stars / Breakout Arena Folk-Rock Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Counting Stars (Breakout Arena Folk-Rock Trader Anthem) | 122 BPM OneRepublic Style Banger`,
+        `"No More Counting Pennies, We'll Be Counting Stars!" 🌟🔥 Leaving Tick-Scalping Behind for Big Trends`,
+        `Take That Tuition, Watch It Burn! 🎸🚀 122 BPM Stomping Folk-Pop & High-Energy Breakout Rap`
+      ],
+      ytDesc: `🌟🔥 "Lately, I've been, I've been losing sleep, dreaming about the gains that we could keep—no more counting pennies, we'll be counting stars!"
+Inspired by OneRepublic's iconic 122 BPM stomping folk-pop anthem "Counting Stars", this arena banger celebrates trading big leaders like ${stockListEn} and turning every past market lesson into fuel!
+
+🎧 Track Highlights:
+• ${bpm} BPM C#-minor brooding acoustic intro exploding into four-on-the-floor folk-rock drums
+• Iconic Soaring Hook: "${hookLineEn}"
+• High-energy tight-rhyming rap verse & stomping "Take that tuition, watch it burn!" bridge!
+
+💬 Which trend trade helped you stop counting pennies and start counting stars? Drop it below 🌟🚀!
+
+#WallStreetRock #OneRepublic #CountingStars #TrendTrading #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildBieberLoveYourselfPackage(p, bpm, flags) {
@@ -13470,6 +13660,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "onerepublic-countingstars") {
+    return buildOneRepublicCountingStarsPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "bieber-loveyourself") {
     return buildBieberLoveYourselfPackage(p, bpm, {
       hasNvda,
@@ -14285,6 +14486,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "onerepublic-countingstars": "epic-anthem",
   "bieber-loveyourself": "jazz-chill",
   "pharrell-happy": "epic-anthem",
   "passenger-lethergo": "ballad-emo",
