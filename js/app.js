@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "oyEuk8j8imI": {
+    title: "Justin Bieber《Love Yourself》100 BPM 極簡電吉他×爵士小號 Pop-R&B × 爛股請你去愛你自己 (果斷停損毒舌神曲)",
+    bpm: 100,
+    preset: "bieber-loveyourself",
+    vibe: "標誌性 100 BPM E 大調極簡清音指彈電吉他與 Bridge 溫暖弱音爵士小號獨奏 × Justin Bieber & Ed Sheeran 式輕柔毒舌口語唱腔（「如果你那麼愛自己吹捧的假利多跟演技，寶貝，你乾脆去愛你自己！Oh, baby, you should go and love yourself!」）× 慵懶吐槽說唱帥氣砍掉妖股、擁抱真正績優龍頭！",
+    dna: ["🎸 100 BPM E大調極簡清音電吉他", "🎺 標誌性 Bridge 溫暖弱音爵士小號", "💅 \"You Should Go And Love Yourself!\"", "🎤 輕柔毒舌男聲×果斷停損吐槽說唱"]
+  },
   "ZbZSe6N_BXs": {
     title: "Pharrell Williams《Happy》160 BPM 復古放克拍手靈魂樂 × 帳戶全紅好開心 (漲停數錢拍手神曲)",
     bpm: 160,
@@ -377,6 +384,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "bieber-loveyourself": {
+    nameZh: "🎺 Justin Bieber《Love Yourself》風：100 BPM 極簡電吉他×爵士小號 Pop-R&B ×「爛股請你去愛你自己」果斷停損毒舌神曲 (100 BPM)",
+    defaultBpm: 100,
+    sunoStyleZh:
+      "Minimalist Acoustic Pop-R&B & Laid-Back Singer-Songwriter Ballad with Warm Jazz Trumpet (Justin Bieber & Ed Sheeran 'Love Yourself' style), {BPM} BPM, E major intimate clean fingerpicked electric guitar groove with subtle finger snaps, smooth conversational charismatic male pop-R&B vocalist delivering effortlessly sassy, witty breakup hooks ('如果你那麼愛自己吹捧的假利多跟演技，寶貝，你乾脆去愛你自己！Oh, baby, you should go and love yourself!') paired with a cool laid-back melodic rap verse roasting toxic pump-and-dump stocks and an iconic warm muted jazz trumpet solo in the bridge",
+    sunoStyleEn:
+      "Minimalist Acoustic Pop-R&B & Laid-Back Singer-Songwriter Groove with Warm Jazz Trumpet (Justin Bieber & Ed Sheeran 'Love Yourself' style), {BPM} BPM, E major clean fingerpicked electric guitar riff, sparse intimate percussion, smooth effortless male pop-R&B vocalist delivering sly witty kiss-off hooks ('Cause if you like the way you pump that much, oh baby, you should go and love yourself!') paired with a relaxed conversational melodic rap verse about cutting toxic hype stocks and a signature soulful muted trumpet solo in the bridge",
+    sunoExclude: "heavy metal distortion, loud EDM festival drops, aggressive screaming, fast hardstyle techno, dark horror trap",
+    dnaTags: ["🎸 100 BPM E大調極簡清音電吉他", "🎺 標誌性 Bridge 溫暖弱音爵士小號", "💅 \"You Should Go And Love Yourself!\"", "🎤 輕柔毒舌男聲×果斷停損吐槽說唱"]
+  },
   "pharrell-happy": {
     nameZh: "👏 Pharrell Williams《Happy》風：160 BPM 復古放克拍手靈魂樂 ×「帳戶全紅好開心」漲停數錢慶功神曲 (160 BPM)",
     defaultBpm: 160,
@@ -921,8 +938,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "pharrell-happy",
-  bpm: 160,
+  preset: "bieber-loveyourself",
+  bpm: 100,
   topics: new Set([
     "taiex42kRebound",
     "tsmc14nmExDiv",
@@ -3910,6 +3927,190 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildBieberLoveYourselfPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "因為如果你那麼愛自己吹捧的假利多跟演技，寶貝，你乾脆去愛你自己！(Oh, baby, you should go and love yourself!) 如果你還以為我會死抱套牢等你奇蹟，你還是去愛你自己！(You should go and love yourself!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "'Cause if you like the way you pump that much, oh baby, you should go and love yourself! And if you think that I'm still holdin' on to your bag, you should go and love yourself!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、聯發科";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, MediaTek";
+
+  const lyricsZh = `[Intro: Minimalist E-Major Clean Fingerpicked Electric Guitar (${bpm} BPM)]
+[Male Pop-R&B Vocalist - Smooth, Intimate, Conversational Justin Bieber Style]
+(Sparse warm clean electric guitar riff, intimate close-mic vocals)
+
+[Verse 1: Effortless Laid-Back Vocals Over Clean Guitar]
+[Male Vocalist]
+每次大盤起飛，你偏偏澆冷水讓我心寒
+還愛拿著題材去法說會到處吹牛裝大碗
+你以為套牢我就能讓我痛哭流涕不甘
+你以為我躲在角落哭？不好意思我早就砍單！
+
+[Pre-Chorus: Subtle Rhythmic Pulse & Witty Delivery]
+[Male Vocalist]
+我本來懶得寫這首歌，怕別人以為我還對你有執迷
+其實早就清倉了，偏偏你的新聞還天天跳進手機裡
+以前聽你畫大餅，害我錯失多少真正飆股的時機
+現在頭也不回轉身離去，再也不讓你消耗我的精力！
+
+[Chorus: Iconic Minimalist Pop-R&B Kiss-Off Hook]
+[Male Vocalist]
+${hookLineZh}
+
+[Verse 2: Smooth Guitar Groove + Laid-Back Conversational Pop-Rap]
+[Male Vocalist]
+你總嫌棄我買的績優權值股走得太慢太日常
+其實是你自己沒基本面，只能靠題材消息亂裝腔
+連我媽都不喜歡你這檔妖股，她平常對每支股票都大方 (My mama don't like you!)
+[Male Melodic Rapper - Smooth, witty, tight-rhyming acoustic pop-rap flow]
+我現在滿倉抱緊 ${stockList}，穩穩走在主升段中央
+每天看財報算現金流，不再陪你玩隔日沖的荒唐
+你愛開高走低留墓碑線，愛找下個接盤俠去上當
+我早就設好紀律清倉，把資金全押在真正會發光的戰場！
+
+[Pre-Chorus: Crisp Finger Snaps & Cool Attitude]
+[Male Vocalist]
+我本來懶得寫這首歌，怕別人以為我還對你有執迷
+其實早就清倉了，別再妄想我會回頭撿你！
+
+[Chorus: Smooth Harmonies & Sassy Singalong]
+[Male Vocalist]
+${hookLineZh}
+
+[Bridge: Iconic Warm Muted Jazz Trumpet Solo & Stripped-Back Confession]
+(Soulful, warm muted jazz trumpet solo floating over clean electric guitar)
+[Male Vocalist]
+過去你每次破底，都讓我覺得自己太渺小
+曾經傻傻愛上你的故事，如今我什麼都不怕動搖
+我從沒這麼清醒過，看穿你所有假突破的圈套
+當初竟然蠢到拆掉停損防線，現在笑著揮手把你忘掉！
+
+[Final Chorus: Minimalist Intimate Finale with Layered Falsetto Harmonies]
+[Male Vocalist]
+${hookLineZh}
+手握 ${stockList} 走我的康莊大道，至於你這檔爛股？
+Oh, baby, you should go and love yourself!
+You should go and love yourself!
+
+[Outro: Final Clean Electric Guitar Chord & Soft Muted Trumpet Echo]
+[End]`;
+
+  const lyricsEn = `[Intro: Minimalist E-Major Clean Fingerpicked Electric Guitar (${bpm} BPM)]
+[Male Pop-R&B Vocalist - Smooth, Intimate, Conversational Justin Bieber Style]
+(Sparse warm clean electric guitar riff, intimate close-mic vocals)
+
+[Verse 1: Effortless Laid-Back Vocals Over Clean Guitar]
+[Male Vocalist]
+For all the times that you dumped on my parade
+And all the hype you sold on every losing trade
+You think you broke my account, oh stock, for goodness sake
+You think I'm bagholding on my own, well I ain't!
+
+[Pre-Chorus: Subtle Rhythmic Pulse & Witty Delivery]
+[Male Vocalist]
+And I didn't wanna write a song, 'cause I didn't want the floor thinking I still care
+I sold you weeks ago, yet your fake press releases are still everywhere
+Now I'm moving on to leaders with real earnings on the line
+No more wasting capital on hype that wastes my time
+
+[Chorus: Iconic Minimalist Pop-R&B Kiss-Off Hook]
+[Male Vocalist]
+${hookLineEn}
+
+[Verse 2: Smooth Guitar Groove + Laid-Back Conversational Pop-Rap]
+[Male Vocalist]
+My mama don't like you, and she likes every stock on the screen
+And I never like to admit when my entry wasn't clean
+[Male Melodic Rapper - Smooth, witty, tight-rhyming acoustic pop-rap flow]
+Now I'm riding ${stockListEn} with discipline and real cash flow
+While you're still printing dilution shares watching retail confidence go
+You love a gap-up fade, leaving bagholders stuck in the rain
+I cut you clean at the stop-loss, zero stress and zero pain!
+
+[Pre-Chorus: Crisp Finger Snaps & Cool Attitude]
+[Male Vocalist]
+And I didn't wanna write a song, 'cause I didn't want the street thinking I still care
+I moved on clean, so keep your empty promises out there
+
+[Chorus: Smooth Harmonies & Sassy Singalong]
+[Male Vocalist]
+${hookLineEn}
+
+[Bridge: Iconic Warm Muted Jazz Trumpet Solo & Stripped-Back Confession]
+(Soulful, warm muted jazz trumpet solo floating over clean electric guitar)
+[Male Vocalist]
+For all the times that you made my account feel small
+I cut the dead weight, now I fear nothing at all
+I learned my lesson clean, I rebuilt every wall
+Never letting one bad ticker take the fall!
+
+[Final Chorus: Minimalist Intimate Finale with Layered Falsetto Harmonies]
+[Male Vocalist]
+${hookLineEn}
+Riding ${stockListEn} clean while you fade off the shelf—
+Oh, baby, you should go and love yourself!
+You should go and love yourself!
+
+[Outro: Final Clean Electric Guitar Chord & Soft Muted Trumpet Echo]
+[End]`;
+
+  return {
+    zh: {
+      title: "爛股請你去愛你自己 (Love Yourself / 果斷停損極簡電吉他毒舌神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI極簡電吉他 R&B】《爛股請你去愛你自己》｜致敬 Justin Bieber〈Love Yourself〉！果斷停損妖股超舒壓 (${bpm} BPM)`,
+        `《爛股請你去愛你自己》Love Yourself｜「那麼愛吹假利多，你乾脆自己買回去愛自己！」100 BPM 爵士小號毒舌神曲`,
+        `連我媽都不喜歡你這檔妖股！🎺💅 致敬 Justin Bieber〈Love Yourself〉最帥氣台美股停損神曲！`
+      ],
+      ytDesc: `🎺💅「因為如果你那麼愛自己吹捧的假利多跟演技，寶貝，你乾脆去愛你自己！(Oh, baby, you should go and love yourself!)」
+致敬 Justin Bieber 與 Ed Sheeran 聯手打造的 100 BPM 極簡電吉他神曲〈Love Yourself〉，這首《爛股請你去愛你自己》獻給每一位果斷砍掉畫大餅妖股、轉身擁抱 ${stockList} 真正龍頭的清醒操盤手！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM E 大調極簡清音指彈電吉他 × Bridge 經典溫暖弱音爵士小號獨奏
+• 全篇工整連押毒舌副歌：「${hookLineZh}」
+• 輕柔口語男聲 × 慵懶吐槽說唱，把「果斷停損、不跟爛股談戀愛」唱得超瀟灑！
+
+💬 哪一檔讓你最想大喊「Go and love yourself!」的妖股？留言區放生它 🎺👋！
+
+#台股 #美股 #JustinBieber #LoveYourself #爛股請你去愛你自己 #果斷停損 #台積電 #輝達 #SunoAI #AI音樂 #極簡RnB`
+    },
+    en: {
+      title: "爛股請你去愛你自己 (Love Yourself / Cut-Your-Losses Minimalist Pop-R&B)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Love Yourself (Cut-Your-Losses Trader Parody) | 100 BPM Minimalist Guitar & Trumpet Pop-R&B (Justin Bieber Style)`,
+        `"If You Like The Way You Pump That Much, Go And Love Yourself!" 🎺💅 Cutting Toxic Stocks Clean`,
+        `My Mama Don't Like That Ticker! 🎸😎 100 BPM Smooth Acoustic Pop-R&B & Witty Stop-Loss Rap`
+      ],
+      ytDesc: `🎺💅 "'Cause if you like the way you pump that much, oh baby, you should go and love yourself!"
+Inspired by Justin Bieber & Ed Sheeran's iconic 100 BPM minimalist guitar-and-trumpet smash "Love Yourself", this witty kiss-off celebrates cutting toxic hype stocks clean and rotating into real leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM E-major clean fingerpicked electric guitar & signature muted jazz trumpet bridge solo
+• Smooth Kiss-Off Hook: "${hookLineEn}"
+• Effortless conversational pop-R&B vocals paired with a cool, tight-rhyming stop-loss rap verse!
+
+💬 Which toxic hype stock did you finally tell to "go and love yourself"? Drop it below 🎺👋!
+
+#WallStreetRnB #JustinBieber #LoveYourself #StopLossDiscipline #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildPharrellHappyPackage(p, bpm, flags) {
@@ -13269,6 +13470,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "bieber-loveyourself") {
+    return buildBieberLoveYourselfPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "pharrell-happy") {
     return buildPharrellHappyPackage(p, bpm, {
       hasNvda,
@@ -14073,6 +14285,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "bieber-loveyourself": "jazz-chill",
   "pharrell-happy": "epic-anthem",
   "passenger-lethergo": "ballad-emo",
   "maroon5-girlslikeyou": "epic-anthem",
