@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "pRpeEdMmmQ0": {
+    title: "Shakira ft. Freshlyground《Waka Waka》127 BPM 世界盃非洲拉丁戰鼓聖歌 × 跌倒站起來！",
+    bpm: 127,
+    preset: "shakira-wakawaka",
+    vibe: "標誌性 127 BPM D 大調南非清脆節奏電吉他、世界盃狂歡戰鼓與部落合唱 × Shakira 式熱力女聲（「跌倒就站起來 Oh, oh! Tsamina mina, eh, eh! Waka waka, eh, eh! 這次換多頭站上大舞台！」）× 嘉年華連押說唱點燃全場逆襲氣勢！",
+    dna: ["🥁 127 BPM D大調非洲拉丁世界盃戰鼓", "🔥 \"Waka Waka, Eh, Eh!\" 萬人狂歡合唱", "💪 跌倒拍拍灰塵再上馬×這次換多頭主場", "🎤 熱力女聲×嘉年華連押逆襲說唱"]
+  },
   "kOkQ4T5WO9E": {
     title: "Calvin Harris ft. Rihanna《This Is What You Came For》124 BPM 閃電電音 House × 這就是你進場的理由",
     bpm: 124,
@@ -405,6 +412,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "shakira-wakawaka": {
+    nameZh: "🥁 Shakira ft. Freshlyground《Waka Waka》風：127 BPM 世界盃非洲拉丁戰鼓聖歌 ×「跌倒站起來」多頭狂歡神曲 (127 BPM)",
+    defaultBpm: 127,
+    sunoStyleZh:
+      "Euphoric Afro-Latin Stadium Pop, World Cup Carnival Anthem & Tribal Percussion Dance-Pop (Shakira ft. Freshlyground 'Waka Waka' style), {BPM} BPM, D major bright jangly South African electric guitar riffs, pounding celebratory tribal drums, rhythmic crowd handclaps and joyous African choir harmonies, energetic powerhouse female Latin-pop vocalist belting the iconic chant chorus ('Tsamina mina, eh, eh! Waka waka, eh, eh! 這次換多頭站上大舞台！') paired with an uplifting festival carnival rap verse about dusting off market losses and charging back into the bull run",
+    sunoStyleEn:
+      "Euphoric Afro-Latin Stadium Pop, World Cup Carnival Anthem & Tribal Percussion Dance-Pop (Shakira ft. Freshlyground 'Waka Waka' style), {BPM} BPM, D major sparkling South African rhythmic electric guitars, pounding carnival tribal drums, stadium handclaps and joyous choir chants, charismatic powerhouse female Latin-pop vocalist delivering the iconic singalong chorus ('Tsamina mina, eh, eh! Waka waka, eh, eh! This time for the bull run!') alongside a high-energy tight-rhyming festival rap verse celebrating trading comebacks",
+    sunoExclude: "sad slow ballad, dark horror trap, heavy death metal growls, sleepy lo-fi ambient, gloomy industrial",
+    dnaTags: ["🥁 127 BPM D大調非洲拉丁世界盃戰鼓", "🔥 \"Waka Waka, Eh, Eh!\" 萬人狂歡合唱", "💪 跌倒拍拍灰塵再上馬×這次換多頭主場", "🎤 熱力女聲×嘉年華連押逆襲說唱"]
+  },
   "calvin-whatyoucamefor": {
     nameZh: "⚡ Calvin Harris ft. Rihanna《This Is What You Came For》風：124 BPM 閃電電音 House ×「這就是你進場的理由」突破神曲 (124 BPM)",
     defaultBpm: 124,
@@ -989,8 +1006,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "calvin-whatyoucamefor",
-  bpm: 124,
+  preset: "shakira-wakawaka",
+  bpm: 127,
   topics: new Set([
     "taiex42kRebound",
     "tsmc14nmExDiv",
@@ -3978,6 +3995,171 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildShakiraWakaWakaPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Tsamina mina, zangalewa—因為這場牛市由你主宰！Tsamina mina, eh, eh! Waka waka, eh, eh! Tsamina mina, zangalewa—這次換多頭站上大舞台！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Tsamina mina, zangalewa—'cause this is our bull run! Tsamina mina, eh, eh! Waka waka, eh, eh! Tsamina mina, zangalewa—this time for the bull run!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、聯發科";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, MediaTek";
+
+  const lyricsZh = `[Intro: Iconic Cameroonian Tribal Chant, Sparkling South African Guitar & Carnival Drums (${bpm} BPM)]
+[Choir & Female Latin-Pop Vocalist - Energetic Shakira Style]
+Tsalee, tsalee, zangalewa, anawa aa!
+(Upbeat stadium drums & jangly guitar riff building!)
+
+[Verse 1: Driving Afro-Latin Pop Groove & Motivational Vocals]
+[Female Vocalist]
+你是百戰的操盤戰士，挑準最關鍵的戰場
+就算跌倒拍拍灰塵，重新上馬氣勢依舊昂揚
+你就站在多空前線，全場目光都在為你發燙
+壓力很大你感覺得到，但你早握有實力準備起航
+跌倒就站起來，Oh, oh! (When you fall get up, oh, oh!)
+被洗掉就站起來，Eh, eh! (If you fall get up, eh, eh!)
+
+[Chorus: Explosive 127 BPM World Cup Stadium Singalong!]
+[Female Vocalist + Stadium Choir]
+${hookLineZh}
+
+[Verse 2: Bouncy Tribal Percussion + High-Energy Carnival Rap Verse]
+[Female Vocalist]
+相信你的系統與紀律，這就是我們的座右銘口號
+輪到你閃耀的時候別再排隊，全力以赴把獲利抓牢
+[Male Rapper - High-energy 127 BPM Afro-Latin festival tight-rhyming rap flow]
+全世界都在等著看 ${stockList} 能不能把行情引爆
+別再猶豫觀望，今天就是你的主場準備全場尖叫
+過去每一次停損洗盤，都是為了今天蓄力起跑
+跌倒就立刻站起來拍拍灰塵，號角吹響全場狂歡歡笑！
+跌倒就站起來，Oh, oh! 被洗掉就站起來，Eh, eh!
+
+[Chorus: Full Carnival Drums, Handclaps & Choir Roar!]
+[Female Vocalist + Stadium Choir]
+${hookLineZh}
+
+[Bridge: Joyful Afro-Tribal Breakdown & Crowd Call-and-Response!]
+[Choir + Female Vocalist]
+(Pounding African drums & rhythmic stadium claps!)
+拍起雙手跟著鼓點律動
+讓 ${stockList} 帶起多頭氣勢如虹
+把這股熱血傳遍全場每個角落沸騰翻湧
+這次換我們站上冠軍舞台稱雄！
+
+[Final Chorus: Maximum World Cup Fireworks Finale!]
+[Female Vocalist + Full Stadium Choir]
+${hookLineZh}
+手握 ${stockList} 衝破雲霄喝采—Tsamina mina, eh, eh! Waka waka, eh, eh!
+Tsamina mina, zangalewa—這次換多頭站上大舞台！
+
+[Outro: Fading Tribal Drums & Joyous Crowd Cheers]
+Waka waka, eh, eh! This time for the bull run!
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic Cameroonian Tribal Chant, Sparkling South African Guitar & Carnival Drums (${bpm} BPM)]
+[Choir & Female Latin-Pop Vocalist - Energetic Shakira Style]
+Tsalee, tsalee, zangalewa, anawa aa!
+(Upbeat stadium drums & jangly guitar riff building!)
+
+[Verse 1: Driving Afro-Latin Pop Groove & Motivational Vocals]
+[Female Vocalist]
+You're a sharp trader, choosing your battles right
+Dust off the drawdown and jump back in the fight
+You're on the front line, whole market watching close
+The pressure's building up, and you're ready to toast
+When you fall get up, oh, oh!
+If you fall get up, eh, eh!
+
+[Chorus: Explosive 127 BPM World Cup Stadium Singalong!]
+[Female Vocalist + Stadium Choir]
+${hookLineEn}
+
+[Verse 2: Bouncy Tribal Percussion + High-Energy Carnival Rap Verse]
+[Female Vocalist]
+Trust your plan, that's our motto on the floor
+Your time to shine, don't wait outside the door
+[Male Rapper - High-energy 127 BPM Afro-Latin festival tight-rhyming rap flow]
+Eyes on ${stockListEn}, watch the volume roar
+No hesitation when the breakout starts to soar
+Every scar from the bear market paved the golden way
+Dust yourself off, champion—today's your winning day!
+If you get down, get up, oh, oh! When you get down, get up, eh, eh!
+
+[Chorus: Full Carnival Drums, Handclaps & Choir Roar!]
+[Female Vocalist + Stadium Choir]
+${hookLineEn}
+
+[Bridge: Joyful Afro-Tribal Breakdown & Crowd Call-and-Response!]
+[Choir + Female Vocalist]
+(Pounding African drums & rhythmic stadium claps!)
+Hands up high, feel the bull-run rhythm rise!
+Riding ${stockListEn} straight into the stadium skies!
+
+[Final Chorus: Maximum World Cup Fireworks Finale!]
+[Female Vocalist + Full Stadium Choir]
+${hookLineEn}
+Tsamina mina, eh, eh! Waka waka, eh, eh!
+This time for the bull run!
+
+[Outro: Fading Tribal Drums & Joyous Crowd Cheers]
+Waka waka, eh, eh! This time for the bull run!
+[End]`;
+
+  return {
+    zh: {
+      title: "Waka Waka 跌倒站起來 (世界盃非洲拉丁多頭狂歡聖歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI世界盃戰鼓聖歌】《Waka Waka 跌倒站起來》｜致敬 Shakira〈Waka Waka〉！多頭主場狂歡逆襲神曲 (${bpm} BPM)`,
+        `《Waka Waka 跌倒站起來》｜「跌倒就站起來 Oh, oh! 這次換多頭站上大舞台！」127 BPM 非洲拉丁神曲`,
+        `Tsamina Mina, Eh, Eh! 🥁🔥 致敬 Shakira〈Waka Waka〉最熱血台美股散戶逆襲狂歡戰歌！`
+      ],
+      ytDesc: `🥁🔥「跌倒就站起來，Oh, oh! Tsamina mina, eh, eh! Waka waka, eh, eh! 這次換多頭站上大舞台！」
+致敬 Shakira ft. Freshlyground 史上最熱血的世界盃 127 BPM 非洲拉丁聖歌〈Waka Waka〉，這首《Waka Waka 跌倒站起來》獻給每一位拍拍灰塵再上馬鞍、跟著 ${stockList} 重返多頭主場的股市戰士！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM D 大調南非清脆節奏電吉他 × 狂歡部落戰鼓與萬人合唱
+• 全篇工整連押洗腦副歌：「${hookLineZh}」
+• 熱力女聲 × 嘉年華六連押說唱，把逆襲氣勢直接拉滿！
+
+💬 哪一次「跌倒拍拍灰塵再站起來」讓你迎來最強主升段？留言區喊一聲 Waka Waka 🥁💪！
+
+#台股 #美股 #Shakira #WakaWaka #跌倒站起來 #多頭狂歡 #台積電 #輝達 #SunoAI #AI音樂 #世界盃聖歌`
+    },
+    en: {
+      title: "Waka Waka 跌倒站起來 (Waka Waka / This Time For The Bull Run Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Waka Waka (This Time For The Bull Run) | 127 BPM Afro-Latin Stadium Trader Anthem (Shakira Style)`,
+        `"When You Fall Get Up, Oh, Oh!" 🥁🔥 Dust Off the Drawdown & Charge Back Into the Market`,
+        `Tsamina Mina, Eh, Eh! 🏆🚀 127 BPM World Cup Carnival Pop & Comeback Rap Banger`
+      ],
+      ytDesc: `🥁🔥 "When you fall get up, oh, oh! Tsamina mina, eh, eh! Waka waka, eh, eh! This time for the bull run!"
+Inspired by Shakira ft. Freshlyground's legendary 127 BPM World Cup anthem "Waka Waka", this stadium carnival banger celebrates dusting off past losses and riding leaders like ${stockListEn} back to victory!
+
+🎧 Track Highlights:
+• ${bpm} BPM D-major sparkling South African guitar riffs, tribal drums & stadium crowd chants
+• Iconic Carnival Hook: "${hookLineEn}"
+• Uplifting tight-rhyming festival rap verse built for unstoppable trading comebacks!
+
+💬 Ready to dust off the dip and shout Waka Waka? Drop a 🥁🏆 below!
+
+#WallStreetPop #Shakira #WakaWaka #BullRunAnthem #TradingComeback #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildCalvinWhatYouCameForPackage(p, bpm, flags) {
@@ -14045,6 +14227,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "shakira-wakawaka") {
+    return buildShakiraWakaWakaPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "calvin-whatyoucamefor") {
     return buildCalvinWhatYouCameForPackage(p, bpm, {
       hasNvda,
@@ -14893,6 +15086,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "shakira-wakawaka": "epic-anthem",
   "calvin-whatyoucamefor": "dark-club",
   "camila-havana": "jazz-chill",
   "onerepublic-countingstars": "epic-anthem",
