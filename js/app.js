@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "HCjNJDNzw8Y": {
+    title: "Camila Cabello ft. Young Thug《Havana》105 BPM 拉丁爵士鋼琴 Pop × 那斯達克 Ooh Na-Na (半顆心在華爾街)",
+    bpm: 105,
+    preset: "camila-havana",
+    vibe: "標誌性 105 BPM G 小調古巴拉丁鋼琴 Riff、微醺銅管與彈跳貝斯 × Camila Cabello 式慵懶性感女聲（「那斯達克，Ooh na-na! 我半顆心都留在那斯達克，剛從台北早盤飛去華爾街打卡！」）× Young Thug 式絲滑旋律 Trap 八連押饒舌！",
+    dna: ["🎹 105 BPM G小調古巴拉丁鋼琴 Riff", "🔥 \"Nasdaq, Ooh Na-Na!\" 洗腦副歌", "🌃 台北早盤飛華爾街×半顆心留在美股", "🎤 慵懶性感女聲×Young Thug 絲滑說唱"]
+  },
   "hT_nvWreIhg": {
     title: "OneRepublic《Counting Stars》122 BPM 民謠電音搖滾聖歌 × 不再數零錢，我們數漲停星光",
     bpm: 122,
@@ -391,6 +398,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "camila-havana": {
+    nameZh: "💃 Camila Cabello ft. Young Thug《Havana》風：105 BPM 拉丁爵士鋼琴 Pop ×「那斯達克 Ooh Na-Na」華爾街夜盤神曲 (105 BPM)",
+    defaultBpm: 105,
+    sunoStyleZh:
+      "Sultry Latin-Pop, Cuban Montuno Piano Groove & Melodic Trap-Pop Crossover (Camila Cabello ft. Young Thug 'Havana' style), {BPM} BPM, G minor iconic hypnotic salsa-jazz piano riff, warm bouncy Latin bassline, crisp rimshot percussion and seductive brass horn stabs, smoky charismatic female pop vocalist delivering an addictive hook ('那斯達克，Ooh na-na! 我半顆心都留在那斯達克，剛從台北早盤飛去華爾街打卡！') paired with a smooth swaggering Young Thug-style melodic male trap-rap verse celebrating midnight US-market rallies",
+    sunoStyleEn:
+      "Sultry Latin-Pop, Cuban Montuno Piano Groove & Melodic Trap-Pop Crossover (Camila Cabello ft. Young Thug 'Havana' style), {BPM} BPM, G minor iconic rhythmic salsa-jazz piano loop, warm deep bassline, crisp Latin percussion and brass horn swells, smoky seductive female vocalist delivering the unforgettable hook ('Nasdaq, ooh na-na! Half of my cash is in the Nasdaq, ooh na-na!') contrasted with a sleek hypnotic Young Thug-style melodic male trap-rap verse about riding Taipei and Wall Street breakouts",
+    sunoExclude: "heavy death metal growls, fast hardcore techno, loud punk screaming, sad slow funeral organ, country twang",
+    dnaTags: ["🎹 105 BPM G小調古巴拉丁鋼琴 Riff", "🔥 \"Nasdaq, Ooh Na-Na!\" 洗腦副歌", "🌃 台北早盤飛華爾街×半顆心留在美股", "🎤 慵懶性感女聲×Young Thug 絲滑說唱"]
+  },
   "onerepublic-countingstars": {
     nameZh: "🌟 OneRepublic《Counting Stars》風：122 BPM 民謠電音搖滾聖歌 ×「不再數零錢，我們數漲停星光」翻倍戰歌 (122 BPM)",
     defaultBpm: 122,
@@ -955,8 +972,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "onerepublic-countingstars",
-  bpm: 122,
+  preset: "camila-havana",
+  bpm: 105,
   topics: new Set([
     "taiex42kRebound",
     "tsmc14nmExDiv",
@@ -3944,6 +3961,189 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildCamilaHavanaPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "那斯達克，Ooh na-na (Ayy!) 我半顆心都留在那斯達克，Ooh na-na (Ayy, ayy!) 剛從台北早盤飛去華爾街打卡，Oh na-na-na，我整顆心都在那斯達克，籌碼全鎖在這不回家！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Nasdaq, ooh na-na (Ayy!) Half of my cash is in the Nasdaq, ooh na-na (Ayy, ayy!) Took my bids from Taipei straight to Wall Street, oh na-na-na, all of my heart is in the Nasdaq!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、聯發科";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, MediaTek";
+
+  const lyricsZh = `[Intro: Iconic G-Minor Cuban Montuno Piano Riff & Warm Latin Bassline (${bpm} BPM)]
+[Female Pop Vocalist - Smoky, Sultry Camila Cabello Style]
+(Hypnotic salsa-jazz piano loop, crisp percussion & soft brass horn stabs)
+
+[Chorus: Addictive Sultry Latin-Pop Hook]
+[Female Vocalist]
+${hookLineZh}
+那斯達克，Ooh na-na!
+
+[Verse 1: Sultry Rhythmic Delivery Over Bouncy Latin Piano Groove]
+[Female Vocalist]
+他一開盤走進來，紅K直接突破前高平台
+盤中成交量爆開，氣場強到把空頭全都甩開
+我嘴裡說著先觀望，手指卻早忍不住掛單買
+「小心追高別發呆」，我笑著說這波趨勢誰都擋不下來！
+
+[Pre-Chorus: Rising Brass Horns & Crisp Percussion]
+[Female Vocalist]
+我看過太多假突破的圈套
+這次卻一眼認出真龍頭的訊號
+當 ${stockList} 帶量點火一路狂飆
+誰還管幾點睡覺，半夜盯盤心跳加速到爆！
+
+[Chorus: Full Latin-Pop Groove & Brass Stabs]
+[Female Vocalist]
+${hookLineZh}
+那斯達克，Ooh na-na!
+
+[Verse 2: Young Thug-Style Smooth Melodic Trap-Rap Feature!]
+[Male Rapper - Smooth, hypnotic, swaggering 8-bar tight-rhyming trap-pop flow]
+Jeffery 般的絲滑語氣，深夜美股開盤我從不慌張 (Skrrt!)
+左手抱著台股權值神山，右手把美股科技巨頭全收藏
+看著 ${stockList} 在雲端上閃閃發亮
+別人還在猜頂摸頭，我早就順勢加碼走在主升段中央
+冰塊在杯裡輕輕晃，對帳單紅得像哈瓦那夕陽
+停損紀律牢牢綁在身上，不靠運氣全靠真本事闖蕩
+空軍想來敲門砸場，結果被暴力軋空嚇得落荒逃亡
+跟我一起舉杯慶功，今晚華爾街霓虹全為我們綻放！
+
+[Chorus: Sultry Vocal Harmonies & Full Cuban Horn Section]
+[Female Vocalist + Male Rapper Ad-libs]
+${hookLineZh}
+那斯達克，Ooh na-na!
+
+[Bridge: Stripped-Back Latin Piano & Seductive Vocal Riff]
+[Female Vocalist]
+Ooh na-na, oh na-na-na!
+別再問我為什麼半夜還不關燈睡下
+因為全球熱錢全在這裡開花
+帶我回到那片紅通通的哈瓦那！
+
+[Final Chorus: Maximum Latin-Pop Fiesta Climax]
+[Female Vocalist + Choir]
+${hookLineZh}
+手握 ${stockList} 走紅整夜不回家，那斯達克，Ooh na-na!
+
+[Outro: Fading Cuban Piano Riff & Soft Brass Echo]
+Ooh na-na, oh na-na-na... 那斯達克，Ooh na-na!
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic G-Minor Cuban Montuno Piano Riff & Warm Latin Bassline (${bpm} BPM)]
+[Female Pop Vocalist - Smoky, Sultry Camila Cabello Style]
+(Hypnotic salsa-jazz piano loop, crisp percussion & soft brass horn stabs)
+
+[Chorus: Addictive Sultry Latin-Pop Hook]
+[Female Vocalist]
+${hookLineEn}
+Nasdaq, ooh na-na!
+
+[Verse 1: Sultry Rhythmic Delivery Over Bouncy Latin Piano Groove]
+[Female Vocalist]
+It didn't walk up with that "how you doin'?" slow pace
+It gapped up on volume right into first place
+I said there's a lot of tickers I can trade without a fuss
+But once I saw that breakout, baby, I was all in with no rush
+
+[Pre-Chorus: Rising Brass Horns & Crisp Percussion]
+[Female Vocalist]
+Knew it was the leader the second that it ran
+Watching ${stockListEn} follow through on the plan
+Midnight screen glow, coffee in my hand
+Best bull-market rhythm in the whole wide land!
+
+[Chorus: Full Latin-Pop Groove & Brass Stabs]
+[Female Vocalist]
+${hookLineEn}
+Nasdaq, ooh na-na!
+
+[Verse 2: Young Thug-Style Smooth Melodic Trap-Rap Feature!]
+[Male Rapper - Smooth, hypnotic, swaggering tight-rhyming trap-pop flow]
+Smooth like a Cuban piano riff, I'm surfing every wave (Ayy!)
+Disciplined entries while the panic sellers misbehave
+Holding ${stockListEn} steady in the midnight heat
+Green candles dancing to a Latin-trap beat
+Bears tried to short the top, now they're paying the fee
+While my risk is locked tight and my profits run free
+From Taipei morning bell to New York neon lights
+Half my heart is in the Nasdaq, winning every night!
+
+[Chorus: Sultry Vocal Harmonies & Full Cuban Horn Section]
+[Female Vocalist + Male Rapper Ad-libs]
+${hookLineEn}
+Nasdaq, ooh na-na!
+
+[Bridge: Stripped-Back Latin Piano & Seductive Vocal Riff]
+[Female Vocalist]
+Ooh na-na, oh na-na-na!
+Take me back to the green glow where the leaders shine!
+
+[Final Chorus: Maximum Latin-Pop Fiesta Climax]
+[Female Vocalist + Choir]
+${hookLineEn}
+Riding ${stockListEn} all night long—Nasdaq, ooh na-na!
+
+[Outro: Fading Cuban Piano Riff & Soft Brass Echo]
+Ooh na-na, oh na-na-na... Nasdaq, ooh na-na!
+[End]`;
+
+  return {
+    zh: {
+      title: "那斯達克 Ooh Na-Na (Havana / 半顆心在華爾街拉丁爵士神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI拉丁爵士 Pop】《那斯達克 Ooh Na-Na》｜致敬 Camila Cabello〈Havana〉！台北早盤飛華爾街夜盤神曲 (${bpm} BPM)`,
+        `《那斯達克 Ooh Na-Na》Havana｜「我半顆心都留在那斯達克！」105 BPM 古巴鋼琴×絲滑八連押 Trap 說唱`,
+        `對帳單紅得像哈瓦那夕陽！💃🎹 致敬 Camila Cabello & Young Thug〈Havana〉最洗腦台美股神曲！`
+      ],
+      ytDesc: `💃🎹「那斯達克，Ooh na-na (Ayy!) 我半顆心都留在那斯達克，剛從台北早盤飛去華爾街打卡！」
+致敬 Camila Cabello ft. Young Thug 席捲全球的 105 BPM 拉丁爵士鋼琴神曲〈Havana〉，這首《那斯達克 Ooh Na-Na》唱出白天看台股、半夜盯美股 ${stockList} 的跨時區操盤浪漫！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM G 小調標誌性古巴拉丁鋼琴 Riff × 彈跳貝斯與微醺銅管齊奏
+• 全篇工整連押洗腦副歌：「${hookLineZh}」
+• 慵懶性感女聲 × Young Thug 風格絲滑旋律 Trap 八連押說唱！
+
+💬 你也有「半顆心留在美股夜盤」嗎？留言區喊一聲 Ooh Na-Na 💃🌃！
+
+#台股 #美股 #CamilaCabello #Havana #那斯達克 #美股夜盤 #台積電 #輝達 #SunoAI #AI音樂 #拉丁流行`
+    },
+    en: {
+      title: "那斯達克 Ooh Na-Na (Nasdaq Ooh Na-Na / Latin-Jazz Pop & Melodic Trap)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Nasdaq, Ooh Na-Na (Havana Trader Parody) | 105 BPM Latin-Pop Piano & Melodic Trap (Camila Cabello Style)`,
+        `"Half Of My Cash Is In The Nasdaq, Ooh Na-Na!" 💃🎹 Taipei Morning Bell to Wall Street Midnight Groove`,
+        `Green Candles Dancing to a Latin-Trap Beat! 🔥🌃 105 BPM Cuban Piano & Young Thug-Style Rap`
+      ],
+      ytDesc: `💃🎹 "Nasdaq, ooh na-na (Ayy!) Half of my cash is in the Nasdaq, ooh na-na! Took my bids from Taipei straight to Wall Street!"
+Inspired by Camila Cabello ft. Young Thug's iconic 105 BPM Cuban-piano pop smash "Havana", this sultry groove celebrates trading cross-market leaders like ${stockListEn} from Taipei to New York!
+
+🎧 Track Highlights:
+• ${bpm} BPM G-minor Cuban montuno piano loop, warm Latin bass & brass horn stabs
+• Addictive Hook: "${hookLineEn}"
+• Smoky female vocals paired with a smooth Young Thug-style melodic trap rap feature!
+
+💬 Is half your heart in the Nasdaq tonight? Drop an Ooh Na-Na below 💃🌃!
+
+#WallStreetPop #CamilaCabello #Havana #Nasdaq #TradingGroove #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildOneRepublicCountingStarsPackage(p, bpm, flags) {
@@ -13660,6 +13860,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "camila-havana") {
+    return buildCamilaHavanaPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "onerepublic-countingstars") {
     return buildOneRepublicCountingStarsPackage(p, bpm, {
       hasNvda,
@@ -14486,6 +14697,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "camila-havana": "jazz-chill",
   "onerepublic-countingstars": "epic-anthem",
   "bieber-loveyourself": "jazz-chill",
   "pharrell-happy": "epic-anthem",
