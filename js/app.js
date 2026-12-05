@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "0GoGcVs6pbU": {
+    title: "Sia《Move Your Body (Single Mix)》128 BPM 狂暴電音舞池 × 讓資金動起來 (拒絕通膨輪動神曲)",
+    bpm: 128,
+    preset: "sia-moveyourbody",
+    vibe: "標誌性 128 BPM B♭ 小調異國迷幻合成器 Riff、狂暴四拍 Electro-House 重低音 Drop × Sia 撕裂沙啞鐵肺女高音副歌（「讓資金動起來，讓資金動起來！Move your money, move your body! 甩開通膨的陰霾，今晚紅K舞池由我們主宰！」）× 資金輪動八連押電音快嘴！",
+    dna: ["⚡ 128 BPM B♭小調異國合成器×狂暴 EDM Drop", "💸 \"Move Your Money!\" 拒絕通膨讓資金動起來", "🪩 強勁四拍舞池重低音×急促 Snare Roll 推升", "🎤 Sia 撕裂沙啞鐵肺女高音×八連押輪動快嘴"]
+  },
   "7yBMlZw99WU": {
     title: "Delacey《Dream It Possible (夢想成真)》120 BPM 史詩鋼琴交響 × 跌過才懂飛翔，複利夢想成真",
     bpm: 120,
@@ -496,6 +503,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "sia-moveyourbody": {
+    nameZh: "⚡ Sia《Move Your Body》風：128 BPM 狂暴電音舞池 ×「讓資金動起來」拒絕通膨輪動神曲 (128 BPM)",
+    defaultBpm: 128,
+    sunoStyleZh:
+      "High-Octane Electro-House & Exotic Dance-Pop Club Anthem (Sia 'Move Your Body' Single Mix style), {BPM} BPM, Bb minor hypnotic exotic synth riff, thunderous four-on-the-floor EDM drop, driving bassline, and rapid snare builds, raw raspy powerhouse female Mandarin-English vocalist belting the electrifying hook ('讓資金動起來，讓資金動起來！Move your money, move your body!') paired with an explosive 128 BPM club rap verse",
+    sunoStyleEn:
+      "High-Octane Electro-House & Exotic Dance-Pop Club Anthem (Sia 'Move Your Body' Single Mix style), {BPM} BPM, Bb minor hypnotic exotic synth riff, thunderous four-on-the-floor EDM drop, driving bassline, and rapid snare builds, raw raspy powerhouse female vocalist belting the electrifying hook ('Move your money, move your body—get into the flow!') paired with an explosive 128 BPM club rap verse",
+    sunoExclude: "slow sad acoustic ballad, sleepy lo-fi, country guitar, heavy death metal growls, dark funeral organ",
+    dnaTags: ["⚡ 128 BPM B♭小調異國合成器×狂暴 EDM Drop", "💸 \"Move Your Money!\" 拒絕通膨讓資金動起來", "🪩 強勁四拍舞池重低音×急促 Snare Roll 推升", "🎤 Sia 撕裂沙啞鐵肺女高音×八連押輪動快嘴"]
+  },
   "delacey-dreamitpossible": {
     nameZh: "🌟 Delacey《Dream It Possible》風：120 BPM 史詩鋼琴交響 ×「跌過才懂飛翔，複利夢想成真」勵志聖歌 (120 BPM)",
     defaultBpm: 120,
@@ -1210,8 +1227,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "delacey-dreamitpossible",
-  bpm: 120,
+  preset: "sia-moveyourbody",
+  bpm: 128,
   topics: new Set([
     "taiex1079Plunge",
     "pqcCyberRally",
@@ -4200,6 +4217,175 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildSiaMoveYourBodyPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "讓資金動起來，讓資金動起來！(Move your money, move your body!) 甩開通膨的陰霾，今晚紅K舞池由我們全場主宰！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Move your money, move your body—get into the flow! Outrun inflation tonight on the bull-market floor below!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、中華資安";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, CHT Security";
+
+  const lyricsZh = `[Intro: Hypnotic 128 BPM Bb Minor Exotic Synth Riff & Building Electronic Pulse (${bpm} BPM)]
+[Female Vocalist - Raw Raspy Powerhouse Sia Style]
+(Move your money, move your money! 別讓資金在銀行裡沉睡！)
+
+[Verse 1: Punchy Dance-Pop Groove & Dramatic Raspy Vocals]
+[Female Vocalist]
+你的K線就像一首詩，跳動著多頭的呼吸
+今晚就讓我成為你的節奏，跟上量能的軌跡
+別把現金鎖在定存裡，眼睜睜看著通膨把它吃去
+睜大雙眼看懂資金輪動，屬於強者的舞池正在開啟！
+
+[Pre-Chorus: Rapid Snare Roll & Rising Electro Tension]
+[Female Vocalist]
+打開帳戶把警戒線全部點燃引爆！
+跟著 ${bpm} 拍狂暴重低音，全場一起起跳！
+
+[Chorus: Explosive 128 BPM Electro-House Drop & Soaring Raspy Belt!]
+[Female Vocalist + Layered EDM Choir]
+${hookLineZh}
+別再原地發呆，抱緊 ${stockList} 跟著主流一起搖擺！
+讓獲利動起來，讓帳戶動起來！(Move your body, move your body!)
+
+[Verse 2: High-Octane 128 BPM Club Anthem Rap Feature!]
+[Vocalist - Crisp 128 BPM 8-bar tight-rhyming club flow]
+(Move it! Move it!) 活水資金四處奔騰，主流族群一棒接一棒
+昨天還在恐慌殺盤，今天就見強勢股率先亮燈衝上
+看著 ${stockList} 帶量突破，籌碼換手乾淨利落絕不慌張
+定存利率追不上物價飛漲，只有優質資產能替你把財富撐亮
+別怕市場偶爾震盪搖晃，順著趨勢律動就能穩穩站在多頭中央
+每次資金輪動都是派對開場，節奏踩對了帳戶自然節節高漲
+把猶豫跟恐懼全都甩在舞池外面的遠方
+${bpm} 拍重低音轟炸全場，讓複利跟著節拍一路狂飆發光！
+
+[Chorus: Full Thunderous EDM Bass Drop & Exotic Synth Lead!]
+[Female Vocalist + Club Harmonies]
+${hookLineZh}
+抱緊 ${stockList} 甩開陰霾，今晚紅K舞池由我們主宰！
+
+[Bridge: Stripped-Back Exotic Synth Riff & Raw Belting Build]
+[Female Vocalist]
+聽見多頭的心跳，正在螢幕裡瘋狂咆哮！
+3、2、1—把你的部位跟節奏一起徹底引爆！
+
+[Final Chorus: Maximum 128 BPM Electro-House Festival Climax!]
+[Female Vocalist + Full Festival Choir]
+${hookLineZh}
+手握 ${stockList} 跟著趨勢搖擺—Move your money, move your body!
+
+[Outro: Exotic Synth Riff & Heavy Kick Fade]
+(Move your body... 讓資金動起來，全場多頭狂歡！)
+[End]`;
+
+  const lyricsEn = `[Intro: Hypnotic 128 BPM Bb Minor Exotic Synth Riff & Building Electronic Pulse (${bpm} BPM)]
+[Female Vocalist - Raw Raspy Powerhouse Sia Style]
+(Move your money, move your body! Don't let your cash sleep tonight!)
+
+[Verse 1: Punchy Dance-Pop Groove & Dramatic Raspy Vocals]
+[Female Vocalist]
+Your chart is poetry, speak to me, let me read the trend
+Tonight I'll be your rhythm as the green candles ascend
+Don't leave your cash asleep while inflation eats it slow
+Step onto the bull-run floor and watch the volume glow!
+
+[Pre-Chorus: Rapid Snare Roll & Rising Electro Tension]
+[Female Vocalist]
+Turn the bass up loud as the breakout sparks the fire!
+Riding ${bpm} BPM—taking portfolios higher!
+
+[Chorus: Explosive 128 BPM Electro-House Drop & Soaring Raspy Belt!]
+[Female Vocalist + Layered EDM Choir]
+${hookLineEn}
+Holding ${stockListEn} strong where the real leaders go!
+Move your body, move your body—let the green light show!
+
+[Verse 2: High-Octane 128 BPM Club Anthem Rap Feature!]
+[Vocalist - Crisp 128 BPM 8-bar tight-rhyming club flow]
+(Move it! Move it!) Liquidity rotating fast across the hottest names
+Yesterday's red panic turning into breakout flames
+Locking into ${stockListEn} as the volume starts to roar
+Cash sitting idle never wins a bull-run war
+Feel the four-on-the-floor kick shaking every bear away
+Riding sector momentum through the close of the day
+No hesitation on the beat when the signal turns bright
+Compounding every move under the ${bpm} lights!
+
+[Chorus: Full Thunderous EDM Bass Drop & Exotic Synth Lead!]
+[Female Vocalist + Club Harmonies]
+${hookLineEn}
+Holding ${stockListEn} strong where the real leaders go!
+
+[Bridge: Stripped-Back Exotic Synth Riff & Raw Belting Build]
+[Female Vocalist]
+Feel the heartbeat of the tape rising up inside!
+Three, two, one—let the bull-run rhythm collide!
+
+[Final Chorus: Maximum 128 BPM Electro-House Festival Climax!]
+[Female Vocalist + Full Festival Choir]
+${hookLineEn}
+Riding ${stockListEn} all night—Move your money, move your body!
+
+[Outro: Exotic Synth Riff & Heavy Kick Fade]
+(Move your body... keep your capital in motion!)
+[End]`;
+
+  return {
+    zh: {
+      title: "讓資金動起來 (Move Your Body / 128 BPM 狂暴電音舞池輪動神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI狂暴電音】《讓資金動起來》｜致敬 Sia〈Move Your Body〉！128 BPM 拒絕通膨資金輪動舞池神曲`,
+        `《讓資金動起來》Move Your Body｜「別讓現金在銀行裡沉睡！」128 BPM 鐵肺電音戰歌`,
+        `跟著主流節奏動起來！⚡💸 致敬〈Move Your Body〉最炸場台美股電音神曲！`
+      ],
+      ytDesc: `⚡💸「讓資金動起來，讓資金動起來！(Move your money, move your body!) 甩開通膨的陰霾，今晚紅K舞池由我們全場主宰！」
+致敬 Sia 超炸場 128 BPM 電音神曲〈Move Your Body (Single Mix)〉，這首《讓資金動起來》獻給每一位不甘被通膨吞噬、順著資金輪動抱緊 ${stockList} 讓資產高速運轉的行動派贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM B♭ 小調異國迷幻合成器 Riff × 狂暴 Electro-House 重低音 Drop
+• 超燃洗腦副歌：「${hookLineZh}」
+• Sia 風格撕裂沙啞鐵肺女高音 × 128 BPM 資金輪動八連押電音快嘴！
+
+💬 你覺得這波資金輪動下一個最會動起來的主流族群是哪一塊？留言區分享 ⚡📈！
+
+#台股 #美股 #MoveYourBody #Sia #狂暴電音 #抗通膨 #資金輪動 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "讓資金動起來 (Move Your Body / Move Your Money 128 BPM EDM Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Move Your Money (Sia 'Move Your Body' Stock Parody) | 128 BPM Electro-House Inflation-Beater Anthem`,
+        `"Don't Leave Cash Asleep!" ⚡💸 128 BPM EDM Club Banger for Sector Rotation`,
+        `Riding Liquidity Waves! 🪩📈 High-Octane 128 BPM Electro-Pop Trader Anthem`
+      ],
+      ytDesc: `⚡💸 "Move your money, move your body—get into the flow! Outrun inflation tonight on the bull-market floor below!"
+Inspired by Sia's explosive 128 BPM Single Mix smash "Move Your Body", this club banger celebrates keeping capital active in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM Bb minor exotic synth riff, thunderous Electro-House drop & rapid snare builds
+• Electrifying Hook: "${hookLineEn}"
+• Raw raspy powerhouse vocals paired with a high-energy 128 BPM club rap verse!
+
+💬 Which sector is catching the biggest liquidity rotation right now? Drop it below ⚡📈!
+
+#MoveYourBody #Sia #ElectroHouse #BeatInflation #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildDelaceyDreamItPossiblePackage(p, bpm, flags) {
@@ -16448,6 +16634,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "sia-moveyourbody") {
+    return buildSiaMoveYourBodyPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "delacey-dreamitpossible") {
     return buildDelaceyDreamItPossiblePackage(p, bpm, {
       hasNvda,
@@ -17439,6 +17636,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "sia-moveyourbody": "dark-club",
   "delacey-dreamitpossible": "epic-anthem",
   "adele-rollingdeep": "epic-anthem",
   "avamax-salt": "dark-club",
