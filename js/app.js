@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "mk48xRzuNvA": {
+    title: "The Script ft. will.i.am《Hall of Fame (名人堂)》85 BPM 史詩鋼琴交響 × 站上股神名人堂 (小散戶逆襲聖歌)",
+    bpm: 85,
+    preset: "script-halloffame",
+    vibe: "標誌性 85 BPM G 小調史詩鋼琴迴旋 Riff、澎湃交響弦樂與磅礴大鼓 × The Script 熱血排比高音副歌（「站上股神名人堂！Standing in the Hall of Fame! 全世界都會記住你的名字在榜上閃亮！」）× will.i.am 式堅定勵志八連押說唱與「Be a champion!」萬人大合唱！",
+    dna: ["🎹 85 BPM G小調史詩鋼琴 Riff×交響弦樂", "🏆 \"Standing in the Hall of Fame!\" 股神名人堂", "🔥 \"Be a Champion!\" 勵志排比萬人大合唱", "🎤 熱血英倫男聲×will.i.am 逆襲八連押說唱"]
+  },
   "3q2IXr6fjh0": {
     title: "Olly Murs《That Girl》89 BPM 英倫復古放克流行 × 那檔被我賣飛的飆股 (嘴硬懊悔神曲)",
     bpm: 89,
@@ -461,6 +468,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "script-halloffame": {
+    nameZh: "🏆 The Script ft. will.i.am《Hall of Fame》風：85 BPM 史詩鋼琴交響 ×「站上股神名人堂」小散戶逆襲聖歌 (85 BPM)",
+    defaultBpm: 85,
+    sunoStyleZh:
+      "Inspirational Orchestral Pop-Rock & Anthem Pop-Rap (The Script ft. will.i.am 'Hall of Fame' style), {BPM} BPM, G minor iconic driving piano riff, sweeping cinematic strings, booming stadium drums, and uplifting choir swells, passionate male Mandarin-English pop-rock vocalist belting the triumphant hook ('站上股神名人堂！Standing in the Hall of Fame!') paired with a determined will.i.am-style inspirational rap verse and 'Be a champion!' climax",
+    sunoStyleEn:
+      "Inspirational Orchestral Pop-Rock & Anthem Pop-Rap (The Script ft. will.i.am 'Hall of Fame' style), {BPM} BPM, G minor iconic driving piano riff, sweeping cinematic strings, booming stadium drums, and uplifting choir swells, passionate male pop-rock vocalist belting the iconic hook ('Standing in the Hall of Fame! And Wall Street's gonna know your name!') paired with a motivational will.i.am-style rap verse and 'Be a champion!' chant",
+    sunoExclude: "heavy death metal screams, dark horror drone, sad weeping slow funeral ballad, chaotic noise, country twang",
+    dnaTags: ["🎹 85 BPM G小調史詩鋼琴 Riff×交響弦樂", "🏆 \"Standing in the Hall of Fame!\" 股神名人堂", "🔥 \"Be a Champion!\" 勵志排比萬人大合唱", "🎤 熱血英倫男聲×will.i.am 逆襲八連押說唱"]
+  },
   "olly-thatgirl": {
     nameZh: "😭 Olly Murs《That Girl》風：89 BPM 英倫復古放克流行 ×「那檔被我賣飛的飆股」嘴硬懊悔神曲 (89 BPM)",
     defaultBpm: 89,
@@ -1125,8 +1142,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "olly-thatgirl",
-  bpm: 89,
+  preset: "script-halloffame",
+  bpm: 85,
   topics: new Set([
     "taiex1079Plunge",
     "pqcCyberRally",
@@ -4115,6 +4132,168 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildScriptHallOfFamePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "站上股神名人堂！(Standing in the Hall of Fame!) 全世界都會記住你的名字在榜上閃亮！(And the world's gonna know your name!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "Standing in the Hall of Fame! And Wall Street's gonna know your name! 'Cause you burn with the brightest flame, never folding in the game!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、中華資安";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, CHT Security";
+
+  const lyricsZh = `[Intro: Iconic 85 BPM G Minor Driving Piano Riff, Cinematic Strings & Booming Kick (${bpm} BPM)]
+[Male Pop-Rock Vocalist - Passionate The Script Style + Hip-Hop Ad-libs]
+(Yeah, you can be the greatest! 小散戶也能站上股神名人堂！)
+
+[Verse 1: Determined Piano-Driven Storytelling & Rising Orchestral Tension]
+[Male Vocalist]
+你可以成為最強，把所有看衰的聲音全都擋在門外遠方
+你可以扛住千點崩盤，在別人恐懼時把籌碼收進胸膛
+你可以把紀律刻在心上，像巴菲特一樣用時間把複利擦亮
+你可以不靠內線明牌，靠雙眼讀懂財報與趨勢的真章！
+
+[Chorus: Sweeping Cinematic Strings & Triumphant Stadium Anthem Hook!]
+[Male Vocalist + Uplifting Choir]
+${hookLineZh}
+因為你的信念比熊市更滾燙，抱緊 ${stockList} 絕不投降！
+你將會站上名人堂，把小散戶的傳奇寫在華爾街的牆上！
+
+[Verse 2: Inspirational will.i.am-Style Pop-Rap Feature!]
+[Male Rapper - Determined 85 BPM 8-bar tight-rhyming motivational flow]
+(Be a champion!) 曾經我也爆倉虧損，蹲在螢幕前懷疑自己
+聽信過太多假老師帶單，把辛苦存的本金白白送出去
+但我沒有從此認命離場，反而把每一次教訓刻成交易日記
+研究產業週期跟資金流向，鎖定 ${stockList} 用耐心佈局到底
+風控止損當作盾牌，順勢加碼就是最鋒利的武器
+不求一夜暴富的運氣，只信複利十年磨一劍的奇蹟
+就算大盤天天震盪洗盤，我的心態早已練成鋼鐵般的定力
+等鐘聲敲響終局那一刻，全世界都將見證草根股神的逆襲！
+
+[Chorus: Full Orchestral Strings, Driving Piano & Stadium Drums!]
+[Male Vocalist + Male Rapper + Choir]
+${hookLineZh}
+因為你的信念比熊市更滾燙，抱緊 ${stockList} 絕不投降！
+你將會站上股神名人堂！
+
+[Bridge: Iconic "Be a Champion!" Rhythmic Build & Stadium Chant]
+[Both Vocalists + Crowd]
+做個投資家！(Be a champion!) 做個實踐者！(Be a champion!)
+每天早起看財報不嫌煩，把每張K線當作修煉的考卷！
+別等奇蹟從天而降，你的每一筆紀律都在替自己加冕！
+(You'll be on the walls of the Hall of Fame!)
+
+[Final Chorus: Maximum Cinematic Orchestra & Crowd Singalong Climax!]
+[Male Vocalist + Male Rapper + Full Choir]
+${hookLineZh}
+手握 ${stockList} 寫下不敗傳奇—Standing in the Hall of Fame!
+
+[Outro: Iconic Piano Riff Fade & Distant Stadium Cheer]
+(Be a champion... 站上屬於你的股神名人堂！)
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic 85 BPM G Minor Driving Piano Riff, Cinematic Strings & Booming Kick (${bpm} BPM)]
+[Male Pop-Rock Vocalist - Passionate The Script Style + Hip-Hop Ad-libs]
+(Yeah, you can be the greatest! Step into the trading Hall of Fame!)
+
+[Verse 1: Determined Piano-Driven Storytelling & Rising Orchestral Tension]
+[Male Vocalist]
+Yeah, you can be the greatest, you can be the best
+Holding through the red days while the panic fails the test
+You can beat the market, you can beat the noise
+Stacking ${stockListEn} with patience and with poise!
+
+[Chorus: Sweeping Cinematic Strings & Triumphant Stadium Anthem Hook!]
+[Male Vocalist + Uplifting Choir]
+${hookLineEn}
+And you'll be on the walls of the Hall of Fame!
+
+[Verse 2: Inspirational will.i.am-Style Pop-Rap Feature!]
+[Male Rapper - Determined 85 BPM 8-bar tight-rhyming motivational flow]
+(Be a champion!) Started with a tiny account and a dream in my sight
+Studying earnings reports through the quiet midnight
+Took a few margin scars, learned to cut every loss
+Turned discipline into armor—now I move like a boss
+Locking in ${stockListEn} while the headlines scream fear
+Compounding every win quarter after quarter, year after year
+No luck, no hype, just conviction and the grind
+Leaving all the short-term doubters in the dust behind!
+
+[Chorus: Full Orchestral Strings, Driving Piano & Stadium Drums!]
+[Male Vocalist + Male Rapper + Choir]
+${hookLineEn}
+And you'll be on the walls of the Hall of Fame!
+
+[Bridge: Iconic "Be a Champion!" Rhythmic Build & Stadium Chant]
+[Both Vocalists + Crowd]
+Be a trader! Be a builder! Be a champion of the grind!
+Dedicate yourself to the craft and leave the noise behind!
+Stand tall—your name's engraved in the Hall of Fame!
+
+[Final Chorus: Maximum Cinematic Orchestra & Crowd Singalong Climax!]
+[Male Vocalist + Male Rapper + Full Choir]
+${hookLineEn}
+Holding ${stockListEn} through history—Standing in the Hall of Fame!
+
+[Outro: Iconic Piano Riff Fade & Distant Stadium Cheer]
+(Be a champion... Standing in the Hall of Fame!)
+[End]`;
+
+  return {
+    zh: {
+      title: "站上股神名人堂 (Hall of Fame / 85 BPM 史詩鋼琴交響小散戶逆襲聖歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI史詩勵志】《站上股神名人堂》｜致敬 The Script & will.i.am〈Hall of Fame〉！小散戶逆襲聖歌 (${bpm} BPM)`,
+        `《站上股神名人堂》Hall of Fame｜「Be a Champion！把每一次虧損刻成交易日記！」85 BPM 史詩鋼琴戰歌`,
+        `獻給每一位沒放棄的交易員！🏆🔥 致敬〈Hall of Fame〉最熱血台美股逆襲神曲！`
+      ],
+      ytDesc: `🏆🔥「站上股神名人堂！(Standing in the Hall of Fame!) 因為你的信念比熊市更滾燙，抱緊 ${stockList} 絕不投降！」
+致敬 The Script ft. will.i.am 傳奇 85 BPM 史詩勵志聖歌〈Hall of Fame〉，這首《站上股神名人堂》獻給每一位從虧損低谷爬起、用紀律與複利寫下逆襲傳奇的草根贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM G 小調標誌性史詩鋼琴迴旋 Riff × 澎湃交響弦樂 × 體育館大鼓
+• 超燃熱血副歌：「${hookLineZh}」
+• 英倫熱血男聲 × will.i.am 風格勵志八連押說唱 ×「Be a champion!」萬人大合唱！
+
+💬 你在股市裡學到最珍貴的一條「冠軍紀律」是什麼？留言區寫下來互相激勵 🏆📈！
+
+#台股 #美股 #HallOfFame #TheScript #William #股神名人堂 #小散戶逆襲 #複利紀律 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "站上股神名人堂 (Hall of Fame / Retail Trader Hall of Fame Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Trading Hall of Fame (The Script ft. will.i.am Parody) | 85 BPM Orchestral Pop-Rap Motivation Anthem`,
+        `"Be a Champion!" 🏆🔥 From Tiny Account to Wall Street Hall of Fame`,
+        `Discipline Over Hype! 🎹📈 Inspirational 85 BPM Piano & Strings Trader Anthem`
+      ],
+      ytDesc: `🏆🔥 "Standing in the Hall of Fame! And Wall Street's gonna know your name—'cause you burn with the brightest flame!"
+Inspired by The Script ft. will.i.am's iconic 85 BPM anthem "Hall of Fame", this orchestral pop-rap tribute celebrates disciplined traders compounding ${stockListEn} into legends!
+
+🎧 Track Highlights:
+• ${bpm} BPM G minor driving piano riff, sweeping cinematic strings & stadium drums
+• Triumphant Hook: "${hookLineEn}"
+• Passionate pop-rock vocals paired with a motivational 8-bar rap verse and "Be a champion!" chant!
+
+💬 What's the #1 trading rule that changed your life? Drop it below 🏆📈!
+
+#HallOfFame #TheScript #TradingMotivation #Compounding #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildOllyThatGirlPackage(p, bpm, flags) {
@@ -15532,6 +15711,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "script-halloffame") {
+    return buildScriptHallOfFamePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "olly-thatgirl") {
     return buildOllyThatGirlPackage(p, bpm, {
       hasNvda,
@@ -16468,6 +16658,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "script-halloffame": "epic-anthem",
   "olly-thatgirl": "jazz-chill",
   "cascada-everytimewetouch": "dark-club",
   "tones-dancemonkey": "dark-club",
