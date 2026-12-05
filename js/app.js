@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "TT8vf1qi2uM": {
+    title: "Shakira & Burna Boy《Dai Dai》(2026世足賽主題曲) 116 BPM Afrobeats × 拉丁狂歡 × 帶我飛世界盃牛市神曲",
+    bpm: 116,
+    preset: "shakira-daidai",
+    vibe: "標誌性 116 BPM C# 小調非洲談話鼓與 Afrobeats 律動融合拉丁流行銅管 × Shakira 熱力穿透女聲副歌（「Dai! Dai! Dai! 帶我飛起來！跟著多頭節奏衝向雲端舞台！」）× Burna Boy 渾厚 Afrobeats 八連押霸氣說唱，打造 2026 世界盃等級的股市狂歡聖歌！",
+    dna: ["⚽ 116 BPM 2026世足 Afrobeats×拉丁流行", "🔥 \"Dai! Dai! Dai!\" 帶我飛漲停萬人副歌", "🥁 非洲談話鼓×拉丁銅管體育場大合唱", "🎤 Shakira 穿透女聲×Burna Boy 渾厚說唱"]
+  },
   "kJQP7kiw5Fk": {
     title: "Luis Fonsi ft. Daddy Yankee《Despacito》89 BPM 拉丁雷鬼頓 × 慢慢來，複利滾雪球 (慢就是快神曲)",
     bpm: 89,
@@ -426,6 +433,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "shakira-daidai": {
+    nameZh: "⚽ Shakira & Burna Boy《Dai Dai》風：116 BPM 2026世足賽 Afrobeats × 拉丁狂歡「帶我飛，牛市世界盃」聖歌 (116 BPM)",
+    defaultBpm: 116,
+    sunoStyleZh:
+      "2026 World Cup Afrobeats & Latin-Pop Stadium Anthem (Shakira & Burna Boy 'Dai Dai' style), {BPM} BPM, C# minor infectious African talking drums, syncopated Afrobeats percussion, bright Latin brass stabs, and booming stadium crowd chants, vibrant Shakira-style female Mandarin-English vocalist belting the euphoric hook ('Dai! Dai! Dai! 帶我飛起來！') contrasted with a deep charismatic Burna Boy-style Afrobeats melodic rap verse celebrating a championship bull run",
+    sunoStyleEn:
+      "2026 World Cup Afrobeats & Latin-Pop Stadium Anthem (Shakira & Burna Boy 'Dai Dai' style), {BPM} BPM, C# minor infectious African talking drums, syncopated Afrobeats log-drum groove, bright Latin brass hits, and massive stadium crowd chants, energetic Shakira-style female vocalist belting the triumphant hook ('Dai! Dai! Dai! Feel the bull-run rhythm taking us sky high!') paired with a deep Burna Boy-style Afrobeats rap verse",
+    sunoExclude: "sad funeral piano, heavy death metal screams, slow depressing ballad, dark horror noise, lo-fi mumble",
+    dnaTags: ["⚽ 116 BPM 2026世足 Afrobeats×拉丁流行", "🔥 \"Dai! Dai! Dai!\" 帶我飛漲停萬人副歌", "🥁 非洲談話鼓×拉丁銅管體育場大合唱", "🎤 Shakira 穿透女聲×Burna Boy 渾厚說唱"]
+  },
   "fonsi-despacito": {
     nameZh: "🌴 Luis Fonsi ft. Daddy Yankee《Despacito》風：89 BPM 拉丁雷鬼頓 ×「慢慢來，複利滾雪球」慢就是快神曲 (89 BPM)",
     defaultBpm: 89,
@@ -1040,8 +1057,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "fonsi-despacito",
-  bpm: 89,
+  preset: "shakira-daidai",
+  bpm: 116,
   topics: new Set([
     "taiex1079Plunge",
     "pqcCyberRally",
@@ -4030,6 +4047,175 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildShakiraDaiDaiPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Dai! Dai! Dai! (帶我飛起來！) 跟著多頭節奏衝向雲端舞台！把空軍防線一路踢爆絕不發呆！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Dai! Dai! Dai! Feel the bull-run rhythm taking us sky high! Kicking past the bears beneath the stadium lights tonight!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、中華資安";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, CHT Security";
+
+  const lyricsZh = `[Intro: 2026 World Cup Stadium Crowd Roar, African Talking Drums & Latin Brass Stabs (${bpm} BPM)]
+[Female Vocalist - Vibrant Shakira Style + Male Afrobeats Ad-libs]
+(Oh-oh-oh! Dai, dai, dai! 2026 多頭世界盃，全場開賽！)
+
+[Verse 1: Infectious 116 BPM Afrobeats Groove & Bright Latin Guitar]
+[Female Vocalist]
+鐘聲響起全球股市開賽全場發燙
+紅K衝鋒像世界盃射門直掛球網中央
+把昨天的震盪與焦慮全都拋在身後遠方
+跟著鼓點起舞，今晚多頭主場由我們領航！
+
+[Chorus: Explosive World Cup Stadium Anthem Drop & Crowd Chant!]
+[Female Vocalist + Stadium Choir]
+${hookLineZh}
+抱緊 ${stockList} 一起拿下這場世界盃的漲停金牌！
+Dai! Dai! Dai! (帶我飛起來！)
+全場揮舞紅旗喝采，屬於贏家的狂歡現在展開！
+
+[Verse 2: Deep Charismatic Burna Boy-Style Afrobeats Melodic Rap!]
+[Male Afrobeats Rapper - Groovy 116 BPM 8-bar tight-rhyming flow]
+(Yeah! Burna!) 非洲戰鼓敲響，華爾街跟台北同步狂飆
+看那些空頭專家還在螢幕前面拼命鬼叫
+我們踩著 Afrobeats 律動，籌碼早就佈局精巧
+管他聯準會嘴砲還是消息面天天吵鬧
+抱住 ${stockList} 的核心底倉穩如泰山絕不輕易動搖
+每次拉回洗盤都是中場換氣的黃金訊號
+倒數終場哨音前，把獲利曲線拉成最狂的弧線射門破網引爆
+舉起冠軍獎盃，這波世界盃等級的主升段我們全場獨領風騷！
+
+[Chorus: Full Afro-Latin Brass Blast & Massive Stadium Claps!]
+[Female Vocalist + Male Ad-libs + Crowd]
+${hookLineZh}
+抱緊 ${stockList} 一起拿下這場世界盃的漲停金牌！
+Dai! Dai! Dai! (全場跳起來！)
+
+[Bridge: Call & Response Stadium Drum Break]
+[Female Vocalist]
+雙手舉高，聽見全球買盤的呼吸！(Dai, dai, dai!)
+[Male Afrobeats Rapper]
+節奏別停，把這波牛市踢成傳奇！(Let's go!)
+[Both + Crowd]
+跌倒沒關係，起身照樣全力衝刺破紀錄到底！
+
+[Final Chorus: Maximum 2026 World Cup Championship Climax!]
+[Female Vocalist + Male Rapper + Stadium Choir]
+${hookLineZh}
+抱緊 ${stockList} 舉起冠軍獎盃全場喝采—Dai! Dai! Dai!
+
+[Outro: Talking Drums Fade & Stadium Fireworks]
+(Dai, dai, dai! Oh-oh-oh! 冠軍多頭，帶我飛起來！)
+[End]`;
+
+  const lyricsEn = `[Intro: 2026 World Cup Stadium Crowd Roar, African Talking Drums & Latin Brass Stabs (${bpm} BPM)]
+[Female Vocalist - Vibrant Shakira Style + Male Afrobeats Ad-libs]
+(Oh-oh-oh! Dai, dai, dai! Welcome to the 2026 bull-market World Cup!)
+
+[Verse 1: Infectious 116 BPM Afrobeats Groove & Bright Latin Guitar]
+[Female Vocalist]
+Opening bell rings loud, the whole arena starts to glow
+Green candles flying high like a World Cup stadium show
+Leave yesterday's red panic in the rearview down below
+Move to the Afro-Latin rhythm as the bull-run starts to flow
+
+[Chorus: Explosive World Cup Stadium Anthem Drop & Crowd Chant!]
+[Female Vocalist + Stadium Choir]
+${hookLineEn}
+Holding ${stockListEn} strong until we claim the trophy bright!
+Dai! Dai! Dai! (Take it sky high!)
+Raise the green flags up and watch the breakout ignite!
+
+[Verse 2: Deep Charismatic Burna Boy-Style Afrobeats Melodic Rap!]
+[Male Afrobeats Rapper - Groovy 116 BPM 8-bar tight-rhyming flow]
+(Yeah! Giant on the beat!) Talking drums knocking while the charts go wild
+Bears talking noise while my portfolio's styled
+Riding Afrobeats grooves from New York to Taipei
+Stacking ${stockListEn} while the doubters fade away
+Every choppy pullback is a halftime breath we take
+Watching every ceiling crack and every breakout wake
+Final whistle blowing as we score the winning trade
+Lifting up the golden cup—that's how real legends get paid!
+
+[Chorus: Full Afro-Latin Brass Blast & Massive Stadium Claps!]
+[Female Vocalist + Male Ad-libs + Crowd]
+${hookLineEn}
+Holding ${stockListEn} strong until we claim the trophy bright!
+Dai! Dai! Dai! (Light up the night!)
+
+[Bridge: Call & Response Stadium Drum Break]
+[Female Vocalist]
+Hands up high, feel the global volume rise! (Dai, dai, dai!)
+[Male Afrobeats Rapper]
+Never back down, keep your focus on the prize! (Let's go!)
+[Both + Crowd]
+One world, one beat, watching green light up the skies!
+
+[Final Chorus: Maximum 2026 World Cup Championship Climax!]
+[Female Vocalist + Male Rapper + Stadium Choir]
+${hookLineEn}
+Holding ${stockListEn} all the way to glory—Dai! Dai! Dai!
+
+[Outro: Talking Drums Fade & Stadium Fireworks]
+(Dai, dai, dai! Oh-oh-oh! Champions of the bull run!)
+[End]`;
+
+  return {
+    zh: {
+      title: "帶我飛，牛市世界盃 (Dai Dai / 2026世足 Afrobeats × 拉丁狂歡神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI世足狂歡】《帶我飛，牛市世界盃》｜致敬 Shakira & Burna Boy〈Dai Dai〉！2026 世足風 Afrobeats 漲停聖歌 (${bpm} BPM)`,
+        `《帶我飛，牛市世界盃》Dai Dai｜「Dai! Dai! Dai! 把空軍防線一路踢爆！」116 BPM 拉丁非洲戰鼓神曲`,
+        `大盤震盪照樣奪冠！⚽🔥 致敬 2026 世足主題曲〈Dai Dai〉最洗腦台美股狂歡戰歌！`
+      ],
+      ytDesc: `⚽🔥「Dai! Dai! Dai! (帶我飛起來！) 跟著多頭節奏衝向雲端舞台！把空軍防線一路踢爆絕不發呆！」
+致敬 Shakira & Burna Boy 的 2026 世足賽主題曲〈Dai Dai〉，這首《帶我飛，牛市世界盃》融合 116 BPM 非洲 Afrobeats 談話鼓與拉丁流行銅管，獻給每一位在震盪盤中死抱 ${stockList} 衝向漲停金牌的多頭冠軍！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM C# 小調 Afrobeats 談話鼓 × 拉丁銅管 × 萬人體育場大合唱
+• 超洗腦雙關副歌：「${hookLineZh}」
+• Shakira 風格穿透女聲 × Burna Boy 風格渾厚八連押 Afrobeats 說唱！
+
+💬 你心目中的「2026 牛市世界盃冠軍股」是哪一檔？留言區喊出來 ⚽📈！
+
+#台股 #美股 #DaiDai #Shakira #BurnaBoy #2026世足賽 #Afrobeats #牛市世界盃 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "帶我飛，牛市世界盃 (Dai Dai / 2026 World Cup Afrobeats Bull-Run Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Dai Dai (2026 World Cup Bull-Run Anthem) | 116 BPM Afrobeats & Latin Pop Parody (Shakira & Burna Boy Style)`,
+        `"Dai! Dai! Dai!" ⚽🔥 Kicking Past the Bears in the 2026 Market World Cup`,
+        `From New York to Taipei! 🥁📈 116 BPM Afrobeats & Latin Stadium Trader Anthem`
+      ],
+      ytDesc: `⚽🔥 "Dai! Dai! Dai! Feel the bull-run rhythm taking us sky high—kicking past the bears beneath the stadium lights tonight!"
+Inspired by Shakira & Burna Boy's 2026 World Cup anthem "Dai Dai", this 116 BPM Afro-Latin stadium banger celebrates riding leaders like ${stockListEn} straight to the championship trophy!
+
+🎧 Track Highlights:
+• ${bpm} BPM C# minor African talking drums, Afrobeats bounce & bright Latin brass stabs
+• Euphoric Stadium Hook: "${hookLineEn}"
+• Energetic Shakira-style vocals paired with a groovy Burna Boy-style Afrobeats rap verse!
+
+💬 Which stock is your MVP for the 2026 Market World Cup? Drop your ticker below ⚽📈!
+
+#DaiDai #Shakira #BurnaBoy #WorldCup2026 #Afrobeats #BullRunAnthem #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildFonsiDespacitoPackage(p, bpm, flags) {
@@ -14602,6 +14788,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "shakira-daidai") {
+    return buildShakiraDaiDaiPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "fonsi-despacito") {
     return buildFonsiDespacitoPackage(p, bpm, {
       hasNvda,
@@ -15483,6 +15680,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "shakira-daidai": "epic-anthem",
   "fonsi-despacito": "jazz-chill",
   "bruno-uptownfunk": "epic-anthem",
   "shakira-wakawaka": "epic-anthem",
