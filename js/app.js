@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "PKWHYLtmAGA": {
+    title: "Ava Max《Salt》128 BPM 迪斯可電音舞曲 × 眼淚早已流乾，絕不交出籌碼 (女王覺醒神曲)",
+    bpm: 128,
+    preset: "avamax-salt",
+    vibe: "標誌性 128 BPM F# 大調閃耀迪斯可弦樂、強勁四拍 Dance-Pop 重鼓與霓虹合成器 × Ava Max 鐵肺女王高音副歌（「我早流乾了鹽分，一滴眼淚都絕不浪費！I'm all out of salt, I'm not gonna cry!」）× 霸氣女王八連押舞曲說唱，面對洗盤笑看空軍跳腳！",
+    dna: ["💎 128 BPM F#大調閃耀迪斯可弦樂×Dance-Pop", "🔥 \"All Out of Salt!\" 眼淚流乾絕不砍在地板", "🪩 強勁四拍霓虹舞池重鼓×女王氣場轉調", "🎤 鐵肺高音女聲×霸氣反擊八連押快嘴"]
+  },
   "FM7MFYoylVs": {
     title: "The Chainsmokers & Coldplay《Something Just Like This》103 BPM Future Bass × 我只想穩穩賺，就像這樣",
     bpm: 103,
@@ -475,6 +482,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "avamax-salt": {
+    nameZh: "💎 Ava Max《Salt》風：128 BPM 迪斯可電音舞曲 ×「眼淚早已流乾，絕不交出籌碼」女王覺醒神曲 (128 BPM)",
+    defaultBpm: 128,
+    sunoStyleZh:
+      "Glittering Disco-Infused Dance-Pop & Electropop Club Anthem (Ava Max 'Salt' style), {BPM} BPM, F# major sparkling disco strings, pulsing four-on-the-floor club beat, punchy synth bass, and shimmering synths, powerhouse confident female Mandarin-English pop diva belting the fierce hook ('我早流乾了鹽分，一滴眼淚都絕不浪費！I'm all out of salt, I'm not gonna cry!') with a fierce rhythmic disco-rap verse",
+    sunoStyleEn:
+      "Glittering Disco-Infused Dance-Pop & Electropop Club Anthem (Ava Max 'Salt' style), {BPM} BPM, F# major sparkling disco strings, pulsing four-on-the-floor club beat, punchy synth bass, and shimmering synths, powerhouse confident female pop diva belting the fierce hook ('Oh, I'm all out of salt, I'm not gonna cry! Won't give the bears what they want!') with a sassy disco-pop rap verse",
+    sunoExclude: "slow sad acoustic guitar, heavy death metal screams, dark horror drone, country twang, sleepy lo-fi",
+    dnaTags: ["💎 128 BPM F#大調閃耀迪斯可弦樂×Dance-Pop", "🔥 \"All Out of Salt!\" 眼淚流乾絕不砍在地板", "🪩 強勁四拍霓虹舞池重鼓×女王氣場轉調", "🎤 鐵肺高音女聲×霸氣反擊八連押快嘴"]
+  },
   "chainsmokers-justlikethis": {
     nameZh: "✨ The Chainsmokers & Coldplay《Something Just Like This》風：103 BPM Future Bass ×「我只想穩穩賺，就像這樣」複利神曲 (103 BPM)",
     defaultBpm: 103,
@@ -1159,8 +1176,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "chainsmokers-justlikethis",
-  bpm: 103,
+  preset: "avamax-salt",
+  bpm: 128,
   topics: new Set([
     "taiex1079Plunge",
     "pqcCyberRally",
@@ -4149,6 +4166,176 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAvaMaxSaltPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "我早流乾了鹽分，一滴眼淚都絕不浪費！(I'm all out of salt, I'm not gonna cry!) 主力想騙我砍在地板？門都沒有，絕不給你機會！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Oh, I'm all out of salt, I'm not gonna cry! Won't give the bears what they want—watch my green candles fly!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、中華資安";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, CHT Security";
+
+  const lyricsZh = `[Intro: Sparkling 128 BPM F# Major Disco Strings, Pulsing Synth Bass & Four-on-the-Floor Club Beat (${bpm} BPM)]
+[Female Pop Diva - Fierce Ava Max Style]
+(Oh, I'm all out of salt! 主力別想逼我流一滴淚！)
+
+[Verse 1: Confident Disco-Pop Groove & Shimmering Synths]
+[Female Vocalist]
+昨夜大盤跳水千點，多少人嚇到原地放棄
+莊家等著看我崩潰停損，演著最老套的洗盤把戲
+可是我化好妝換上戰袍，把恐慌情緒全丟進垃圾桶裡
+打開帳戶加碼 ${stockList}，今晚的舞池由我重新定義！
+
+[Pre-Chorus: Sweeping Disco Strings & Snare Build]
+[Female Vocalist]
+你想看我跌倒求饒？抱歉那套對我早就無效！
+我把眼淚擦乾，準備好迎接紅K全線引爆！
+
+[Chorus: Explosive 128 BPM Disco-Dance-Pop Drop & Powerhouse Diva Hook!]
+[Female Vocalist + Shimmering Layered Harmonies]
+${hookLineZh}
+今晚紅K霓虹閃耀全場，抱緊 ${stockList} 直接起飛！
+就算震盪再大也笑著乾杯，這場牛市舞池由我稱霸收尾！
+
+[Verse 2: Fierce 128 BPM Disco-Pop Queen Rap Feature!]
+[Female Vocalist - Crisp 128 BPM 8-bar tight-rhyming club flow]
+(Oh, watch me shine!) 以前看綠K心跳漏拍，現在看回檔只覺得真香
+市場恐慌指數飆高，正好讓我在低檔把籌碼通通掃光
+管他分析師天天嚇唬人，說什麼泡沫破滅即將崩盤收場
+我只信 ${stockList} 的硬核實力，踩著 ${bpm} 拍節奏穩步往上
+虧損的眼淚早在去年流光，留下的全是鑽石般的膽量
+誰敢在這裡放空挑釁，等著看軋空火車把你碾出球場
+迪斯可燈球照亮漲停板，帳戶翻紅的畫面比鑽石還亮
+舉起香檳致敬這場大反攻，女王的部位永遠站在多頭中央！
+
+[Chorus: Full Glittering Disco Strings & Heavy Four-on-the-Floor Beat!]
+[Female Vocalist + Club Choir]
+${hookLineZh}
+抱緊 ${stockList} 直接起飛—I'm all out of salt, I'm not gonna cry!
+
+[Bridge: Stripped-Back Synth Pulse & Soaring Diva Modulation]
+[Female Vocalist]
+一滴淚都不流，這點震盪根本不算難關！
+當鐘聲再次響起，看我把紅K煙火點燃全場狂歡！
+
+[Final Chorus: Maximum 128 BPM Disco-Pop Fireworks Climax!]
+[Female Vocalist + Full Layered Diva Harmonies]
+${hookLineZh}
+手握 ${stockList} 閃耀漲停舞台—I'm all out of salt tonight!
+
+[Outro: Disco Strings & Synth Bass Fade]
+(All out of salt... 一滴淚都不流，全場多頭稱王！)
+[End]`;
+
+  const lyricsEn = `[Intro: Sparkling 128 BPM F# Major Disco Strings, Pulsing Synth Bass & Four-on-the-Floor Club Beat (${bpm} BPM)]
+[Female Pop Diva - Fierce Ava Max Style]
+(Oh, I'm all out of salt! Bears can't make me shed a tear tonight!)
+
+[Verse 1: Confident Disco-Pop Groove & Shimmering Synths]
+[Female Vocalist]
+Last night the market crashed a thousand points to test my nerve
+Bears waiting for a panic dump, watching every curve
+Put my armor on, wiped the red screen from my sight
+Stacking ${stockListEn} on the dip—I'm owning this floor tonight!
+
+[Pre-Chorus: Sweeping Disco Strings & Snare Build]
+[Female Vocalist]
+You wanna see me panic-sell? Sorry, I'm not playing that game!
+Dry eyes, diamond hands—turning volatility into flame!
+
+[Chorus: Explosive 128 BPM Disco-Dance-Pop Drop & Powerhouse Diva Hook!]
+[Female Vocalist + Shimmering Layered Harmonies]
+${hookLineEn}
+Dancing on the bull-run floor holding ${stockListEn} tight!
+All out of salt, I'm glowing under the neon lights tonight!
+
+[Verse 2: Fierce 128 BPM Disco-Pop Queen Rap Feature!]
+[Female Vocalist - Crisp 128 BPM 8-bar tight-rhyming club flow]
+(Oh, watch me shine!) Used to sweat on every red bar, now I buy the fear
+While the headlines scream collapse, my vision stays crystal clear
+Locking in ${stockListEn} on the ${bpm} disco beat
+Shorts getting squeezed while I turn up the heat
+Shed all my paper-hands tears back in the bear-market past
+Built a fortress of conviction that's designed to outlast
+Disco lights flashing green across the trading hall
+No salt left to cry—watch the short sellers fall!
+
+[Chorus: Full Glittering Disco Strings & Heavy Four-on-the-Floor Beat!]
+[Female Vocalist + Club Choir]
+${hookLineEn}
+Dancing on the bull-run floor holding ${stockListEn} tight!
+
+[Bridge: Stripped-Back Synth Pulse & Soaring Diva Modulation]
+[Female Vocalist]
+Not a single tear left for a fake-out dip!
+Hands on the wheel, I never lose my grip!
+Turn the disco up loud—let the breakout rip!
+
+[Final Chorus: Maximum 128 BPM Disco-Pop Fireworks Climax!]
+[Female Vocalist + Full Layered Diva Harmonies]
+${hookLineEn}
+Holding ${stockListEn} past the stars—I'm all out of salt tonight!
+
+[Outro: Disco Strings & Synth Bass Fade]
+(All out of salt... dry eyes, diamond hands!)
+[End]`;
+
+  return {
+    zh: {
+      title: "眼淚早已流乾，絕不交出籌碼 (Salt / 128 BPM 迪斯可電音女王覺醒神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI迪斯可電音】《眼淚早已流乾，絕不交出籌碼》｜致敬 Ava Max〈Salt〉！128 BPM 鐵肺女王抗洗盤神曲`,
+        `《眼淚早已流乾，絕不交出籌碼》Salt｜「一滴鹽都不剩！主力別想逼我砍在地板！」128 BPM 舞池神曲`,
+        `越跌越冷靜！💎🔥 致敬洗腦舞曲〈Salt〉最霸氣台美股女王覺醒戰歌！`
+      ],
+      ytDesc: `💎🔥「我早流乾了鹽分，一滴眼淚都絕不浪費！(I'm all out of salt, I'm not gonna cry!) 主力想騙我砍在地板？門都沒有，絕不給你機會！」
+致敬 Ava Max 閃耀 128 BPM 迪斯可電音舞曲〈Salt〉，這首《眼淚早已流乾，絕不交出籌碼》獻給每一位歷經熊市淬鍊、面對震盪照樣優雅加碼 ${stockList} 的鑽石手女王與王者！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM F# 大調閃耀迪斯可弦樂 × 強勁四拍 Dance-Pop 重鼓 × 霓虹合成器
+• 霸氣洗腦副歌：「${hookLineZh}」
+• 鐵肺女王高音 × 128 BPM 迪斯可八連押反擊快嘴！
+
+💬 經歷過幾次股災後，你現在看大盤大跌是不是也已經「眼淚流乾、內心毫無波瀾」？留言區簽到 💎📈！
+
+#台股 #美股 #Salt #AvaMax #迪斯可電音 #鑽石手 #抗洗盤 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "眼淚早已流乾，絕不交出籌碼 (Salt / All Out of Salt Diamond-Hands Disco Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `All Out of Salt (Ava Max Stock Market Parody) | 128 BPM Glittering Disco-Pop Diamond-Hands Anthem`,
+        `"Not Gonna Cry on a Red Day!" 💎🔥 128 BPM Disco-Pop Anthem for Unshakeable Traders`,
+        `Dry Eyes & Diamond Hands! 🪩📈 Fierce 128 BPM Dance-Pop Trader Banger`
+      ],
+      ytDesc: `💎🔥 "Oh, I'm all out of salt, I'm not gonna cry—won't give the bears what they want, watch my green candles fly!"
+Inspired by Ava Max's glittering 128 BPM disco-pop smash "Salt", this fierce club anthem celebrates buying the dip on ${stockListEn} without shedding a tear!
+
+🎧 Track Highlights:
+• ${bpm} BPM F# major sparkling disco strings, pulsing synth bass & four-on-the-floor club beat
+• Fierce Diva Hook: "${hookLineEn}"
+• Powerhouse pop vocals paired with a sassy 8-bar disco-pop rap verse!
+
+💬 What crash forged your unshakeable diamond hands? Drop your story below 💎📈!
+
+#Salt #AvaMax #DiscoPop #DiamondHands #BuyTheDip #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildChainsmokersJustLikeThisPackage(p, bpm, flags) {
@@ -15899,6 +16086,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "avamax-salt") {
+    return buildAvaMaxSaltPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "chainsmokers-justlikethis") {
     return buildChainsmokersJustLikeThisPackage(p, bpm, {
       hasNvda,
@@ -16857,6 +17055,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "avamax-salt": "dark-club",
   "chainsmokers-justlikethis": "epic-anthem",
   "script-halloffame": "epic-anthem",
   "olly-thatgirl": "jazz-chill",
