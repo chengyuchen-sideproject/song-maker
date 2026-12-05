@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "q0hyYWKXF0Q": {
+    title: "Tones and I《Dance Monkey》98 BPM 魔性彈跳電鋼琴 × 別當主力跳舞猴 (拒被洗盤覺醒神曲)",
+    bpm: 98,
+    preset: "tones-dancemonkey",
+    vibe: "標誌性 98 BPM F# 小調彈跳電鋼琴四和弦 Loop、清脆拍手與強勁 Dance-Pop 鼓點 × Tones and I 怪奇俏皮高張力女聲副歌（「莊家喊著：跳給我看，跳給我看，oh-oh-oh！這次我偏不當主力跳舞猴！」）× 辛辣吐槽洗盤八連押快嘴，反轉掌控籌碼主導權！",
+    dna: ["🎹 98 BPM F#小調魔性彈跳電鋼琴 Loop", "🐒 \"Dance For Me, Oh-Oh-Oh!\" 拒當主力跳舞猴", "👏 清脆拍手停頓×怪奇俏皮高張力女聲", "⚡ 吐槽洗盤八連押快嘴×看空軍原地跳腳"]
+  },
   "dZDj2CnG5dE": {
     title: "Ricky Martin《The Cup of Life (生命之盃)》120 BPM 拉丁森巴銅管 × 漲停之盃 (Go, Go, Go! Alé, Alé, Alé!)",
     bpm: 120,
@@ -440,6 +447,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "tones-dancemonkey": {
+    nameZh: "🐒 Tones and I《Dance Monkey》風：98 BPM 魔性彈跳電鋼琴 ×「別當主力跳舞猴」拒被洗盤覺醒神曲 (98 BPM)",
+    defaultBpm: 98,
+    sunoStyleZh:
+      "Quirky Infectious Dance-Pop & Bouncy Electro-Pop Anthem (Tones and I 'Dance Monkey' style), {BPM} BPM, F# minor iconic staccato bouncy electric piano chord loop, crisp handclaps, punchy synth bass, and dramatic drum drops, expressive raspy-quirky female Mandarin-English vocalist delivering the addictive hook ('跳給我看，跳給我看，oh-oh-oh！這次我偏不當主力跳舞猴！') with playful sassy rhythmic rap verses mocking market-maker shakeouts",
+    sunoStyleEn:
+      "Quirky Infectious Dance-Pop & Bouncy Electro-Pop Anthem (Tones and I 'Dance Monkey' style), {BPM} BPM, F# minor iconic staccato bouncy electric piano chord loop, crisp handclaps, punchy synth bass, and dramatic drum drops, expressive raspy-quirky female vocalist belting the addictive hook ('Dance for me, dance for me, dance for me, oh-oh-oh! Not your Dance Monkey anymore!') with sassy rhythmic flow mocking Wall Street shakeouts",
+    sunoExclude: "heavy death metal growls, slow funeral organ, acoustic country twang, dark ambient drone, sleepy lo-fi",
+    dnaTags: ["🎹 98 BPM F#小調魔性彈跳電鋼琴 Loop", "🐒 \"Dance For Me, Oh-Oh-Oh!\" 拒當主力跳舞猴", "👏 清脆拍手停頓×怪奇俏皮高張力女聲", "⚡ 吐槽洗盤八連押快嘴×看空軍原地跳腳"]
+  },
   "ricky-cupoflife": {
     nameZh: "🏆 Ricky Martin《The Cup of Life》風：120 BPM 拉丁森巴銅管 ×「漲停之盃 (Go, Go, Go! Alé!)」嘉年華聖歌 (120 BPM)",
     defaultBpm: 120,
@@ -1074,8 +1091,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "ricky-cupoflife",
-  bpm: 120,
+  preset: "tones-dancemonkey",
+  bpm: 98,
   topics: new Set([
     "taiex1079Plunge",
     "pqcCyberRally",
@@ -4064,6 +4081,181 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildTonesDanceMonkeyPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "莊家喊著：「跳給我看，跳給我看，跳給我看，oh-oh-oh！」這次我偏不當主力跳舞猴，抱緊底倉換我笑看空頭原地跳腳！";
+  const hookLineEn =
+    currentState.customHook ||
+    "They say: \"Dance for me, dance for me, dance for me, oh-oh-oh!\" Not your Dance Monkey anymore—I'm holding tight till the shorts all pay!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、中華資安";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, CHT Security";
+
+  const lyricsZh = `[Intro: Iconic 98 BPM F# Minor Staccato Bouncy Electric Piano Loop & Crisp Handclaps (${bpm} BPM)]
+[Female Vocalist - Quirky Raspy Tones and I Style]
+(Ooh, I see you, see you, see you every time... 主力每次洗盤我都看在眼裡！)
+
+[Verse 1: Bouncy Minimal Piano & Snappy Bass Groove]
+[Female Vocalist]
+他們說 oh my god 你看盤的眼神太著迷
+雙手一抖，差點又把便宜籌碼全丟出去
+主力天天拉高又倒貨，演著同樣的洗盤把戲
+每次停損一砍完就立刻V轉，逼得散戶原地崩潰嘆氣！
+
+[Pre-Chorus: Rising Claps & Playful Tension]
+[Female Vocalist]
+盤面都在大喊：「再給我跳一次，別想逃跑！」
+追高殺低轉圈圈，像隻猴子被K線牽著鼻子繞！
+
+[Chorus: Dramatic Drum Drop & Addictive Bouncy Dance-Pop Hook!]
+[Female Vocalist + Layered Quirky Harmonies]
+${hookLineZh}
+紅K拉一根就逼你進場追高，綠K砸一根就嚇得你把 ${stockList} 賣掉！
+他們說：「動給我看，動給我看，動給我看，ayy-ayy-ayy！」
+這次我偏不當主力跳舞猴，抱緊底倉換我笑看空頭原地跳腳！
+
+[Verse 2: Sassy 98 BPM Bouncy Rhythmic Flow Feature!]
+[Female Vocalist - Crisp 98 BPM 8-bar tight-rhyming bouncy flow]
+(Oh yeah!) 螢幕閃紅閃綠，就像馬戲團的聚光燈照亮全場
+一下利空新聞砸盤，一下外資報告把目標價喊到天上
+以前我跟著節奏亂跳，買在山頂砍在地板哭到斷腸
+現在我關掉雜訊耳機，盯著 ${stockList} 的基本面穩坐中央
+主力想騙我交出籌碼，不好意思我早就鎖進保險箱
+震盪越兇我越冷靜，這隻覺醒的猴子不再任你擺佈慌張
+既然這場盤面這麼愛演，那就讓我的多單跟著趨勢發光
+等主升段正式噴出那天，換我拍手看空軍排隊回補跳到投降！
+
+[Chorus: Full Staccato Synth-Piano Bounce & Heavy Dance Beat!]
+[Female Vocalist + Crowd Claps]
+${hookLineZh}
+他們說：「動給我看，動給我看，ayy-ayy-ayy！」
+這次換我坐在主場看你跳腳！
+
+[Bridge: Stripped-Back Piano Only & Vocal Build-Up]
+[Female Vocalist]
+Ooh, whoa-oh, whoa-oh, oh!
+一次又一次的假跌破，我早看穿你的劇本跟底牌全現！
+別再叫我為你起舞，這次主導權握在我的指尖！
+
+[Final Chorus: Maximum Quirky Dance-Pop Climax!]
+[Female Vocalist + Full Chorus Harmonies]
+${hookLineZh}
+抱緊 ${stockList} 絕不被洗下車—Oh-oh-oh, ayy-ayy-ayy!
+
+[Outro: Staccato Electric Piano Fade & Playful Laugh]
+(Dance for me? No way! 這次換空軍跳給我看！)
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic 98 BPM F# Minor Staccato Bouncy Electric Piano Loop & Crisp Handclaps (${bpm} BPM)]
+[Female Vocalist - Quirky Raspy Tones and I Style]
+(Ooh, I see you, see you, see you every time... Watching every shakeout on the line!)
+
+[Verse 1: Bouncy Minimal Piano & Snappy Bass Groove]
+[Female Vocalist]
+They say oh my god, I see the way you trade the screen
+Take your hands off the sell button, stay calm and stay clean
+Market makers shaking trees to steal the shares you hold
+Every time you panic-sell, they buy it back in gold!
+
+[Pre-Chorus: Rising Claps & Playful Tension]
+[Female Vocalist]
+And the ticker screams: "Come on, jump one more time for the show!"
+Chasing green and dumping red—every trader knows how it goes!
+
+[Chorus: Dramatic Drum Drop & Addictive Bouncy Dance-Pop Hook!]
+[Female Vocalist + Layered Quirky Harmonies]
+${hookLineEn}
+"I've never seen anybody panic-sell ${stockListEn} like you did before!"
+They say: "Move for me, move for me, move for me, ayy-ayy-ayy!"
+Not your Dance Monkey anymore—I'm holding tight till the shorts all pay!
+
+[Verse 2: Sassy 98 BPM Bouncy Rhythmic Flow Feature!]
+[Female Vocalist - Crisp 98 BPM 8-bar tight-rhyming bouncy flow]
+(Oh yeah!) Flashing red and flashing green like a circus on my phone
+Headlines screaming panic just to shake me off my throne
+Used to jump on every candle, buying tops and selling lows
+Now I lock in ${stockListEn} while the choppy whirlwind blows
+Whales can try to fake a breakdown, I won't hand over a share
+Sitting cool inside the storm while the amateurs despair
+When the real breakout hits, watch the short squeeze start to soar
+Now the bears are dancing monkeys begging mercy on the floor!
+
+[Chorus: Full Staccato Synth-Piano Bounce & Heavy Dance Beat!]
+[Female Vocalist + Crowd Claps]
+${hookLineEn}
+They say: "Move for me, move for me, ayy-ayy-ayy!"
+Now it's my turn watching short sellers pay!
+
+[Bridge: Stripped-Back Piano Only & Vocal Build-Up]
+[Female Vocalist]
+Ooh, whoa-oh, whoa-oh, oh!
+Seen your fake-out traps a thousand times before!
+Won't be your Dance Monkey—I'm running this trading floor!
+
+[Final Chorus: Maximum Quirky Dance-Pop Climax!]
+[Female Vocalist + Full Chorus Harmonies]
+${hookLineEn}
+Holding ${stockListEn} with diamond hands—Oh-oh-oh, ayy-ayy-ayy!
+
+[Outro: Staccato Electric Piano Fade & Playful Laugh]
+(Dance for me? No way! Watch the bears dance today!)
+[End]`;
+
+  return {
+    zh: {
+      title: "別當主力跳舞猴 (Dance Monkey / 98 BPM 魔性彈跳鋼琴 × 拒被洗盤覺醒神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI魔性電音】《別當主力跳舞猴》｜致敬 Tones and I〈Dance Monkey〉！拒絕追高殺低洗盤神曲 (${bpm} BPM)`,
+        `《別當主力跳舞猴》Dance Monkey｜「跳給我看 Oh-Oh-Oh！這次換我笑看空頭跳腳！」98 BPM 魔性鋼琴洗腦歌`,
+        `散戶覺醒啦！🐒🔥 致敬破 30 億神曲〈Dance Monkey〉吐槽主力洗盤最洗腦台美股神曲！`
+      ],
+      ytDesc: `🐒🔥「莊家喊著：跳給我看，跳給我看，oh-oh-oh！這次我偏不當主力跳舞猴，抱緊底倉換我笑看空頭原地跳腳！」
+致敬 Tones and I 席捲全球的 98 BPM F# 小調神曲〈Dance Monkey〉，這首《別當主力跳舞猴》獻給每一位看穿主力假跌破洗盤、死抱 ${stockList} 不再被K線牽著鼻子走的覺醒散戶！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM F# 小調標誌性彈跳電鋼琴四和弦 Loop × 清脆拍手停頓 × 強勁 Dance-Pop 鼓點
+• 超魔性洗腦副歌：「${hookLineZh}」
+• 怪奇俏皮高張力女聲 × 吐槽主力洗盤八連押快嘴！
+
+💬 你曾經在哪一檔股票被主力洗到懷疑人生，最後決定死抱不賣？留言區分享 🐒📈！
+
+#台股 #美股 #DanceMonkey #TonesAndI #主力洗盤 #別當跳舞猴 #鑽石手 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "別當主力跳舞猴 (Dance Monkey / Stop Being Wall Street's Dance Monkey)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Not Your Dance Monkey (Tones and I Stock Market Parody) | 98 BPM Bouncy Electro-Pop Trader Anthem`,
+        `"Dance For Me, Oh-Oh-Oh!" 🐒🔥 Refusing to Panic-Sell During Market-Maker Shakeouts`,
+        `Diamond Hands Awakening! 🎹📈 98 BPM Quirky Dance-Pop Anthem Against Fake-Outs`
+      ],
+      ytDesc: `🐒🔥 "They say: Dance for me, dance for me, oh-oh-oh! Not your Dance Monkey anymore—I'm holding tight till the shorts all pay!"
+Inspired by Tones and I's global 98 BPM smash "Dance Monkey", this infectious electro-pop parody is for every trader refusing to get shaken out of ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM F# minor staccato bouncy electric piano loop, crisp claps & punchy dance-pop drums
+• Addictive Reversal Hook: "${hookLineEn}"
+• Quirky expressive vocals paired with an 8-bar sassy flow mocking Wall Street fake-outs!
+
+💬 Which stock taught you to stop panic-selling during shakeouts? Drop your ticker below 🐒📈!
+
+#DanceMonkey #TonesAndI #DiamondHands #Shakeout #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildRickyCupOfLifePackage(p, bpm, flags) {
@@ -14984,6 +15176,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "tones-dancemonkey") {
+    return buildTonesDanceMonkeyPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "ricky-cupoflife") {
     return buildRickyCupOfLifePackage(p, bpm, {
       hasNvda,
@@ -15887,6 +16090,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "tones-dancemonkey": "dark-club",
   "ricky-cupoflife": "epic-anthem",
   "shakira-daidai": "epic-anthem",
   "fonsi-despacito": "jazz-chill",
