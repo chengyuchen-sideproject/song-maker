@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "dZDj2CnG5dE": {
+    title: "Ricky Martin《The Cup of Life (生命之盃)》120 BPM 拉丁森巴銅管 × 漲停之盃 (Go, Go, Go! Alé, Alé, Alé!)",
+    bpm: 120,
+    preset: "ricky-cupoflife",
+    vibe: "標誌性 120 BPM 1998 世足賽史上最燃拉丁森巴戰鼓與炸裂銅管號角 × Ricky Martin 熱力高音副歌（「Here we go! Alé, alé, alé! Go, go, go! Alé, alé, alé! 今晚就要舉起這座漲停之盃！」）× 萬人球場互動吶喊與嘉年華八連押快嘴，點燃牛市奪冠狂潮！",
+    dna: ["🏆 120 BPM 拉丁森巴戰鼓×炸裂銅管號角", "🔥 \"Go, Go, Go! Alé, Alé, Alé!\" 萬人聖歌", "⚡ \"Do You Really Want It?\" 球場高燃互動", "🎤 熱力拉丁男高音×嘉年華八連押快嘴"]
+  },
   "TT8vf1qi2uM": {
     title: "Shakira & Burna Boy《Dai Dai》(2026世足賽主題曲) 116 BPM Afrobeats × 拉丁狂歡 × 帶我飛世界盃牛市神曲",
     bpm: 116,
@@ -433,6 +440,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "ricky-cupoflife": {
+    nameZh: "🏆 Ricky Martin《The Cup of Life》風：120 BPM 拉丁森巴銅管 ×「漲停之盃 (Go, Go, Go! Alé!)」嘉年華聖歌 (120 BPM)",
+    defaultBpm: 120,
+    sunoStyleZh:
+      "Explosive Latin-Pop & Brazilian Samba World Cup Stadium Anthem (Ricky Martin 'The Cup of Life' style), {BPM} BPM, blasting brass horn fanfare, thunderous carnival samba batucada percussion, punchy bassline, and roaring stadium crowd chants, powerhouse charismatic male Mandarin-English vocalist belting the iconic chorus ('Here we go! Alé, alé, alé! Go, go, go! Alé, alé, alé! 今晚舉起漲停之盃！') paired with an electric carnival rapid-fire rap verse",
+    sunoStyleEn:
+      "Explosive Latin-Pop & Brazilian Samba World Cup Stadium Anthem (Ricky Martin 'The Cup of Life' style), {BPM} BPM, blasting brass horn fanfare, thunderous carnival samba batucada percussion, punchy bassline, and roaring stadium crowd chants, powerhouse charismatic male vocalist belting the iconic hook ('Here we go! Alé, alé, alé! Go, go, go! Alé, alé, alé! Lifting up the Cup of Green!') paired with a high-energy samba carnival rap verse",
+    sunoExclude: "sad slow ballad, weeping acoustic piano, heavy death metal growls, dark horror drone, lo-fi sleepy beats",
+    dnaTags: ["🏆 120 BPM 拉丁森巴戰鼓×炸裂銅管號角", "🔥 \"Go, Go, Go! Alé, Alé, Alé!\" 萬人聖歌", "⚡ \"Do You Really Want It?\" 球場高燃互動", "🎤 熱力拉丁男高音×嘉年華八連押快嘴"]
+  },
   "shakira-daidai": {
     nameZh: "⚽ Shakira & Burna Boy《Dai Dai》風：116 BPM 2026世足賽 Afrobeats × 拉丁狂歡「帶我飛，牛市世界盃」聖歌 (116 BPM)",
     defaultBpm: 116,
@@ -1057,8 +1074,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "shakira-daidai",
-  bpm: 116,
+  preset: "ricky-cupoflife",
+  bpm: 120,
   topics: new Set([
     "taiex1079Plunge",
     "pqcCyberRally",
@@ -4047,6 +4064,185 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildRickyCupOfLifePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Here we go! Alé, alé, alé! Go, go, go! Alé, alé, alé! 今晚就要舉起這座漲停之盃，讓全場都喝采！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Here we go! Alé, alé, alé! Go, go, go! Alé, alé, alé! Tonight we're lifting up the Cup of Green, we came to play!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、中華資安";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, CHT Security";
+
+  const lyricsZh = `[Intro: Thunderous Samba Batucada Drums, Blasting Latin Brass Fanfare & Stadium Roar (${bpm} BPM)]
+[Male Latin-Pop Vocalist - Powerhouse Ricky Martin Style + Stadium Crowd]
+(Here we go! Alé, alé, alé! Go, go, go! Alé, alé, alé! 漲停之盃開戰！)
+
+[Verse 1: Driving 120 BPM Latin Samba Percussion & Punchy Horn Stabs]
+[Male Vocalist]
+你的熱血已經沸騰，盯緊開盤的鐘聲響亮
+K線圖上的每一格跳動，都是給勇者的勳章
+別再躲在場邊觀望，怕高的人永遠只能看別人風光
+踏上這座多頭球場，把所有的懷疑全部踢飛到天上！
+
+[Pre-Chorus: Rising Brass & Crowd Call]
+[Male Vocalist + Crowd]
+你準備好了嗎？全場量能正在引爆！(Do you really want it?)
+Yeah! 紅K衝鋒的號角已經在耳邊狂嘯！(Yeah!)
+
+[Chorus: Explosive World Cup Brass Blast & Iconic "Alé, Alé, Alé!" Chant!]
+[Male Vocalist + Massive Stadium Choir]
+${hookLineZh}
+手握 ${stockList} 全力衝刺絕不退縮發呆！
+這是屬於勇者的時代，把複利跟榮耀通通贏回來！
+Go, go, go! Alé, alé, alé! 漲停之盃由我們主宰！
+
+[Verse 2: High-Energy Latin Samba Carnival Rap Feature!]
+[Male Vocalist / Rapper - Crisp 120 BPM 8-bar tight-rhyming carnival flow]
+(Alé, alé!) 森巴鼓點加速，台美股雙線火力全開狂飆
+空軍還在場邊放話，結果被這波軋空直接掃到跌倒
+我們鎖定 ${stockList} 就像世界盃王牌前鋒起腳射門精巧
+洗盤震盪算什麼，越是逆風越能把真正的王者鍛造
+資金浪潮排山倒海，突破前高的那一刻全場尖叫
+不看小道消息亂猜，只信量價結構跟趨勢發出的訊號
+終場前最後一擊，一根長紅K直接貫穿天際線引爆
+舉起生命之盃，今晚全華爾街跟台北股市都為我們鼓掌尖叫！
+
+[Chorus: Full Carnival Samba Groove & Layered Horn Section!]
+[Male Vocalist + Stadium Choir]
+${hookLineZh}
+手握 ${stockList} 全力衝刺絕不退縮發呆！
+Go, go, go! Alé, alé, alé!
+
+[Bridge: Iconic Stadium Call & Response Drum Break]
+[Male Vocalist]
+Do you really want it? (Yeah!) 想要財富自由的奇蹟？
+[Stadium Crowd]
+Alé, alé, alé! 就算震盪也絕不放棄！
+[Male Vocalist + Crowd]
+跟著銅管節奏全場跳起，把這座漲停之盃高高舉起！
+
+[Final Chorus: Maximum Brass Fanfare & Championship Fireworks!]
+[Male Vocalist + Full Stadium Choir]
+${hookLineZh}
+手握 ${stockList} 拿下這場多頭總決賽—Go, go, go! Alé, alé, alé!
+
+[Outro: Samba Whistle, Brass Hit & Crowd Roar]
+(Here we go! Alé, alé, alé! 漲停之盃，我們是冠軍！)
+[End]`;
+
+  const lyricsEn = `[Intro: Thunderous Samba Batucada Drums, Blasting Latin Brass Fanfare & Stadium Roar (${bpm} BPM)]
+[Male Latin-Pop Vocalist - Powerhouse Ricky Martin Style + Stadium Crowd]
+(Here we go! Alé, alé, alé! Go, go, go! Alé, alé, alé! The Cup of Green begins!)
+
+[Verse 1: Driving 120 BPM Latin Samba Percussion & Punchy Horn Stabs]
+[Male Vocalist]
+Feel the fire in your veins as the opening bell rings loud
+Every green candle climbing is a roar from the stadium crowd
+Don't sit waiting on the sidelines watching winners take the crown
+Step into the bull arena—we're never backing down!
+
+[Pre-Chorus: Rising Brass & Crowd Call]
+[Male Vocalist + Crowd]
+Do you really want it? Feel the breakout coming strong!
+Yeah! The brass is blasting loud as the rally rolls along!
+
+[Chorus: Explosive World Cup Brass Blast & Iconic "Alé, Alé, Alé!" Chant!]
+[Male Vocalist + Massive Stadium Choir]
+${hookLineEn}
+Holding ${stockListEn} strong, we're scoring all the way!
+The game is ours to win—watch the bears get blown away!
+Go, go, go! Alé, alé, alé! It's our championship day!
+
+[Verse 2: High-Energy Latin Samba Carnival Rap Feature!]
+[Male Vocalist / Rapper - Crisp 120 BPM 8-bar tight-rhyming carnival flow]
+(Alé, alé!) Samba drums pounding while the volume starts to soar
+Short sellers panicking and scrambling for the door
+Riding ${stockListEn} like a striker on a breakaway run
+Every choppy dip is just a warmup in the sun
+Brass horns screaming as we shatter every high
+Diamond hands locked in while the green flags fly
+Ninety minutes on the clock, we hit the winning trade
+Lifting up the Cup of Life—that's how champions are made!
+
+[Chorus: Full Carnival Samba Groove & Layered Horn Section!]
+[Male Vocalist + Stadium Choir]
+${hookLineEn}
+Holding ${stockListEn} strong, we're scoring all the way!
+Go, go, go! Alé, alé, alé!
+
+[Bridge: Iconic Stadium Call & Response Drum Break]
+[Male Vocalist]
+Do you really want it? (Yeah!) Do you feel the bull-run heat?
+[Stadium Crowd]
+Alé, alé, alé! Never accepting defeat!
+[Male Vocalist + Crowd]
+Hands up to the stadium sky, feel that samba beat!
+
+[Final Chorus: Maximum Brass Fanfare & Championship Fireworks!]
+[Male Vocalist + Full Stadium Choir]
+${hookLineEn}
+Holding ${stockListEn} to the trophy—Go, go, go! Alé, alé, alé!
+
+[Outro: Samba Whistle, Brass Hit & Crowd Roar]
+(Here we go! Alé, alé, alé! Champions of the bull market!)
+[End]`;
+
+  return {
+    zh: {
+      title: "漲停之盃 (The Cup of Life / Go, Go, Go! Alé, Alé, Alé! 拉丁森巴狂歡聖歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI拉丁森巴】《漲停之盃》｜致敬 Ricky Martin〈The Cup of Life〉！Go, Go, Go! Alé, Alé, Alé! 牛市奪冠神曲 (${bpm} BPM)`,
+        `《漲停之盃》The Cup of Life｜「今晚就要舉起這座漲停之盃！」120 BPM 世足銅管森巴戰歌`,
+        `Do You Really Want It?! 🏆🔥 致敬史上最燃世足神曲〈生命之盃〉台美股多頭嘉年華！`
+      ],
+      ytDesc: `🏆🔥「Here we go! Alé, alé, alé! Go, go, go! Alé, alé, alé! 今晚就要舉起這座漲停之盃，讓全場都喝采！」
+致敬 Ricky Martin 1998 世足賽史上最經典的 120 BPM 拉丁森巴神曲〈The Cup of Life (生命之盃)〉，這首《漲停之盃》獻給每一位在股市球場上敢衝敢抱 ${stockList}、把榮耀與獲利一起舉過頭頂的贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 巴西森巴戰鼓 Batucada × 炸裂拉丁銅管號角 × 萬人球場大合唱
+• 超洗腦全場互動副歌：「${hookLineZh}」
+• Ricky Martin 風格熱力拉丁男高音 × 嘉年華八連押快嘴說唱！
+
+💬 你最想抱著哪一檔「王牌前鋒股」舉起漲停之盃？留言區喊出來 🏆📈！
+
+#台股 #美股 #TheCupOfLife #RickyMartin #生命之盃 #漲停之盃 #拉丁森巴 #世足神曲 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "漲停之盃 (The Cup of Life / Go, Go, Go! Alé, Alé, Alé! Bull-Run Samba Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `The Cup of Green (The Cup of Life Parody) | 120 BPM Latin Samba Bull-Run Anthem (Ricky Martin Style)`,
+        `"Go, Go, Go! Alé, Alé, Alé!" 🏆🔥 Lifting the Trophy in the Stock Market World Cup`,
+        `Do You Really Want It?! 🎺📈 120 BPM Brass Fanfare & Samba Trader Anthem`
+      ],
+      ytDesc: `🏆🔥 "Here we go! Alé, alé, alé! Go, go, go! Alé, alé, alé! Tonight we're lifting up the Cup of Green, we came to play!"
+Inspired by Ricky Martin's legendary 120 BPM World Cup smash "The Cup of Life", this brass-blasting samba anthem celebrates riding ${stockListEn} straight to championship glory!
+
+🎧 Track Highlights:
+• ${bpm} BPM Brazilian samba batucada drums, explosive Latin brass fanfare & roaring stadium chants
+• Iconic Stadium Hook: "${hookLineEn}"
+• Powerhouse Latin vocals paired with an electric 8-bar carnival rap verse!
+
+💬 Which stock is scoring the winning goal in your portfolio? Drop your ticker below 🏆📈!
+
+#TheCupOfLife #RickyMartin #LatinPop #SambaAnthem #BullMarket #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildShakiraDaiDaiPackage(p, bpm, flags) {
@@ -14788,6 +14984,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "ricky-cupoflife") {
+    return buildRickyCupOfLifePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "shakira-daidai") {
     return buildShakiraDaiDaiPackage(p, bpm, {
       hasNvda,
@@ -15680,6 +15887,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "ricky-cupoflife": "epic-anthem",
   "shakira-daidai": "epic-anthem",
   "fonsi-despacito": "jazz-chill",
   "bruno-uptownfunk": "epic-anthem",
