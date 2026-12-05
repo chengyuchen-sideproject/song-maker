@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "4G6QDNC4jPs": {
+    title: "Cascada《Everytime We Touch》142 BPM 歐陸電音 Eurodance × 每次碰均線就起飛 (回測暴衝聖歌)",
+    bpm: 142,
+    preset: "cascada-everytimewetouch",
+    vibe: "標誌性 142 BPM A♭ 大調夢幻鋼琴前奏突轉狂飆歐陸電音 Eurodance Supersaw 合成器與四拍重鼓 × 清亮高亢女高音副歌（「每次一碰均線我就感覺全身通電起飛！Everytime we touch, I get this feeling!」）× Hands-Up 狂歡八連押快嘴，唱出回測即買點的極致爽感！",
+    dna: ["🎹 142 BPM 夢幻鋼琴突轉 Eurodance Supersaw", "🚀 \"Everytime We Touch!\" 每次碰均線就起飛", "⚡ 四拍重鼓×Hands-Up 歐陸舞曲核爆 Drop", "🎤 清亮高亢女高音×狂歡八連押快嘴"]
+  },
   "q0hyYWKXF0Q": {
     title: "Tones and I《Dance Monkey》98 BPM 魔性彈跳電鋼琴 × 別當主力跳舞猴 (拒被洗盤覺醒神曲)",
     bpm: 98,
@@ -447,6 +454,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "cascada-everytimewetouch": {
+    nameZh: "🚀 Cascada《Everytime We Touch》風：142 BPM 歐陸電音 Eurodance ×「每次碰均線就起飛」回測暴衝聖歌 (142 BPM)",
+    defaultBpm: 142,
+    sunoStyleZh:
+      "Euphoric 2000s Eurodance & Hands-Up Trance Anthem (Cascada 'Everytime We Touch' style), {BPM} BPM, Ab major dreamy sentimental piano intro exploding into blazing supersaw synth leads, pounding four-on-the-floor kick drums, and crisp snare rolls, soaring powerhouse female Mandarin-English vocalist belting the euphoric hook ('每次一碰均線我就感覺全身通電起飛！Everytime we touch, I get this feeling!') paired with a high-octane 142 BPM rhythmic rap verse",
+    sunoStyleEn:
+      "Euphoric 2000s Eurodance & Hands-Up Trance Anthem (Cascada 'Everytime We Touch' style), {BPM} BPM, Ab major dreamy sentimental piano intro exploding into blazing supersaw synth leads, pounding four-on-the-floor kick drums, and crisp snare rolls, soaring powerhouse female vocalist belting the iconic hook ('Everytime we touch that moving line, I get this feeling! I swear my portfolio could fly!') paired with a rapid Hands-Up Eurodance rap verse",
+    sunoExclude: "slow sad acoustic ballad, heavy death metal screams, country guitar, dark horror drone, sleepy lo-fi",
+    dnaTags: ["🎹 142 BPM 夢幻鋼琴突轉 Eurodance Supersaw", "🚀 \"Everytime We Touch!\" 每次碰均線就起飛", "⚡ 四拍重鼓×Hands-Up 歐陸舞曲核爆 Drop", "🎤 清亮高亢女高音×狂歡八連押快嘴"]
+  },
   "tones-dancemonkey": {
     nameZh: "🐒 Tones and I《Dance Monkey》風：98 BPM 魔性彈跳電鋼琴 ×「別當主力跳舞猴」拒被洗盤覺醒神曲 (98 BPM)",
     defaultBpm: 98,
@@ -1091,8 +1108,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "tones-dancemonkey",
-  bpm: 98,
+  preset: "cascada-everytimewetouch",
+  bpm: 142,
   topics: new Set([
     "taiex1079Plunge",
     "pqcCyberRally",
@@ -4081,6 +4098,167 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildCascadaEverytimeWeTouchPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "因為每次一碰均線我就感覺全身通電起飛！(Everytime we touch, I get this feeling!) 每次一破前高我發誓帳戶直接衝破天際翻倍！(I swear I could fly!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "'Cause everytime we touch that moving line, I get this feeling! And everytime we break the ceiling high, I swear my portfolio could fly!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、中華資安";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, CHT Security";
+
+  const lyricsZh = `[Intro: Dreamy Sentimental Piano Chords -> Explosive 142 BPM Eurodance Supersaw Drop (${bpm} BPM)]
+[Female Vocalist - Soaring Cascada Style]
+(每次股價輕輕碰上月線支撐，心跳就開始失控加速—Here we go!)
+
+[Chorus: Iconic Opening Eurodance Drop & Euphoric Supersaw Synth Lead!]
+[Female Vocalist + Layered Trance Harmonies]
+${hookLineZh}
+聽見我的心跳在 ${bpm} 拍裡狂飆不累？多頭紅K就像閃電劃破漆黑！
+抱緊 ${stockList} 一起飛，這波歐陸電音主升段絕不後退！
+
+[Verse 1: Driving 142 BPM Four-on-the-Floor Kick & Sparkling Synth Arps]
+[Female Vocalist]
+夜盤閃爍著霓虹燈光，我盯著螢幕卻不再迷惘
+你的支撐線像最穩的肩膀，每次回測都把賣壓擋在門外遠方
+別人還在擔心震盪恐慌，我早就把籌碼收進多頭行囊
+等到量能點火衝破箱型高牆，紅K煙火瞬間照亮整片夜空中央！
+
+[Chorus: Full Hands-Up Eurodance Synth Blast & Pounding Bassline!]
+[Female Vocalist + Euphoric Choir]
+${hookLineZh}
+抱緊 ${stockList} 一起飛，這波主升段把所有空頭都震碎！
+
+[Verse 2: High-Octane 142 BPM Eurodance Hands-Up Rap Feature!]
+[Vocalist / Eurodance MC - Crisp 142 BPM 8-bar tight-rhyming club flow]
+(Hands up! ${bpm} BPM!) 歐陸合成器拉滿，節拍直接衝上雲霄
+看 ${stockList} 精準回測均線，一碰支撐立刻暴力反彈狂飆
+空軍以為要破線崩盤，結果下一秒被軋到雙腿發軟求饒
+雙腳踩在五日線起跳，每一根紅K都像電音副歌一樣高潮
+不怕短線震盪吵鬧，只要多頭排列還在我就全速奔跑
+鍵盤跟隨四拍重鼓敲打，獲利曲線一路拉成最美的飛翔軌道
+雙手舉高迎接突破訊號，把帳面上的綠色陰霾通通清掉
+今晚全場電音狂歡不睡覺，因為每次碰支撐我們就起飛引爆！
+
+[Bridge: Stripped-Back Emotional Piano Breakdown -> Classic 8-Bar Snare Roll!]
+[Female Vocalist]
+你的趨勢像永恆的火焰，照亮我每個熬夜盯盤的瞬間
+只要量價還在黃金多頭線，再大的風浪也擋不住我們直衝雲巔！
+(Snare roll building... 3, 2, 1—DROP!)
+
+[Final Chorus: Maximum 142 BPM Eurodance Supersaw Climax!]
+[Female Vocalist + Soaring Octave Harmonies]
+${hookLineZh}
+抱緊 ${stockList} 衝向雲端翻倍—Everytime we touch, I swear I could fly!
+
+[Outro: Blazing Supersaw Synth Riff Fade]
+(Everytime we touch... 均線一碰，直接起飛！)
+[End]`;
+
+  const lyricsEn = `[Intro: Dreamy Sentimental Piano Chords -> Explosive 142 BPM Eurodance Supersaw Drop (${bpm} BPM)]
+[Female Vocalist - Soaring Cascada Style]
+(One touch on the moving average, and my heart starts racing—let's fly!)
+
+[Chorus: Iconic Opening Eurodance Drop & Euphoric Supersaw Synth Lead!]
+[Female Vocalist + Layered Trance Harmonies]
+${hookLineEn}
+Can't you feel my heart beat fast at ${bpm} tonight? Green candles burning bright!
+Holding ${stockListEn} through the sky—this bull run's taking flight!
+
+[Verse 1: Driving 142 BPM Four-on-the-Floor Kick & Sparkling Synth Arps]
+[Female Vocalist]
+Neon charts glowing late into the midnight air
+Watching every support bounce with diamond hands to spare
+Bears keep calling tops while we climb higher every day
+One touch on the trendline blows the short sellers away!
+
+[Chorus: Full Hands-Up Eurodance Synth Blast & Pounding Bassline!]
+[Female Vocalist + Euphoric Choir]
+${hookLineEn}
+Holding ${stockListEn} through the sky—watch the shorts get blown away!
+
+[Verse 2: High-Octane 142 BPM Eurodance Hands-Up Rap Feature!]
+[Vocalist / Eurodance MC - Crisp 142 BPM 8-bar tight-rhyming club flow]
+(Hands up! ${bpm}!) Supersaw synths blazing as the volume hits the sky
+Every pullback to the support line is a golden chance to buy
+Stacking ${stockListEn} while the four-on-the-floor kicks loud
+Breaking past resistance right above the nervous crowd
+Short sellers trapped below as the green candles ignite
+Riding this euphoric breakout through the electric night
+Raise your hands up high when the golden cross appears
+Every touch on support launches us past all the bears' fears!
+
+[Bridge: Stripped-Back Emotional Piano Breakdown -> Classic 8-Bar Snare Roll!]
+[Female Vocalist]
+Your trend is like an endless flame, lighting up the trading floor
+Hold the line and feel the rush—we're ready to soar once more!
+(Snare roll building... 3, 2, 1—DROP!)
+
+[Final Chorus: Maximum 142 BPM Eurodance Supersaw Climax!]
+[Female Vocalist + Soaring Octave Harmonies]
+${hookLineEn}
+Holding ${stockListEn} past the stars—Everytime we touch, I swear I could fly!
+
+[Outro: Blazing Supersaw Synth Riff Fade]
+(Everytime we touch... bounce off support and fly!)
+[End]`;
+
+  return {
+    zh: {
+      title: "每次碰均線就起飛 (Everytime We Touch / 142 BPM 歐陸電音回測暴衝聖歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI歐陸電音】《每次碰均線就起飛》｜致敬 Cascada〈Everytime We Touch〉！142 BPM 回測支撐暴衝神曲`,
+        `《每次碰均線就起飛》Everytime We Touch｜「一碰均線全身通電起飛！」142 BPM Eurodance 舞曲聖歌`,
+        `回測月線就是買點！🚀🔥 致敬千禧年神曲〈Everytime We Touch〉最燃台美股電音戰歌！`
+      ],
+      ytDesc: `🚀🔥「因為每次一碰均線我就感覺全身通電起飛！(Everytime we touch, I get this feeling!) 每次一破前高我發誓帳戶直接衝破天際翻倍！」
+致敬 Cascada 經典 142 BPM 歐陸電音聖歌〈Everytime We Touch〉，這首《每次碰均線就起飛》獻給每一位最懂回測支撐買點、抱緊 ${stockList} 享受主升段暴衝的技術派贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM A♭ 大調夢幻鋼琴前奏突轉狂飆 Eurodance Supersaw 合成器與四拍重鼓
+• 超燃洗腦副歌：「${hookLineZh}」
+• 清亮高亢女高音 × 142 BPM Hands-Up 八連押電音快嘴！
+
+💬 你最愛哪一條「一碰就起飛」的黃金均線（5日／10日／月線／季線）？留言區分享 🚀📈！
+
+#台股 #美股 #EverytimeWeTouch #Cascada #Eurodance #均線支撐 #技術分析 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "每次碰均線就起飛 (Everytime We Touch / 142 BPM Eurodance Support-Bounce Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Everytime We Touch Support (Cascada Eurodance Stock Parody) | 142 BPM Hands-Up Bull-Run Anthem`,
+        `"I Swear My Portfolio Could Fly!" 🚀🔥 142 BPM Eurodance Anthem for Moving-Average Bounces`,
+        `Buying the Trendline Bounce! 🎹📈 Classic 2000s Eurodance Supersaw Trader Banger`
+      ],
+      ytDesc: `🚀🔥 "'Cause everytime we touch that moving line, I get this feeling—and everytime we break the ceiling high, I swear my portfolio could fly!"
+Inspired by Cascada's timeless 142 BPM Eurodance classic "Everytime We Touch", this Hands-Up anthem celebrates buying clean trendline bounces on ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM Ab major emotional piano intro dropping into blazing Eurodance supersaw synths & 4-on-the-floor kicks
+• Euphoric Breakout Hook: "${hookLineEn}"
+• Soaring diva vocals paired with a high-energy 142 BPM Eurodance rap verse!
+
+💬 Which moving average gives you the cleanest bounce? Drop it below 🚀📈!
+
+#EverytimeWeTouch #Cascada #Eurodance #TechnicalAnalysis #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildTonesDanceMonkeyPackage(p, bpm, flags) {
@@ -15176,6 +15354,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "cascada-everytimewetouch") {
+    return buildCascadaEverytimeWeTouchPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "tones-dancemonkey") {
     return buildTonesDanceMonkeyPackage(p, bpm, {
       hasNvda,
@@ -16090,6 +16279,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "cascada-everytimewetouch": "dark-club",
   "tones-dancemonkey": "dark-club",
   "ricky-cupoflife": "epic-anthem",
   "shakira-daidai": "epic-anthem",
