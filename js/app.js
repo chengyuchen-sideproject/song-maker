@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "7yBMlZw99WU": {
+    title: "Delacey《Dream It Possible (夢想成真)》120 BPM 史詩鋼琴交響 × 跌過才懂飛翔，複利夢想成真",
+    bpm: 120,
+    preset: "delacey-dreamitpossible",
+    vibe: "標誌性 120 BPM C 小調／E♭ 大調優雅純鋼琴分解和弦轉澎湃史詩交響弦樂與磅礴鼓點 × 清亮穿透女高音副歌（「我會奔跑，我會攀登，我會展翅翱翔！跌倒過才懂怎麼飛翔，當夢想成真誰也無法阻擋！Dream it possible!」）× 勵志複利八連押說唱，致敬堅持到底的財富自由夢！",
+    dna: ["🎹 120 BPM 優雅純鋼琴前奏×史詩交響弦樂", "🌟 \"Dream It Possible!\" 跌過才懂飛翔", "🚀 \"I Will Run, Climb, Soar!\" 勢不可擋副歌", "🎤 清亮穿透女高音×複利夢想八連押說唱"]
+  },
   "rYEDA3JcQqw": {
     title: "Adele《Rolling in the Deep》105 BPM 藍調靈魂戰鼓 × 深水洗盤裡的怒火 (絕地反擊神曲)",
     bpm: 105,
@@ -489,6 +496,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "delacey-dreamitpossible": {
+    nameZh: "🌟 Delacey《Dream It Possible》風：120 BPM 史詩鋼琴交響 ×「跌過才懂飛翔，複利夢想成真」勵志聖歌 (120 BPM)",
+    defaultBpm: 120,
+    sunoStyleZh:
+      "Cinematic Orchestral Electropop & Inspirational Piano Anthem (Delacey 'Dream It Possible' style), {BPM} BPM, C minor to Eb major graceful flowing grand piano arpeggios exploding into sweeping orchestral strings, booming epic pop drums, and uplifting synth pads, crystalline soaring female Mandarin-English vocalist belting the triumphant hook ('我會奔跑，我會攀登，我會展翅翱翔！跌倒過才懂怎麼飛翔，Dream it possible!') paired with an inspiring rhythmic compounding rap verse",
+    sunoStyleEn:
+      "Cinematic Orchestral Electropop & Inspirational Piano Anthem (Delacey 'Dream It Possible' style), {BPM} BPM, C minor to Eb major graceful flowing grand piano arpeggios exploding into sweeping orchestral strings, booming epic pop drums, and uplifting synth pads, crystalline soaring female vocalist belting the iconic hook ('I will run, I will climb, I will soar—I'm undefeated! Dream it possible!') paired with an inspirational rhythmic rap verse",
+    sunoExclude: "heavy death metal screams, dark horror drone, aggressive trap mumble, country twang, chaotic distortion",
+    dnaTags: ["🎹 120 BPM 優雅純鋼琴前奏×史詩交響弦樂", "🌟 \"Dream It Possible!\" 跌過才懂飛翔", "🚀 \"I Will Run, Climb, Soar!\" 勢不可擋副歌", "🎤 清亮穿透女高音×複利夢想八連押說唱"]
+  },
   "adele-rollingdeep": {
     nameZh: "🔥 Adele《Rolling in the Deep》風：105 BPM 藍調靈魂戰鼓 ×「深水洗盤裡的怒火」絕地反擊神曲 (105 BPM)",
     defaultBpm: 105,
@@ -1193,8 +1210,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "adele-rollingdeep",
-  bpm: 105,
+  preset: "delacey-dreamitpossible",
+  bpm: 120,
   topics: new Set([
     "taiex1079Plunge",
     "pqcCyberRally",
@@ -4183,6 +4200,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildDelaceyDreamItPossiblePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "我會奔跑，我會攀登，我會展翅翱翔！(I will run, I will climb, I will soar!) 跌倒過才懂怎麼飛翔，當夢想成真誰也無法阻擋！(Dream it possible!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "I will run, I will climb, I will soar—I'm undefeated! It's not until you fall that you truly learn to fly—Dream it possible!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、中華資安";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, CHT Security";
+
+  const lyricsZh = `[Intro: Graceful 120 BPM Flowing Grand Piano Arpeggios & Warm Rising Strings (${bpm} BPM)]
+[Female Vocalist - Crystalline Soaring Delacey Style]
+(I will run, I will climb, I will soar... 跌過才懂得飛翔，讓複利夢想成真！)
+
+[Verse 1: Intimate Expressive Vocals Over Flowing Grand Piano]
+[Female Vocalist]
+我曾從幾萬塊起步，對著滿屏數字許下願望
+經歷過熊市的漫長黑夜，也扛過帳戶腰斬的迷惘
+每次跌倒我都把眼淚擦乾，抬頭依然仰望星光
+因為我知道只要紀律不散，終會迎來破曉的曙光！
+
+[Chorus: Sweeping Cinematic Orchestra, Booming Pop Drums & Soaring Female Belt!]
+[Female Vocalist + Uplifting Backing Choir]
+${hookLineZh}
+絕不被打敗，抱緊 ${stockList} 迎向萬丈光芒！(I'm undefeated!)
+過去的虧損只是養分，絕不會定義我的未來模樣！
+
+[Verse 2: Inspirational 120 BPM Cinematic Piano-Pop Rap Feature!]
+[Vocalist - Crisp 120 BPM 8-bar tight-rhyming uplifting flow]
+(Unstoppable!) 誰說普通上班族就不能翻轉命運的起點站
+我把每份薪水精打細算，定期定額買進未來十年賽道不偷懶
+別人笑我動作太慢，嫌我守著 ${stockList} 沒有當沖的刺激感
+我卻看懂複利這座雪山，需要時間跟耐心一層一層慢慢疊滿
+跌過停損才學會敬畏風險，熬過震盪才懂什麼叫作波瀾不驚的坦然
+把每一次回測當作起跳踏板，讓資產曲線如鋼琴音階一路往上攀
+不求奇蹟從天降，只信腳踏實地就能把星辰大海全都收進心坎
+當複利齒輪開始高速運轉，全世界都將見證這場夢想成真的奇觀！
+
+[Chorus: Full Cinematic Strings, Grand Piano & Euphoric Drum Impact!]
+[Female Vocalist + Full Choir]
+${hookLineZh}
+抱緊 ${stockList} 絕不退讓，當夢想成真誰也無法阻擋！
+
+[Bridge: Stripped-Back Grand Piano Breakdown -> Soaring High-Note Climax!]
+[Female Vocalist]
+只有跌落谷底，才真正學會逆風飛起的勇氣！
+當信念化作雙翼，財富自由不再遙不可及—Unstoppable!
+
+[Final Chorus: Maximum Orchestral Electropop & Soaring Soprano Climax!]
+[Female Vocalist + Layered Angelic Choir]
+${hookLineZh}
+手握 ${stockList} 照亮漫天星光—Dream it possible!
+
+[Outro: Graceful Grand Piano Arpeggios Fade]
+(Dream it possible... 夢想成真，勢不可擋！)
+[End]`;
+
+  const lyricsEn = `[Intro: Graceful 120 BPM Flowing Grand Piano Arpeggios & Warm Rising Strings (${bpm} BPM)]
+[Female Vocalist - Crystalline Soaring Delacey Style]
+(I will run, I will climb, I will soar... Dream it possible!)
+
+[Verse 1: Intimate Expressive Vocals Over Flowing Grand Piano]
+[Female Vocalist]
+I started with a modest dream and charts lit up at night
+Survived the brutal winter bears to chase the morning light
+Every drawdown left a mark that taught me how to stand
+Building up my future now with discipline in hand!
+
+[Chorus: Sweeping Cinematic Orchestra, Booming Pop Drums & Soaring Female Belt!]
+[Female Vocalist + Uplifting Backing Choir]
+${hookLineEn}
+Holding ${stockListEn} through the storm, yeah, I believe it!
+Unstoppable across the sky!
+
+[Verse 2: Inspirational 120 BPM Cinematic Piano-Pop Rap Feature!]
+[Vocalist - Crisp 120 BPM 8-bar tight-rhyming uplifting flow]
+(Unstoppable!) Every paycheck invested while the doubters laugh and spend
+Stacking ${stockListEn} patiently as compounding starts to bend
+No overnight casino bets, no chasing hollow hype
+Just steady focus every day until the harvest's ripe
+Learned my lessons from the crashes, turned the scars into my wings
+Watching quiet consistency deliver bigger things
+From a tiny seed of savings to a skyline made of stars
+The past was just the training ground—the future now is ours!
+
+[Chorus: Full Cinematic Strings, Grand Piano & Euphoric Drum Impact!]
+[Female Vocalist + Full Choir]
+${hookLineEn}
+Holding ${stockListEn} through the storm, yeah, I believe it!
+
+[Bridge: Stripped-Back Grand Piano Breakdown -> Soaring High-Note Climax!]
+[Female Vocalist]
+It's not until you fall that you rise above the ground!
+When your dreams come alive, nothing holds you down!
+
+[Final Chorus: Maximum Orchestral Electropop & Soaring Soprano Climax!]
+[Female Vocalist + Layered Angelic Choir]
+${hookLineEn}
+Stacking ${stockListEn} toward the stars—Dream it possible!
+
+[Outro: Graceful Grand Piano Arpeggios Fade]
+(Dream it possible... unstoppable!)
+[End]`;
+
+  return {
+    zh: {
+      title: "跌過才懂飛翔，複利夢想成真 (Dream It Possible / 120 BPM 史詩鋼琴交響勵志聖歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI史詩交響】《跌過才懂飛翔，複利夢想成真》｜致敬 Delacey〈Dream It Possible〉！財富自由勵志聖歌 (${bpm} BPM)`,
+        `《跌過才懂飛翔，複利夢想成真》Dream It Possible｜「從幾萬塊起步，用時間把複利疊成星海！」120 BPM 鋼琴神曲`,
+        `獻給堅持定期定額的你！🌟🎹 致敬〈Dream It Possible〉最動人台美股夢想成真聖歌！`
+      ],
+      ytDesc: `🌟🎹「我會奔跑，我會攀登，我會展翅翱翔！(I will run, I will climb, I will soar!) 跌倒過才懂怎麼飛翔，當夢想成真誰也無法阻擋！(Dream it possible!)」
+致敬 Delacey 感動無數人的 120 BPM 史詩鋼琴交響聖歌〈Dream It Possible〉，這首《跌過才懂飛翔，複利夢想成真》獻給每一位從小額起步、靠紀律與耐心抱緊 ${stockList} 走向財富自由的追夢人！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM 優雅流暢純鋼琴分解和弦 × 澎湃史詩交響弦樂 × 磅礴電子流行鼓點
+• 震撼穿透副歌：「${hookLineZh}」
+• 清亮高亢女高音 × 勵志複利夢想八連押說唱！
+
+💬 你在投資路上立下的終極「夢想成真」目標是什麼？留言區寫下來給未來的自己 🌟📈！
+
+#台股 #美股 #DreamItPossible #Delacey #夢想成真 #複利 #財富自由 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "跌過才懂飛翔，複利夢想成真 (Dream It Possible / Unstoppable Compounding Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Dream It Possible (Financial Freedom Compounding Parody) | 120 BPM Orchestral Piano Pop Anthem`,
+        `"Not Until You Fall That You Fly!" 🌟🎹 From Small Savings to Unstoppable Wealth`,
+        `Compounding Dreams Into Reality! 🎻📈 Uplifting 120 BPM Cinematic Pop Anthem`
+      ],
+      ytDesc: `🌟🎹 "I will run, I will climb, I will soar—I'm undefeated! It's not until you fall that you truly learn to fly—Dream it possible!"
+Inspired by Delacey's iconic 120 BPM orchestral piano anthem "Dream It Possible", this uplifting track celebrates steadily compounding ${stockListEn} into financial freedom!
+
+🎧 Track Highlights:
+• ${bpm} BPM flowing grand piano arpeggios exploding into sweeping orchestral strings & epic pop drums
+• Soaring Anthem Hook: "${hookLineEn}"
+• Crystalline female vocals paired with an inspiring 8-bar compounding rap verse!
+
+💬 What financial milestone are you dreaming into reality? Drop it below 🌟📈!
+
+#DreamItPossible #Delacey #FinancialFreedom #Compounding #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildAdeleRollingDeepPackage(p, bpm, flags) {
@@ -16272,6 +16448,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "delacey-dreamitpossible") {
+    return buildDelaceyDreamItPossiblePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "adele-rollingdeep") {
     return buildAdeleRollingDeepPackage(p, bpm, {
       hasNvda,
@@ -17252,6 +17439,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "delacey-dreamitpossible": "epic-anthem",
   "adele-rollingdeep": "epic-anthem",
   "avamax-salt": "dark-club",
   "chainsmokers-justlikethis": "epic-anthem",
