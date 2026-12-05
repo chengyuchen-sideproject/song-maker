@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "3q2IXr6fjh0": {
+    title: "Olly Murs《That Girl》89 BPM 英倫復古放克流行 × 那檔被我賣飛的飆股 (嘴硬懊悔神曲)",
+    bpm: 89,
+    preset: "olly-thatgirl",
+    vibe: "標誌性 89 BPM B♭ 小調輕快復古放克電吉他刷弦、清脆拍手與彈跳低音 × Olly Murs 迷人英倫假音跳躍副歌（「有一檔神股我居然親手讓她飛走！There's a stock, but I let her get away!」）× 賣飛自嘲八連押快嘴，笑中帶淚唱出所有散戶的共同痛點！",
+    dna: ["🎸 89 BPM B♭小調英倫復古放克電吉他", "😭 \"The One I Let Get Away!\" 賣飛神股洗腦副歌", "👏 清脆拍手節奏×絲滑假音跳躍唱腔", "🎤 嘴硬自嘲八連押快嘴×下檔絕不放手"]
+  },
   "4G6QDNC4jPs": {
     title: "Cascada《Everytime We Touch》142 BPM 歐陸電音 Eurodance × 每次碰均線就起飛 (回測暴衝聖歌)",
     bpm: 142,
@@ -454,6 +461,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "olly-thatgirl": {
+    nameZh: "😭 Olly Murs《That Girl》風：89 BPM 英倫復古放克流行 ×「那檔被我賣飛的飆股」嘴硬懊悔神曲 (89 BPM)",
+    defaultBpm: 89,
+    sunoStyleZh:
+      "Upbeat British Retro Funk-Pop & Soulful Dance-Pop (Olly Murs 'That Girl' style), {BPM} BPM, Bb minor crisp muted funk guitar riffs, snappy handclaps, bouncy bassline, and bright brass accents, charismatic male Mandarin-English vocalist delivering catchy falsetto jumps on the bittersweet hook ('有一檔神股，我居然親手讓她飛走！There's a stock, but I let her get away!') paired with a witty self-deprecating rhythmic rap verse",
+    sunoStyleEn:
+      "Upbeat British Retro Funk-Pop & Soulful Dance-Pop (Olly Murs 'That Girl' style), {BPM} BPM, Bb minor crisp muted funk guitar riffs, snappy handclaps, bouncy bassline, and bright brass accents, charismatic British-style male vocalist delivering catchy falsetto jumps on the iconic hook ('There's a stock, but I let her get away! It's all my fault cause ego got in the way!') paired with a groovy self-deprecating rap verse",
+    sunoExclude: "heavy metal distortion, dark horror synth, depressing slow funeral piano, screaming, hardcore techno",
+    dnaTags: ["🎸 89 BPM B♭小調英倫復古放克電吉他", "😭 \"The One I Let Get Away!\" 賣飛神股洗腦副歌", "👏 清脆拍手節奏×絲滑假音跳躍唱腔", "🎤 嘴硬自嘲八連押快嘴×下檔絕不放手"]
+  },
   "cascada-everytimewetouch": {
     nameZh: "🚀 Cascada《Everytime We Touch》風：142 BPM 歐陸電音 Eurodance ×「每次碰均線就起飛」回測暴衝聖歌 (142 BPM)",
     defaultBpm: 142,
@@ -1108,8 +1125,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "cascada-everytimewetouch",
-  bpm: 142,
+  preset: "olly-thatgirl",
+  bpm: 89,
   topics: new Set([
     "taiex1079Plunge",
     "pqcCyberRally",
@@ -4098,6 +4115,167 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildOllyThatGirlPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "有一檔神股，我居然親手讓她飛走！(There's a stock, but I let her get away!) 如果說我看著她噴出還裝作沒事，那絕對是騙人的藉口！";
+  const hookLineEn =
+    currentState.customHook ||
+    "There's a stock, but I let her get away! It's all my fault 'cause ego got in the way! And I'd be lying if I said I was OK!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、中華資安";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, CHT Security";
+
+  const lyricsZh = `[Intro: Crisp 89 BPM Bb Minor Muted Retro Funk Guitar, Finger Snaps & Bouncy Bass (${bpm} BPM)]
+[Male Pop-Soul Vocalist - Charismatic Olly Murs Style]
+(Oh, that stock... 那檔神股，我居然親手放她走！)
+
+[Verse 1: Upbeat British Funk-Pop Groove & Snappy Claps]
+[Male Vocalist]
+賺了五趴我就得意忘形，以為自己看透主力把戲
+想說先賣一趟等回檔再接，結果她連頭都不回直接衝上天際
+每天打開看盤軟體，都像在提醒我當初多麼小氣
+看著 ${stockList} 創下歷史新高，我只能對著空倉默默嘆氣！
+
+[Chorus: Catchy Falsetto Jump & Bouncy Funk-Pop Hook!]
+[Male Vocalist + Soulful Backing Harmonies]
+${hookLineZh}
+全都怪我太自以為聰明，想賺蠅頭小利才出糗！
+就為那檔被我賣飛的飆股 (About that stock!)，眼睜睜看她翻倍遠走！
+
+[Verse 2: Groovy 89 BPM Self-Deprecating Funk-Pop Rap Feature!]
+[Male Vocalist - Crisp 89 BPM 8-bar tight-rhyming groovy flow]
+(Oh, I messed up!) 朋友聚餐都在炫耀帳戶翻倍笑得燦爛
+只有我低頭滑手機，翻著去年的對帳單心裡好酸
+當年我買在起漲地板，成本低到連外資都要稱讚
+結果一根小黑K嚇破膽，手賤按了市價全出清才算完
+誰知道 ${stockList} 隔天直接鎖漲停一路往上攀
+想追又怕買高被套，不追又看她漲到高不可攀
+嘴上說著「有賺就好、賣飛永賺」安慰自己不遺憾
+其實心裡比誰都想回到那天，把賣出鍵直接砸爛！
+
+[Chorus: Full Retro Funk Brass Accents & Catchy Falsetto Hook!]
+[Male Vocalist + Backing Choir]
+${hookLineZh}
+全都怪我太自以為聰明，想賺蠅頭小利才出糗！
+就為那檔被我賣飛的飆股，這次學乖死抱絕不放手！
+
+[Bridge: Half-Time Drum Drop & Soulful Falsetto Build]
+[Male Vocalist]
+Oh! 我說「沒關係，下檔會更乖！」
+可是每當紅K亮起，我還是忘不了她的風采！
+下一檔飆股來到面前，我發誓這次絕不再放開！
+
+[Final Chorus: Maximum British Funk-Pop Singalong Climax!]
+[Male Vocalist + Full Crowd Claps]
+${hookLineZh}
+看著 ${stockList} 絕不再賣飛—About that stock, the one I let get away!
+
+[Outro: Muted Funk Guitar Fade & Wry Chuckle]
+(Oh, that stock... 賣飛永賺？我才不信這套呢！)
+[End]`;
+
+  const lyricsEn = `[Intro: Crisp 89 BPM Bb Minor Muted Retro Funk Guitar, Finger Snaps & Bouncy Bass (${bpm} BPM)]
+[Male Pop-Soul Vocalist - Charismatic Olly Murs Style]
+(Oh, that stock... the one I let get away!)
+
+[Verse 1: Upbeat British Funk-Pop Groove & Snappy Claps]
+[Male Vocalist]
+Took a quick five percent thinking I was slick and smart
+Sold my shares for coffee money, now it breaks my heart
+Thought I'd buy the dip tomorrow, watched her rocket to the moon
+Now ${stockListEn} is doubling while I sing this lonely tune!
+
+[Chorus: Catchy Falsetto Jump & Bouncy Funk-Pop Hook!]
+[Male Vocalist + Soulful Backing Harmonies]
+${hookLineEn}
+About that stock, the one I let get away!
+
+[Verse 2: Groovy 89 BPM Self-Deprecating Funk-Pop Rap Feature!]
+[Male Vocalist - Crisp 89 BPM 8-bar tight-rhyming groovy flow]
+(Oh, I messed up!) Homies bragging 'bout their ten-baggers at the bar
+While I stare at old receipts wishing I'd held that star
+Had the cheapest entry price right on the golden floor
+One tiny red candle scared me straight out the door
+Next morning ${stockListEn} gapped up leaving dust in my face
+Too proud to chase her higher, stuck in second place
+Saying "profit is still profit" just to hide all the pain
+Never selling my next winner in the pouring rain!
+
+[Chorus: Full Retro Funk Brass Accents & Catchy Falsetto Hook!]
+[Male Vocalist + Backing Choir]
+${hookLineEn}
+About that stock, the one I let get away!
+
+[Bridge: Half-Time Drum Drop & Soulful Falsetto Build]
+[Male Vocalist]
+Oh, I say I'm moving on, yeah, I'll find another trade
+But nothing hits quite like the fortune that I could've made!
+Next time a rocket lands in my hands, I'm never letting go!
+
+[Final Chorus: Maximum British Funk-Pop Singalong Climax!]
+[Male Vocalist + Full Crowd Claps]
+${hookLineEn}
+Holding ${stockListEn} tight next time—About that stock, the one I let get away!
+
+[Outro: Muted Funk Guitar Fade & Wry Chuckle]
+(Oh, that stock... lesson learned, diamond hands from now on!)
+[End]`;
+
+  return {
+    zh: {
+      title: "那檔被我賣飛的飆股 (That Girl / 89 BPM 英倫復古放克賣飛懊悔神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI英倫放克】《那檔被我賣飛的飆股》｜致敬 Olly Murs〈That Girl〉！賣飛永賺都是嘴硬神曲 (${bpm} BPM)`,
+        `《那檔被我賣飛的飆股》That Girl｜「賺五趴就跑，看她翻倍好心酸！」89 BPM 超洗腦復古放克歌`,
+        `賣飛比套牢還痛！😭🎸 致敬全網爆紅〈That Girl〉最扎心台美股自嘲神曲！`
+      ],
+      ytDesc: `😭🎸「有一檔神股，我居然親手讓她飛走！(There's a stock, but I let her get away!) 如果說我看著她噴出還裝作沒事，那絕對是騙人的藉口！」
+致敬 Olly Murs 紅遍全網的 89 BPM 英倫復古放克神曲〈That Girl〉，這首《那檔被我賣飛的飆股》獻給每一位曾經賺一點小錢就手賤賣掉 ${stockList}、最後眼睜睜看她翻倍的股友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM B♭ 小調清脆復古放克電吉他刷弦 × 彈指拍手 × 輕快彈跳低音
+• 超洗腦假音副歌：「${hookLineZh}」
+• 迷人英倫男聲 × 賣飛嘴硬自嘲八連押快嘴！
+
+💬 你人生中賣飛過最痛的一檔飆股是哪一支？留言區互相取暖 😭📈！
+
+#台股 #美股 #ThatGirl #OllyMurs #賣飛 #賣飛永賺 #鑽石手 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "那檔被我賣飛的飆股 (That Girl / The Stock I Let Get Away)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `That Stock (Olly Murs 'That Girl' Stock Market Parody) | 89 BPM Retro Funk-Pop Paper-Hands Anthem`,
+        `"The One I Let Get Away!" 😭🎸 Selling a Ten-Bagger for a 5% Gain`,
+        `Paper Hands Regret! 🕺📈 Upbeat 89 BPM British Funk-Pop Trader Parody`
+      ],
+      ytDesc: `😭🎸 "There's a stock, but I let her get away—it's all my fault 'cause ego got in the way!"
+Inspired by Olly Murs' infectious 89 BPM retro funk-pop hit "That Girl", this bittersweet banger is for every trader who sold ${stockListEn} way too early!
+
+🎧 Track Highlights:
+• ${bpm} BPM Bb minor crisp muted funk guitar, snappy handclaps & bouncy bassline
+• Catchy Falsetto Hook: "${hookLineEn}"
+• Charismatic pop-soul vocals paired with a witty 8-bar self-deprecating rap verse!
+
+💬 Which winning stock did you sell way too early? Confess in the comments 😭📈!
+
+#ThatGirl #OllyMurs #PaperHands #StockMarketParody #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildCascadaEverytimeWeTouchPackage(p, bpm, flags) {
@@ -15354,6 +15532,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "olly-thatgirl") {
+    return buildOllyThatGirlPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "cascada-everytimewetouch") {
     return buildCascadaEverytimeWeTouchPackage(p, bpm, {
       hasNvda,
@@ -16279,6 +16468,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "olly-thatgirl": "jazz-chill",
   "cascada-everytimewetouch": "dark-club",
   "tones-dancemonkey": "dark-club",
   "ricky-cupoflife": "epic-anthem",
