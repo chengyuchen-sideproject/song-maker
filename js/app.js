@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "rYEDA3JcQqw": {
+    title: "Adele《Rolling in the Deep》105 BPM 藍調靈魂戰鼓 × 深水洗盤裡的怒火 (絕地反擊神曲)",
+    bpm: 105,
+    preset: "adele-rollingdeep",
+    vibe: "標誌性 105 BPM C 小調悶音木吉他刷弦、震撼跺腳戰鼓拍手與澎湃福音大合唱 × Adele 撕裂爆發靈魂女中音副歌（「我們本可擁有一切！在深水洗盤裡翻滾淬鍊絕不妥協！Rolling in the deep!」）× 藍調靈魂八連押反擊說唱，唱出深水區低接反殺空頭的霸氣！",
+    dna: ["🎸 105 BPM C小調悶音木吉他×震撼跺腳戰鼓", "🔥 \"Rolling in the Deep!\" 深水洗盤淬鍊反殺", "🙌 澎湃福音大合唱×純拍手高潮堆疊", "🎤 撕裂爆發靈魂女聲×藍調八連押復仇說唱"]
+  },
   "PKWHYLtmAGA": {
     title: "Ava Max《Salt》128 BPM 迪斯可電音舞曲 × 眼淚早已流乾，絕不交出籌碼 (女王覺醒神曲)",
     bpm: 128,
@@ -482,6 +489,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "adele-rollingdeep": {
+    nameZh: "🔥 Adele《Rolling in the Deep》風：105 BPM 藍調靈魂戰鼓 ×「深水洗盤裡的怒火」絕地反擊神曲 (105 BPM)",
+    defaultBpm: 105,
+    sunoStyleZh:
+      "Powerhouse Blues-Soul & Gospel Pop-Rock Anthem (Adele 'Rolling in the Deep' style), {BPM} BPM, C minor iconic muted acoustic guitar strumming, thunderous floor-tom stomps, rhythmic handclaps, heavy piano chords, and soaring gospel backing choir, raw gritty soulful female Mandarin-English vocalist belting the explosive chorus ('我們本可擁有一切！在深水洗盤裡翻滾淬鍊絕不妥協！Rolling in the deep!') paired with a fierce blues-soul rhythmic rap verse",
+    sunoStyleEn:
+      "Powerhouse Blues-Soul & Gospel Pop-Rock Anthem (Adele 'Rolling in the Deep' style), {BPM} BPM, C minor iconic muted acoustic guitar strumming, thunderous floor-tom stomps, rhythmic handclaps, heavy piano chords, and soaring gospel backing choir, raw gritty soulful female vocalist belting the explosive chorus ('We could have had it all—rolling in the deep!') paired with a fierce blues-soul stomp rap verse",
+    sunoExclude: "bubbly bubblegum synth, fast techno EDM, cute kawaii vocals, heavy death metal screams, sleepy lo-fi",
+    dnaTags: ["🎸 105 BPM C小調悶音木吉他×震撼跺腳戰鼓", "🔥 \"Rolling in the Deep!\" 深水洗盤淬鍊反殺", "🙌 澎湃福音大合唱×純拍手高潮堆疊", "🎤 撕裂爆發靈魂女聲×藍調八連押復仇說唱"]
+  },
   "avamax-salt": {
     nameZh: "💎 Ava Max《Salt》風：128 BPM 迪斯可電音舞曲 ×「眼淚早已流乾，絕不交出籌碼」女王覺醒神曲 (128 BPM)",
     defaultBpm: 128,
@@ -1176,8 +1193,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "avamax-salt",
-  bpm: 128,
+  preset: "adele-rollingdeep",
+  bpm: 105,
   topics: new Set([
     "taiex1079Plunge",
     "pqcCyberRally",
@@ -4166,6 +4183,175 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAdeleRollingDeepPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "我們本可擁有一切！(We could have had it all!) 在深水洗盤裡翻滾淬鍊絕不妥協！(Rolling in the deep!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "We could have had it all—rolling in the deep! You had the market in your hand, now watch the bears fall off their feet!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、中華資安";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, CHT Security";
+
+  const lyricsZh = `[Intro: Iconic 105 BPM C Minor Muted Acoustic Guitar Strumming & Building Floor-Tom Stomp (${bpm} BPM)]
+[Female Soul Vocalist - Raw Powerhouse Adele Style]
+(There's a fire starting in my heart... 這把復仇之火，在深水區正式點燃！)
+
+[Verse 1: Gritty Blues-Soul Vocals Over Driving Muted Acoustic Guitar]
+[Female Vocalist]
+有一把火在我胸口燃燒到極限
+穿透陰霾把整張K線圖都照得清晰可見
+終於看穿你那些畫大餅的利多謊言
+別低估我承受過的每一次回檔跟考驗！
+
+[Pre-Chorus: Thunderous Floor-Tom Stomps & Rhythmic Handclaps]
+[Female Vocalist + Backing Vocals]
+盤面留下的傷痕提醒著我別再盲目慌張
+你把散戶當成提款機，卻逼出了我最硬的肩膀！
+
+[Chorus: Explosive Heavy Piano Chords, Gospel Choir & Soaring Soul Belt!]
+[Female Vocalist + Gospel Backing Choir]
+${hookLineZh}
+莊家曾把籌碼握在掌心裡戲謔，如今換我用 ${stockList} 把空頭防線徹底撕裂！
+
+[Verse 2: Fierce 105 BPM Blues-Soul Stomp Rap Feature!]
+[Vocalist - Crisp 105 BPM 8-bar tight-rhyming gritty soul flow]
+(You're gonna wish you never met me!) 跌破年線那天，整個市場哭喊著世界末日來到
+融資斷頭令一張張寄出，多少人在阿呆谷把籌碼全部砍掉
+我卻在深水區屏住呼吸，盯著 ${stockList} 的基本面冷靜思考
+每一滴血汗換來的紀律，都變成我反擊最致命的利爪跟大砲
+主力你越是砸盤恐嚇，我越是分批低接把底倉悄悄築牢
+等到籌碼沉澱完畢，一根長紅突破直接把空軍老巢端掉
+你以為把我按在深水裡就能讓我乖乖求饒
+抱歉，這把靈魂之火今天就要讓全華爾街聽見我的咆哮！
+
+[Chorus: Full Thunderous Drums, Gospel Choir & Raw Powerhouse Vocals!]
+[Female Vocalist + Full Gospel Choir]
+${hookLineZh}
+抱緊 ${stockList} 迎戰黑夜，看我把這波逆轉勝寫進史冊這頁！
+
+[Bridge: Stripped-Back Handclaps Only & Gospel Call-and-Response Climax!]
+[Female Vocalist + Gospel Choir]
+(Claps only!) 砸下所有空單吧！(Throw your soul through every open door!)
+數著我的獲利一路往上開！(Count your blessings to find what you look for!)
+把每一次挫敗化作王牌，今晚紅K之火燒盡所有陰霾！
+
+[Final Chorus: Maximum Gospel Soul & Stomping Drum Explosion!]
+[Female Vocalist + Full Gospel Choir]
+${hookLineZh}
+手握 ${stockList} 絕地反殺一切—Rolling in the deep!
+
+[Outro: Final Stomping Drum Hit & Soulful Vocal Echo]
+(Rolling in the deep... 深水淬鍊，王者歸來！)
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic 105 BPM C Minor Muted Acoustic Guitar Strumming & Building Floor-Tom Stomp (${bpm} BPM)]
+[Female Soul Vocalist - Raw Powerhouse Adele Style]
+(There's a fire starting in my heart... forged in the deep!)
+
+[Verse 1: Gritty Blues-Soul Vocals Over Driving Muted Acoustic Guitar]
+[Female Vocalist]
+There's a fire starting in my heart tonight
+Reaching a fever pitch, bringing every chart to light
+Finally I can see right through your fake-out game
+Don't underestimate the grit forged in the flame!
+
+[Pre-Chorus: Thunderous Floor-Tom Stomps & Rhythmic Handclaps]
+[Female Vocalist + Backing Vocals]
+The scars of every crash remind me how to stand
+You tried to shake my shares right out of my hand!
+
+[Chorus: Explosive Heavy Piano Chords, Gospel Choir & Soaring Soul Belt!]
+[Female Vocalist + Gospel Backing Choir]
+${hookLineEn}
+Holding ${stockListEn} strong while the nervous traders weep!
+
+[Verse 2: Fierce 105 BPM Blues-Soul Stomp Rap Feature!]
+[Vocalist - Crisp 105 BPM 8-bar tight-rhyming gritty soul flow]
+(You're gonna wish you never shorted me!) Margin calls ringing while the panic hit the floor
+Weak hands dumping bargains straight out of the door
+I held my breath underwater, studying the core
+Stacking ${stockListEn} while the headlines screamed war
+Every brutal drawdown sharpened up my sight
+Built an iron fortress in the middle of the night
+When the volume flipped green and broke above the line
+That deep-water grit turned into pure gold shine!
+
+[Chorus: Full Thunderous Drums, Gospel Choir & Raw Powerhouse Vocals!]
+[Female Vocalist + Full Gospel Choir]
+${hookLineEn}
+Holding ${stockListEn} strong while the nervous traders weep!
+
+[Bridge: Stripped-Back Handclaps Only & Gospel Call-and-Response Climax!]
+[Female Vocalist + Gospel Choir]
+(Handclaps only!) Throw your shorts through every open door!
+Count the green candles rising from the floor!
+Turn my drawdown into fire—watch the breakout roar!
+
+[Final Chorus: Maximum Gospel Soul & Stomping Drum Explosion!]
+[Female Vocalist + Full Gospel Choir]
+${hookLineEn}
+Stacking ${stockListEn} past the storm—Rolling in the deep!
+
+[Outro: Final Stomping Drum Hit & Soulful Vocal Echo]
+(Rolling in the deep... forged in fire, born to win!)
+[End]`;
+
+  return {
+    zh: {
+      title: "深水洗盤裡的怒火 (Rolling in the Deep / 105 BPM 藍調靈魂戰鼓反擊神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI藍調靈魂】《深水洗盤裡的怒火》｜致敬 Adele〈Rolling in the Deep〉！105 BPM 戰鼓福音絕地反擊神曲`,
+        `《深水洗盤裡的怒火》Rolling in the Deep｜「在深水區低接反殺空頭！」105 BPM 撕裂靈魂戰歌`,
+        `別小看扛過股災的散戶！🔥🥁 致敬葛萊美神曲〈Rolling in the Deep〉最震撼台美股反擊神曲！`
+      ],
+      ytDesc: `🔥🥁「我們本可擁有一切！(We could have had it all!) 在深水洗盤裡翻滾淬鍊絕不妥協！(Rolling in the deep!)」
+致敬 Adele 橫掃葛萊美的 105 BPM 藍調靈魂神曲〈Rolling in the Deep〉，這首《深水洗盤裡的怒火》獻給每一位熬過跌破年線恐慌、在深水區分批低接 ${stockList} 迎來絕地大反攻的狠角色！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM C 小調悶音木吉他刷弦 × 震撼地板跺腳戰鼓 × 澎湃福音大合唱
+• 撕裂爆發靈魂副歌：「${hookLineZh}」
+• Adele 風格渾厚女聲 × 105 BPM 藍調戰鼓八連押復仇說唱！
+
+💬 你最難忘的一次「在深水區勇敢低接、最後大賺反殺」是哪一檔？留言區分享 🔥📈！
+
+#台股 #美股 #RollingInTheDeep #Adele #藍調靈魂 #深水低接 #絕地反擊 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "深水洗盤裡的怒火 (Rolling in the Deep / Deep-Water Comeback Soul Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Rolling in the Deep Drawdown (Adele Stock Market Parody) | 105 BPM Blues-Soul Gospel Comeback Anthem`,
+        `"Forged in the Deep!" 🔥🥁 Buying Quality Stocks Underwater While Bears Celebrate Early`,
+        `Blues-Soul Short Squeeze! 🎸📈 105 BPM Stomp & Gospel Choir Trader Anthem`
+      ],
+      ytDesc: `🔥🥁 "We could have had it all—rolling in the deep! Holding ${stockListEn} strong while the nervous traders weep!"
+Inspired by Adele's iconic 105 BPM blues-soul smash "Rolling in the Deep", this powerhouse anthem celebrates surviving brutal drawdowns and roaring back stronger!
+
+🎧 Track Highlights:
+• ${bpm} BPM C minor muted acoustic guitar, thunderous floor-tom stomps & soaring gospel choir
+• Explosive Soul Hook: "${hookLineEn}"
+• Raw powerhouse vocals paired with a gritty 8-bar blues-soul stomp rap verse!
+
+💬 What was your greatest underwater comeback trade? Drop your ticker below 🔥📈!
+
+#RollingInTheDeep #Adele #BluesSoul #ComebackTrade #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildAvaMaxSaltPackage(p, bpm, flags) {
@@ -16086,6 +16272,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "adele-rollingdeep") {
+    return buildAdeleRollingDeepPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "avamax-salt") {
     return buildAvaMaxSaltPackage(p, bpm, {
       hasNvda,
@@ -17055,6 +17252,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "adele-rollingdeep": "epic-anthem",
   "avamax-salt": "dark-club",
   "chainsmokers-justlikethis": "epic-anthem",
   "script-halloffame": "epic-anthem",
