@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "FM7MFYoylVs": {
+    title: "The Chainsmokers & Coldplay《Something Just Like This》103 BPM Future Bass × 我只想穩穩賺，就像這樣",
+    bpm: 103,
+    preset: "chainsmokers-justlikethis",
+    vibe: "標誌性 103 BPM B 小調溫暖電鋼琴前奏轉 The Chainsmokers 寬廣迷幻 Future Bass 鋸齒合成器 Drop × Chris Martin 溫柔英倫嗓音（「我不要當神話英雄在K線裡硬扛，我要的就只是這樣！Something just like this! Doo-doo-doo!」）× Coldplay 史詩電吉他 Solo，唱出佛系複利的極致浪漫！",
+    dna: ["🎹 103 BPM B小調溫暖電鋼琴×Future Bass Drop", "✨ \"Something Just Like This!\" 佛系穩穩賺", "🎸 Coldplay 史詩清亮電吉他 Solo×萬人星海", "🎤 溫柔英倫敘事男聲×八連押複利說唱"]
+  },
   "mk48xRzuNvA": {
     title: "The Script ft. will.i.am《Hall of Fame (名人堂)》85 BPM 史詩鋼琴交響 × 站上股神名人堂 (小散戶逆襲聖歌)",
     bpm: 85,
@@ -468,6 +475,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "chainsmokers-justlikethis": {
+    nameZh: "✨ The Chainsmokers & Coldplay《Something Just Like This》風：103 BPM Future Bass ×「我只想穩穩賺，就像這樣」複利神曲 (103 BPM)",
+    defaultBpm: 103,
+    sunoStyleZh:
+      "Euphoric Future Bass & Arena Electropop Anthem (The Chainsmokers & Coldplay 'Something Just Like This' style), {BPM} BPM, B minor warm dreamy electric piano chords building into lush sidechained Future Bass supersaw synth drops, bright Coldplay-style soaring electric guitar solo, and stadium claps, warm British-style male Mandarin-English vocalist singing the heartfelt hook ('我要的就只是這樣！I want something just like this! Doo-doo-doo!') paired with a smooth reflective compounding rap verse",
+    sunoStyleEn:
+      "Euphoric Future Bass & Arena Electropop Anthem (The Chainsmokers & Coldplay 'Something Just Like This' style), {BPM} BPM, B minor warm dreamy electric piano chords building into lush sidechained Future Bass supersaw synth drops, bright Coldplay-style soaring electric guitar solo, and stadium claps, warm British-style male vocalist singing the iconic hook ('Oh, I want something just like this! Doo-doo-doo!') paired with a smooth compounding rap verse",
+    sunoExclude: "heavy metal distortion, aggressive screaming, dark horror drone, sad funeral organ, hardcore gabber",
+    dnaTags: ["🎹 103 BPM B小調溫暖電鋼琴×Future Bass Drop", "✨ \"Something Just Like This!\" 佛系穩穩賺", "🎸 Coldplay 史詩清亮電吉他 Solo×萬人星海", "🎤 溫柔英倫敘事男聲×八連押複利說唱"]
+  },
   "script-halloffame": {
     nameZh: "🏆 The Script ft. will.i.am《Hall of Fame》風：85 BPM 史詩鋼琴交響 ×「站上股神名人堂」小散戶逆襲聖歌 (85 BPM)",
     defaultBpm: 85,
@@ -1142,8 +1159,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "script-halloffame",
-  bpm: 85,
+  preset: "chainsmokers-justlikethis",
+  bpm: 103,
   topics: new Set([
     "taiex1079Plunge",
     "pqcCyberRally",
@@ -4132,6 +4149,177 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildChainsmokersJustLikeThisPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "我不要當什麼神話英雄在K線裡拼命硬扛，我要的就只是這樣！(I want something just like this!) Doo-doo-doo, doo-doo-doo!";
+  const hookLineEn =
+    currentState.customHook ||
+    "Just a steady winning trend I can hold and never miss—Oh, I want something just like this! Doo-doo-doo, doo-doo-doo!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、中華資安";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, CHT Security";
+
+  const lyricsZh = `[Intro: Warm 103 BPM B Minor Dreamy Electric Piano Chords & Soft Finger Snaps (${bpm} BPM)]
+[Male Vocalist - Warm Chris Martin British Style]
+(Doo-doo-doo, doo-doo-doo... 不必當少年股神，穩穩複利就像這樣！)
+
+[Verse 1: Intimate Storytelling Vocals Over Pulsing Warm Piano]
+[Male Vocalist]
+我讀過華爾街的神話跟無數投資筆記
+巴菲特的複利奇蹟，還有索羅斯的精準狙擊
+少年股神三天翻倍，量化機構的超級算力
+可我照鏡子看了看，我根本沒有那種超能力！
+
+[Pre-Chorus: Rising Snare & Warm Synth Swell]
+[Male Vocalist]
+市場問我想去哪裡，想承擔多大的風險重量？
+我說我不要什麼奇蹟神話，只想睡得安穩心不慌！
+
+[Chorus: Lush Euphoric Future Bass Supersaw Drop & Iconic "Doo-Doo-Doo!"]
+[Male Vocalist + Dreamy Vocal Chops]
+${hookLineZh}
+只要一檔看懂的龍頭好股，陪我把資產慢慢養壯！
+抱著 ${stockList} 穩穩領航，財富自由就像這樣！
+
+[Verse 2: Smooth 103 BPM Dreamy Future Bass Rap Feature!]
+[Male Vocalist / Rapper - Smooth 103 BPM 8-bar tight-rhyming reflective flow]
+(Oh, I want something just like this!) 別人整天追高殺低，盯著當沖五分線滿頭大汗
+我卻泡杯熱咖啡，看著 ${stockList} 的季報安心吃飯
+不羨慕誰靠期權一夜暴富，也不怕盤中洗盤風雲變幻
+每月薪水定期定額投入，讓時間當我最強的複利夥伴
+沒有內線消息也沒關係，好公司的護城河最值得稱讚
+把噪音跟焦慮全都關掉，心態穩住才不會被主力騙單
+走過牛熊交替的春夏秋冬，帳戶曲線悄悄一路往上攀
+原來最頂級的投資浪漫，就是這種不慌不忙的簡單！
+
+[Chorus: Full Sidechained Future Bass Supersaw & Stadium Claps!]
+[Male Vocalist + Layered Harmonies]
+${hookLineZh}
+陪著 ${stockList} 走過風浪，穩穩翻倍就像這樣！
+
+[Bridge: Soaring Coldplay-Style Electric Guitar Solo & Starlight Arena Build!]
+[Instrumental Break: Bright Echoing Arena Electric Guitar Solo]
+[Male Vocalist + Stadium Choir]
+不需要超能力，也能把未來親手打開！
+穩穩抱著對的標的，就是最耀眼的王牌！
+
+[Final Chorus: Maximum Euphoric Future Bass + Electric Guitar Climax!]
+[Male Vocalist + Full Arena Singalong]
+${hookLineZh}
+手握 ${stockList} 穩穩長大—Oh, I want something just like this!
+
+[Outro: Warm Electric Piano & Vocal Chops Fade]
+(Doo-doo-doo, doo-doo-doo... 穩穩複利，就像這樣！)
+[End]`;
+
+  const lyricsEn = `[Intro: Warm 103 BPM B Minor Dreamy Electric Piano Chords & Soft Finger Snaps (${bpm} BPM)]
+[Male Vocalist - Warm Chris Martin British Style]
+(Doo-doo-doo, doo-doo-doo... No superhero hype, just steady wealth like this!)
+
+[Verse 1: Intimate Storytelling Vocals Over Pulsing Warm Piano]
+[Male Vocalist]
+I've been reading books of Wall Street legends old and bold
+Buffett's compounding empires and Soros strikes of gold
+Quant machines with lightning speed, day-traders hitting highs
+Clearly I don't see myself up in those mythic skies!
+
+[Pre-Chorus: Rising Snare & Warm Synth Swell]
+[Male Vocalist]
+She said, where'd you wanna go? How much risk you wanna take?
+I'm not looking for a gamble or a lucky lottery break!
+
+[Chorus: Lush Euphoric Future Bass Supersaw Drop & Iconic "Doo-Doo-Doo!"]
+[Male Vocalist + Dreamy Vocal Chops]
+${hookLineEn}
+Some simple compounder, something I can trust like this!
+Holding ${stockListEn}—I want something just like this!
+
+[Verse 2: Smooth 103 BPM Dreamy Future Bass Rap Feature!]
+[Male Vocalist / Rapper - Smooth 103 BPM 8-bar tight-rhyming reflective flow]
+(Oh, I want something just like this!) Folks sweating over zero-DTE options losing sleep at night
+While I sip my morning coffee keeping my horizon bright
+No secret insider tips, no chasing hype or meme
+Just stacking ${stockListEn} inside a steady compounding dream
+Dollar-costing every month through the sunshine and the rain
+Letting quality and earnings wash away the choppy pain
+No superhero powers needed just to beat the noisy game
+Calm conviction in my pocket—quiet wealth instead of fame!
+
+[Chorus: Full Sidechained Future Bass Supersaw & Stadium Claps!]
+[Male Vocalist + Layered Harmonies]
+${hookLineEn}
+Holding ${stockListEn}—I want something just like this!
+
+[Bridge: Soaring Coldplay-Style Electric Guitar Solo & Starlight Arena Build!]
+[Instrumental Break: Bright Echoing Arena Electric Guitar Solo]
+[Male Vocalist + Stadium Choir]
+No magic crystal ball, just patience and the plan
+Holding steady through the storm—building wealth the way I can!
+
+[Final Chorus: Maximum Euphoric Future Bass + Electric Guitar Climax!]
+[Male Vocalist + Full Arena Singalong]
+${hookLineEn}
+Stacking ${stockListEn} year by year—Oh, I want something just like this!
+
+[Outro: Warm Electric Piano & Vocal Chops Fade]
+(Doo-doo-doo, doo-doo-doo... Something just like this!)
+[End]`;
+
+  return {
+    zh: {
+      title: "我只想穩穩賺，就像這樣 (Something Just Like This / 103 BPM Future Bass 佛系複利聖歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI夢幻電音】《我只想穩穩賺，就像這樣》｜致敬 Chainsmokers & Coldplay〈Something Just Like This〉！佛系存股神曲 (${bpm} BPM)`,
+        `《我只想穩穩賺，就像這樣》Something Just Like This｜「不必當少年股神，穩穩複利就像這樣！」103 BPM Future Bass 聖歌`,
+        `不當衝也能財富自由！✨🎸 致敬破 23 億神曲〈Something Just Like This〉最治癒台美股複利神曲！`
+      ],
+      ytDesc: `✨🎸「我不要當什麼神話英雄在K線裡拼命硬扛，我要的就只是這樣！(I want something just like this!) Doo-doo-doo!」
+致敬 The Chainsmokers & Coldplay 經典 103 BPM Future Bass 聖歌〈Something Just Like This〉，這首《我只想穩穩賺，就像這樣》獻給每一位不追高不躁進、定期定額抱緊 ${stockList} 享受安穩複利的聰明投資人！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM B 小調溫暖夢幻電鋼琴前奏 × 寬廣 Future Bass Supersaw 合成器 Drop
+• 超治癒洗腦副歌：「${hookLineZh}」
+• 溫柔英倫男聲 × 八連押佛系複利說唱 × Coldplay 風格史詩清亮電吉他 Solo！
+
+💬 你最想「不慌不忙穩穩抱十年」的安心好股是哪一檔？留言區分享 ✨📈！
+
+#台股 #美股 #SomethingJustLikeThis #Chainsmokers #Coldplay #FutureBass #定期定額 #佛系投資 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "我只想穩穩賺，就像這樣 (Something Just Like This / Steady Compounding Future Bass)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Something Just Like This (Steady Compounding Future Bass Parody) | 103 BPM Chainsmokers & Coldplay Style`,
+        `"No Superhero Hype!" ✨🎸 103 BPM Future Bass Anthem for Calm Long-Term Investors`,
+        `Quiet Wealth Over Gambling! 🎹📈 Euphoric Electropop & Arena Guitar Trader Anthem`
+      ],
+      ytDesc: `✨🎸 "Just a steady winning trend I can hold and never miss—Oh, I want something just like this! Doo-doo-doo!"
+Inspired by The Chainsmokers & Coldplay's iconic 103 BPM Future Bass anthem "Something Just Like This", this feel-good track celebrates calmly compounding ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM B minor warm electric piano intro dropping into lush Future Bass supersaw chords
+• Iconic Feel-Good Hook: "${hookLineEn}"
+• Warm British-style vocals, smooth 8-bar compounding rap & soaring arena electric guitar solo!
+
+💬 Which steady compounder lets you sleep peacefully at night? Drop your ticker below ✨📈!
+
+#SomethingJustLikeThis #TheChainsmokers #Coldplay #FutureBass #LongTermInvesting #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildScriptHallOfFamePackage(p, bpm, flags) {
@@ -15711,6 +15899,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "chainsmokers-justlikethis") {
+    return buildChainsmokersJustLikeThisPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "script-halloffame") {
     return buildScriptHallOfFamePackage(p, bpm, {
       hasNvda,
@@ -16658,6 +16857,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "chainsmokers-justlikethis": "epic-anthem",
   "script-halloffame": "epic-anthem",
   "olly-thatgirl": "jazz-chill",
   "cascada-everytimewetouch": "dark-club",
