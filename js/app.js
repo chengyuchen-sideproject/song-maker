@@ -1363,8 +1363,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "asher-herewithyou",
-  bpm: 130,
+  preset: "onerepublic-countingstars",
+  bpm: 122,
   topics: new Set([
     "us23hTrading",
     "nvda10qStorm",
