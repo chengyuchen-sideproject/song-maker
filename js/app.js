@@ -1543,7 +1543,7 @@ const TRADING_KEYWORD_ENGINE = {
     zh: [
       "皮衣男黃仁勳再次登台點火，輝達 Blackwell 算力把空頭防線徹底踏破",
       "看輝達 GPU 訂單排到明年，AI 算力就是這場牛市最硬的底氣與尊嚴",
-      "那斯達克夜盤只看輝達臉色，皮衣刀客一揮手就是千億美元的市值翻騰"
+      "那斯達克夜盤全看輝達臉色翻騰，皮衣刀客一揮手就是千億市值的震盪狂奔"
     ],
     en: [
       "Leather-jacket Jensen steps back on stage, Nvidia Blackwell compute burning through the short-sellers' cage",
@@ -1556,12 +1556,12 @@ const TRADING_KEYWORD_ENGINE = {
   tsmc: {
     zh: [
       "台積電 CoWoS 先進封裝產能全開，護國神山的晶圓護城河誰也跨不過來",
-      "二三三零跳空站上千元大關，台積電 ADR 在美股夜盤先把多頭號角吹響",
+      "二三三零先進製程稱霸全球無人能擋，台積電 ADR 在美股夜盤先把多頭號角吹響",
       "外資認錯回補台積電幾萬張，兩奈米製程的信仰在Ｋ線圖上閃閃發亮"
     ],
     en: [
       "TSMC CoWoS packaging running at full speed, the Silicon Shield moat is everything the bulls need",
-      "2330 gapping up past the thousand-dollar mark, TSMC ADR lighting up the Wall Street dark",
+      "2330 dominating leading-edge silicon without a peer, TSMC ADR lighting up the Wall Street cheer",
       "Foreign funds panic-buying TSMC shares back, 2nm wafer dominance leading the attack"
     ],
     tagZh: "#台積電 #2330 #CoWoS",
@@ -1569,12 +1569,12 @@ const TRADING_KEYWORD_ENGINE = {
   },
   whipsaw: {
     zh: [
-      "昨天單日暴漲三千三百點創下奇蹟，今天又重挫兩千點把浮額洗到脫皮",
-      "大盤像坐上失速雲霄飛車，早盤開高五百點尾盤卻翻黑殺得措手不及",
-      "史詩級的千點振幅天天上演，多空雙巴的盤面只留給有心臟的人掌舵"
+      "昨天單日暴漲千點創下奇蹟，今天又翻臉重挫把浮額洗到脫皮",
+      "大盤像坐上失速雲霄飛車急轉直下，早盤開高五百點尾盤翻黑把追高族全部痛打",
+      "史詩級的千點振幅天天輪番上演，多空雙巴的盤面只有鐵心臟敢留下冒險"
     ],
     en: [
-      "Three thousand three hundred points rally yesterday, two thousand points crash today shaking weak hands away",
+      "Massive thousand-point rally lighting up yesterday, brutal flush today shaking every weak hand away",
       "Market riding a runaway rollercoaster track, opening up five hundred before a brutal afternoon smack",
       "Thousand-point daily swings becoming the norm, only iron stomachs survive this whipsaw storm"
     ],
@@ -1583,17 +1583,17 @@ const TRADING_KEYWORD_ENGINE = {
   },
   tariff: {
     zh: [
-      "半夜一則關稅推文突襲夜盤，聯準會鮑爾的鷹派降息劇本還在反覆試探",
-      "關稅壁壘與通膨數據連環開槍，華爾街在降息碼數的博弈裡徹夜未眠",
+      "半夜一則關稅推文突襲夜盤，聯準會的利率鷹派劇本還在反覆試探",
+      "關稅壁壘與通膨數據連環開槍，華爾街在利率博弈的夜裡緊張到天亮",
       "白宮關稅風暴吹亂全球供應鏈，我們在非農數據與利率點陣圖裡找買點"
     ],
     en: [
-      "Midnight tariff tweets ambushing the futures screen, while Powell plays his hawkish-cut routine",
+      "Midnight tariff tweets ambushing the futures screen, while the Fed plays out its hawkish rate routine",
       "Tariff walls and CPI numbers firing back to back, Wall Street losing sleep on the interest-rate track",
       "Trade-war headlines shaking up the supply chain, hunting entries through the Fed dot-plot rain"
     ],
-    tagZh: "#關稅戰 #聯準會降息",
-    tagEn: "#TariffWar #FedRateCut"
+    tagZh: "#關稅戰 #聯準會利率",
+    tagEn: "#TariffWar #FedRatePolicy"
   },
   squeeze: {
     zh: [
@@ -1611,26 +1611,26 @@ const TRADING_KEYWORD_ENGINE = {
   },
   etf: {
     zh: [
-      "高股息 ETF 溢價破發，00940 的自救會在股版排隊買單",
+      "高股息 ETF 溢價回落跌破淨值關，追高套牢的自救會在股版排隊取暖",
       "千億規模 ETF 換股潮引爆土洋對作，吃豆腐的散戶反被投信結帳洗落",
       "月月配息的口號喊得震天響，左手配右手還不如抓緊主升段的成長浪"
     ],
     en: [
-      "High-dividend ETFs breaking below NAV, retail bagholders praying at the close",
+      "High-dividend ETFs sliding under NAV low, retail bagholders praying for a bounce to show",
       "Billion-dollar ETF rebalancing sparks a turf war, front-running retail left bleeding on the floor",
       "Monthly dividend hype echoing everywhere, while growth-stock breakouts leave bagholders there"
     ],
-    tagZh: "#高股息ETF #00940",
+    tagZh: "#高股息ETF #換股潮",
     tagEn: "#DividendETF #RetailBagholder"
   },
   daytrade: {
     zh: [
       "無本當沖搶那幾個 tick 的價差，撮合排隊在九點零一分生死交叉",
-      "當沖客盯著江波圖秒進秒出，手續費跟證交稅算下來到底幫誰打了一整年工",
-      "早盤急拉追進去想搶帽子，結果現股當沖翻黑留倉不起只能在尾盤含淚砍單"
+      "當沖客盯著江波圖瘋狂秒進秒出，手續費和證交稅算完才知都在幫券商造富",
+      "早盤急拉追進去想搶帽子翻番，結果翻黑留倉不起尾盤只能含淚砍單"
     ],
     en: [
-      "Zero-capital day-trading scalping every tick, queue orders clashing at 9:01 AM",
+      "Zero-capital day-trading scalping every tick, nine-oh-one order queues moving lightning quick",
       "Scalpers glued to one-minute charts in and out, paying commissions while drowning in doubt",
       "Chased the morning spike for a quick hat-grab, trapped at the close taking a brutal loss stab"
     ],
@@ -1644,7 +1644,7 @@ const TRADING_KEYWORD_ENGINE = {
       "維持率保衛戰在下午兩點開打，不想被券商砍在阿呆谷就只能忍痛補錢加碼"
     ],
     en: [
-      "Margin maintenance crashing under 130 percent, liquidation SMS colder than the winter rain",
+      "Margin maintenance crashing under one-thirty again, liquidation SMS colder than the winter rain",
       "Back-to-back limit-downs triggering forced liquidation, retail margin washout marks the bottom formation",
       "Margin-call defense line at 2 PM sharp, wire more collateral or get dumped in the dark"
     ],
@@ -1654,11 +1654,11 @@ const TRADING_KEYWORD_ENGINE = {
   settlement: {
     zh: [
       "T加2 交割款還差幾十萬，營業員的奪命連環叩讓人手心流汗",
-      "上午十點銀行扣款倒數計時，差一點違約交割的驚魂記在交易室裡真實上演",
+      "上午十點銀行扣款倒數計時逼近眼簾，差點違約交割的驚魂記在交易室真實上演",
       "當沖沖過頭忘了算交割水位，四處調頭寸才懂得敬畏市場不能只靠一張嘴"
     ],
     en: [
-      "T-plus-2 settlement clock ticking down, broker's phone calls ringing off the hook",
+      "T-plus-2 settlement clock ticking by the book, broker's phone calls ringing loud right off the hook",
       "10 AM wire deadline counting down fast, dodging a settlement default by a razor-thin cast",
       "Over-leveraged day trades forgot the cash floor, scrambling for liquidity before they lock the door"
     ],
@@ -1681,9 +1681,9 @@ const TRADING_KEYWORD_ENGINE = {
   },
   wick: {
     zh: [
-      "那根天地針長下影線剛掃掉我的停損點，馬上假跌破真穿頭拉上雲端",
-      "主力刻意畫出破底長下影線洗出帶血籌碼，收盤卻拉回五日線上笑看風雲",
-      "避雷針長上影線以為要見頂，結果隔天跳空開高直接把所有仙人指路變成噴出"
+      "那根天地針長下影線剛掃掉我的停損關，馬上假跌破真穿頭直接拉上雲端",
+      "主力刻意畫出破底長下影線洗出帶血籌碼陣，收盤卻拉回五日線上笑看風雲翻身",
+      "避雷針長上影線騙大家以為行情已經見頂，隔天跳空開高直接把仙人指路拉成飆漲行情"
     ],
     en: [
       "That nasty stop-hunt lower wick swept my exit clean, fake breakdown into a vertical green machine",
@@ -1751,9 +1751,9 @@ const TRADING_KEYWORD_ENGINE = {
   },
   options: {
     zh: [
-      "台指夜盤多空雙巴洗到脫皮，選擇權莊家精算著最大痛點收割權利金",
-      "外資期貨空單三萬口只是避險障眼法，看懂選擇權買權賣權未平倉量才知真方向",
-      "隱含波動率飆升讓權利金貴得離譜，莊家雙賣收租卻在突破大行情裡踢到鐵板"
+      "台指夜盤多空雙巴把心態洗到見底，選擇權莊家精算最大痛點笑著收割權利金利益",
+      "外資期貨空單三萬口只是避險偽裝，看懂選擇權未平倉量支撐牆才知真正方向",
+      "隱含波動率飆升讓權利金貴得離譜難猜，莊家雙賣收租卻在突破大行情裡直接翻車重摔"
     ],
     en: [
       "Night session futures chopping both sides raw, options market makers pinning Max Pain by law",
@@ -1989,7 +1989,7 @@ const TRADING_KEYWORD_ENGINE = {
   },
   wendys: {
     zh: [
-      "看對帳單從賓士變成國產車再變成腳踏車，麥當勞跟溫蒂漢堡的大夜班排班表已經填好名字",
+      "看對帳單從賓士縮水成國產車再到腳踏車排隊，麥當勞跟溫蒂漢堡的大夜班已經替我留好職位",
       "大安森林公園的第一排紙箱位已經被預約滿，今晚跌停鎖死只好去跟街友借半塊厚紙板",
       "昨天還在群組看豪宅型錄挑車位，今天歐印翻車直接上網投履歷問薯條要怎麼炸才脆"
     ],
@@ -2004,8 +2004,8 @@ const TRADING_KEYWORD_ENGINE = {
   inverse: {
     zh: [
       "股版冥燈一出手連護國神山都要抖三抖，全體起立致敬東方神秘反指標的精準摸頭",
-      "看到名嘴網紅高喊滿倉抄底我就知道還沒跌完，跟著冥燈反著做別墅直接靠大海",
-      "不管是丸子還是折折只要在山頂喊多，那根反指標避雷針比任何技術線型都還要準確"
+      "看到名嘴網紅高喊滿倉抄底就知還沒見底開擺，跟著冥燈反著操作別墅直接靠大海",
+      "不管是丸子還是折折只要在山頂高調喊多，那根反指標避雷針比所有技術線型都更準確閃爍"
     ],
     en: [
       "When the famous forum jinx calls the bottom even blue-chips shake, inverse the guru is the easiest money you'll ever make",
@@ -2831,6 +2831,53 @@ function shuffleArray(arr) {
   return copy;
 }
 
+const VARIANT_QUEUE_STORAGE_KEY = "songMakerVariantQueues_v2";
+let persistedVariantQueues = null;
+
+function loadVariantQueues() {
+  if (persistedVariantQueues) return persistedVariantQueues;
+  try {
+    const raw = window.localStorage.getItem(VARIANT_QUEUE_STORAGE_KEY);
+    persistedVariantQueues = raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    persistedVariantQueues = {};
+  }
+  return persistedVariantQueues;
+}
+
+function saveVariantQueues() {
+  try {
+    if (persistedVariantQueues) {
+      window.localStorage.setItem(VARIANT_QUEUE_STORAGE_KEY, JSON.stringify(persistedVariantQueues));
+    }
+  } catch (e) {
+    // 忽略隱私模式或儲存空間限制
+  }
+}
+
+// 嚴格無重複輪播佇列：確保每個關鍵字的 3~4 組押韻句型都會輪流出現完一輪才會重新洗牌，且新一輪首句不與上一輪末句重複
+function consumeNextVariantIndex(key, maxLen) {
+  if (!maxLen || maxLen <= 1) return 0;
+  const store = loadVariantQueues();
+  let rec = store[key];
+  if (!rec || !Array.isArray(rec.queue) || rec.len !== maxLen) {
+    rec = { queue: [], last: -1, len: maxLen };
+  }
+  if (rec.queue.length === 0) {
+    const fresh = shuffleArray(Array.from({ length: maxLen }, (_, idx) => idx));
+    if (fresh.length > 1 && fresh[0] === rec.last) {
+      const swapIdx = 1 + Math.floor(Math.random() * (fresh.length - 1));
+      [fresh[0], fresh[swapIdx]] = [fresh[swapIdx], fresh[0]];
+    }
+    rec.queue = fresh;
+  }
+  const next = rec.queue.shift();
+  rec.last = next;
+  store[key] = rec;
+  saveVariantQueues();
+  return next;
+}
+
 function pickNonRepeatingIndex(maxLen, prevIdx) {
   if (!maxLen || maxLen <= 1) return 0;
   let next = Math.floor(Math.random() * maxLen);
@@ -2892,15 +2939,15 @@ function randomizeSongKeywords(notify = true) {
   currentState.topicOrder = shuffleArray([...picked]);
   currentState.randomSeed = Date.now() + Math.floor(Math.random() * 100000);
 
-  // 為每個關鍵字隨機挑選與上次不重複的歌詞句型版本 + 獨立微調種子
+  // 僅針對本次實際抽中的關鍵字推進跨首歌無重複輪播佇列，確保每個關鍵字的 3~4 套押韻歌詞輪流登場不重複
   const prevVMap = currentState.variantMap || {};
   const prevMicro = currentState.microVariantMap || {};
-  const vMap = {};
-  const microMap = {};
-  ALL_TOPIC_KEYS.forEach((k) => {
+  const vMap = { ...prevVMap };
+  const microMap = { ...prevMicro };
+  picked.forEach((k) => {
     const entry = TRADING_KEYWORD_ENGINE[k];
     const len = entry && Array.isArray(entry.zh) ? entry.zh.length : 3;
-    vMap[k] = pickNonRepeatingIndex(len, prevVMap[k]);
+    vMap[k] = consumeNextVariantIndex(k, len);
     microMap[k] = pickNonRepeatingIndex(12, prevMicro[k]);
   });
   currentState.variantMap = vMap;
@@ -2977,7 +3024,7 @@ function bindEvents() {
         const len = entry && Array.isArray(entry.zh) ? entry.zh.length : 3;
         if (!currentState.variantMap) currentState.variantMap = {};
         if (!currentState.microVariantMap) currentState.microVariantMap = {};
-        currentState.variantMap[topic] = pickNonRepeatingIndex(len, currentState.variantMap[topic]);
+        currentState.variantMap[topic] = consumeNextVariantIndex(topic, len);
         currentState.microVariantMap[topic] = pickNonRepeatingIndex(12, currentState.microVariantMap[topic]);
         if (!currentState.topicOrder) currentState.topicOrder = [];
         if (!currentState.topicOrder.includes(topic)) {
@@ -18523,16 +18570,21 @@ function applySubtleMicroVariation(line, lang, vibeKey, key, microIdx, posInGrou
   const seed = hashStringSeed(`${currentState.preset}:${key}:${microIdx}:${posInGroup}`);
   let out = line;
 
-  // 1. 細微詞彙微調（最多替換 1 處，保持自然韻律與語意，消除千篇一律的複製貼上感）
+  // 1. 細微詞彙微調（最多替換 1 處，並嚴格保護句尾押韻區，避免破壞原本工整的韻腳）
   const swaps = lang === "zh" ? MICRO_SWAPS_ZH : MICRO_SWAPS_EN;
   if (seed % 3 !== 0) {
     const startIdx = seed % swaps.length;
+    const safePrefix =
+      lang === "zh"
+        ? out.slice(0, Math.max(0, out.length - 3))
+        : out.slice(0, Math.max(0, out.lastIndexOf(" ")));
+    const rhymeTail = out.slice(safePrefix.length);
     for (let i = 0; i < swaps.length; i++) {
       const [fromWord, candidates] = swaps[(startIdx + i) % swaps.length];
-      if (out.includes(fromWord)) {
+      if (safePrefix.includes(fromWord)) {
         const replacement = candidates[(seed + microIdx) % candidates.length];
         if (replacement !== fromWord) {
-          out = out.replace(fromWord, replacement);
+          out = safePrefix.replace(fromWord, replacement) + rhymeTail;
         }
         break;
       }
@@ -18574,6 +18626,44 @@ function insertBeforeFirstMatch(text, patterns, insertion) {
     }
   }
   return `${text}\n${insertion}`;
+}
+
+// 常見中文句尾韻母群組映射，讓跨關鍵字拼接同段時優先將同韻／近韻句相鄰排列，保持饒舌連押流暢度
+const ZH_RHYME_GROUPS = [
+  ["ang", "場亮撞妄巷創傷光港浪牆強響張方向上央方王藏亮堂漲茫檔長搶網"],
+  ["an", "關面震撼緩山探汗演單翻板暖滿犯端盤戰岸翻散看反站萬換暗淡綻"],
+  ["ao", "報叫掉逃燒目標躁爆泡嘯高潮跑票炒套笑跳號導造道傲考早好老少"],
+  ["ai", "牌來猜擺開來外彩海嗨擺愛態快賣買在派台裁改債呆敗摔抬栽待"],
+  ["i", "禮底期績契利起皮奇及息喜地力氣器意密戲利器逼急移迷離集局"],
+  ["eng", "鋒中動通騰奔情明聽停頂醒零靜贏冷等猛層稱風夢空痛衝松龍"],
+  ["ou", "頭抖手走收後透救守口樓流久球牛留修秀優游抽愁酒休"],
+  ["u", "出富路步怒哭輸毒毒土護度股主舞苦補賭錄毒屋突無阻數"],
+  ["a", "差叉打碼殺怕塌炸抓拉發下大化假把價架花掛法壓踏"]
+];
+
+function getZhRhymeBucket(line) {
+  const cleaned = (line || "").replace(/[！!？?。，,、；;：:（）()\s\.…~～「」『』]/g, "");
+  const lastChar = cleaned.slice(-1);
+  if (!lastChar) return "other";
+  for (const [bucket, chars] of ZH_RHYME_GROUPS) {
+    if (chars.includes(lastChar)) return bucket;
+  }
+  return `char_${lastChar}`;
+}
+
+function sortGroupIndicesByRhyme(start, end, rawZh) {
+  const indices = [];
+  for (let i = start; i < end; i++) indices.push(i);
+  if (indices.length <= 2) return indices;
+  const buckets = new Map();
+  indices.forEach((idx) => {
+    const b = getZhRhymeBucket(rawZh[idx]);
+    if (!buckets.has(b)) buckets.set(b, []);
+    buckets.get(b).push(idx);
+  });
+  // 將同韻句數 >= 2 的群組優先相鄰排列，增強跨句押韻感
+  const sortedGroups = [...buckets.values()].sort((a, b) => b.length - a.length);
+  return sortedGroups.flat();
 }
 
 function injectExtraTradingBars(pkg) {
@@ -18667,12 +18757,14 @@ function injectExtraTradingBars(pkg) {
     }
 
     const formatGroup = (start, end, lang) => {
-      const len = end - start;
+      const orderedIndices = sortGroupIndicesByRhyme(start, end, rawZh);
+      const len = orderedIndices.length;
       const lines = [];
-      for (let i = start; i < end; i++) {
+      for (let pos = 0; pos < len; pos++) {
+        const i = orderedIndices[pos];
         const src = lang === "zh" ? rawZh[i] : rawEn[i];
         const meta = rawMeta[i];
-        lines.push(applySubtleMicroVariation(src, lang, vibeKey, meta.key, meta.microIdx, i - start, len));
+        lines.push(applySubtleMicroVariation(src, lang, vibeKey, meta.key, meta.microIdx, pos, len));
       }
       return lines;
     };
