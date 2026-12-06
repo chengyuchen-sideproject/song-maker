@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "cSnkWzZ7ZAA": {
+    title: "Flo Rida《Whistle》104 BPM 陽光木吉他口哨 × 吹響多頭的哨音 (輕鬆數錢佛系贏家神曲)",
+    bpm: 104,
+    preset: "florida-whistle",
+    vibe: "標誌性 104 BPM A 小調／C 大調陽光清爽木吉他掃弦、史上最洗腦口哨主旋律與輕快 Pop-Rap 節奏 × 慵懶自信副歌（「吹響多頭的哨音，Let me know! Blow the bull-run whistle, baby! 跟著陽光節奏慢慢佈局絕不急躁，紅K一路起飛我們吹著口哨數鈔票！」）× Flo Rida 風格八連押輕鬆派對說唱！",
+    dna: ["😙 104 BPM 史上最洗腦陽光口哨主旋律", "🎸 清爽木吉他掃弦×輕快四拍 Pop-Rap 律動", "🌴 \"Start Real Slow!\" 慢慢佈局輕鬆數錢不焦慮", "🎤 Flo Rida 慵懶自信八連押流行說唱"]
+  },
   "C-dvTjK_07c": {
     title: "Usher ft. Pitbull《DJ Got Us Fallin' In Love》120 BPM 夜店電音舞池 × 主力 DJ 讓我又愛上這波多頭",
     bpm: 120,
@@ -510,6 +517,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "florida-whistle": {
+    nameZh: "😙 Flo Rida《Whistle》風：104 BPM 陽光木吉他口哨 ×「吹響多頭的哨音」輕鬆數錢神曲 (104 BPM)",
+    defaultBpm: 104,
+    sunoStyleZh:
+      "Sunny Acoustic-Guitar Pop-Rap & Catchy Whistle Electropop Anthem (Flo Rida 'Whistle' style), {BPM} BPM, A minor / C major bright breezy acoustic guitar strumming, iconic catchy whistled lead melody, bouncy four-on-the-floor pop-rap groove, and warm synth pads, smooth charismatic male Mandarin-English pop-rapper singing the breezy hook ('吹響多頭的哨音，Let me know! Blow the bull-run whistle, baby!') paired with laid-back confident rhythmic rap verses",
+    sunoStyleEn:
+      "Sunny Acoustic-Guitar Pop-Rap & Catchy Whistle Electropop Anthem (Flo Rida 'Whistle' style), {BPM} BPM, A minor / C major bright breezy acoustic guitar strumming, iconic catchy whistled lead melody, bouncy four-on-the-floor pop-rap groove, and warm synth pads, smooth charismatic male pop-rapper singing the breezy hook ('Can you blow the bull-run whistle, baby, whistle baby, let me know!') paired with laid-back confident rhythmic rap verses",
+    sunoExclude: "heavy metal screams, dark horror drone, aggressive distorted bass, sad slow crying ballad, chaotic noise",
+    dnaTags: ["😙 104 BPM 史上最洗腦陽光口哨主旋律", "🎸 清爽木吉他掃弦×輕快四拍 Pop-Rap 律動", "🌴 \"Start Real Slow!\" 慢慢佈局輕鬆數錢不焦慮", "🎤 Flo Rida 慵懶自信八連押流行說唱"]
+  },
   "usher-djgotusfallin": {
     nameZh: "🎧 Usher ft. Pitbull《DJ Got Us Fallin' In Love》風：120 BPM 夜店電音舞池 ×「主力 DJ 讓我又愛上這波多頭」派對神曲 (120 BPM)",
     defaultBpm: 120,
@@ -1244,8 +1261,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "usher-djgotusfallin",
-  bpm: 120,
+  preset: "florida-whistle",
+  bpm: 104,
   topics: new Set([
     "us23hTrading",
     "nvda10qStorm",
@@ -4231,6 +4248,177 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildFloRidaWhistlePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "吹響多頭的哨音，Let me know! (Blow the bull-run whistle, baby, let me know!) 跟著陽光節奏慢慢佈局絕不急躁，紅K一路起飛我們吹著口哨數鈔票！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Can you blow the bull-run whistle, baby, whistle baby, let me know! We start real slow on the breakout floor and watch the green candles grow!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Bright 104 BPM Acoustic Guitar Strumming & Iconic Catchy Whistled Melody (${bpm} BPM)]
+[Male Pop-Rapper - Smooth Breezy Flo Rida Style]
+(Whistle melody plays... 輕快口哨響起！)
+(別緊張，跟著陽光節奏慢慢來，We start real slow!)
+
+[Chorus: Sunny Catchy Whistle Hook & Bouncy 104 BPM Pop-Rap Beat!]
+[Male Vocalist + Layered Sunny Harmonies]
+${hookLineZh}
+抱緊 ${stockList} 心情超逍遙，不用追高殺低也能把獲利穩穩打包！
+
+[Verse 1: Smooth Rhythmic Pop-Rap Groove & Crisp Acoustic Guitar]
+[Male Pop-Rapper]
+早上九點開盤喝口咖啡吹著口哨沒煩惱
+看著五檔委買委賣跳動節奏剛剛好
+別人追在最高點滿頭大汗心臟快跳掉
+我照著紀律分批上車順勢躺贏最逍遙！
+
+[Pre-Chorus: Catchy Whistle Riff & Rising Claps]
+[Male Vocalist]
+聽這口哨一響起，資金開始回流點燃
+放輕鬆別緊張，跟著這股多頭暖風一起揚帆！
+
+[Chorus: Full Breezy Whistle Melody & Feel-Good Pop Groove!]
+[Male Vocalist + Sunny Choir]
+${hookLineZh}
+抱緊 ${stockList} 心情超逍遙，不用追高殺低也能把獲利穩穩打包！
+
+[Verse 2: Laid-Back Confident Flo Rida Style 8-Bar Party Rap!]
+[Male Pop-Rapper - Smooth 104 BPM 8-Bar Tight Rhyme]
+(Whistle! Whistle! Let's go!) 從台北早盤一路吹到華爾街夜盤登場
+二十三小時行情不斷電，我卻絲毫不見慌張
+把 ${stockList} 放進口袋裡當作長線核心寶藏
+盤中洗盤像海風吹過，根本吹不倒我的防線城牆
+Start real slow，不開爆槓桿就能睡得安穩香甜到天亮
+等到量能放大突破箱型，獲利曲線自然衝上雲霄之上
+空頭還在論壇裡吵架，我們早已吹著口哨把勝果收進囊
+${bpm} 拍陽光節奏響起，這場多頭派對我們笑得最敞亮！
+
+[Bridge: Stripped-Back Acoustic Guitar & Iconic Whistle Solo]
+[Male Vocalist]
+只要把心態放平，就能聽懂市場最溫柔的呼吸
+輕輕吹響這聲口哨，下一波主升段正準備帶來驚喜！
+
+[Final Chorus: Maximum Sunny Whistle Anthem & Clap-Along Climax!]
+[Male Vocalist + Full Sunny Backing Choir]
+${hookLineZh}
+手握 ${stockList} 吹著口哨一路向前跑—Blow the bull-run whistle, let me know!
+
+[Outro: Iconic Whistled Melody & Acoustic Guitar Fade]
+(Whistle melody fades out... 慢慢佈局，輕鬆數鈔票！)
+[End]`;
+
+  const lyricsEn = `[Intro: Bright 104 BPM Acoustic Guitar Strumming & Iconic Catchy Whistled Melody (${bpm} BPM)]
+[Male Pop-Rapper - Smooth Breezy Flo Rida Style]
+(Iconic sunny whistle melody plays...)
+(Take it easy, feel the breeze—we start real slow!)
+
+[Chorus: Sunny Catchy Whistle Hook & Bouncy 104 BPM Pop-Rap Beat!]
+[Male Vocalist + Layered Sunny Harmonies]
+${hookLineEn}
+Holding ${stockListEn} cool under sunny skies so bright
+Whistling all the way to profits from the morning to the night!
+
+[Verse 1: Smooth Rhythmic Pop-Rap Groove & Crisp Acoustic Guitar]
+[Male Pop-Rapper]
+Morning bell rings bright, sipping coffee while I whistle on the beat
+Watching volume build up steady from the coolest trading seat
+Others chasing every spike while I keep my entry slow
+When the breakout whistles loud, everybody's gonna know!
+
+[Pre-Chorus: Catchy Whistle Riff & Rising Claps]
+[Male Vocalist]
+Just put your fear aside and feel that sunny groove
+The chart is lining up—now watch the leaders move!
+
+[Chorus: Full Breezy Whistle Melody & Feel-Good Pop Groove!]
+[Male Vocalist + Sunny Choir]
+${hookLineEn}
+Holding ${stockListEn} cool under sunny skies so bright
+Whistling all the way to profits from the morning to the night!
+
+[Verse 2: Laid-Back Confident Flo Rida Style 8-Bar Party Rap!]
+[Male Pop-Rapper - Smooth 104 BPM 8-Bar Tight Rhyme]
+(Whistle! Whistle! Let's go!) From Taipei morning light to the New York overnight
+Twenty-three-hour markets rolling smooth and feeling right
+Got ${stockListEn} locked inside my bag with zero stress
+Every noisy headline dip is just another chance to bless
+We start real slow, scaling in without a reckless bet
+No margin calls, no sleepless nights, no panic or regret
+Hear that sunny whistle riding smooth across the tape
+Breezing past the bears while the bull run takes shape!
+
+[Bridge: Stripped-Back Acoustic Guitar & Iconic Whistle Solo]
+[Male Vocalist]
+Keep your cool, take it slow, let the acoustic rhythm play
+One sweet whistle on the breakout and the bulls own the day!
+
+[Final Chorus: Maximum Sunny Whistle Anthem & Clap-Along Climax!]
+[Male Vocalist + Full Sunny Backing Choir]
+${hookLineEn}
+Riding ${stockListEn} cool and easy—whistle baby, let me know!
+
+[Outro: Iconic Whistled Melody & Acoustic Guitar Fade]
+(Sunny whistle melody fades out... start real slow and watch it grow!)
+[End]`;
+
+  return {
+    zh: {
+      title: "吹響多頭的哨音 (Whistle / 104 BPM 陽光木吉他口哨輕鬆數錢神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI陽光口哨神曲】《吹響多頭的哨音》｜致敬 Flo Rida〈Whistle〉！104 BPM 木吉他輕鬆數錢佛系贏家戰歌`,
+        `《吹響多頭的哨音》Whistle｜「慢慢佈局絕不急躁，吹著口哨數鈔票！」104 BPM 超洗腦口哨 Pop-Rap`,
+        `喝咖啡吹口哨就能躺贏？😙📈 致敬〈Whistle〉最Chill台美股多頭神曲！`
+      ],
+      ytDesc: `😙🎸「吹響多頭的哨音，Let me know! (Blow the bull-run whistle, baby!) 跟著陽光節奏慢慢佈局絕不急躁，紅K一路起飛我們吹著口哨數鈔票！」
+致敬 Flo Rida 史上最洗腦 104 BPM 陽光口哨神曲〈Whistle〉，這首《吹響多頭的哨音》獻給所有拒絕焦慮追高、抱緊 ${stockList} 輕鬆喝咖啡順勢數錢的佛系贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM A 小調／C 大調清爽陽光木吉他掃弦 × 超洗腦口哨主旋律
+• 輕鬆上癮副歌：「${hookLineZh}」
+• Flo Rida 風格慵懶自信八連押流行說唱 × 零壓力多頭心態！
+
+💬 你最喜歡哪一檔讓你買完就能安心喝咖啡吹口哨的愛股？留言區分享 😙📈！
+
+#台股 #美股 #Whistle #FloRida #口哨神曲 #陽光電音 #佛系投資 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "吹響多頭的哨音 (Whistle / Bull-Run Whistle 104 BPM Sunny Pop-Rap Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Bull-Run Whistle (Flo Rida 'Whistle' Stock Parody) | 104 BPM Sunny Acoustic Pop-Rap Anthem`,
+        `"We Start Real Slow!" 😙📈 104 BPM Catchy Whistle Banger for Stress-Free Traders`,
+        `Sipping Coffee & Counting Gains! 🎸🌴 Feel-Good Whistle Pop-Rap Trader Anthem`
+      ],
+      ytDesc: `😙🎸 "Can you blow the bull-run whistle, baby, whistle baby, let me know! We start real slow on the breakout floor and watch the green candles grow!"
+Inspired by Flo Rida's iconic 104 BPM sunny whistle smash "Whistle", this breezy pop-rap anthem celebrates stress-free scaling into leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM bright acoustic guitar strumming, iconic catchy whistle lead & bouncy pop-rap groove
+• Breezy Hook: "${hookLineEn}"
+• Smooth Flo Rida-style 8-bar rhythmic rap verse for calm, disciplined winners!
+
+💬 Which stock lets you sip coffee and whistle through market swings? Drop it below 😙📈!
+
+#Whistle #FloRida #PopRap #StressFreeTrading #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildUsherDjGotUsFallinPackage(p, bpm, flags) {
@@ -16819,6 +17007,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "florida-whistle") {
+    return buildFloRidaWhistlePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "usher-djgotusfallin") {
     return buildUsherDjGotUsFallinPackage(p, bpm, {
       hasNvda,
@@ -17832,6 +18031,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "florida-whistle": "jazz-chill",
   "usher-djgotusfallin": "dark-club",
   "sia-moveyourbody": "dark-club",
   "delacey-dreamitpossible": "epic-anthem",
