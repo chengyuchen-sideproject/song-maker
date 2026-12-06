@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "C-dvTjK_07c": {
+    title: "Usher ft. Pitbull《DJ Got Us Fallin' In Love》120 BPM 夜店電音舞池 × 主力 DJ 讓我又愛上這波多頭",
+    bpm: 120,
+    preset: "usher-djgotusfallin",
+    vibe: "標誌性 120 BPM G 小調 2010s 歐陸夜店電音合成器 Lead、強勁四拍 Dance-Pop 重低音 × Usher 絲滑 R&B 假音高音副歌（「因為今晚主力 DJ 讓我又愛上這波多頭！The DJ got us fallin' in love again! 雙手舉高跟著紅K節奏盡情搖擺！」）× Pitbull 風格 Mr. Wall Street 八連押派對快嘴！",
+    dna: ["🎧 120 BPM G小調夜店電音合成器×四拍重鼓", "💘 \"DJ Got Us Fallin' In Love!\" 主力點火重燃愛火", "🎤 Usher 絲滑 R&B 假音高音×全場舉手大合唱", "🔥 Pitbull 風格 Mr. Wall Street 八連押派對快嘴"]
+  },
   "0GoGcVs6pbU": {
     title: "Sia《Move Your Body (Single Mix)》128 BPM 狂暴電音舞池 × 讓資金動起來 (拒絕通膨輪動神曲)",
     bpm: 128,
@@ -503,6 +510,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "usher-djgotusfallin": {
+    nameZh: "🎧 Usher ft. Pitbull《DJ Got Us Fallin' In Love》風：120 BPM 夜店電音舞池 ×「主力 DJ 讓我又愛上這波多頭」派對神曲 (120 BPM)",
+    defaultBpm: 120,
+    sunoStyleZh:
+      "Euphoric 2010s Euro-Club Dance-Pop & Electropop R&B Anthem (Usher ft. Pitbull 'DJ Got Us Fallin' In Love' style), {BPM} BPM, G minor gleaming anthemic synth lead, pumping four-on-the-floor club kick, driving electro bassline, and hands-up risers, silky soaring male R&B falsetto Mandarin-English vocalist singing the ecstatic hook ('因為今晚主力 DJ 讓我又愛上這波多頭！The DJ got us fallin' in love again!') paired with an explosive Pitbull-style hype party rap verse ('Mr. Wall Street! Dale!')",
+    sunoStyleEn:
+      "Euphoric 2010s Euro-Club Dance-Pop & Electropop R&B Anthem (Usher ft. Pitbull 'DJ Got Us Fallin' In Love' style), {BPM} BPM, G minor gleaming anthemic synth lead, pumping four-on-the-floor club kick, driving electro bassline, and hands-up risers, silky soaring male R&B falsetto vocalist singing the ecstatic hook ('Cause baby tonight, the market DJ got us fallin' in love again!') paired with an explosive Pitbull-style hype party rap verse ('Mr. Wall Street! Dale!')",
+    sunoExclude: "slow sad acoustic ballad, sleepy lo-fi, country twang, heavy death metal screams, dark funeral organ",
+    dnaTags: ["🎧 120 BPM G小調夜店電音合成器×四拍重鼓", "💘 \"DJ Got Us Fallin' In Love!\" 主力點火重燃愛火", "🎤 Usher 絲滑 R&B 假音高音×全場舉手大合唱", "🔥 Pitbull 風格 Mr. Wall Street 八連押派對快嘴"]
+  },
   "sia-moveyourbody": {
     nameZh: "⚡ Sia《Move Your Body》風：128 BPM 狂暴電音舞池 ×「讓資金動起來」拒絕通膨輪動神曲 (128 BPM)",
     defaultBpm: 128,
@@ -1227,8 +1244,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "sia-moveyourbody",
-  bpm: 128,
+  preset: "usher-djgotusfallin",
+  bpm: 120,
   topics: new Set([
     "us23hTrading",
     "nvda10qStorm",
@@ -4214,6 +4231,177 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildUsherDjGotUsFallinPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "因為今晚主力 DJ 讓我又愛上這波多頭！(The DJ got us fallin' in love again!) 雙手舉高跟著紅K節奏盡情搖擺，就像今晚是人生最瘋狂的派對！(Like it's the last night of our lives!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "'Cause baby tonight, the market DJ got us fallin' in love again! Hands up high on the green-candle floor—like it's the last night of our lives!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Gleaming 120 BPM G Minor Euro-Club Synth Lead & Pumping Four-on-the-Floor Kick (${bpm} BPM)]
+[Male R&B Vocalist - Silky Usher Style + Hype Ad-libs]
+(Yeah man! 多頭回來了！So we back in the market!)
+(二十三小時美股夜盤不打烊，全場把手機舉高一起跳！)
+
+[Verse 1: Smooth Rhythmic Club-Pop Groove & Silky Male R&B Vocals]
+[Male Vocalist]
+我們又回到這座不眠的看盤俱樂部現場搖擺
+紅K從地板一根根拉升點亮全場的霓虹光彩
+把昨天的震盪與猶豫全都鎖在舞池門外
+主力點火節奏一響起多頭的派對重新盛開！
+
+[Pre-Chorus: Rising Electro Synth Sweep & Snare Build]
+[Male Vocalist - Building Falsetto]
+別管空頭在旁邊怎麼喊叫，今晚量能已經全面引爆
+雙手舉高跟著 ${bpm} 拍重鼓一起起跳，把帳戶的熱度徹底燃燒！
+
+[Chorus: Explosive 120 BPM Euro-Club Drop & Soaring R&B Falsetto Hook!]
+[Male Vocalist + Euphoric Club Harmonies]
+${hookLineZh}
+抱緊 ${stockList} 絕不鬆開，讓帳面獲利跟著電音一起嗨！
+Yeah, baby tonight—主力 DJ 點火讓我再次愛上這片紅海！
+
+[Verse 2: High-Energy Pitbull Style Party Rap Feature!]
+[Rapper - Explosive 120 BPM Pitbull Party Flow, 8-Bar Tight Rhyme]
+(Mr. Wall Street! Dale! Uno, dos, tres, cuatro!) 全場目光鎖定螢幕中央
+美股二十三小時夜盤不打烊，台美雙邊行情接力開唱
+抱緊 ${stockList} 站上最閃耀的主流聚光燈方向
+空軍還在猜頂部在哪裡，我們的獲利早已衝破天花板之上
+Hear no FUD, see no fear，雜音和恐慌全部關在門外遠方
+別人追高殺低慌張失措，我們踩著 ${bpm} 拍節奏穩穩擴張
+籌碼洗得越乾淨拉得越狂妄，主升段一啟動誰也別想阻擋
+把香檳打開舉杯慶祝，今晚這場多頭派對由我們全場稱王！
+
+[Chorus: Full Pumping 120 BPM Dance-Pop Club Climax!]
+[Male Vocalist + Layered Stadium Choir]
+${hookLineZh}
+抱緊 ${stockList} 絕不鬆開，讓帳面獲利跟著電音一起嗨！
+
+[Bridge: Stripped-Back Shimmering Synth Pads & Soulful Falsetto Climb]
+[Male Vocalist]
+把所有懷疑都丟在過去，只管跟著紅K的旋律呼吸
+3、2、1—燈光全開重低音落下，今晚我們就是全場唯一！
+
+[Final Chorus: Maximum 120 BPM Hands-Up Club Anthem Finale!]
+[Male Vocalist + Pitbull Hype Ad-libs + Full Club Choir]
+${hookLineZh}
+手握 ${stockList} 跟著節奏搖擺—The DJ got us fallin' in love again! (Dale!)
+
+[Outro: Gleaming Synth Riff & Four-on-the-Floor Kick Fade]
+(Fallin' in love again... 主力 DJ 點火，今晚紅K舞池不打烊！)
+[End]`;
+
+  const lyricsEn = `[Intro: Gleaming 120 BPM G Minor Euro-Club Synth Lead & Pumping Four-on-the-Floor Kick (${bpm} BPM)]
+[Male R&B Vocalist - Silky Usher Style + Hype Ad-libs]
+(Yeah man! The bulls are back! So we back in the market!)
+(Twenty-three-hour trading live—hands up high on the floor tonight!)
+
+[Verse 1: Smooth Rhythmic Club-Pop Groove & Silky Male R&B Vocals]
+[Male Vocalist]
+So we back in the market, watch the green candles rock from side to side
+Volume surging on the tape as the bulls come back to ride
+Leave yesterday's red panic locked outside the trading floor
+The rhythm drops at ${bpm} and we're ready for much more!
+
+[Pre-Chorus: Rising Electro Synth Sweep & Snare Build]
+[Male Vocalist - Building Falsetto]
+Hands up high as the breakout starts to glow
+Feel the four-on-the-floor kick stealing the whole show!
+
+[Chorus: Explosive 120 BPM Euro-Club Drop & Soaring R&B Falsetto Hook!]
+[Male Vocalist + Euphoric Club Harmonies]
+${hookLineEn}
+Holding ${stockListEn} tight as the neon lights ignite
+Yeah, baby tonight—the bull-run DJ got us fallin' in love tonight!
+
+[Verse 2: High-Energy Pitbull Style Party Rap Feature!]
+[Rapper - Explosive 120 BPM Pitbull Party Flow, 8-Bar Tight Rhyme]
+(Mr. Wall Street! Dale! Uno, dos, tres, cuatro!) Twenty-three hours and the club don't close
+From Taipei morning to New York night watch how the money flows
+Locked into ${stockListEn} while the bears start losing sleep
+Every dip gets bought right back as the liquidity runs deep
+Hear no FUD, see no fear, we only read the trend
+Riding ${bpm} BPM with no intention to pretend
+Pop the champagne on the breakout when the volume hits the sky
+Hands up to the ceiling—this bull run's flying high!
+
+[Chorus: Full Pumping 120 BPM Dance-Pop Club Climax!]
+[Male Vocalist + Layered Stadium Choir]
+${hookLineEn}
+Holding ${stockListEn} tight as the neon lights ignite!
+
+[Bridge: Stripped-Back Shimmering Synth Pads & Soulful Falsetto Climb]
+[Male Vocalist]
+Take the trend, nothing to fear, let the synth lead take control
+Three, two, one—drop the bass and let the green run whole!
+
+[Final Chorus: Maximum 120 BPM Hands-Up Club Anthem Finale!]
+[Male Vocalist + Pitbull Hype Ad-libs + Full Club Choir]
+${hookLineEn}
+Riding ${stockListEn} all night—the DJ got us fallin' in love again! (Dale!)
+
+[Outro: Gleaming Synth Riff & Four-on-the-Floor Kick Fade]
+(Fallin' in love again... green candles lighting up the club!)
+[End]`;
+
+  return {
+    zh: {
+      title: "主力 DJ 讓我又愛上這波多頭 (DJ Got Us Fallin' In Love / 120 BPM 夜店電音狂歡神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI夜店電音】《主力 DJ 讓我又愛上這波多頭》｜致敬 Usher & Pitbull〈DJ Got Us Fallin' In Love〉120 BPM 紅K派對神曲`,
+        `《主力 DJ 讓我又愛上這波多頭》｜美股 23 小時夜盤不打烊！120 BPM R&B 假音 × Pitbull 派對快嘴`,
+        `So we back in the market! 🎧📈 致敬〈DJ Got Us Fallin' In Love〉最嗨台美股多頭電音戰歌！`
+      ],
+      ytDesc: `🎧💘「因為今晚主力 DJ 讓我又愛上這波多頭！(The DJ got us fallin' in love again!) 雙手舉高跟著紅K節奏盡情搖擺，就像今晚是人生最瘋狂的派對！」
+致敬 Usher ft. Pitbull 經典 120 BPM 夜店派對神曲〈DJ Got Us Fallin' In Love〉，這首《主力 DJ 讓我又愛上這波多頭》獻給在 23 小時不打烊的美股與台股戰場上，抱緊 ${stockList} 跟著主流節奏盡情狂歡的多頭玩家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM G 小調 2010s 歐陸夜店電音合成器 Lead × 強勁四拍重鼓 Drop
+• 超洗腦全場舉手副歌：「${hookLineZh}」
+• Usher 風格絲滑 R&B 假音高音 × Pitbull 風格 Mr. Wall Street 八連押派對快嘴！
+
+💬 哪一檔飆股的紅K突破讓你「重新愛上股市」？留言區一起喊出來 🎧📈！
+
+#台股 #美股 #DJGotUsFallinInLove #Usher #Pitbull #夜店電音 #美股23小時交易 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "主力 DJ 讓我又愛上這波多頭 (DJ Got Us Fallin' In Love / 120 BPM Club Bull-Run Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Market DJ Got Us Fallin' In Love (Usher ft. Pitbull Stock Parody) | 120 BPM Euro-Club Bull-Run Anthem`,
+        `"So We Back in the Market!" 🎧📈 120 BPM 23-Hour Trading Club Banger`,
+        `Mr. Wall Street! Dale! 🔥🪩 High-Energy Dance-Pop & Pitbull-Style Trader Anthem`
+      ],
+      ytDesc: `🎧💘 "'Cause baby tonight, the market DJ got us fallin' in love again! Hands up high on the green-candle floor—like it's the last night of our lives!"
+Inspired by Usher & Pitbull's iconic 120 BPM club smash "DJ Got Us Fallin' In Love", this euphoric dance-pop anthem celebrates 23-hour markets and riding leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM G minor gleaming Euro-club synth lead, pumping four-on-the-floor kick & hands-up risers
+• Euphoric Hook: "${hookLineEn}"
+• Silky R&B falsetto vocals paired with an explosive Pitbull-style 8-bar party rap verse!
+
+💬 Which stock breakout made you fall in love with the bull market all over again? Drop it below 🎧📈!
+
+#DJGotUsFallinInLove #Usher #Pitbull #DancePop #23HourTrading #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildSiaMoveYourBodyPackage(p, bpm, flags) {
@@ -16631,6 +16819,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "usher-djgotusfallin") {
+    return buildUsherDjGotUsFallinPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "sia-moveyourbody") {
     return buildSiaMoveYourBodyPackage(p, bpm, {
       hasNvda,
@@ -17633,6 +17832,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "usher-djgotusfallin": "dark-club",
   "sia-moveyourbody": "dark-club",
   "delacey-dreamitpossible": "epic-anthem",
   "adele-rollingdeep": "epic-anthem",
