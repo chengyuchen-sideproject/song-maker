@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "fXw0jcYbqdo": {
+    title: "Bruno Mars《Talking to the Moon》76 BPM 深夜鋼琴靈魂抒情 × 對著月亮喊解套 (熬夜盯盤 To The Moon 神曲)",
+    bpm: 76,
+    preset: "bruno-talkingmoon",
+    vibe: "標誌性 76 BPM C♯ 小調深夜孤獨純鋼琴、厚實深沉靈魂重鼓與澎湃交響弦樂 × Bruno Mars 撕裂深情男高音副歌（「深夜星光照亮我的房間，我獨自對著月亮祈禱！Talking to the moon, trying to get to you! 盼著這檔愛股何時能 To The Moon 帶我解套！」）× 熬夜盯夜盤八連押走心說唱！",
+    dna: ["🌙 76 BPM C♯小調深夜純鋼琴×澎湃弦樂", "💔 \"Talking to the Moon!\" 深夜盯盤祈禱 To The Moon", "🎤 Bruno Mars 撕裂深情靈魂男高音×真假音轉換", "🕯️ 凌晨三點守倉信仰八連押走心說唱"]
+  },
   "YykjpeuMNEk": {
     title: "Coldplay《Hymn For The Weekend》90 BPM 史詩鋼琴銅管 × 週末獲利慶功聖歌 (週五收盤紅K狂歡)",
     bpm: 90,
@@ -524,6 +531,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "bruno-talkingmoon": {
+    nameZh: "🌙 Bruno Mars《Talking to the Moon》風：76 BPM 深夜鋼琴 R&B 抒情 ×「對著月亮喊解套」盯盤催淚神曲 (76 BPM)",
+    defaultBpm: 76,
+    sunoStyleZh:
+      "Heartbreaking Late-Night Piano R&B & Soul Pop Ballad (Bruno Mars 'Talking to the Moon' style), {BPM} BPM, C# minor intimate solitary grand piano building into deep echoing soul drums and sweeping emotional orchestral strings, raw aching soaring male R&B-soul Mandarin-English tenor belting the tear-jerking hook ('深夜星光照亮我的房間，我獨自對著月亮祈禱！Talking to the moon, trying to get to you!') paired with a heartfelt 76 BPM midnight confession rap verse",
+    sunoStyleEn:
+      "Heartbreaking Late-Night Piano R&B & Soul Pop Ballad (Bruno Mars 'Talking to the Moon' style), {BPM} BPM, C# minor intimate solitary grand piano building into deep echoing soul drums and sweeping emotional orchestral strings, raw aching soaring male R&B-soul tenor belting the tear-jerking hook ('Talking to the moon, praying my portfolio flies to the moon!') paired with a heartfelt 76 BPM midnight confession rap verse",
+    sunoExclude: "fast happy eurodance, upbeat disco funk, aggressive heavy metal screams, comedic cartoon effects, frantic EDM drop",
+    dnaTags: ["🌙 76 BPM C♯小調深夜純鋼琴×澎湃弦樂", "💔 \"Talking to the Moon!\" 深夜盯盤祈禱 To The Moon", "🎤 Bruno Mars 撕裂深情靈魂男高音×真假音轉換", "🕯️ 凌晨三點守倉信仰八連押走心說唱"]
+  },
   "coldplay-hymnweekend": {
     nameZh: "🥂 Coldplay《Hymn For The Weekend》風：90 BPM 史詩鋼琴銅管 ×「週末獲利慶功聖歌」週五狂歡神曲 (90 BPM)",
     defaultBpm: 90,
@@ -1278,8 +1295,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "coldplay-hymnweekend",
-  bpm: 90,
+  preset: "bruno-talkingmoon",
+  bpm: 76,
   topics: new Set([
     "us23hTrading",
     "nvda10qStorm",
@@ -4312,6 +4329,176 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildBrunoTalkingMoonPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "深夜星光照亮我的房間，我獨自對著月亮祈禱！(Talking to the moon, trying to get to you!) 盼著這檔愛股何時能 To The Moon 帶我解套，還是我只是個傻瓜對著月光空等紅K破曉！(Talking to the moon!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "Talking to the moon, praying my portfolio flies to the moon! Hoping you're on the other side ready to break out soon—or am I a fool who sits alone talking to the moon?";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Intimate 76 BPM C# Minor Solitary Grand Piano (${bpm} BPM)]
+[Male R&B-Soul Vocalist - Tender Emotional Bruno Mars Style]
+(凌晨三點的月光灑在螢幕上...)
+(看著還沒解套的愛股，我又開始對著月亮說話...)
+
+[Verse 1: Soft Solitary Piano & Aching Soulful Vocals]
+[Male Vocalist]
+我知道你就在某個均線的彼端等待翻轉
+就算這波急殺洗盤讓我的帳面滿身傷痕斑斑
+鄰居都笑我瘋了，半夜不睡盯著螢幕獨自感嘆
+他們不懂你的基本面，總有一天會帶我衝上雲端！
+
+[Pre-Chorus: Swelling Strings & Deep Soul Drum Entrance]
+[Male Vocalist - Rising Emotional Tenor]
+每當夜深人靜星光照進螢幕裡
+我一個人坐在電腦前，靜靜等著紅K的奇蹟！
+
+[Chorus: Soaring Emotional Belt, Echoing Drums & Sweeping Strings!]
+[Male Vocalist - Raw Soulful Belting]
+${hookLineZh}
+守著 ${stockList} 等到天明也不逃，只求主升段有天聽見我的心跳！
+
+[Verse 2: Heartfelt 76 BPM Midnight Piano Confession Rap!]
+[Rapper - Emotional 76 BPM 8-Bar Tight Rhyme over Piano & Strings]
+(Oh-oh-oh...) 凌晨三點的房間只剩螢幕散發微光
+美股二十三小時夜盤跳動著我的希望與迷茫
+翻開 ${stockList} 的線圖一遍又一遍仔細端詳
+那些在低點嘲笑我傻的人，永遠不懂長線信仰的分量
+多少次想按下停損鍵卻又想起當初進場的夢想
+帳面浮虧像烏雲籠罩，卻遮不住財報裡真正的光芒
+就算此刻被洗在谷底，我依然對著夜空許下願望
+等到主力回頭點火那一天，我要帶著微笑衝上月亮之上！
+
+[Chorus: Full Heart-Wrenching Orchestral Strings & Soulful Falsetto!]
+[Male Vocalist + Layered Emotional Harmonies]
+${hookLineZh}
+守著 ${stockList} 等到天明也不逃，只求主升段有天聽見我的心跳！
+
+[Bridge: Stripped-Back Piano Turning into Piercing High-Note Climax]
+[Male Vocalist - Raw Aching High Notes]
+Oh, 你是不是也正在地球另一端等著東山再起歸來？
+別讓我獨自在夜色裡等待，明天開盤就讓紅K把天空打開！
+
+[Final Chorus: Maximum Emotional Powerhouse Ballad Finale!]
+[Male Vocalist + Full Orchestral Swell]
+${hookLineZh}
+抱緊 ${stockList} 熬過長夜—I'm talking to the moon!
+
+[Outro: Solitary C# Minor Piano Chords & Quiet Whisper]
+(Talking to the moon... 總有一天，我們會一起 To The Moon...)
+[End]`;
+
+  const lyricsEn = `[Intro: Intimate 76 BPM C# Minor Solitary Grand Piano (${bpm} BPM)]
+[Male R&B-Soul Vocalist - Tender Emotional Bruno Mars Style]
+(Three AM moonlight glowing across the trading screen...)
+(Sitting by myself again, talking to the moon...)
+
+[Verse 1: Soft Solitary Piano & Aching Soulful Vocals]
+[Male Vocalist]
+I know you're somewhere out there above the moving-average line
+Waiting for a breakout spark to make this green run shine
+My friends all think I'm crazy watching overnight charts glow
+Holding through the heavy dip on conviction they don't know!
+
+[Pre-Chorus: Swelling Strings & Deep Soul Drum Entrance]
+[Male Vocalist - Rising Emotional Tenor]
+At night when the stars light up my screen so blue
+I sit here by myself praying this trend comes true!
+
+[Chorus: Soaring Emotional Belt, Echoing Drums & Sweeping Strings!]
+[Male Vocalist - Raw Soulful Belting]
+${hookLineEn}
+Holding ${stockListEn} through the darkest midnight rain
+Waiting for one green candle to wash away the pain!
+
+[Verse 2: Heartfelt 76 BPM Midnight Piano Confession Rap!]
+[Rapper - Emotional 76 BPM 8-Bar Tight Rhyme over Piano & Strings]
+(Oh-oh-oh...) Three AM glowing in a quiet bedroom space
+Twenty-three-hour markets running at a relentless pace
+Checking ${stockListEn} on the tape while the city sleeps
+Counting every support level that a diamond-hand keeps
+Paper losses sting deep when the macro headlines roar
+Yet strong fundamentals always settle up the score
+Call me a dreamer staring at the lunar light
+One big breakout morning turns the whole red chart to bright!
+
+[Chorus: Full Heart-Wrenching Orchestral Strings & Soulful Falsetto!]
+[Male Vocalist + Layered Emotional Harmonies]
+${hookLineEn}
+Holding ${stockListEn} through the darkest midnight rain!
+
+[Bridge: Stripped-Back Piano Turning into Piercing High-Note Climax]
+[Male Vocalist - Raw Aching High Notes]
+Do you ever hear me calling through the midnight air?
+Waiting for that To-The-Moon rally everywhere!
+
+[Final Chorus: Maximum Emotional Powerhouse Ballad Finale!]
+[Male Vocalist + Full Orchestral Swell]
+${hookLineEn}
+Holding ${stockListEn} till the dawn—I'm talking to the moon!
+
+[Outro: Solitary C# Minor Piano Chords & Quiet Whisper]
+(Talking to the moon... one day we'll fly to the moon...)
+[End]`;
+
+  return {
+    zh: {
+      title: "對著月亮喊解套 (Talking to the Moon / 76 BPM 深夜鋼琴 R&B 盯盤催淚神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI深夜催淚R&B】《對著月亮喊解套》｜致敬 Bruno Mars〈Talking to the Moon〉！76 BPM 熬夜盯盤 To The Moon 神曲`,
+        `《對著月亮喊解套》Talking to the Moon｜「還是我只是個傻瓜對著月光空等紅K破曉？」深夜鋼琴靈魂神曲`,
+        `凌晨三點還在盯夜盤？🌙💔 致敬〈Talking to the Moon〉最走心台美股催淚抒情神曲！`
+      ],
+      ytDesc: `🌙💔「深夜星光照亮我的房間，我獨自對著月亮祈禱！(Talking to the moon, trying to get to you!) 盼著這檔愛股何時能 To The Moon 帶我解套！」
+致敬 Bruno Mars 最催淚經典 76 BPM 鋼琴靈魂抒情〈Talking to the Moon〉，這首《對著月亮喊解套》獻給每一位在凌晨三點獨自守著螢幕、抱緊 ${stockList} 靜待黎明紅K破曉的長線信仰者！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM C♯ 小調孤獨純鋼琴前奏 × 厚實深沉靈魂重鼓與澎湃交響弦樂
+• 催淚撕裂副歌：「${hookLineZh}」
+• Bruno Mars 風格靈魂男高音 × 76 BPM 深夜守倉八連押走心說唱！
+
+💬 你手上有哪一檔讓你半夜看著月亮祈禱「快點 To The Moon」的愛股？留言區互相取暖 🌙📈！
+
+#台股 #美股 #TalkingToTheMoon #BrunoMars #深夜盯盤 #對著月亮喊解套 #ToTheMoon #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "對著月亮喊解套 (Talking to the Moon / To The Moon 76 BPM Midnight Piano Ballad)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Talking To The Moon (Bruno Mars Stock Parody) | 76 BPM Midnight Trading Piano Soul Ballad`,
+        `"Or Am I a Fool Waiting for Green?" 🌙💔 Emotional Piano R&B for Overnight Traders`,
+        `3 AM Chart Watching Anthem 🎹🕯️ Heartfelt Soul Ballad for Diamond-Hand Believers`
+      ],
+      ytDesc: `🌙💔 "Talking to the moon, praying my portfolio flies to the moon! Hoping you're on the other side ready to break out soon..."
+Inspired by Bruno Mars' timeless 76 BPM piano-soul ballad "Talking to the Moon", this late-night confession is dedicated to every trader holding ${stockListEn} through the quiet 3 AM sessions!
+
+🎧 Track Highlights:
+• ${bpm} BPM C# minor solitary grand piano, deep echoing soul drums & sweeping orchestral strings
+• Heartbreaking Hook: "${hookLineEn}"
+• Soaring R&B-soul tenor vocals paired with a heartfelt 76 BPM midnight rap confession!
+
+💬 Which stock has you staring at the moon at 3 AM praying for a breakout? Drop it below 🌙📈!
+
+#TalkingToTheMoon #BrunoMars #ToTheMoon #OvernightTrading #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildColdplayHymnWeekendPackage(p, bpm, flags) {
@@ -17243,6 +17430,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "bruno-talkingmoon") {
+    return buildBrunoTalkingMoonPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "coldplay-hymnweekend") {
     return buildColdplayHymnWeekendPackage(p, bpm, {
       hasNvda,
@@ -18278,6 +18476,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "bruno-talkingmoon": "ballad-emo",
   "coldplay-hymnweekend": "epic-anthem",
   "florida-whistle": "jazz-chill",
   "usher-djgotusfallin": "dark-club",
