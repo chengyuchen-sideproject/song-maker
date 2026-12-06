@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "3O1_3zBUKM8": {
+    title: "Naughty Boy ft. Sam Smith《La La La》125 BPM 英倫 UK Garage × 捂起耳朵聽不見！空頭雜音 La La La",
+    bpm: 125,
+    preset: "naughtyboy-lalala",
+    vibe: "標誌性 125 BPM F♯ 小調魔性洗腦人聲切片「La la, la la la la la na na na na na!」、俐落彈跳英倫 UK Garage 2-Step 鼓點與深沉 Sub-Bass × Sam Smith 絲滑空靈靈魂假音副歌（「我像小孩一樣捂起耳朵不聽胡扯！I'm covering my ears like a kid! 當空頭雜音毫無意義，我就唱著 La la la!」）× 屏蔽市場噪音八連押碎拍快嘴！",
+    dna: ["🙉 125 BPM F♯小調魔性「La La La」洗腦切片", "🇬🇧 英倫 UK Garage 2-Step 碎拍×深沉 Sub-Bass", "🎧 \"Covering My Ears!\" 屏蔽空頭雜音死抱好股", "🎤 Sam Smith 絲滑靈魂假音×八連押碎拍說唱"]
+  },
   "2ScH_wTrAS8": {
     title: "Asher Monroe《Here With You》130 BPM 閃耀夢幻電音 × 死抱飆股陪到底 (鑽石手不離不棄神曲)",
     bpm: 130,
@@ -559,6 +566,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "naughtyboy-lalala": {
+    nameZh: "🙉 Naughty Boy ft. Sam Smith《La La La》風：125 BPM 英倫 UK Garage ×「捂起耳朵聽不見！空頭雜音 La La La」神曲 (125 BPM)",
+    defaultBpm: 125,
+    sunoStyleZh:
+      "Hypnotic UK Garage 2-Step & Soulful Deep-House Pop Anthem (Naughty Boy ft. Sam Smith 'La La La' style), {BPM} BPM, F# minor iconic addictive chopped vocal chant ('La la, la la la la la na na na na na'), bouncy syncopated UK 2-step garage drums, and deep warm sub-bass, silky soaring soulful male falsetto Mandarin-English vocalist singing the iconic hook ('我像小孩一樣捂起耳朵不聽胡扯！I'm covering my ears like a kid! La la la!') paired with a slick 125 BPM UK-garage rap verse",
+    sunoStyleEn:
+      "Hypnotic UK Garage 2-Step & Soulful Deep-House Pop Anthem (Naughty Boy ft. Sam Smith 'La La La' style), {BPM} BPM, F# minor iconic addictive chopped vocal chant ('La la, la la la la la na na na na na'), bouncy syncopated UK 2-step garage drums, and deep warm sub-bass, silky soaring soulful male falsetto vocalist singing the iconic hook ('I'm covering my ears like a kid—when the bear noise means nothing, I go la la la!') paired with a slick 125 BPM UK-garage rap verse",
+    sunoExclude: "heavy distorted metal guitars, country acoustic twang, slow sleepy lullaby, dark horror screams, chaotic noise",
+    dnaTags: ["🙉 125 BPM F♯小調魔性「La La La」洗腦切片", "🇬🇧 英倫 UK Garage 2-Step 碎拍×深沉 Sub-Bass", "🎧 \"Covering My Ears!\" 屏蔽空頭雜音死抱好股", "🎤 Sam Smith 絲滑靈魂假音×八連押碎拍說唱"]
+  },
   "asher-herewithyou": {
     nameZh: "✨ Asher Monroe《Here With You》風：130 BPM 閃耀夢幻電音 ×「死抱飆股陪到底」鑽石手神曲 (130 BPM)",
     defaultBpm: 130,
@@ -1363,8 +1380,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "onerepublic-countingstars",
-  bpm: 122,
+  preset: "naughtyboy-lalala",
+  bpm: 125,
   topics: new Set([
     "us23hTrading",
     "nvda10qStorm",
@@ -4397,6 +4414,176 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildNaughtyBoyLaLaLaPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "我像小孩一樣捂起耳朵不聽胡扯！(I'm covering my ears like a kid!) 當空頭雜音毫無意義，我就唱著 La la la! (La la, la la la la la na na na na na!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "I'm covering my ears like a kid! When the bear noise means nothing, I go la la la! (La la, la la la la la na na na na na!)";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Iconic 125 BPM F# Minor Chopped 'La La La' Vocal Loop & Bouncy UK Garage 2-Step Drums (${bpm} BPM)]
+[Chopped Vocal Sample + Silky Soulful Male Falsetto]
+(La la, la la la la la na na na na na!)
+(空頭雜音別再吵，我捂起耳朵只唱 La la la!)
+
+[Verse 1: Syncopated UK Garage Groove & Smooth Soulful Male Vocals]
+[Male Vocalist - Sam Smith Style]
+市場空軍每天編著崩盤鬼故事四處咆哮
+假利空和恐慌標題在新聞版面不停燃燒
+他們想嚇得我把籌碼砍在地板廉價賣掉
+我笑著戴上耳機把所有的雜訊全部屏蔽掉！
+
+[Pre-Chorus: Deep Sub-Bass Drop & Rising Soulful Falsetto]
+[Male Vocalist]
+當他們的話毫無意義，我乾脆把音量開到極致
+只要基本面沒變，我就把雜音全鎖在耳機外面的世界裡！
+
+[Chorus: Hypnotic 125 BPM UK Garage Hook & Soaring Soul Falsetto!]
+[Male Vocalist + Iconic 'La La La' Vocal Chant]
+${hookLineZh}
+抱緊 ${stockList} 把雜音全都甩開，靜靜迎接下波主升段到來！
+
+[Verse 2: Slick 125 BPM UK Garage 2-Step 8-Bar Rap Feature!]
+[Vocalist - Crisp Syncopated 125 BPM 8-Bar Tight Rhyme]
+(La la, la la la!) 財經名嘴今天喊崩盤明天又改口喊漲
+社群論壇天天製造焦慮讓人心神慌張
+二十三小時美股夜盤訊息轟炸從早到晚不打烊
+我只看 ${stockList} 的營收獲利與真正基本面方向
+當你開口又在散播恐慌我就把耳機音量往上放
+誰愛追著新聞標題殺進殺出就隨他們去忙
+我的籌碼穩穩鎖在長線護城河的中央
+一邊唱著 La la la 一邊看紅K慢慢把我送上天堂！
+
+[Chorus: Full Bouncy 2-Step Sub-Bass & Addictive 'La La La' Hook!]
+[Male Vocalist + Layered UK-Soul Harmonies]
+${hookLineZh}
+抱緊 ${stockList} 把雜音全都甩開，靜靜迎接下波主升段到來！
+
+[Bridge: Stripped-Back Deep Sub-Bass & Ethereal Falsetto Climb]
+[Male Vocalist]
+他們越想嚇跑我們，我越把雙眼鎖死在長線雲端
+把雜音全部靜音，只聽見帳戶複利翻倍的吶喊！
+
+[Final Chorus: Maximum 125 BPM Hypnotic Club Sing-Along Finale!]
+[Male Vocalist + Full 'La La La' Choir]
+${hookLineZh}
+手握 ${stockList} 屏蔽噪音—La la, la la la la la na na na na na!
+
+[Outro: Chopped 'La La La' Loop & UK Garage Fade]
+(La la, la la la... 空頭雜音聽不見，我們繼續數錢！)
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic 125 BPM F# Minor Chopped 'La La La' Vocal Loop & Bouncy UK Garage 2-Step Drums (${bpm} BPM)]
+[Chopped Vocal Sample + Silky Soulful Male Falsetto]
+(La la, la la la la la na na na na na!)
+(Turn up the music, block out the FUD—I go la la la!)
+
+[Verse 1: Syncopated UK Garage Groove & Smooth Soulful Male Vocals]
+[Male Vocalist - Sam Smith Style]
+Shh, yeah, the bears keep talking loud trying to steal my peace
+Dropping doom-and-gloom headlines that never seem to cease
+They want me dumping golden shares right at the panic floor
+So I put my headphones on and lock the studio door!
+
+[Pre-Chorus: Deep Sub-Bass Drop & Rising Soulful Falsetto]
+[Male Vocalist]
+I'm turning up the volume every time the FUD hits peak
+Blocking out the noise whenever panic starts to speak!
+
+[Chorus: Hypnotic 125 BPM UK Garage Hook & Soaring Soul Falsetto!]
+[Male Vocalist + Iconic 'La La La' Vocal Chant]
+${hookLineEn}
+Holding ${stockListEn} calm while the headlines lose control
+Tuning out the panic just to keep my thesis whole!
+
+[Verse 2: Slick 125 BPM UK Garage 2-Step 8-Bar Rap Feature!]
+[Vocalist - Crisp Syncopated 125 BPM 8-Bar Tight Rhyme]
+(La la, la la la!) Talking heads screaming crash every single day
+Changing up their narrative before the candles fade away
+Twenty-three-hour news feeds buzzing nonstop on the phone
+While I keep ${stockListEn} locked inside my comfort zone
+Don't need the rumors, don't need the fear inside my head
+Reading real earnings while the crowd chases red
+Skipping past the drama on this two-step UK beat
+Singing la la la as the bull run hits the street!
+
+[Chorus: Full Bouncy 2-Step Sub-Bass & Addictive 'La La La' Hook!]
+[Male Vocalist + Layered UK-Soul Harmonies]
+${hookLineEn}
+Holding ${stockListEn} calm while the headlines lose control!
+
+[Bridge: Stripped-Back Deep Sub-Bass & Ethereal Falsetto Climb]
+[Male Vocalist]
+If the fear can't break my plan, I find a way to block it tight
+Singing la la la until the green run hits the light!
+
+[Final Chorus: Maximum 125 BPM Hypnotic Club Sing-Along Finale!]
+[Male Vocalist + Full 'La La La' Choir]
+${hookLineEn}
+Riding ${stockListEn} through the noise—La la, la la la la la na na na na na!
+
+[Outro: Chopped 'La La La' Loop & UK Garage Fade]
+(La la, la la la... tuning out the FUD all night!)
+[End]`;
+
+  return {
+    zh: {
+      title: "捂起耳朵聽不見！空頭雜音 La La La (La La La / 125 BPM 英倫 UK Garage 洗腦神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI英倫洗腦電音】《捂起耳朵聽不見！空頭雜音 La La La》｜致敬 Naughty Boy & Sam Smith〈La La La〉125 BPM 屏蔽噪音神曲`,
+        `《捂起耳朵聽不見！空頭雜音 La La La》｜「當空頭雜音毫無意義，我就唱著 La la la！」UK Garage 靈魂假音神曲`,
+        `名嘴喊崩盤我就唱 La La La！🙉🎧 致敬〈La La La〉最魔性台美股死抱好股神曲！`
+      ],
+      ytDesc: `🙉🎧「我像小孩一樣捂起耳朵不聽胡扯！(I'm covering my ears like a kid!) 當空頭雜音毫無意義，我就唱著 La la la!」
+致敬 Naughty Boy ft. Sam Smith 全球破十億播放洗腦神曲〈La La La〉，這首《捂起耳朵聽不見！空頭雜音 La La La》獻給所有拒絕被新聞恐慌洗出場、抱緊 ${stockList} 屏蔽雜音的淡定贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM F♯ 小調魔性人聲切片「La la, la la la」× 英倫 UK Garage 2-Step 碎拍與深沉 Sub-Bass
+• 超洗腦副歌：「${hookLineZh}」
+• Sam Smith 風格絲滑靈魂假音 × 125 BPM 屏蔽噪音八連押碎拍說唱！
+
+💬 你在盤中聽到哪種空頭雜音會直接「捂起耳朵唱 La La La」？留言區分享 🙉📈！
+
+#台股 #美股 #LaLaLa #NaughtyBoy #SamSmith #UKGarage #屏蔽雜音 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "捂起耳朵聽不見！空頭雜音 La La La (La La La / Block The FUD 125 BPM UK Garage Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Block The FUD (Naughty Boy & Sam Smith 'La La La' Stock Parody) | 125 BPM UK Garage Anthem`,
+        `"Covering My Ears Like a Kid!" 🙉🎧 Tuning Out Bear Noise with 125 BPM 2-Step Soul`,
+        `When Headlines Scream Crash, I Go La La La! 🔥📈 Hypnotic UK Garage Trader Banger`
+      ],
+      ytDesc: `🙉🎧 "I'm covering my ears like a kid! When the bear noise means nothing, I go la la la!"
+Inspired by Naughty Boy & Sam Smith's billion-view UK Garage classic "La La La", this hypnotic 2-step anthem celebrates tuning out market FUD while holding leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM F# minor iconic chopped 'La la la' vocal loop, bouncy UK 2-step drums & warm sub-bass
+• Addictive Hook: "${hookLineEn}"
+• Silky soulful falsetto paired with a slick 125 BPM UK-garage rap verse!
+
+💬 What market FUD makes you cover your ears and sing La La La? Drop it below 🙉📈!
+
+#LaLaLa #NaughtyBoy #SamSmith #UKGarage #BlockTheFUD #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildAsherHereWithYouPackage(p, bpm, flags) {
@@ -18179,6 +18366,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "naughtyboy-lalala") {
+    return buildNaughtyBoyLaLaLaPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "asher-herewithyou") {
     return buildAsherHereWithYouPackage(p, bpm, {
       hasNvda,
@@ -19269,6 +19467,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "naughtyboy-lalala": "dark-club",
   "asher-herewithyou": "dark-club",
   "avicii-waitingforlove": "dark-club",
   "dragons-believer": "epic-anthem",
