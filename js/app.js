@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "cHHLHGNpCSA": {
+    title: "Avicii《Waiting For Love》128 BPM 璀璨歐陸電音 × 等待多頭的奇蹟 (週一到週五洗盤盼主升段神曲)",
+    bpm: 128,
+    preset: "avicii-waitingforlove",
+    vibe: "標誌性 128 BPM F♯ 小調清亮跳動電鋼琴和弦、史上最經典「週一到週五交易日倒數」神改編（Monday left me broken → 感謝老天終於等到星期五！）× Avicii 璀璨 Progressive House 史詩電音 Drop × 溫柔高亢男聲與八連押電音說唱！",
+    dna: ["🎹 128 BPM F♯小調清亮跳動電鋼琴×Progressive House", "📅 \"Monday to Friday!\" 週一到週五交易日神改編", "⚡ Avicii 史詩璀璨電音 Drop×萬人舉手狂歡", "🎤 清亮高亢男聲副歌×等待主升段八連押說唱"]
+  },
   "7wtfhZwyrcc": {
     title: "Imagine Dragons《Believer》125 BPM 震天戰鼓核爆搖滾 × 痛過才懂信仰！多頭信徒 (爆倉淬鍊重生神曲)",
     bpm: 125,
@@ -545,6 +552,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "avicii-waitingforlove": {
+    nameZh: "🎹 Avicii《Waiting For Love》風：128 BPM 璀璨歐陸電音 ×「等待多頭的奇蹟」週一到週五神曲 (128 BPM)",
+    defaultBpm: 128,
+    sunoStyleZh:
+      "Euphoric Melodic Progressive House & Festival EDM Anthem (Avicii 'Waiting For Love' style), {BPM} BPM, F# minor iconic bouncy staccato piano chords, rapid snare risers, and soaring supersaw synth festival drop, clear emotive uplifting male Mandarin-English vocalist singing the iconic Monday-to-Friday build and triumphant hook ('只要心中有信仰，就能迎來多頭的光！Where there's a will, there's a way!') paired with an exhilarating 128 BPM melodic EDM rap verse",
+    sunoStyleEn:
+      "Euphoric Melodic Progressive House & Festival EDM Anthem (Avicii 'Waiting For Love' style), {BPM} BPM, F# minor iconic bouncy staccato piano chords, rapid snare risers, and soaring supersaw synth festival drop, clear emotive uplifting male vocalist singing the iconic Monday-to-Friday build and triumphant hook ('Where there's a will, there's a way—we're waiting for the bull run!') paired with an exhilarating 128 BPM melodic EDM rap verse",
+    sunoExclude: "slow sad acoustic ballad, heavy death metal screams, dark horror drone, sleepy lo-fi, country twang",
+    dnaTags: ["🎹 128 BPM F♯小調清亮跳動電鋼琴×Progressive House", "📅 \"Monday to Friday!\" 週一到週五交易日神改編", "⚡ Avicii 史詩璀璨電音 Drop×萬人舉手狂歡", "🎤 清亮高亢男聲副歌×等待主升段八連押說唱"]
+  },
   "dragons-believer": {
     nameZh: "🥁 Imagine Dragons《Believer》風：125 BPM 震天戰鼓核爆搖滾 ×「痛過才懂信仰！多頭信徒」重生戰歌 (125 BPM)",
     defaultBpm: 125,
@@ -1329,8 +1346,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "dragons-believer",
-  bpm: 125,
+  preset: "avicii-waitingforlove",
+  bpm: 128,
   topics: new Set([
     "us23hTrading",
     "nvda10qStorm",
@@ -4363,6 +4380,180 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAviciiWaitingForLovePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "只要心中有信仰，就能迎來多頭的光！(Where there's a will, there's a way!) 走過週一到週五的瘋狂洗盤，我們終將等到紅K主升段綻放！(Waiting for the bull run!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "Where there's a will, there's a way—we're waiting for the bull run! From Monday's crash to Friday's rally, green candles lighting up the sun! (Waiting for the bull!)";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Iconic 128 BPM F# Minor Bouncy Staccato Piano Chords & Warm Synth Pad (${bpm} BPM)]
+[Male Vocalist - Clear Uplifting Avicii Anthem Style]
+(Where there's a will, there's a way... 只要心中有信仰，多頭終將到來！)
+
+[Verse 1: Crisp Rhythmic Piano Chords & Building Progressive House Pulse]
+[Male Vocalist]
+只要有紀律的地方，就一定藏著翻身的方向
+穿過空頭迷霧與長黑風暴，我們依然緊握希望
+就算帳面還在谷底沉潛，心底的信念從未投降
+靜靜等待那根帶量長紅K，把整片多頭天空點亮！
+
+[Pre-Chorus: Iconic Monday-to-Friday Build & Rapid Snare Riser!]
+[Male Vocalist - Soaring Emotional Climb]
+星期一開盤跳空重挫把心摔開
+星期二量縮盤整幾乎快放棄等待
+星期三結算日我張開雙臂迎接轉折到來
+星期四暗流湧動等待多頭愛火重燃盛開
+感謝老天終於等到星期五，紅K直衝雲霄把陰霾全部甩開！
+
+[Chorus: Euphoric 128 BPM Avicii Supersaw Progressive House Drop!]
+[Male Vocalist + Festival Crowd Choir]
+${hookLineZh}
+抱緊 ${stockList} 跟著 ${bpm} 拍電音起飛翱翔，讓這場多頭狂歡點燃全場！
+
+[Verse 2: Exhilarating 128 BPM Melodic EDM 8-Bar Rap Feature!]
+[Vocalist - Crisp Uplifting 128 BPM 8-Bar Tight Rhyme]
+(Oh-oh! Waiting for the bull!) ${bpm} 拍鋼琴和弦響起震撼全場耳畔
+美股二十三小時夜盤不眠不休接力開戰
+看著 ${stockList} 回測均線支撐把浮額全部洗散
+多少人倒在黎明前的黑暗裡提前把籌碼交斷
+真正的贏家懂得熬過盤整的孤獨與平淡
+把資金分批佈局在價值低估的黃金地段
+等到星期五尾盤量能爆發拉出長紅燦爛
+雙手舉高迎接這波史詩級的電音多頭狂歡！
+
+[Chorus: Full Soaring Progressive House Synth Drop & Uplifting Harmonies!]
+[Male Vocalist + Layered Festival Choir]
+${hookLineZh}
+抱緊 ${stockList} 跟著 ${bpm} 拍電音起飛翱翔，讓這場多頭狂歡點燃全場！
+
+[Bridge: Stripped-Back Bouncy Piano & Euphoric Vocal Build]
+[Male Vocalist]
+如果這就是對長線信仰的終極考驗與洗禮
+我會帶著微笑迎戰風雨，直到看見紅K奇蹟！
+
+[Final Chorus: Maximum 128 BPM Mainstage Festival Climax!]
+[Male Vocalist + Full Mainstage EDM Choir]
+${hookLineZh}
+手握 ${stockList} 迎向破曉—Thank the stars it's Friday, waiting for the bull run!
+
+[Outro: Iconic Bouncy Piano Riff & Warm Synth Fade]
+(Where there's a will, there's a way... 等待多頭的奇蹟！)
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic 128 BPM F# Minor Bouncy Staccato Piano Chords & Warm Synth Pad (${bpm} BPM)]
+[Male Vocalist - Clear Uplifting Avicii Anthem Style]
+(Where there's a will, there's a way... waiting for the bull run!)
+
+[Verse 1: Crisp Rhythmic Piano Chords & Building Progressive House Pulse]
+[Male Vocalist]
+Where there's a will, there's a way, kind of beautiful to see
+Every night has its day, so the green run sets us free
+And if there's patience in this chart, we're unstoppable tonight
+Holding steady through the dip until the breakout hits the light!
+
+[Pre-Chorus: Iconic Monday-to-Friday Build & Rapid Snare Riser!]
+[Male Vocalist - Soaring Emotional Climb]
+Monday left me broken on a brutal gap-down dive
+Tuesday I was through with hoping just to stay alive
+Wednesday my diamond hands stayed open for the turn
+Thursday waiting for the bull run, waiting for the burn
+Thank the stars it's Friday—I'm burning like a fire gone wild on the closing bell!
+
+[Chorus: Euphoric 128 BPM Avicii Supersaw Progressive House Drop!]
+[Male Vocalist + Festival Crowd Choir]
+${hookLineEn}
+Holding ${stockListEn} high as the progressive synths ignite
+Riding ${bpm} BPM straight into the golden light!
+
+[Verse 2: Exhilarating 128 BPM Melodic EDM 8-Bar Rap Feature!]
+[Vocalist - Crisp Uplifting 128 BPM 8-Bar Tight Rhyme]
+(Oh-oh! Waiting for the bull!) ${bpm} piano chords lifting up the floor
+Twenty-three-hour markets knocking loud on every door
+Locked into ${stockListEn} while the shaky hands fold
+Turning every midweek panic into long-term gold
+Quiet accumulation when the headlines scream dread
+Knowing every deep consolidation sets the run ahead
+Friday afternoon volume exploding to the sky
+Hands up for the Avicii drop—the bulls are flying high!
+
+[Chorus: Full Soaring Progressive House Synth Drop & Uplifting Harmonies!]
+[Male Vocalist + Layered Festival Choir]
+${hookLineEn}
+Holding ${stockListEn} high as the progressive synths ignite!
+
+[Bridge: Stripped-Back Bouncy Piano & Euphoric Vocal Build]
+[Male Vocalist]
+If there's love in this game, we won't crumble in the rain
+One euphoric breakout washes out the weekly pain!
+
+[Final Chorus: Maximum 128 BPM Mainstage Festival Climax!]
+[Male Vocalist + Full Mainstage EDM Choir]
+${hookLineEn}
+Riding ${stockListEn} to the sun—thank the stars it's Friday!
+
+[Outro: Iconic Bouncy Piano Riff & Warm Synth Fade]
+(Where there's a will, there's a way... waiting for the bull run!)
+[End]`;
+
+  return {
+    zh: {
+      title: "等待多頭的奇蹟 (Waiting For Love / 128 BPM Avicii 史詩電音週一到週五神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI史詩歐陸電音】《等待多頭的奇蹟》｜致敬 Avicii〈Waiting For Love〉！128 BPM 週一到週五交易日神改編`,
+        `《等待多頭的奇蹟》Waiting For Love｜「星期一跳空摔開，感謝老天終於等到星期五！」128 BPM 璀璨電音聖歌`,
+        `Monday left me broken! 🎹⚡ 致敬〈Waiting For Love〉最燃台美股多頭電音神曲！`
+      ],
+      ytDesc: `🎹⚡「只要心中有信仰，就能迎來多頭的光！(Where there's a will, there's a way!) 走過週一到週五的瘋狂洗盤，我們終將等到紅K主升段綻放！」
+致敬電音傳奇 Avicii 經典 128 BPM 神曲〈Waiting For Love〉，將最洗腦的「Monday to Friday」完整改編成台美股一週洗盤與週五爆發的熱血故事，獻給抱緊 ${stockList} 靜待主升段的每一位贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM F♯ 小調清亮跳動電鋼琴和弦 × Avicii 璀璨 Progressive House 史詩 Drop
+• 神還原「週一到週五交易日倒數」Pre-Chorus × 萬人舉手合唱副歌：「${hookLineZh}」
+• 溫柔高亢男聲 × 128 BPM 等待主升段八連押電音說唱！
+
+💬 你覺得一週五個交易日裡，星期幾最容易出現神奇的大反轉？留言區分享 🎹📈！
+
+#台股 #美股 #WaitingForLove #Avicii #歐陸電音 #ProgressiveHouse #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "等待多頭的奇蹟 (Waiting For Love / Waiting For The Bull 128 BPM EDM Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Waiting For The Bull (Avicii 'Waiting For Love' Stock Parody) | 128 BPM Progressive House Anthem`,
+        `"Monday Left Me Broken, Thank the Stars It's Friday!" 🎹⚡ 128 BPM Trader EDM Banger`,
+        `Where There's a Will, There's a Breakout! 🔥📈 Avicii-Style Mainstage Festival Anthem`
+      ],
+      ytDesc: `🎹⚡ "Where there's a will, there's a way—we're waiting for the bull run! From Monday's crash to Friday's rally, green candles lighting up the sun!"
+Inspired by Avicii's timeless 128 BPM progressive house masterpiece "Waiting For Love", this festival anthem turns the iconic Monday-to-Friday countdown into a trader's journey holding ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM F# minor bouncy staccato piano chords, rapid snare risers & soaring festival supersaw drop
+• Iconic Monday-to-Friday trading week build & Hook: "${hookLineEn}"
+• Uplifting mainstage vocals paired with an exhilarating 128 BPM melodic EDM rap verse!
+
+💬 Which day of the trading week treats your portfolio the best? Drop it below 🎹📈!
+
+#WaitingForLove #Avicii #ProgressiveHouse #EDM #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildDragonsBelieverPackage(p, bpm, flags) {
@@ -17803,6 +17994,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "avicii-waitingforlove") {
+    return buildAviciiWaitingForLovePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "dragons-believer") {
     return buildDragonsBelieverPackage(p, bpm, {
       hasNvda,
@@ -18871,6 +19073,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "avicii-waitingforlove": "dark-club",
   "dragons-believer": "epic-anthem",
   "hawknelson-soldout": "punk-rock",
   "bruno-talkingmoon": "ballad-emo",
