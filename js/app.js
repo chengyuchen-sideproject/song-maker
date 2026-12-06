@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "2ScH_wTrAS8": {
+    title: "Asher Monroe《Here With You》130 BPM 閃耀夢幻電音 × 死抱飆股陪到底 (鑽石手不離不棄神曲)",
+    bpm: 130,
+    preset: "asher-herewithyou",
+    vibe: "標誌性 130 BPM A 大調星光閃耀夢幻合成器、四拍輕快 Dance-Pop 重鼓與璀璨電音副歌 Drop × 清澈明亮高音男聲（「我就守在你身旁，絕不輕易放手離場！I'm right here with you! 穿過洗盤與風浪，這波複利主升段我陪你一起飛翔！」）× 鑽石手八連押電音快嘴！",
+    dna: ["✨ 130 BPM A大調星光夢幻合成器×Dance-Pop", "💎 \"Right Here With You!\" 鑽石手死抱飆股陪到底", "🪩 璀璨四拍電音舞曲 Drop×浪漫副歌綻放", "🎤 清澈高音男聲×不離不棄八連押電音說唱"]
+  },
   "cHHLHGNpCSA": {
     title: "Avicii《Waiting For Love》128 BPM 璀璨歐陸電音 × 等待多頭的奇蹟 (週一到週五洗盤盼主升段神曲)",
     bpm: 128,
@@ -552,6 +559,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "asher-herewithyou": {
+    nameZh: "✨ Asher Monroe《Here With You》風：130 BPM 閃耀夢幻電音 ×「死抱飆股陪到底」鑽石手神曲 (130 BPM)",
+    defaultBpm: 130,
+    sunoStyleZh:
+      "Shimmering Euphoric Dance-Pop & Dreamy Melodic EDM Anthem (Asher Monroe 'Here With You' style), {BPM} BPM, A major sparkling starlight synth plucks, uplifting four-on-the-floor dance kick, lush melodic drop, and glossy pop-EDM production, bright soaring romantic male Mandarin-English vocalist singing the radiant hook ('我就守在你身旁，絕不輕易放手離場！I'm right here with you!') paired with an uplifting 130 BPM diamond-hand electro-rap verse",
+    sunoStyleEn:
+      "Shimmering Euphoric Dance-Pop & Dreamy Melodic EDM Anthem (Asher Monroe 'Here With You' style), {BPM} BPM, A major sparkling starlight synth plucks, uplifting four-on-the-floor dance kick, lush melodic drop, and glossy pop-EDM production, bright soaring romantic male vocalist singing the radiant hook ('I'm right here with you—diamond hands through every storm and flame!') paired with an uplifting 130 BPM diamond-hand electro-rap verse",
+    sunoExclude: "slow sad acoustic ballad, heavy death metal screams, dark horror drone, country twang, harsh distortion",
+    dnaTags: ["✨ 130 BPM A大調星光夢幻合成器×Dance-Pop", "💎 \"Right Here With You!\" 鑽石手死抱飆股陪到底", "🪩 璀璨四拍電音舞曲 Drop×浪漫副歌綻放", "🎤 清澈高音男聲×不離不棄八連押電音說唱"]
+  },
   "avicii-waitingforlove": {
     nameZh: "🎹 Avicii《Waiting For Love》風：128 BPM 璀璨歐陸電音 ×「等待多頭的奇蹟」週一到週五神曲 (128 BPM)",
     defaultBpm: 128,
@@ -1346,8 +1363,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "avicii-waitingforlove",
-  bpm: 128,
+  preset: "asher-herewithyou",
+  bpm: 130,
   topics: new Set([
     "us23hTrading",
     "nvda10qStorm",
@@ -4380,6 +4397,174 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAsherHereWithYouPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "我就守在你身旁，絕不輕易放手離場！(I'm right here with you!) 穿過洗盤與風浪，這波複利主升段我陪你一起飛翔！(Right here with you!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "I'm right here with you—diamond hands through every storm and flame! Riding the bull run side by side, compounding all the way! (Right here with you!)";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Sparkling 130 BPM A Major Starlight Synth Plucks & Lush Dance-Pop Pulse (${bpm} BPM)]
+[Male Pop Vocalist - Bright Soaring Asher Monroe Style]
+(Right here with you... 無論洗盤多大，我都陪你走到最後！)
+
+[Verse 1: Shimmering Electropop Groove & Bright Romantic Vocals]
+[Male Vocalist]
+市場每天充滿雜音像流星般閃過眼眶
+多少人追逐熱門妖股最後卻在山頂迷航
+只有我看懂你財報裡最純粹的成長光芒
+就算偶爾回測月線，我依然守在你身旁！
+
+[Pre-Chorus: Rising Starlight Synths & Rapid Snare Build]
+[Male Vocalist]
+燈光閃耀節奏加快，把所有雜念全拋開
+跟著 ${bpm} 拍電音心跳，這波主升段正在綻開！
+
+[Chorus: Euphoric 130 BPM Melodic Dance-Pop Drop & Radiant High Vocals!]
+[Male Vocalist + Shimmering Synth Choir]
+${hookLineZh}
+抱緊 ${stockList} 閃耀全場，每一根紅K都是最浪漫的獎賞！
+
+[Verse 2: Uplifting 130 BPM Diamond-Hand 8-Bar Electro-Rap Feature!]
+[Vocalist - Smooth Energetic 130 BPM 8-Bar Tight Rhyme]
+(Right here with you! Let's go!) ${bpm} 拍星光合成器在螢幕前點燃
+二十三小時美股夜盤不眠不休照亮整片天邊
+別人見跌就跑把好股票便宜送給主力接盤
+我抱緊 ${stockList} 像鑽石手般穩穩守在關鍵防線
+不羨慕短線當沖的煙火只求長線獲利翻番
+每次低檔加碼都是寫給未來最溫柔的浪漫
+等到量能湧現突破前高拉出長紅燦爛
+這份陪你走過低谷的堅持，就是最耀眼的財富皇冠！
+
+[Chorus: Full Sparkling Dance-Pop Drop & Soaring Harmonies!]
+[Male Vocalist + Layered Pop-EDM Choir]
+${hookLineZh}
+抱緊 ${stockList} 閃耀全場，每一根紅K都是最浪漫的獎賞！
+
+[Bridge: Stripped-Back Dreamy Synth Pads & Emotional Vocal Lift]
+[Male Vocalist]
+就算風暴再大，我也從未動搖心底的默契
+因為最好的獲利，就藏在陪你走過低谷的奇蹟！
+
+[Final Chorus: Maximum 130 BPM Starlight EDM Climax!]
+[Male Vocalist + Full Radiant Choir]
+${hookLineZh}
+手握 ${stockList} 迎向星光—I'm right here with you!
+
+[Outro: Sparkling Synth Plucks & Four-on-the-Floor Fade]
+(Right here with you... 鑽石手不離不棄，死抱飆股陪到底！)
+[End]`;
+
+  const lyricsEn = `[Intro: Sparkling 130 BPM A Major Starlight Synth Plucks & Lush Dance-Pop Pulse (${bpm} BPM)]
+[Male Pop Vocalist - Bright Soaring Asher Monroe Style]
+(Right here with you... diamond hands through every swing!)
+
+[Verse 1: Shimmering Electropop Groove & Bright Romantic Vocals]
+[Male Vocalist]
+Noisy headlines flashing fast like neon through the night
+Chasing hype on every spike can blind a trader's sight
+Yet when I read your balance sheet, the vision stays so clear
+Through every pullback on the tape, my diamond hands stay near!
+
+[Pre-Chorus: Rising Starlight Synths & Rapid Snare Build]
+[Male Vocalist]
+Feel the glowing synth lead rising up so high
+${bpm} heartbeat lifting portfolios to the sky!
+
+[Chorus: Euphoric 130 BPM Melodic Dance-Pop Drop & Radiant High Vocals!]
+[Male Vocalist + Shimmering Synth Choir]
+${hookLineEn}
+Holding ${stockListEn} bright as the breakout lights unfold
+Every green candle turning patience into gold!
+
+[Verse 2: Uplifting 130 BPM Diamond-Hand 8-Bar Electro-Rap Feature!]
+[Vocalist - Smooth Energetic 130 BPM 8-Bar Tight Rhyme]
+(Right here with you! Let's go!) ${bpm} synth waves glowing across the midnight floor
+Twenty-three-hour markets opening every golden door
+Locked into ${stockListEn} while the paper hands retreat
+Keeping calm and steady on this shining electro beat
+No panic when the candles shake, no chasing empty hype
+Waiting for the clean breakout when the setup's ripe
+From quiet dips to soaring peaks we never lost the view
+Hands up to the starlight—I'm right here with you!
+
+[Chorus: Full Sparkling Dance-Pop Drop & Soaring Harmonies!]
+[Male Vocalist + Layered Pop-EDM Choir]
+${hookLineEn}
+Holding ${stockListEn} bright as the breakout lights unfold!
+
+[Bridge: Stripped-Back Dreamy Synth Pads & Emotional Vocal Lift]
+[Male Vocalist]
+When the macro clouds roll in, I never walk away
+Right here with the leaders till the breakout owns the day!
+
+[Final Chorus: Maximum 130 BPM Starlight EDM Climax!]
+[Male Vocalist + Full Radiant Choir]
+${hookLineEn}
+Riding ${stockListEn} into the stars—I'm right here with you!
+
+[Outro: Sparkling Synth Plucks & Four-on-the-Floor Fade]
+(Right here with you... diamond hands forever!)
+[End]`;
+
+  return {
+    zh: {
+      title: "死抱飆股陪到底 (Here With You / 130 BPM 閃耀夢幻電音鑽石手神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI閃耀夢幻電音】《死抱飆股陪到底》｜致敬 Asher Monroe〈Here With You〉！130 BPM 鑽石手不離不棄神曲`,
+        `《死抱飆股陪到底》Here With You｜「我就守在你身旁，絕不輕易放手離場！」130 BPM 星光電音情歌`,
+        `最浪漫的鑽石手情歌！✨💎 致敬〈Here With You〉超洗腦台美股夢幻電音神曲！`
+      ],
+      ytDesc: `✨💎「我就守在你身旁，絕不輕易放手離場！(I'm right here with you!) 穿過洗盤與風浪，這波複利主升段我陪你一起飛翔！」
+致敬社群爆紅 130 BPM 夢幻電音神曲 Asher Monroe〈Here With You〉，這首《死抱飆股陪到底》獻給所有看懂基本面、抱緊 ${stockList} 不離不棄的長線鑽石手！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM A 大調星光閃耀夢幻合成器 × 輕快四拍 Dance-Pop 電音 Drop
+• 超浪漫洗腦副歌：「${hookLineZh}」
+• 清澈明亮高音男聲 × 130 BPM 鑽石手八連押電音快嘴！
+
+💬 哪一檔核心愛股你願意一路「Right here with you」抱到財富自由？留言區告白 ✨📈！
+
+#台股 #美股 #HereWithYou #AsherMonroe #夢幻電音 #鑽石手 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "死抱飆股陪到底 (Here With You / Diamond Hands 130 BPM Dreamy EDM Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Right Here With You (Asher Monroe 'Here With You' Stock Parody) | 130 BPM Dreamy Dance-Pop Anthem`,
+        `"Diamond Hands Through Every Storm!" ✨💎 130 BPM Melodic EDM for Long-Term Bulls`,
+        `Starlight Compounding Anthem! 🪩📈 Uplifting Dance-Pop Song for Faithful Traders`
+      ],
+      ytDesc: `✨💎 "I'm right here with you—diamond hands through every storm and flame! Riding the bull run side by side, compounding all the way!"
+Inspired by Asher Monroe's viral 130 BPM dance-pop gem "Here With You", this shimmering melodic EDM anthem celebrates loyal diamond hands holding leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM A major sparkling starlight synth plucks, four-on-the-floor dance kick & radiant drop
+• Euphoric Hook: "${hookLineEn}"
+• Bright soaring vocals paired with an uplifting 130 BPM diamond-hand electro-rap verse!
+
+💬 Which core stock are you staying "Right Here With You" for the long haul? Drop it below ✨📈!
+
+#HereWithYou #AsherMonroe #DancePop #DiamondHands #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildAviciiWaitingForLovePackage(p, bpm, flags) {
@@ -17994,6 +18179,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "asher-herewithyou") {
+    return buildAsherHereWithYouPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "avicii-waitingforlove") {
     return buildAviciiWaitingForLovePackage(p, bpm, {
       hasNvda,
@@ -19073,6 +19269,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "asher-herewithyou": "dark-club",
   "avicii-waitingforlove": "dark-club",
   "dragons-believer": "epic-anthem",
   "hawknelson-soldout": "punk-rock",
