@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "7wtfhZwyrcc": {
+    title: "Imagine Dragons《Believer》125 BPM 震天戰鼓核爆搖滾 × 痛過才懂信仰！多頭信徒 (爆倉淬鍊重生神曲)",
+    bpm: 125,
+    preset: "dragons-believer",
+    vibe: "標誌性 125 BPM B♭ 小調「咚、咚、啪！」震天跺腳戰鼓、連發機關槍節奏主歌（First things first / Second things second）× Dan Reynolds 核爆撕裂吼腔副歌（「痛！PAIN! 每次暴跌洗盤都把我練成鋼鐵信徒！You made me a believer, believer!」）× 爆倉淬鍊八連押戰鼓快嘴！",
+    dna: ["🥁 125 BPM B♭小調「咚咚啪」震天跺腳戰鼓", "⚡ \"PAIN! You Made Me a Believer!\" 痛過淬鍊成神", "🔥 First/Second/Third Things 連發機關槍主歌", "🎤 Dan Reynolds 撕裂核爆吼腔×八連押重生快嘴"]
+  },
   "GspDybPhOeY": {
     title: "Hawk Nelson《Sold Out》120 BPM 熱血流行搖滾 × 全部歐印！絕不回頭 (全力以赴信念戰歌)",
     bpm: 120,
@@ -538,6 +545,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "dragons-believer": {
+    nameZh: "🥁 Imagine Dragons《Believer》風：125 BPM 震天戰鼓核爆搖滾 ×「痛過才懂信仰！多頭信徒」重生戰歌 (125 BPM)",
+    defaultBpm: 125,
+    sunoStyleZh:
+      "Stomping Arena Alternative Rock & Industrial Pop-Rock Anthem (Imagine Dragons 'Believer' style), {BPM} BPM, Bb minor thunderous 'boom-boom-clap' war-drum stomp beat, gritty pulsing synth bass, punchy rapid-fire rhythmic verses, and explosive distorted rock chorus, raw gritty powerful male Mandarin-English vocalist roaring the iconic hook ('痛！PAIN! 每次暴跌洗盤都把我練成鋼鐵信徒！You made me a believer, believer!') paired with a fierce 125 BPM war-drum rap verse",
+    sunoStyleEn:
+      "Stomping Arena Alternative Rock & Industrial Pop-Rock Anthem (Imagine Dragons 'Believer' style), {BPM} BPM, Bb minor thunderous 'boom-boom-clap' war-drum stomp beat, gritty pulsing synth bass, punchy rapid-fire rhythmic verses, and explosive distorted rock chorus, raw gritty powerful male vocalist roaring the iconic hook ('PAIN! Every brutal selloff made me a believer, believer!') paired with a fierce 125 BPM war-drum rap verse",
+    sunoExclude: "soft acoustic lullaby, bubbly cute pop, slow jazz lounge, country twang, sleepy lo-fi",
+    dnaTags: ["🥁 125 BPM B♭小調「咚咚啪」震天跺腳戰鼓", "⚡ \"PAIN! You Made Me a Believer!\" 痛過淬鍊成神", "🔥 First/Second/Third Things 連發機關槍主歌", "🎤 Dan Reynolds 撕裂核爆吼腔×八連押重生快嘴"]
+  },
   "hawknelson-soldout": {
     nameZh: "🎸 Hawk Nelson《Sold Out》風：120 BPM 熱血流行搖滾 ×「全部歐印！絕不回頭」信念戰歌 (120 BPM)",
     defaultBpm: 120,
@@ -1312,8 +1329,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "hawknelson-soldout",
-  bpm: 120,
+  preset: "dragons-believer",
+  bpm: 125,
   topics: new Set([
     "us23hTrading",
     "nvda10qStorm",
@@ -4346,6 +4363,175 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildDragonsBelieverPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "痛！(PAIN!) 每次暴跌洗盤都把我練成鋼鐵信徒！(You made me a believer, believer!) 痛！(PAIN!) 把我打碎再重塑，讓我站上主升段巔峰起舞！(Believer! Believer!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "PAIN! Every brutal selloff made me a believer, believer! PAIN! You break me down and build me up into a bull-run achiever! (Believer! Believer!)";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Thunderous 125 BPM Bb Minor Stomping War Drums & Gritty Synth Pulse (${bpm} BPM)]
+[Male Rock Vocalist - Gritty Raw Dan Reynolds Style]
+(Boom! Boom! Clap! 咚！咚！啪！)
+(每一次暴跌的劇痛，都在鑄造最強的多頭信徒！)
+
+[Verse 1: Staccato Rapid-Fire Rhythmic Delivery & Stomping Drums]
+[Male Vocalist]
+第一件事，先跟過去那個盲目追高的自己說聲別再慌張
+我受夠了聽信明牌被主力當提款機反覆收割重傷
+第二件事，別告訴我市場多殘酷我早把傷疤刻在胸膛
+掌舵這艘帳戶戰艦的人是我，絕不向空頭低頭投降！
+
+[Pre-Chorus: Rising Drum Tension & Gritty Vocal Growl]
+[Male Vocalist]
+我曾在跌停谷底痛哭咆哮，在暴跌風暴裡學會冷靜思考
+看清籌碼真相那一秒，所有劇痛都化作逆襲的火藥！
+
+[Chorus: Explosive 125 BPM Arena Rock Drop & Roaring Belt!]
+[Male Vocalist + Thunderous Stadium Choir]
+${hookLineZh}
+讓子彈飛吧，讓紅K飛吧！抱緊 ${stockList} 迎戰狂風暴雨—You made me a believer!
+
+[Verse 2: Fierce 125 BPM War-Drum Rapid-Fire 8-Bar Rap Feature!]
+[Vocalist - Aggressive 125 BPM 8-Bar Tight Rhyme]
+第三件事，把這份對帳單獻給曾經看衰我的每一張冷眼
+每一根長黑K與斷頭洗盤都是淬鍊心臟的極限考驗
+二十三小時美股夜盤狂潮加上千點震盪不斷重演
+我抱緊 ${stockList} 守住支撐防線絕不輕易被洗出局邊
+停損的痛教會我敬畏市場，不再靠幻想與運氣去賭盤面
+當別人恐慌逃竄互相踩踏，我看見價值低估的黃金起漲點
+戰鼓 ${bpm} 拍震碎所有懷疑，從谷底翻身把榮耀奪回眼前
+感謝這場市場風暴給我的痛，讓我成為無人能敵的多頭信徒典範！
+
+[Chorus: Full Distorted Guitars, Stomping War Drums & Roaring Choir!]
+[Male Vocalist + Arena Backing Vocals]
+${hookLineZh}
+抱緊 ${stockList} 迎戰狂風暴雨—You made me a believer, believer!
+
+[Bridge: Stripped-Back Heavy Drum Stomp & Piercing Emotional Roar]
+[Male Vocalist]
+最後一件事，感謝每一次跌倒給我的勇氣與底氣
+因為沒有痛過，就永遠站不上財富自由的最高天際！
+
+[Final Chorus: Maximum 125 BPM Stadium War-Drum Climax!]
+[Male Vocalist + Full Thunderous Choir]
+${hookLineZh}
+手握 ${stockList} 逆風起舞—PAIN! You made me a believer!
+
+[Outro: Heavy Stomping War Drums & Gritty Echo Fade]
+(Boom! Boom! Clap! Believer... 痛過才懂信仰！)
+[End]`;
+
+  const lyricsEn = `[Intro: Thunderous 125 BPM Bb Minor Stomping War Drums & Gritty Synth Pulse (${bpm} BPM)]
+[Male Rock Vocalist - Gritty Raw Dan Reynolds Style]
+(Boom! Boom! Clap!)
+(Every brutal dip only forged a stronger believer!)
+
+[Verse 1: Staccato Rapid-Fire Rhythmic Delivery & Stomping Drums]
+[Male Vocalist]
+First things first, I'ma say all the lessons sitting inside my head
+I'm fired up and tired of chasing green and getting caught in red
+Second things second, don't you tell me what this chart can be
+I'm the captain at the helm and I command my destiny!
+
+[Pre-Chorus: Rising Drum Tension & Gritty Vocal Growl]
+[Male Vocalist]
+Broken by the crashes, forged inside the flame
+Turning every margin scar into a winning game!
+
+[Chorus: Explosive 125 BPM Arena Rock Drop & Roaring Belt!]
+[Male Vocalist + Thunderous Stadium Choir]
+${hookLineEn}
+Let the bullets fly, let the green candles rain—riding ${stockListEn} through the pain, you made me a believer!
+
+[Verse 2: Fierce 125 BPM War-Drum Rapid-Fire 8-Bar Rap Feature!]
+[Vocalist - Aggressive 125 BPM 8-Bar Tight Rhyme]
+Third things third, send a prayer to the bears who tried to fade my name
+Every stop-hunt candle only sharpened up my aim
+Holding ${stockListEn} steady while the headlines shake the floor
+Twenty-three-hour trading storms can't rattle me no more
+Every bitter loss became the fuel inside my veins
+Discipline and patience breaking through the heavy chains
+${bpm} war drums pounding loud across the street
+Thank you for the pain—it made my victory complete!
+
+[Chorus: Full Distorted Guitars, Stomping War Drums & Roaring Choir!]
+[Male Vocalist + Arena Backing Vocals]
+${hookLineEn}
+Riding ${stockListEn} through the pain—you made me a believer, believer!
+
+[Bridge: Stripped-Back Heavy Drum Stomp & Piercing Emotional Roar]
+[Male Vocalist]
+Last things last, by the grace of the fire and the fight
+You're the face of the future, turning red into the light!
+
+[Final Chorus: Maximum 125 BPM Stadium War-Drum Climax!]
+[Male Vocalist + Full Thunderous Choir]
+${hookLineEn}
+Holding ${stockListEn} to the top—PAIN! You made me a believer!
+
+[Outro: Heavy Stomping War Drums & Gritty Echo Fade]
+(Boom! Boom! Clap! Believer... forged in the fire!)
+[End]`;
+
+  return {
+    zh: {
+      title: "痛過才懂信仰！多頭信徒 (Believer / 125 BPM 震天戰鼓核爆搖滾重生神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI震天戰鼓搖滾】《痛過才懂信仰！多頭信徒》｜致敬 Imagine Dragons〈Believer〉！125 BPM 爆倉淬鍊重生戰歌`,
+        `《痛過才懂信仰！多頭信徒》Believer｜「PAIN! 每次暴跌洗盤都把我練成鋼鐵信徒！」核爆嘶吼神曲`,
+        `咚！咚！啪！🥁⚡ 致敬〈Believer〉最炸場台美股暴跌重生戰鼓神曲！`
+      ],
+      ytDesc: `🥁⚡「痛！(PAIN!) 每次暴跌洗盤都把我練成鋼鐵信徒！(You made me a believer, believer!) 把我打碎再重塑，讓我站上主升段巔峰起舞！」
+致敬 Imagine Dragons 全球破二十億播放神曲〈Believer〉，這首《痛過才懂信仰！多頭信徒》獻給每一位熬過爆倉洗盤、抱緊 ${stockList} 把傷疤淬鍊成最強紀律的逆襲贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM B♭ 小調「咚、咚、啪」震天跺腳戰鼓 × 工業迷幻重低音合成器
+• 核爆撕裂副歌：「${hookLineZh}」
+• First/Second/Third Things 經典連發結構 × 125 BPM 爆倉重生八連押戰鼓快嘴！
+
+💬 哪一次慘痛的停損或大跌，真正把你淬鍊成更強的操盤手？留言區分享 🥁📈！
+
+#台股 #美股 #Believer #ImagineDragons #戰鼓搖滾 #痛過才懂信仰 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "痛過才懂信仰！多頭信徒 (Believer / Bull-Run Believer 125 BPM War-Drum Rock Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Bull-Run Believer (Imagine Dragons 'Believer' Stock Parody) | 125 BPM Stomping War-Drum Rock`,
+        `"PAIN! Every Selloff Made Me a Believer!" 🥁⚡ Arena Rock Anthem for Battle-Tested Traders`,
+        `Forged in the Crash! 🔥📈 High-Octane 125 BPM Alternative Rock Trader Anthem`
+      ],
+      ytDesc: `🥁⚡ "PAIN! Every brutal selloff made me a believer, believer! You break me down and build me up into a bull-run achiever!"
+Inspired by Imagine Dragons' iconic 125 BPM stomping smash "Believer", this arena anthem celebrates turning trading scars into iron discipline while riding leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM Bb minor thunderous 'boom-boom-clap' war drums & gritty pulsing synth bass
+• Roaring Hook: "${hookLineEn}"
+• Classic First/Second/Third Things rapid-fire cadence paired with a fierce 125 BPM rap verse!
+
+💬 Which painful market crash forged you into a stronger trader? Drop it below 🥁📈!
+
+#Believer #ImagineDragons #ArenaRock #TradingMindset #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildHawkNelsonSoldOutPackage(p, bpm, flags) {
@@ -17617,6 +17803,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "dragons-believer") {
+    return buildDragonsBelieverPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "hawknelson-soldout") {
     return buildHawkNelsonSoldOutPackage(p, bpm, {
       hasNvda,
@@ -18674,6 +18871,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "dragons-believer": "epic-anthem",
   "hawknelson-soldout": "punk-rock",
   "bruno-talkingmoon": "ballad-emo",
   "coldplay-hymnweekend": "epic-anthem",
