@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "GspDybPhOeY": {
+    title: "Hawk Nelson《Sold Out》120 BPM 熱血流行搖滾 × 全部歐印！絕不回頭 (全力以赴信念戰歌)",
+    bpm: 120,
+    preset: "hawknelson-soldout",
+    vibe: "標誌性 120 BPM E 小調疾馳清亮電吉他 Riff、震撼體育館鼓點與萬人 Whoa-oh-oh 大合唱 × 熱血爆發流行搖滾男主唱副歌（「我全心投入絕不退後！I'm sold out! All in on my conviction! 這條多頭信仰之路我全力以赴絕不回頭！」）× 紀律操盤八連押搖滾快嘴！",
+    dna: ["🎸 120 BPM E小調疾馳電吉他×體育館搖滾鼓點", "🔥 \"I'm Sold Out!\" 不是賣飛而是對信念全力以赴", "🙌 萬人 Whoa-oh-oh 拍手大合唱×熱血副歌爆發", "🎤 清亮爆發流行搖滾嗓音×紀律操盤八連押說唱"]
+  },
   "fXw0jcYbqdo": {
     title: "Bruno Mars《Talking to the Moon》76 BPM 深夜鋼琴靈魂抒情 × 對著月亮喊解套 (熬夜盯盤 To The Moon 神曲)",
     bpm: 76,
@@ -531,6 +538,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "hawknelson-soldout": {
+    nameZh: "🎸 Hawk Nelson《Sold Out》風：120 BPM 熱血流行搖滾 ×「全部歐印！絕不回頭」信念戰歌 (120 BPM)",
+    defaultBpm: 120,
+    sunoStyleZh:
+      "High-Energy Uplifting Pop-Rock & Arena Power-Pop Anthem (Hawk Nelson 'Sold Out' style), {BPM} BPM, E minor driving crisp electric guitar riffs, punchy stadium rock drums, energetic handclaps, and soaring 'Whoa-oh-oh' gang chants, bright powerful male pop-rock Mandarin-English vocalist belting the triumphant hook ('我全心投入絕不退後！I'm sold out! All in on my conviction!') paired with a fiery 120 BPM rock-rap discipline verse",
+    sunoStyleEn:
+      "High-Energy Uplifting Pop-Rock & Arena Power-Pop Anthem (Hawk Nelson 'Sold Out' style), {BPM} BPM, E minor driving crisp electric guitar riffs, punchy stadium rock drums, energetic handclaps, and soaring 'Whoa-oh-oh' gang chants, bright powerful male pop-rock vocalist belting the triumphant hook ('I'm sold out—all in on my discipline, never turning back!') paired with a fiery 120 BPM rock-rap verse",
+    sunoExclude: "slow sad acoustic ballad, dark horror drone, sleepy lo-fi, mumble trap, heavy death metal growls",
+    dnaTags: ["🎸 120 BPM E小調疾馳電吉他×體育館搖滾鼓點", "🔥 \"I'm Sold Out!\" 不是賣飛而是對信念全力以赴", "🙌 萬人 Whoa-oh-oh 拍手大合唱×熱血副歌爆發", "🎤 清亮爆發流行搖滾嗓音×紀律操盤八連押說唱"]
+  },
   "bruno-talkingmoon": {
     nameZh: "🌙 Bruno Mars《Talking to the Moon》風：76 BPM 深夜鋼琴 R&B 抒情 ×「對著月亮喊解套」盯盤催淚神曲 (76 BPM)",
     defaultBpm: 76,
@@ -1295,8 +1312,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "bruno-talkingmoon",
-  bpm: 76,
+  preset: "hawknelson-soldout",
+  bpm: 120,
   topics: new Set([
     "us23hTrading",
     "nvda10qStorm",
@@ -4329,6 +4346,176 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildHawkNelsonSoldOutPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "我全心投入絕不退後！(I'm sold out! All in on my conviction!) 甩開雜音與恐懼的牢籠，這條多頭信仰之路我全力以赴絕不回頭！(I'm sold out!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "I'm sold out—all in on my discipline, never turning back! Shaking off the noise and fear, staying locked upon the track! (Whoa-oh-oh, I'm sold out!)";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Driving 120 BPM E Minor Electric Guitar Riff & Stadium 'Whoa-oh-oh' Chants (${bpm} BPM)]
+[Male Pop-Rock Vocalist + Arena Gang Vocals]
+(Whoa-oh-oh! Whoa-oh-oh!)
+(不是被洗盤賣光，而是對自己的紀律徹底 Sold Out!)
+
+[Verse 1: Punchy Pop-Rock Drums & Bright Electric Guitar Groove]
+[Male Vocalist]
+曾經我也被盤面漲跌左右得心慌意亂迷茫
+聽著滿街雜音追高殺低把本金越磨越傷
+直到我把交易系統刻進心底建立自己的城牆
+從今天起徹底覺醒，不再隨波逐流搖晃！
+
+[Pre-Chorus: Rising Guitar Power Chords & Energetic Claps]
+[Male Vocalist]
+把所有藉口和猶豫全部拋開
+聽見電吉他轟鳴響起，屬於贏家的時刻已經到來！
+
+[Chorus: Explosive 120 BPM Arena Pop-Rock Hook & Stadium Choir!]
+[Male Vocalist + Gang Vocals]
+${hookLineZh}
+抱緊 ${stockList} 迎風向前衝，就算千點洗盤也打不倒我的初衷！
+
+[Verse 2: Fiery 120 BPM Pop-Rock 8-Bar Discipline Rap Feature!]
+[Vocalist - Crisp Energetic 120 BPM 8-Bar Tight Rhyme]
+(Whoa-oh-oh! Sold out!) ${bpm} 拍電吉他點燃全場熱血開戰
+別人還在猜明天大盤漲跌猶豫不決打轉
+我把 ${stockList} 的基本面研究透徹寫進作戰名單
+進場有依據停損有底線，絕不把命運交給運氣去賭盤
+二十三小時美股夜盤狂潮襲來照樣從容迎戰
+籌碼洗得越兇狠，越能看出誰是真正站在山頂的強悍
+為了財富自由的終極目標全力以赴不留遺憾
+舉起雙手跟著搖滾鼓點吶喊，這場人生主升段由我親手點燃！
+
+[Chorus: Full Driving Electric Guitars & Soaring Arena Sing-Along!]
+[Male Vocalist + Layered Pop-Rock Harmonies]
+${hookLineZh}
+抱緊 ${stockList} 迎風向前衝，就算千點洗盤也打不倒我的初衷！
+
+[Bridge: Stripped-Back Stadium Claps & Building Guitar Anthemic Climb]
+[Male Vocalist + Crowd Claps]
+不再半途而廢，不再被市場情緒輕易代替
+我對自己的紀律徹底 Sold Out，直到把夢想握在手裡！
+
+[Final Chorus: Maximum 120 BPM Pop-Rock Festival Climax!]
+[Male Vocalist + Full Stadium Gang Choir]
+${hookLineZh}
+手握 ${stockList} 迎向破曉—Whoa-oh-oh, I'm sold out!
+
+[Outro: Driving Guitar Riff & 'Whoa-oh-oh' Crowd Chant Fade]
+(Whoa-oh-oh! 全力以赴，絕不回頭—I'm sold out!)
+[End]`;
+
+  const lyricsEn = `[Intro: Driving 120 BPM E Minor Electric Guitar Riff & Stadium 'Whoa-oh-oh' Chants (${bpm} BPM)]
+[Male Pop-Rock Vocalist + Arena Gang Vocals]
+(Whoa-oh-oh! Whoa-oh-oh!)
+(Not sold out by the bears—sold out to the vision!)
+
+[Verse 1: Punchy Pop-Rock Drums & Bright Electric Guitar Groove]
+[Male Vocalist]
+Used to chase every headline spinning blind inside the noise
+Letting fear and panic steal away my calm and poise
+Then I built my trading rules and drew a fearless line
+No more second-guessing—this conviction's finally mine!
+
+[Pre-Chorus: Rising Guitar Power Chords & Energetic Claps]
+[Male Vocalist]
+Burn the doubts and let the arena guitars roar
+Stepping up with everything I'm fighting for!
+
+[Chorus: Explosive 120 BPM Arena Pop-Rock Hook & Stadium Choir!]
+[Male Vocalist + Gang Vocals]
+${hookLineEn}
+Holding ${stockListEn} strong with fire in my eyes
+Giving every single trade my heart until the breakout flies!
+
+[Verse 2: Fiery 120 BPM Pop-Rock 8-Bar Discipline Rap Feature!]
+[Vocalist - Crisp Energetic 120 BPM 8-Bar Tight Rhyme]
+(Whoa-oh-oh! Sold out!) ${bpm} guitars kicking down the doubt today
+While the crowd panics loud, I stick to my own way
+Studied ${stockListEn} deep before I placed a single bid
+Every risk mapped clean—nothing reckless, nothing hid
+Twenty-three-hour markets rolling fast around the clock
+Iron discipline standing solid as a rock
+Not sold out by the bears—I'm sold out to the dream
+Hands up to the stadium lights as we rule the green!
+
+[Chorus: Full Driving Electric Guitars & Soaring Arena Sing-Along!]
+[Male Vocalist + Layered Pop-Rock Harmonies]
+${hookLineEn}
+Holding ${stockListEn} strong with fire in my eyes!
+
+[Bridge: Stripped-Back Stadium Claps & Building Guitar Anthemic Climb]
+[Male Vocalist + Crowd Claps]
+No more halfway trading, no more running from the fight
+I'm sold out to my purpose burning fearless in the light!
+
+[Final Chorus: Maximum 120 BPM Pop-Rock Festival Climax!]
+[Male Vocalist + Full Stadium Gang Choir]
+${hookLineEn}
+Riding ${stockListEn} all the way—Whoa-oh-oh, I'm sold out!
+
+[Outro: Driving Guitar Riff & 'Whoa-oh-oh' Crowd Chant Fade]
+(Whoa-oh-oh! All in on the discipline—I'm sold out!)
+[End]`;
+
+  return {
+    zh: {
+      title: "全部歐印！絕不回頭 (Sold Out / 120 BPM 熱血流行搖滾信念戰歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI熱血流行搖滾】《全部歐印！絕不回頭》｜致敬 Hawk Nelson〈Sold Out〉！120 BPM 紀律操盤信念戰歌`,
+        `《全部歐印！絕不回頭》Sold Out｜「不是被洗盤賣光，而是對信念全力以赴！」120 BPM 體育館搖滾神曲`,
+        `Whoa-oh-oh! 🎸🔥 致敬〈Sold Out〉最熱血台美股多頭信念搖滾戰歌！`
+      ],
+      ytDesc: `🎸🔥「我全心投入絕不退後！(I'm sold out! All in on my conviction!) 甩開雜音與恐懼的牢籠，這條多頭信仰之路我全力以赴絕不回頭！」
+致敬 Hawk Nelson 超燃 120 BPM 流行搖滾聖歌〈Sold Out〉，這首《全部歐印！絕不回頭》獻給所有建立交易紀律、抱緊 ${stockList} 全力以赴追求財富自由的行動派戰士！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM E 小調疾馳清亮電吉他 Riff × 震撼體育館鼓點 × 萬人 Whoa-oh-oh 大合唱
+• 超燃熱血副歌：「${hookLineZh}」
+• 陽光爆發流行搖滾男主唱 × 120 BPM 紀律操盤八連押搖滾快嘴！
+
+💬 在你的交易紀律裡，哪一條是你絕對「Sold Out」絕不妥協的鐵律？留言區分享 🎸📈！
+
+#台股 #美股 #SoldOut #HawkNelson #流行搖滾 #交易紀律 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "全部歐印！絕不回頭 (Sold Out / All-In Discipline 120 BPM Pop-Rock Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Sold Out To Discipline (Hawk Nelson 'Sold Out' Stock Parody) | 120 BPM Arena Pop-Rock Anthem`,
+        `"Not Sold Out by Bears—Sold Out to the Dream!" 🎸🔥 120 BPM Trader Power-Pop Rock`,
+        `Whoa-oh-oh! 🙌📈 High-Energy Pop-Rock Conviction Anthem for Disciplined Bulls`
+      ],
+      ytDesc: `🎸🔥 "I'm sold out—all in on my discipline, never turning back! Shaking off the noise and fear, staying locked upon the track!"
+Inspired by Hawk Nelson's electrifying 120 BPM pop-rock anthem "Sold Out", this stadium banger celebrates unwavering conviction and holding leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM E minor driving electric guitar riffs, stadium rock drums & 'Whoa-oh-oh' gang chants
+• Triumphant Hook: "${hookLineEn}"
+• Powerful pop-rock vocals paired with a fiery 120 BPM discipline rap verse!
+
+💬 What's the #1 trading rule you're 100% sold out to? Drop it below 🎸📈!
+
+#SoldOut #HawkNelson #PopRock #TradingDiscipline #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildBrunoTalkingMoonPackage(p, bpm, flags) {
@@ -17430,6 +17617,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "hawknelson-soldout") {
+    return buildHawkNelsonSoldOutPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "bruno-talkingmoon") {
     return buildBrunoTalkingMoonPackage(p, bpm, {
       hasNvda,
@@ -18476,6 +18674,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "hawknelson-soldout": "punk-rock",
   "bruno-talkingmoon": "ballad-emo",
   "coldplay-hymnweekend": "epic-anthem",
   "florida-whistle": "jazz-chill",
