@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "YykjpeuMNEk": {
+    title: "Coldplay《Hymn For The Weekend》90 BPM 史詩鋼琴銅管 × 週末獲利慶功聖歌 (週五收盤紅K狂歡)",
+    bpm: 90,
+    preset: "coldplay-hymnweekend",
+    vibe: "標誌性 90 BPM C 小調震撼鋼琴和弦、空靈女神和聲（Beyoncé 風格）× 史詩交響銅管弦樂與重拍律動鼓點 × Chris Martin 清澈高亢萬人副歌（「週五收盤獲利全入袋，感覺飛得這麼高！Feeling drunk and high, so high, so high!」）× 週末慶功八連押史詩說唱！",
+    dna: ["🎹 90 BPM C小調震撼鋼琴×史詩銅管弦樂", "👼 Beyoncé 風格空靈女神開場和聲", "🥂 \"So High, So High!\" 週五收盤獲利慶功聖歌", "🎤 Chris Martin 清澈嗓音×萬人合唱八連押說唱"]
+  },
   "cSnkWzZ7ZAA": {
     title: "Flo Rida《Whistle》104 BPM 陽光木吉他口哨 × 吹響多頭的哨音 (輕鬆數錢佛系贏家神曲)",
     bpm: 104,
@@ -517,6 +524,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "coldplay-hymnweekend": {
+    nameZh: "🥂 Coldplay《Hymn For The Weekend》風：90 BPM 史詩鋼琴銅管 ×「週末獲利慶功聖歌」週五狂歡神曲 (90 BPM)",
+    defaultBpm: 90,
+    sunoStyleZh:
+      "Cinematic Arena Indie-Pop & Orchestral Gospel-R&B Anthem (Coldplay ft. Beyoncé 'Hymn For The Weekend' style), {BPM} BPM, C minor bold dramatic piano chords, ethereal soulful female diva backing harmonies, booming hip-hop-infused stadium drums, soaring brass horns and sweeping strings, clear expressive British-style male Mandarin-English vocalist singing the ecstatic hook ('週五收盤獲利全入袋，感覺飛得這麼高！Feeling drunk and high, so high, so high!') paired with an uplifting 90 BPM orchestral rap verse",
+    sunoStyleEn:
+      "Cinematic Arena Indie-Pop & Orchestral Gospel-R&B Anthem (Coldplay ft. Beyoncé 'Hymn For The Weekend' style), {BPM} BPM, C minor bold dramatic piano chords, ethereal soulful female diva backing harmonies, booming hip-hop-infused stadium drums, soaring brass horns and sweeping strings, clear expressive British-style male vocalist singing the ecstatic hook ('Friday close and profits locked—we're feeling drunk and high, so high, so high!') paired with an uplifting 90 BPM orchestral rap verse",
+    sunoExclude: "heavy metal screams, harsh distorted guitars, fast frantic gabber techno, dark horror drone, sleepy mumbling",
+    dnaTags: ["🎹 90 BPM C小調震撼鋼琴×史詩銅管弦樂", "👼 Beyoncé 風格空靈女神開場和聲", "🥂 \"So High, So High!\" 週五收盤獲利慶功聖歌", "🎤 Chris Martin 清澈嗓音×萬人合唱八連押說唱"]
+  },
   "florida-whistle": {
     nameZh: "😙 Flo Rida《Whistle》風：104 BPM 陽光木吉他口哨 ×「吹響多頭的哨音」輕鬆數錢神曲 (104 BPM)",
     defaultBpm: 104,
@@ -1261,8 +1278,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "florida-whistle",
-  bpm: 104,
+  preset: "coldplay-hymnweekend",
+  bpm: 90,
   topics: new Set([
     "us23hTrading",
     "nvda10qStorm",
@@ -4248,6 +4265,178 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildColdplayHymnWeekendPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "週五收盤獲利全入袋，感覺飛得這麼高！(Feeling drunk and high, so high, so high!) 像天使降臨把紅K點亮整片星海，舉杯敬這場週末慶功派對！(So high, so high!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "Friday close and profits locked—we're feeling drunk and high, so high, so high! Like angels sent from up above, green candles lighting up the sky!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Ethereal Beyoncé-Style Female Diva Vocals & Bold 90 BPM C Minor Piano Chords (${bpm} BPM)]
+[Female Gospel Diva]
+(Oh, 週五收盤的鐘聲就像天使降臨...)
+[Male Vocalist - Clear British Coldplay Style]
+(看著滿江紅的帳戶，我們終於等到這場週末慶功！)
+
+[Verse 1: Dramatic Piano Chords & Booming 90 BPM Stadium Groove]
+[Male Vocalist]
+經歷週一到週五的高低震盪與多空碰撞
+熬過深夜財報與非農數據的緊張滾燙
+就在我以為行情要熄火陷入迷茫的模樣
+一根帶量長紅K像奇蹟般把整個週末點亮！
+
+[Pre-Chorus: Rising Brass Horns & Ethereal Female Harmonies]
+[Male Vocalist + Female Backing Vocals]
+當紅K衝破雲端，所有的壓力瞬間釋放開來
+我們把獲利鎖進口袋，準備迎接最燦爛的週末舞台！
+
+[Chorus: Explosive 90 BPM Orchestral Brass Drop & Stadium Sing-Along!]
+[Male Vocalist + Female Diva Choir]
+${hookLineZh}
+抱緊 ${stockList} 一起飛向雲端，這份榮耀屬於撐過洗盤的每個人！(So high, so high!)
+
+[Verse 2: Uplifting 90 BPM Orchestral Arena Rap Feature!]
+[Rapper - Confident 90 BPM 8-Bar Tight Rhyme over Piano & Strings]
+(Oh-oh-oh! So high!) 禮拜一開盤洗盤洗得讓人心煩
+禮拜三期權結算多空激烈對戰
+看著 ${stockList} 幾度回測關鍵支撐線考驗膽量極限
+多少人砍在阿呆谷卻錯過後面的主升段狂歡
+我們守住紀律不追高不亂砍，把籌碼穩穩握在手腕
+等到週五尾盤外資回頭大買拉出一片紅海燦爛
+關掉看盤軟體把咖啡換成慶功香檳斟滿
+${bpm} 拍史詩戰鼓敲響，這個週末我們就是最瀟灑的贏家典範！
+
+[Chorus: Full Sweeping Strings, Brass & Euphoric Festival Choir!]
+[Male Vocalist + Ethereal Female Diva Harmonies]
+${hookLineZh}
+抱緊 ${stockList} 一起飛向雲端，舉杯敬這場週末慶功派對！(So high, so high!)
+
+[Bridge: Stripped-Back Piano & Soaring Male-Female Duet]
+[Female Diva + Male Vocalist]
+Oh, 讓繽紛的紅K像灑紅節的煙火灑滿天際
+放下螢幕裡的起起落落，今夜我們只管盡情呼吸！
+
+[Final Chorus: Maximum 90 BPM Stadium Anthem Climax!]
+[Male Vocalist + Full Festival Gospel Choir]
+${hookLineZh}
+手握 ${stockList} 迎向陽光—Feeling drunk and high, so high, so high!
+
+[Outro: Bold Piano Chords & Ethereal Vocal Fade]
+(So high, so high... 週五收盤紅K滿載，週末慶功愉快！)
+[End]`;
+
+  const lyricsEn = `[Intro: Ethereal Beyoncé-Style Female Diva Vocals & Bold 90 BPM C Minor Piano Chords (${bpm} BPM)]
+[Female Gospel Diva]
+(Oh, angel sent from up above... Friday's closing bell is ringing...)
+[Male Vocalist - Clear British Coldplay Style]
+(Look at the green tape—we finally made it to the weekend!)
+
+[Verse 1: Dramatic Piano Chords & Booming 90 BPM Stadium Groove]
+[Male Vocalist]
+Oh, Friday bell rings like an angel sent from up above
+You know you make my whole portfolio light up with love
+When I was bruised from Monday's dip and macro storms grew cold
+You poured a breakout candle turning red charts into gold!
+
+[Pre-Chorus: Rising Brass Horns & Ethereal Female Harmonies]
+[Male Vocalist + Female Backing Vocals]
+Now watch the green lights shooting across the sky
+We made it through the week—now let the profits fly!
+
+[Chorus: Explosive 90 BPM Orchestral Brass Drop & Stadium Sing-Along!]
+[Male Vocalist + Female Diva Choir]
+${hookLineEn}
+Holding ${stockListEn} strong as the stadium choirs rise
+Cheers to the weekend win beneath the golden skies!
+
+[Verse 2: Uplifting 90 BPM Orchestral Arena Rap Feature!]
+[Rapper - Confident 90 BPM 8-Bar Tight Rhyme over Piano & Strings]
+(Oh-oh-oh! So high!) Monday started choppy trying to shake us off the track
+Midweek headlines swinging wild, yet we never looked back
+Held ${stockListEn} steady while the weak hands ran away
+Kept our risk clean and waited for the breakout day
+Twenty-three-hour markets tested every single nerve
+Now Friday's closing bell delivers what the disciplined deserve
+Close the trading app and raise a glass up to the night
+${bpm} BPM of victory—the weekend's shining bright!
+
+[Chorus: Full Sweeping Strings, Brass & Euphoric Festival Choir!]
+[Male Vocalist + Ethereal Female Diva Harmonies]
+${hookLineEn}
+Holding ${stockListEn} strong as the stadium choirs rise!
+
+[Bridge: Stripped-Back Piano & Soaring Male-Female Duet]
+[Female Diva + Male Vocalist]
+Paint the town in bright confetti as the violins soar
+Leave the charts behind tonight—we won the weekly war!
+
+[Final Chorus: Maximum 90 BPM Stadium Anthem Climax!]
+[Male Vocalist + Full Festival Gospel Choir]
+${hookLineEn}
+Riding ${stockListEn} into the weekend—so high, so high!
+
+[Outro: Bold Piano Chords & Ethereal Vocal Fade]
+(So high, so high... green close, happy weekend!)
+[End]`;
+
+  return {
+    zh: {
+      title: "週末獲利慶功聖歌 (Hymn For The Weekend / 90 BPM 史詩鋼琴銅管慶功神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI史詩慶功聖歌】《週末獲利慶功聖歌》｜致敬 Coldplay〈Hymn For The Weekend〉！90 BPM 週五收盤紅K狂歡神曲`,
+        `《週末獲利慶功聖歌》Hymn For The Weekend｜「週五收盤獲利全入袋，感覺飛得這麼高！」鋼琴銅管萬人聖歌`,
+        `撐過一週洗盤終於週末慶功！🥂📈 致敬〈Hymn For The Weekend〉最燃台美股慶功戰歌！`
+      ],
+      ytDesc: `🥂🎹「週五收盤獲利全入袋，感覺飛得這麼高！(Feeling drunk and high, so high, so high!) 像天使降臨把紅K點亮整片星海，舉杯敬這場週末慶功派對！」
+致敬 Coldplay 經典 90 BPM 史詩流行聖歌〈Hymn For The Weekend〉，這首《週末獲利慶功聖歌》獻給每一位熬過一週激烈洗盤、抱緊 ${stockList} 迎來週五紅K收盤的贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM C 小調震撼鋼琴和弦 × Beyoncé 風格空靈女神和聲 × 史詩交響銅管弦樂
+• 萬人齊唱副歌：「${hookLineZh}」
+• Chris Martin 風格清澈嗓音 × 90 BPM 週末慶功八連押史詩說唱！
+
+💬 這週哪一檔股票讓你週末可以安心舉杯慶功？留言區一起分享 🥂📈！
+
+#台股 #美股 #HymnForTheWeekend #Coldplay #週末慶功 #週五收盤 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "週末獲利慶功聖歌 (Hymn For The Weekend / Friday Close 90 BPM Arena Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Hymn For The Green Weekend (Coldplay 'Hymn For The Weekend' Stock Parody) | 90 BPM Arena Anthem`,
+        `"Friday Close & Profits Locked!" 🥂📈 90 BPM Orchestral Pop Trader Celebration`,
+        `So High, So High! 🎹🔥 Epic Piano & Brass Weekend Victory Song for Bulls`
+      ],
+      ytDesc: `🥂🎹 "Friday close and profits locked—we're feeling drunk and high, so high, so high! Like angels sent from up above, green candles lighting up the sky!"
+Inspired by Coldplay's iconic 90 BPM arena smash "Hymn For The Weekend", this orchestral celebration is dedicated to everyone holding ${stockListEn} into a victorious Friday close!
+
+🎧 Track Highlights:
+• ${bpm} BPM C minor bold piano chords, ethereal diva backing harmonies & soaring orchestral brass
+• Euphoric Hook: "${hookLineEn}"
+• Clear arena vocals paired with an uplifting 90 BPM orchestral rap verse!
+
+💬 Which stock earned your weekend celebration this week? Drop it below 🥂📈!
+
+#HymnForTheWeekend #Coldplay #FridayClose #TradingVictory #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildFloRidaWhistlePackage(p, bpm, flags) {
@@ -17007,6 +17196,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "coldplay-hymnweekend") {
+    return buildColdplayHymnWeekendPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "florida-whistle") {
     return buildFloRidaWhistlePackage(p, bpm, {
       hasNvda,
@@ -18031,6 +18231,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "coldplay-hymnweekend": "epic-anthem",
   "florida-whistle": "jazz-chill",
   "usher-djgotusfallin": "dark-club",
   "sia-moveyourbody": "dark-club",
