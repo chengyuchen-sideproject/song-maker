@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "ZSM3w1v-A_Y": {
+    title: "Timbaland ft. OneRepublic《Apologize》118 BPM 史詩弦樂 R&B × 現在道歉已經太遲了！覺醒神曲",
+    bpm: 118,
+    preset: "timbaland-apologize",
+    vibe: "標誌性 118 BPM（59 Half-Time）C 小調淒美鋼琴、史詩交響大提琴弦樂與 Timbaland 招牌「Eh, eh, eh!」R&B 碎拍鼓點 × Ryan Tedder 穿透靈魂假音副歌（「現在想道歉已經太遲了！It's too late to apologize, it's too late! 管你假利多還是空頭嘴硬，現在認錯已經太遲了！」）× 砍掉妖股八連押史詩說唱！",
+    dna: ["🎻 118 BPM C小調史詩鋼琴×交響大提琴弦樂", "🔥 \"It's Too Late to Apologize!\" 現在道歉太遲了", "🥁 Timbaland 招牌「Eh, eh!」R&B 碎拍重鼓", "🎤 Ryan Tedder 穿透靈魂假音×覺醒八連押說唱"]
+  },
   "09R8_2nJtjg": {
     title: "Maroon 5《Sugar》120 BPM 復古迪斯可放克 × 國安糖漿！紅K來點甜頭神曲",
     bpm: 120,
@@ -601,6 +608,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "timbaland-apologize": {
+    nameZh: "🎻 Timbaland ft. OneRepublic《Apologize》風：118 BPM 史詩弦樂 R&B ×「現在道歉已經太遲了！」覺醒神曲 (118 BPM)",
+    defaultBpm: 118,
+    sunoStyleZh:
+      "Cinematic Orchestral Pop-R&B & Emotional Hip-Hop Ballad Anthem (Timbaland ft. OneRepublic 'Apologize' style), {BPM} BPM (59 half-time sway), C minor melancholic resonant piano chords, sweeping dramatic cello and symphonic strings, iconic crisp Timbaland R&B hip-hop drum groove with rhythmic 'eh, eh' vocal percussion, soaring emotive soulful male falsetto Mandarin-English vocalist singing the iconic hook ('現在想道歉已經太遲了！It's too late to apologize, it's too late!') paired with a sharp 118 BPM half-time R&B rap verse",
+    sunoStyleEn:
+      "Cinematic Orchestral Pop-R&B & Emotional Hip-Hop Ballad Anthem (Timbaland ft. OneRepublic 'Apologize' style), {BPM} BPM (59 half-time sway), C minor melancholic resonant piano chords, sweeping dramatic cello and symphonic strings, iconic crisp Timbaland R&B hip-hop drum groove with rhythmic 'eh, eh' vocal percussion, soaring emotive soulful male falsetto vocalist singing the iconic hook ('It's too late to apologize, it's too late—moving on from busted hype!') paired with a sharp 118 BPM half-time R&B rap verse",
+    sunoExclude: "bubbly cute bubblegum pop, fast happy polka, heavy death metal screaming, chaotic dubstep, comical novelty horns",
+    dnaTags: ["🎻 118 BPM C小調史詩鋼琴×交響大提琴弦樂", "🔥 \"It's Too Late to Apologize!\" 現在道歉太遲了", "🥁 Timbaland 招牌「Eh, eh!」R&B 碎拍重鼓", "🎤 Ryan Tedder 穿透靈魂假音×覺醒八連押說唱"]
+  },
   "maroon5-sugar": {
     nameZh: "🍬 Maroon 5《Sugar》風：120 BPM 復古迪斯可放克 ×「國安糖漿！紅K來點甜頭」神曲 (120 BPM)",
     defaultBpm: 120,
@@ -1465,8 +1482,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "maroon5-sugar",
-  bpm: 120,
+  preset: "timbaland-apologize",
+  bpm: 118,
   topics: new Set([
     "taiexBlackMon",
     "tslaSpacexSplit",
@@ -4498,6 +4515,177 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildTimbalandApologizePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "現在想道歉已經太遲了！(It's too late to apologize! It's too late!) 管你假利多還是空頭嘴硬，現在認錯已經太遲了！(I said it's too late to apologize, it's too late! Eh, eh!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "It's too late to apologize! It's too late! Whether you're a busted hype stock or a squeezed-out bear—I said it's too late to apologize, it's too late! Eh, eh!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Melancholic 118 BPM (59 Half-Time) C Minor Piano, Sweeping Cello & Timbaland 'Eh, Eh' Percussion (${bpm} BPM)]
+[Rhythmic Vocal Percussion + Soaring Soulful Male Falsetto]
+(Eh, eh, eh... 118 BPM C小調淒美鋼琴與大提琴響起...)
+(現在才想認錯道歉，對不起，已經太遲了！It's too late to apologize!)
+
+[Verse 1: Dramatic Piano, Strings & Soulful Male Vocals]
+[Male Vocalist - Ryan Tedder Style]
+你曾畫著翻倍大餅說這波一定直衝雲霄
+害我滿倉信了你的鬼話結果瞬間被套牢
+融資追繳簡訊響起時你在盤後悄悄溜掉
+如今跌到腳踝才發重訊說聲抱歉誰還需要！
+
+[Pre-Chorus: Swelling Symphonic Strings & Rising Falsetto]
+[Male Vocalist]
+我抓著最後一絲理智，終於把這段孽緣徹底放開
+就算你明天突然拉出反彈，我也絕不再為你回頭等待！
+
+[Chorus: Iconic 118 BPM Cinematic Orchestral R&B Hook!]
+[Male Vocalist - Soaring Soulful Falsetto + Timbaland 'Eh, Eh' Beat]
+${hookLineZh}
+我已把資金轉進 ${stockList} 穩穩領航，再也不聽畫大餅的謊！
+
+[Verse 2: Sharp 118 BPM Timbaland R&B Groove 8-Bar Rap Feature!]
+[Vocalist - Crisp Emotional 8-Bar Tight Rhyme]
+(Eh, eh, eh!) 財報延交內控缺失法說會變成法會現場
+昨天還在吹噓本夢比今天直接跌破年線全線崩塌走樣
+空軍當初嘴硬放空 ${stockList} 結果被多頭一腳軋上雲端天堂
+兩種人最後都想喊聲抱歉但市場從來不講情面原諒
+停損砍掉爛股的那一刻心頭反而變得無比寬敞
+不再跟妖股談戀愛也不替名嘴的錯誤預測買單背帳
+聽著弦樂與重鼓我把紀律重新刻在交易桌中央
+對過去的盲目追高說再見從今以後只走自己的方向！
+
+[Chorus: Full Cinematic Strings & Soaring Soulful Peak!]
+[Male Vocalist + Orchestral Choir & 'Eh, Eh' Groove]
+${hookLineZh}
+我已把資金轉進 ${stockList} 穩穩領航，再也不聽畫大餅的謊！
+
+[Bridge: Stripped-Back Cello, Piano & Tearful Falsetto]
+[Male Vocalist]
+Oh, I loved that dream with a fire red, now it's turning blue and cold in my hand
+砍斷執念擁抱紀律，錯過的風景就留在昨天！
+
+[Final Chorus: Maximum 118 BPM Orchestral R&B Finale!]
+[Male Vocalist + Full Strings & Timbaland Beat]
+${hookLineZh}
+轉進 ${stockList} 走自己的路—It's too late to apologize, it's too late!
+
+[Outro: Resonant Piano, Cello & 'Eh, Eh' Beat Fade]
+(Eh, eh, eh... 市場不相信眼淚，只相信紀律。)
+[End]`;
+
+  const lyricsEn = `[Intro: Melancholic 118 BPM (59 Half-Time) C Minor Piano, Sweeping Cello & Timbaland 'Eh, Eh' Percussion (${bpm} BPM)]
+[Rhythmic Vocal Percussion + Soaring Soulful Male Falsetto]
+(Eh, eh, eh... C minor piano and cinematic cello rolling in...)
+(Too late to cover, too late to say sorry—it's too late to apologize!)
+
+[Verse 1: Dramatic Piano, Strings & Soulful Male Vocals]
+[Male Vocalist - Ryan Tedder Style]
+I'm holding on your chart, got me ten feet off the ground
+And I'm hearing what your guidance says, but the numbers drag me down
+You tell me that this dip's a gift, then you vanish in the night
+Now the margin call is ringing and nothing feels alright!
+
+[Pre-Chorus: Swelling Symphonic Strings & Rising Falsetto]
+[Male Vocalist]
+I cut the dead weight loose and cleared the red off my screen
+No more believing empty hype or the fakest pump I've ever seen!
+
+[Chorus: Iconic 118 BPM Cinematic Orchestral R&B Hook!]
+[Male Vocalist - Soaring Soulful Falsetto + Timbaland 'Eh, Eh' Beat]
+${hookLineEn}
+Moving all my capital to ${stockListEn} standing strong
+Learned my lesson on the tape—now I'm moving right along!
+
+[Verse 2: Sharp 118 BPM Timbaland R&B Groove 8-Bar Rap Feature!]
+[Vocalist - Crisp Emotional 8-Bar Tight Rhyme]
+(Eh, eh, eh!) Delayed filings, broken promises, earnings turning into pain
+Yesterday's hot momentum play washing down the drain
+And stubborn shorts who mocked ${stockListEn} caught inside a brutal squeeze
+Begging for a pullback while the breakout brings them to their knees
+The market never cares about excuses or a sorry note
+Only risk control and cash keep a real trader afloat
+Delete the bad tickers, keep the discipline locked tight
+When the strings hit hard tonight I'm stepping back into the light!
+
+[Chorus: Full Cinematic Strings & Soaring Soulful Peak!]
+[Male Vocalist + Orchestral Choir & 'Eh, Eh' Groove]
+${hookLineEn}
+Moving all my capital to ${stockListEn} standing strong
+Learned my lesson on the tape—now I'm moving right along!
+
+[Bridge: Stripped-Back Cello, Piano & Tearful Falsetto]
+[Male Vocalist]
+I loved that hype with a fire red, now it's turning cold and gray
+Cut the losers, ride the leaders—I'm walking my own way!
+
+[Final Chorus: Maximum 118 BPM Orchestral R&B Finale!]
+[Male Vocalist + Full Strings & Timbaland Beat]
+${hookLineEn}
+Backing ${stockListEn} with discipline—It's too late to apologize, it's too late!
+
+[Outro: Resonant Piano, Cello & 'Eh, Eh' Beat Fade]
+(Eh, eh, eh... no excuses on the tape, just clean execution.)
+[End]`;
+
+  return {
+    zh: {
+      title: "現在道歉已經太遲了！Apologize (Timbaland & OneRepublic 118 BPM 史詩弦樂 R&B 神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI史詩弦樂R&B】《現在道歉已經太遲了！Apologize》｜致敬 Timbaland & OneRepublic 118 BPM 覺醒停損神曲`,
+        `《現在道歉已經太遲了！》｜「假利多暴雷才認錯？空頭軋爆才回補？It's too late to apologize!」靈魂假音神曲`,
+        `砍掉妖股再也不回頭！🎻🔥 致敬〈Apologize〉最史詩催淚又帥氣的台美股覺醒神曲！`
+      ],
+      ytDesc: `🎻🔥「現在想道歉已經太遲了！(It's too late to apologize! It's too late!) 管你假利多還是空頭嘴硬，現在認錯已經太遲了！」
+致敬 Timbaland ft. OneRepublic 跨世代史詩神曲〈Apologize〉，這首《現在道歉已經太遲了！》獻給所有果斷砍掉畫大餅妖股、把資金轉進 ${stockList} 穩健領航的覺醒交易者！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM（59 Half-Time）C 小調淒美鋼琴 × 史詩大提琴交響弦樂 × Timbaland 招牌「Eh, eh!」R&B 碎拍重鼓
+• 經典穿透副歌：「${hookLineZh}」
+• Ryan Tedder 風格穿透靈魂假音 × 118 BPM 覺醒停損八連押 R&B 說唱！
+
+💬 你最想對哪一檔「畫大餅套牢你」的股票說一聲「It's too late to apologize」？留言區吐苦水 🎻📈！
+
+#台股 #美股 #Apologize #Timbaland #OneRepublic #停損覺醒 #砍掉妖股 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "現在道歉已經太遲了！Apologize (Too Late to Apologize / 118 BPM Cinematic Orchestral R&B)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Too Late to Apologize (Timbaland & OneRepublic Stock Market Parody) | 118 BPM Orchestral R&B`,
+        `"Busted Hype & Squeezed-Out Bears!" 🎻🔥 Cinematic Soulful Trader Anthem`,
+        `Cutting Dead-Weight Tickers Forever! 📈💔 Timbaland-Style 118 BPM R&B Banger`
+      ],
+      ytDesc: `🎻🔥 "It's too late to apologize! Whether you're a busted hype stock or a squeezed-out bear—it's too late!"
+Inspired by Timbaland & OneRepublic's iconic anthem "Apologize", this cinematic 118 BPM orchestral R&B track celebrates cutting dead-weight hype and rotating into real leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM (59 half-time) C minor resonant piano, sweeping cello & signature Timbaland 'eh, eh' R&B beat
+• Soaring Falsetto Hook: "${hookLineEn}"
+• Emotive soulful vocals paired with a sharp 118 BPM half-time R&B rap verse!
+
+💬 Which busted hype ticker are you finally telling "It's too late to apologize"? Drop it below 🎻📈!
+
+#Apologize #Timbaland #OneRepublic #StockMarketParody #TradingDiscipline #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildMaroon5SugarPackage(p, bpm, flags) {
@@ -19329,6 +19517,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "timbaland-apologize") {
+    return buildTimbalandApologizePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "maroon5-sugar") {
     return buildMaroon5SugarPackage(p, bpm, {
       hasNvda,
@@ -20485,6 +20684,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "timbaland-apologize": "epic-anthem",
   "maroon5-sugar": "dark-club",
   "owlcity-goodtime": "dark-club",
   "alec-letmedown": "jazz-chill",
