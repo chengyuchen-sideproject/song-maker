@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "w0eKzj2agZc": {
+    title: "Darin《Be What You Wanna Be》105 BPM 歐陸舞曲流行 × 你想當哪種股神都行！勵志神曲",
+    bpm: 105,
+    preset: "darin-bewhatyouwanna",
+    vibe: "標誌性 105 BPM D 小調清脆拉丁風木吉他、彈跳歐陸舞曲 Europop 合成器弦樂 × Darin 清亮熱血排比點名副歌（「當沖客、波段手、存股族或夢想家！Day trader, swing trader, holder or a dreamer! 你想成為哪種股神都行！You can be just the trader you wanna be!」）× 找到專屬交易系統八連押勵志說唱！",
+    dna: ["🌟 105 BPM D小調歐陸 Europop×彈跳合成器弦樂", "🔥 \"Be What You Wanna Be!\" 你想當哪種股神都行", "🎯 當沖/波段/存股排比點名×找到專屬系統", "🎤 清亮熱血歐陸男聲×勵志八連押流行說唱"]
+  },
   "ZSM3w1v-A_Y": {
     title: "Timbaland ft. OneRepublic《Apologize》118 BPM 史詩弦樂 R&B × 現在道歉已經太遲了！覺醒神曲",
     bpm: 118,
@@ -608,6 +615,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "darin-bewhatyouwanna": {
+    nameZh: "🌟 Darin《Be What You Wanna Be》風：105 BPM 歐陸舞曲流行 ×「你想當哪種股神都行！」勵志神曲 (105 BPM)",
+    defaultBpm: 105,
+    sunoStyleZh:
+      "Uplifting 2000s Swedish Europop & Bouncy Dance-Pop Anthem (Darin 'Be What You Wanna Be' style), {BPM} BPM, D minor crisp rhythmic acoustic guitar accents, dramatic bouncy synth strings, punchy mid-tempo dance-pop drums, and catchy chant-style chorus, bright energetic male pop Mandarin-English vocalist singing the iconic inspiring hook ('當沖客、波段手、存股族或夢想家！You can be just the trader you wanna be!') paired with a slick 105 BPM motivational pop-rap verse",
+    sunoStyleEn:
+      "Uplifting 2000s Swedish Europop & Bouncy Dance-Pop Anthem (Darin 'Be What You Wanna Be' style), {BPM} BPM, D minor crisp rhythmic acoustic guitar accents, dramatic bouncy synth strings, punchy mid-tempo dance-pop drums, and catchy chant-style chorus, bright energetic male pop vocalist singing the iconic inspiring hook ('Day trader, swing trader, holder or a dreamer—you can be just the trader you wanna be!') paired with a slick 105 BPM motivational pop-rap verse",
+    sunoExclude: "slow sleepy funeral dirge, heavy distorted death metal, aggressive screaming, dark horror drone, chaotic noise",
+    dnaTags: ["🌟 105 BPM D小調歐陸 Europop×彈跳合成器弦樂", "🔥 \"Be What You Wanna Be!\" 你想當哪種股神都行", "🎯 當沖/波段/存股排比點名×找到專屬系統", "🎤 清亮熱血歐陸男聲×勵志八連押流行說唱"]
+  },
   "timbaland-apologize": {
     nameZh: "🎻 Timbaland ft. OneRepublic《Apologize》風：118 BPM 史詩弦樂 R&B ×「現在道歉已經太遲了！」覺醒神曲 (118 BPM)",
     defaultBpm: 118,
@@ -1482,8 +1499,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "timbaland-apologize",
-  bpm: 118,
+  preset: "darin-bewhatyouwanna",
+  bpm: 105,
   topics: new Set([
     "taiexBlackMon",
     "tslaSpacexSplit",
@@ -4515,6 +4532,177 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildDarinBeWhatYouWannaPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "當沖客、波段手、存股族或夢想家！(Day trader, swing trader, holder or a dreamer!) 為什麼不能當下一個財富自由贏家！你想成為哪種股神都行！(You can be just the trader you wanna be!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "Day trader, swing trader, holder or a dreamer! Why not aim for freedom—be a true believer! You can be just the trader you wanna be! (Yeah, be what you wanna be!)";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Bouncy 105 BPM D Minor Crisp Acoustic Guitar & Swedish Europop Synth Strings (${bpm} BPM)]
+[Bright Energetic Male Pop Vocals]
+(Doctor, actor, lawyer or a singer... 當沖、波段、存股還是價值投資者！)
+(105 BPM 歐陸彈跳舞曲響起，You can be just the trader you wanna be!)
+
+[Verse 1: Punchy Europop Beat & Catchy Rhythmic Male Vocals]
+[Male Vocalist - Darin Style]
+有人愛做當沖搶帽看五檔跳動心跳狂飆
+有人抱緊高股息存股領錢笑看大盤喧囂
+有人研究財報本益比學巴菲特穩紮穩打慢慢熬
+別管別人嘴裡哪招最神適合自己的路才是王道！
+
+[Pre-Chorus: Rising Synth Strings & Upbeat Dance-Pop Build]
+[Male Vocalist]
+不用羨慕別人的對帳單，也不用硬抄名嘴的劇本重來
+只要紀律跟風控都到位，這座資本市場就是你的大舞台！
+
+[Chorus: Iconic 105 BPM Motivational Europop Chant Hook!]
+[Male Vocalist + Uplifting Backing Gang Vocals]
+${hookLineZh}
+就算操作 ${stockList} 各有各的節奏，贏到最後的人就配擁有掌聲與自由！
+
+[Verse 2: Slick 105 BPM Europop Dance-Pop 8-Bar Rap Feature!]
+[Vocalist - Crisp Confident 105 BPM 8-Bar Tight Rhyme]
+(Be what you wanna be!) 技術派看均線開口跟布林通道抓轉折方向
+籌碼派緊盯外資投信主力分點哪裡在偷偷建倉
+基本面派死守 ${stockList} 的毛利營收與護城河城牆
+定期定額派關掉軟體每個月固定扣款睡得最安詳
+市場從來沒有單一標準答案只有適不適合你的打法主張
+追著不屬於自己的節奏亂衝只會左右挨巴掌
+把虧損當成學費把系統打磨成你最硬的武裝
+成為你想成為的交易者站在複利山頂俯瞰萬丈光芒！
+
+[Chorus: Full Bouncy Europop Strings & Anthem Sing-Along!]
+[Male Vocalist + Layered Pop Harmonies]
+${hookLineZh}
+就算操作 ${stockList} 各有各的節奏，贏到最後的人就配擁有掌聲與自由！
+
+[Bridge: Stripped-Back Rhythmic Claps & Inspiring Build]
+[Male Vocalist]
+Policeman, firefighter, postman or a trader chasing dreams in the night
+不管你從多少本金出發，堅持紀律就能翻轉明天！
+
+[Final Chorus: Maximum 105 BPM Swedish Europop Sing-Along Finale!]
+[Male Vocalist + Full Crowd Choir]
+${hookLineZh}
+在 ${stockList} 的浪潮裡走出自己的路—You can be just the one you wanna be!
+
+[Outro: Bouncy Synth Strings & Acoustic Guitar Fade]
+(Be what you wanna be... 找到屬於你的獲利節奏！)
+[End]`;
+
+  const lyricsEn = `[Intro: Bouncy 105 BPM D Minor Crisp Acoustic Guitar & Swedish Europop Synth Strings (${bpm} BPM)]
+[Bright Energetic Male Pop Vocals]
+(Day trader, swing trader, holder or a dreamer...)
+(Find your own edge—you can be just the trader you wanna be!)
+
+[Verse 1: Punchy Europop Beat & Catchy Rhythmic Male Vocals]
+[Male Vocalist - Darin Style]
+Listen up now, day trader, swing trader, dividend believer
+Why not build your own edge and become a true achiever
+Some folks read the charts while others dig into the core
+Find the style that fits your soul and open up the door!
+
+[Pre-Chorus: Rising Synth Strings & Upbeat Dance-Pop Build]
+[Male Vocalist]
+Never mind the noisy crowd telling you the only way to play
+Stick to risk control and discipline and you'll shine every single day!
+
+[Chorus: Iconic 105 BPM Motivational Europop Chant Hook!]
+[Male Vocalist + Uplifting Backing Gang Vocals]
+${hookLineEn}
+Playing ${stockListEn} in your own lane tonight
+Trust your tested edge and watch your future burn bright!
+
+[Verse 2: Slick 105 BPM Europop Dance-Pop 8-Bar Rap Feature!]
+[Vocalist - Crisp Confident 105 BPM 8-Bar Tight Rhyme]
+(Be what you wanna be!) Technical wizards riding breakouts when the moving lines align
+Value hunters buying bargains when the panic hits the sign
+Long-term compounders stacking ${stockListEn} year after year
+Options pros hedging volatility without a drop of fear
+There's a thousand ways to win once your steady edge is found
+Keep your sizing smart so every storm leaves you safe on solid ground
+Turn your losses into lessons and refine your daily play
+Be the trader that you wanna be and own the market way!
+
+[Chorus: Full Bouncy Europop Strings & Anthem Sing-Along!]
+[Male Vocalist + Layered Pop Harmonies]
+${hookLineEn}
+Playing ${stockListEn} in your own lane tonight
+Trust your tested edge and watch your future burn bright!
+
+[Bridge: Stripped-Back Rhythmic Claps & Inspiring Build]
+[Male Vocalist]
+Small account or whale, rookie or a veteran chasing dreams tonight
+Discipline and patience turn a humble start into a shining light!
+
+[Final Chorus: Maximum 105 BPM Swedish Europop Sing-Along Finale!]
+[Male Vocalist + Full Crowd Choir]
+${hookLineEn}
+Riding ${stockListEn} your own way—You can be just the one you wanna be!
+
+[Outro: Bouncy Synth Strings & Acoustic Guitar Fade]
+(Be what you wanna be... own your edge, own your future!)
+[End]`;
+
+  return {
+    zh: {
+      title: "你想當哪種股神都行！Be What You Wanna Be (Darin 105 BPM 歐陸舞曲流行勵志神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI歐陸舞曲神曲】《你想當哪種股神都行！Be What You Wanna Be》｜致敬 Darin 105 BPM 當沖存股勵志神曲`,
+        `《你想當哪種股神都行！》｜「當沖客、波段手、存股族或夢想家！You can be just the trader you wanna be!」`,
+        `市場沒有單一標準答案！🌟📈 致敬〈Be What You Wanna Be〉超洗腦台美股交易派別勵志神曲！`
+      ],
+      ytDesc: `🌟📈「當沖客、波段手、存股族或夢想家！(Day trader, swing trader, holder or a dreamer!) 你想成為哪種股神都行！(You can be just the trader you wanna be!)」
+致敬瑞典流行歌手 Darin 經典洗腦勵志神曲〈Be What You Wanna Be〉，這首《你想當哪種股神都行！》獻給每一位在 ${stockList} 裡摸索出專屬交易系統、不盲從別人的清醒投資人！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM D 小調清脆拉丁風木吉他 × 彈跳歐陸 Europop 合成器弦樂與舞曲鼓點
+• 超洗腦排比副歌：「${hookLineZh}」
+• Darin 風格清亮熱血男聲 × 105 BPM 各大交易派別八連押勵志說唱！
+
+💬 你是「當沖派」、「波段派」、「基本面價值派」還是「定期定額存股派」？留言區報上你的派別 🌟📈！
+
+#台股 #美股 #BeWhatYouWannaBe #Darin #交易系統 #當沖 #存股 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "你想當哪種股神都行！Be What You Wanna Be (Find Your Trading Edge / 105 BPM Europop Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Be The Trader You Wanna Be (Darin 'Be What You Wanna Be' Stock Parody) | 105 BPM Europop`,
+        `"Day Trader, Swing Trader, Holder or a Dreamer!" 🌟📈 Inspiring Dance-Pop Investor Anthem`,
+        `Find Your Own Edge in the Market! 🔥🎶 Catchy 105 BPM Swedish Europop Rap`
+      ],
+      ytDesc: `🌟📈 "Day trader, swing trader, holder or a dreamer—you can be just the trader you wanna be!"
+Inspired by Darin's iconic Europop anthem "Be What You Wanna Be", this uplifting 105 BPM dance-pop track celebrates finding your own trading style and mastering discipline on leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM D minor crisp rhythmic acoustic guitar accents & bouncy Swedish Europop synth strings
+• Catchy Inspiring Hook: "${hookLineEn}"
+• Bright energetic male pop vocals paired with a motivational 105 BPM pop-rap verse!
+
+💬 What's your trading style—day trading, swing, value, or long-term DCA? Drop it below 🌟📈!
+
+#BeWhatYouWannaBe #Darin #StockMarketParody #TradingStyle #Europop #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildTimbalandApologizePackage(p, bpm, flags) {
@@ -19517,6 +19705,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "darin-bewhatyouwanna") {
+    return buildDarinBeWhatYouWannaPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "timbaland-apologize") {
     return buildTimbalandApologizePackage(p, bpm, {
       hasNvda,
@@ -20684,6 +20883,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "darin-bewhatyouwanna": "epic-anthem",
   "timbaland-apologize": "epic-anthem",
   "maroon5-sugar": "dark-club",
   "owlcity-goodtime": "dark-club",
