@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "JKxn2ZukzwY": {
+    title: "Alec Benjamin《Let Me Down Slowly》150 BPM 憂鬱吉他流行 × 要跌也請你慢慢跌！散戶求饒神曲",
+    bpm: 150,
+    preset: "alec-letmedown",
+    vibe: "標誌性 150 BPM（75 Half-Time）C♯ 小調極簡憂鬱吉他分解和弦、輕快冷冽彈跳節拍 × Alec Benjamin 清澈脆弱少年高音副歌（「能不能找個方式，要跌也請你慢慢跌！Could you find a way to let me down slowly? 給散戶一點憐憫，別直接跳空跌停鎖死！」）× 控管倉位八連押走心說唱！",
+    dna: ["🎸 150 BPM C♯小調極簡憂鬱吉他分解和弦", "📉 \"Let Me Down Slowly!\" 要跌也請你慢慢跌", "🙏 拒被跳空一字跌停鎖死×留扇門體面停損", "🎤 清澈脆弱少年高音×Half-Time 八連押說唱"]
+  },
   "79RLkH3T8hg": {
     title: "Sasha Alex Sloan《Dancing With Your Ghost》75 BPM 深夜鋼琴催淚抒情 × 與未實現獲利的幽靈共舞",
     bpm: 75,
@@ -580,6 +587,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "alec-letmedown": {
+    nameZh: "📉 Alec Benjamin《Let Me Down Slowly》風：150 BPM 憂鬱吉他流行 ×「要跌也請你慢慢跌！」散戶求饒神曲 (150 BPM)",
+    defaultBpm: 150,
+    sunoStyleZh:
+      "Melancholic Minimalist Indie Pop & Storytelling Acoustic-Beat Anthem (Alec Benjamin 'Let Me Down Slowly' style), {BPM} BPM (75 BPM half-time bounce), C# minor iconic crisp moody arpeggiated guitar riff, clean snapped percussion, and subtle deep sub-bass, clear youthful vulnerable boyish male high-register Mandarin-English vocalist singing the iconic pleading hook ('能不能找個方式，要跌也請你慢慢跌！Could you find a way to let me down slowly?') paired with a crisp half-time storytelling rap verse",
+    sunoStyleEn:
+      "Melancholic Minimalist Indie Pop & Storytelling Acoustic-Beat Anthem (Alec Benjamin 'Let Me Down Slowly' style), {BPM} BPM (75 BPM half-time bounce), C# minor iconic crisp moody arpeggiated guitar riff, clean snapped percussion, and subtle deep sub-bass, clear youthful vulnerable boyish male high-register vocalist singing the iconic pleading hook ('Could you find a way to let me down slowly—don't gap down on the open!') paired with a crisp half-time storytelling rap verse",
+    sunoExclude: "heavy distorted metal guitars, aggressive screaming, loud party EDM airhorns, dark horror noise, chaotic dubstep",
+    dnaTags: ["🎸 150 BPM C♯小調極簡憂鬱吉他分解和弦", "📉 \"Let Me Down Slowly!\" 要跌也請你慢慢跌", "🙏 拒被跳空一字跌停鎖死×留扇門體面停損", "🎤 清澈脆弱少年高音×Half-Time 八連押說唱"]
+  },
   "sasha-dancingghost": {
     nameZh: "👻 Sasha Alex Sloan《Dancing With Your Ghost》風：75 BPM 深夜鋼琴催淚抒情 ×「與未實現獲利的幽靈共舞」神曲 (75 BPM)",
     defaultBpm: 75,
@@ -1414,8 +1431,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "sasha-dancingghost",
-  bpm: 75,
+  preset: "alec-letmedown",
+  bpm: 150,
   topics: new Set([
     "taiexBlackMon",
     "tslaSpacexSplit",
@@ -4447,6 +4464,177 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAlecLetMeDownPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "能不能找個方式，要跌也請你慢慢跌！(Could you find a way to let me down slowly?) 給散戶一點憐憫，別直接跳空跌停鎖死好不好！(A little sympathy, I hope you can show me!) 如果行情真要走，拜託溫柔一點 Let me down slowly!";
+  const hookLineEn =
+    currentState.customHook ||
+    "Could you find a way to let me down slowly? A little sympathy, I hope you can show me! If this rally's gotta go, don't gap down on the open—baby, let me down slowly!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、特斯拉";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Tesla";
+
+  const lyricsZh = `[Intro: Iconic 150 BPM (75 Half-Time) C# Minor Moody Guitar Arpeggio & Crisp Snaps (${bpm} BPM)]
+[Clear Youthful Male High-Register Vocals]
+(Could you find a way to let me down slowly...)
+(主力要倒貨也請手下留情，要跌就慢慢跌，別直接一字跌停！)
+
+[Verse 1: Minimalist Moody Guitar & Vulnerable Boyish Male Vocals]
+[Male Vocalist - Alec Benjamin Style]
+今晚美股夜盤冷得讓人心跳幾乎停掉
+我把手機螢幕緊握著怕一眨眼就全盤崩掉
+滑落我臉頰的冷汗配著融資維持率的警報
+拜託主力高抬貴手別讓我連按停損的機會都看不到！
+
+[Pre-Chorus: Crisp Half-Time Snaps & Rising Melancholy]
+[Male Vocalist]
+我知道多頭總有休息的一天，籌碼鬆動我也早已明白
+只求你別跳空直接關門鎖死，留一扇逃生門讓我體面離開！
+
+[Chorus: Iconic 150 BPM Half-Time Pleading Indie-Pop Hook!]
+[Male Vocalist - Clear Boyish High Register]
+${hookLineZh}
+就算 ${stockList} 要回測支撐整理，也請慢慢來別把我嚇到斷氣！
+
+[Verse 2: Crisp 150 BPM Half-Time Storytelling 8-Bar Rap Feature!]
+[Vocalist - Clean Rhythmic 8-Bar Tight Rhyme]
+(Let me down slowly!) 最怕不是慢慢陰跌而是開盤直接跳空無量
+委賣五檔掛滿十萬張排隊想逃根本擠不進現場
+昨天還好端端在創高今天利空一砸直接跌破頸線防線牆
+看著 ${stockList} 劇烈震盪融資追繳簡訊響個沒完沒了真慌張
+其實散戶要求真的不多只求趨勢轉弱能給個訊號方向
+跌破五日線我就乖乖停損絕不跟主力硬碰硬對嗆
+怕就怕你半夜突襲延交財報或黑天鵝從天而降
+下次倉位先控好別開滿槓桿就算急殺我也能穩穩扛！
+
+[Chorus: Full Bouncy Half-Time Sub-Bass & Iconic Hook!]
+[Male Vocalist + Layered Delicate Harmonies]
+${hookLineZh}
+就算 ${stockList} 要回測支撐整理，也請慢慢來別把我嚇到斷氣！
+
+[Bridge: Stripped-Back Guitar Plucks & Emotional Realization]
+[Male Vocalist]
+And I can't stop myself from falling down when the bid disappears in my hand
+學會分批減碼保留現金，才不用再求市場溫柔一點！
+
+[Final Chorus: Cathartic Clean Guitar & Half-Time Bounce Finale!]
+[Male Vocalist + Echoing Falsetto Ad-libs]
+${hookLineZh}
+盯緊 ${stockList} 控好倉位—If you're leaving, baby, let me down slowly!
+
+[Outro: Iconic C# Minor Moody Guitar Arpeggio Fade]
+(Let me down slowly... 控好風險，就能體面離場。)
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic 150 BPM (75 Half-Time) C# Minor Moody Guitar Arpeggio & Crisp Snaps (${bpm} BPM)]
+[Clear Youthful Male High-Register Vocals]
+(Could you find a way to let me down slowly...)
+(If the market's gotta drop, just don't gap down on the open!)
+
+[Verse 1: Minimalist Moody Guitar & Vulnerable Boyish Male Vocals]
+[Male Vocalist - Alec Benjamin Style]
+This night is cold in the trading room, red futures lighting up my phone
+Watching every support level crack while I'm sitting here alone
+Cold sweat sliding down my face as the margin warnings start to chime
+Begging the market makers just to give my stop-loss a little time!
+
+[Pre-Chorus: Crisp Half-Time Snaps & Rising Melancholy]
+[Male Vocalist]
+I know no bull run lasts forever, I can handle a healthy dip
+Just don't gap down twenty percent before I even lose my grip!
+
+[Chorus: Iconic 150 BPM Half-Time Pleading Indie-Pop Hook!]
+[Male Vocalist - Clear Boyish High Register]
+${hookLineEn}
+Even if ${stockListEn} pull back from the high
+Give a trader room to exit—don't drop straight out the sky!
+
+[Verse 2: Crisp 150 BPM Half-Time Storytelling 8-Bar Rap Feature!]
+[Vocalist - Clean Rhythmic 8-Bar Tight Rhyme]
+(Let me down slowly!) I can take a gentle pullback, I can read a broken trend
+It's the overnight gap-down bombs that push a trader past the bend
+Ten thousand bids vanish when the opening bell rings loud
+Leaving levered retail trapped inside a panic-selling crowd
+Watching ${stockListEn} whipsaw hard through every headline test
+Learning why smaller position sizing always lets me get some rest
+Keep cash on the side and never bet the whole account on grace
+Then even when the chart falls fast I still stay calm in my place!
+
+[Chorus: Full Bouncy Half-Time Sub-Bass & Iconic Hook!]
+[Male Vocalist + Layered Delicate Harmonies]
+${hookLineEn}
+Even if ${stockListEn} pull back from the high
+Give a trader room to exit—don't drop straight out the sky!
+
+[Bridge: Stripped-Back Guitar Plucks & Emotional Realization]
+[Male Vocalist]
+And I can't stop myself from falling down when liquidity runs dry
+Trim the risk before the storm and you won't have to wonder why!
+
+[Final Chorus: Cathartic Clean Guitar & Half-Time Bounce Finale!]
+[Male Vocalist + Echoing Falsetto Ad-libs]
+${hookLineEn}
+Managing risk on ${stockListEn}—If you're leaving, baby, let me down slowly!
+
+[Outro: Iconic C# Minor Moody Guitar Arpeggio Fade]
+(Let me down slowly... size it right and breathe easy.)
+[End]`;
+
+  return {
+    zh: {
+      title: "要跌也請你慢慢跌！Let Me Down Slowly (150 BPM 憂鬱吉他流行散戶求饒神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI憂鬱吉他神曲】《要跌也請你慢慢跌！Let Me Down Slowly》｜致敬 Alec Benjamin 150 BPM 拒絕跳空跌停神曲`,
+        `《要跌也請你慢慢跌！》｜「給散戶一點憐憫，別直接一字跌停鎖死！」少年感清澈高音散戶心聲`,
+        `主力要倒貨拜託溫柔一點！📉🙏 致敬〈Let Me Down Slowly〉最催淚又好笑的停損神曲！`
+      ],
+      ytDesc: `📉🙏「能不能找個方式，要跌也請你慢慢跌！(Could you find a way to let me down slowly?) 給散戶一點憐憫，別直接跳空跌停鎖死好不好！」
+致敬 Alec Benjamin 全球破二十億播放經典神曲〈Let Me Down Slowly〉，這首《要跌也請你慢慢跌！》唱出所有面對 ${stockList} 突襲急殺、只求市場給條生路體面停損的散戶心聲！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM（75 Half-Time）C♯ 小調極簡憂鬱吉他分解和弦 × 清脆拍手與輕快冷冽節拍
+• 超洗腦副歌：「${hookLineZh}」
+• Alec Benjamin 風格清澈脆弱少年高音 × 控管倉位八連押敘事說唱！
+
+💬 你最崩潰的一次「開盤直接跳空跌停鎖死逃不掉」是哪一檔？留言區抱團取暖 📉🙏！
+
+#台股 #美股 #LetMeDownSlowly #AlecBenjamin #跳空跌停 #停損紀律 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "要跌也請你慢慢跌！Let Me Down Slowly (No Gap-Downs / 150 BPM Melancholic Indie Pop)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Let Me Down Slowly (Alec Benjamin Stock Market Parody) | 150 BPM No-Gap-Down Indie Pop`,
+        `"Don't Gap Down on the Open!" 📉🙏 Trader Pleading Anthem in Alec Benjamin Style`,
+        `When Overnight Futures Crash Before Your Stop-Loss! 😭📉 Catchy Indie Pop Rap`
+      ],
+      ytDesc: `📉🙏 "Could you find a way to let me down slowly? If this rally's gotta go, don't gap down on the open!"
+Inspired by Alec Benjamin's multi-billion-stream classic "Let Me Down Slowly", this sleek 150 BPM half-time indie-pop parody captures every trader's plea for orderly pullbacks—and smarter risk sizing on leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM (75 half-time) C# minor iconic moody arpeggiated guitar riff & crisp snapped groove
+• Catchy Hook: "${hookLineEn}"
+• Clear youthful boyish high-register vocals paired with a crisp half-time storytelling rap verse!
+
+💬 What's the worst overnight gap-down you've ever woken up to? Drop it below 📉🙏!
+
+#LetMeDownSlowly #AlecBenjamin #StockMarketParody #RiskManagement #StopLoss #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildSashaDancingGhostPackage(p, bpm, flags) {
@@ -18755,6 +18943,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "alec-letmedown") {
+    return buildAlecLetMeDownPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "sasha-dancingghost") {
     return buildSashaDancingGhostPackage(p, bpm, {
       hasNvda,
@@ -19878,6 +20077,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "alec-letmedown": "jazz-chill",
   "sasha-dancingghost": "ballad-emo",
   "charlie-wedonttalk": "jazz-chill",
   "naughtyboy-lalala": "dark-club",
