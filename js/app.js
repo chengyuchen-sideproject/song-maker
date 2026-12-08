@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "79RLkH3T8hg": {
+    title: "Sasha Alex Sloan《Dancing With Your Ghost》75 BPM 深夜鋼琴催淚抒情 × 與未實現獲利的幽靈共舞",
+    bpm: 75,
+    preset: "sasha-dancingghost",
+    vibe: "標誌性 75 BPM B 大調／G♯ 小調深夜孤獨純鋼琴、溫暖大提琴交響弦樂與緩慢心跳重鼓 × Sasha Alex Sloan 空靈脆弱氣音催淚副歌（「我整夜沒睡，告訴自己一切都會好起來！I stay up all night, tell myself I'm alright! 每晚我都與那抹未實現獲利的幽靈共舞！Every night I'm dancing with your ghost!」）× 深夜復盤八連押走心說唱！",
+    dna: ["👻 75 BPM B大調深夜純鋼琴×催淚大提琴弦樂", "💔 \"Dancing With Your Ghost!\" 與未實現獲利幽靈共舞", "🌙 凌晨三點翻舊高點截圖×紙上富貴醒悟", "🎤 空靈脆弱女聲高音×深夜走心八連押說唱"]
+  },
   "3AtDnEC4zak": {
     title: "Charlie Puth ft. Selena Gomez《We Don't Talk Anymore》100 BPM 熱帶流行 R&B × 我們不再報明牌了！男女對唱神曲",
     bpm: 100,
@@ -573,6 +580,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "sasha-dancingghost": {
+    nameZh: "👻 Sasha Alex Sloan《Dancing With Your Ghost》風：75 BPM 深夜鋼琴催淚抒情 ×「與未實現獲利的幽靈共舞」神曲 (75 BPM)",
+    defaultBpm: 75,
+    sunoStyleZh:
+      "Heartbreaking Minimalist Indie Pop & Emotional Piano Ballad (Sasha Alex Sloan 'Dancing With Your Ghost' style), {BPM} BPM, B major / G# minor intimate late-night solo piano chords, lush melancholic cello & sweeping cinematic strings, slow echoing heartbeat percussion, delicate breathy vulnerable female Mandarin-English vocalist singing the tearful hook ('我整夜沒睡，告訴自己一切都會好起來！Every night I'm dancing with your ghost!') paired with a raw late-night 75 BPM introspective male rap verse",
+    sunoStyleEn:
+      "Heartbreaking Minimalist Indie Pop & Emotional Piano Ballad (Sasha Alex Sloan 'Dancing With Your Ghost' style), {BPM} BPM, B major / G# minor intimate late-night solo piano chords, lush melancholic cello & sweeping cinematic strings, slow echoing heartbeat percussion, delicate breathy vulnerable female vocalist singing the tearful hook ('I stay up all night, tell myself I'm alright—every night I'm dancing with your ghost!') paired with a raw late-night 75 BPM introspective male rap verse",
+    sunoExclude: "upbeat party EDM, fast hyperpop, aggressive heavy metal screaming, comical novelty horns, chaotic dubstep",
+    dnaTags: ["👻 75 BPM B大調深夜純鋼琴×催淚大提琴弦樂", "💔 \"Dancing With Your Ghost!\" 與未實現獲利幽靈共舞", "🌙 凌晨三點翻舊高點截圖×紙上富貴醒悟", "🎤 空靈脆弱女聲高音×深夜走心八連押說唱"]
+  },
   "charlie-wedonttalk": {
     nameZh: "💔 Charlie Puth ft. Selena Gomez《We Don't Talk Anymore》風：100 BPM 熱帶流行 R&B ×「我們不再報明牌了！」男女對唱神曲 (100 BPM)",
     defaultBpm: 100,
@@ -1397,8 +1414,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "charlie-wedonttalk",
-  bpm: 100,
+  preset: "sasha-dancingghost",
+  bpm: 75,
   topics: new Set([
     "taiexBlackMon",
     "tslaSpacexSplit",
@@ -4430,6 +4447,177 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildSashaDancingGhostPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "我整夜沒睡，告訴自己一切都會好起來！(I stay up all night, tell myself I'm alright!) 翻出昔日翻倍的對帳單截圖，每晚我都與那抹未實現獲利的幽靈共舞！(Every night I'm dancing with your ghost!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "I stay up all night, tell myself I'm alright! Scrolling through my old green screenshots—every night I'm dancing with your ghost! (Paper gains I never took, dancing with your ghost!)";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、特斯拉";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Tesla";
+
+  const lyricsZh = `[Intro: Intimate 75 BPM B Major Late-Night Solo Piano & Soft Echoing Cello (${bpm} BPM)]
+[Delicate Breathy Female Vocals]
+(Every night I'm dancing with your ghost...)
+(深夜打開相簿翻著昔日翻倍的截圖，與那抹未實現獲利的幽靈共舞...)
+
+[Verse 1: Minimalist Piano & Vulnerable Breathy Female Vocals]
+[Female Vocalist - Sasha Alex Sloan Style]
+記得高點那天帳面紅到發燙心臟狂跳
+我以為財富自由就在眼前沒按下賣出鍵落袋為妙
+誰知隔天大盤翻臉暴跌兩千點把美夢全撕掉
+如今只剩相簿裡那張截圖提醒我曾經離天堂有多靠近過一秒！
+
+[Pre-Chorus: Swelling Cello & Echoing Slow Percussion]
+[Female Vocalist]
+你說這只是回檔洗盤，叫我閉上眼睛不要亂賣
+可螢幕越跌越深，那抹曾經屬於我的獲利再也回不來！
+
+[Chorus: Heartbreaking 75 BPM Indie Pop Ballad Hook & Sweeping Strings!]
+[Female Vocalist - Soaring Tearful Falsetto]
+${hookLineZh}
+就算 ${stockList} 如今還在風暴裡起伏，我也會學會不再為紙上富貴哭！
+
+[Verse 2: Late-Night 75 BPM Introspective 8-Bar Emotional Rap Feature!]
+[Male Vocalist - Raw Heartfelt 75 BPM 8-Bar Tight Rhyme]
+(Dancing with your ghost!) 凌晨三點螢幕微光照在空蕩蕩的書房
+我反覆回放當初沒按停利鍵的那個早上
+帳面最高曾經多出一台跑車卻嫌賺得不夠狂妄
+總想賣在最高點結果一路抱回成本區甚至跌進套房
+看著 ${stockList} 在新聞利空裡劇烈震盪搖晃
+才懂未實現損益只是借你欣賞的一場短暫星光
+紙上富貴再美沒放進口袋都只是海市蜃樓的幻象
+與其每晚抱著舊高點遺憾不如重新建立停利紀律的城牆！
+
+[Chorus: Full Cinematic Strings & Tearful Female Vocal Peak!]
+[Female Vocalist + Layered Ethereal Harmonies]
+${hookLineZh}
+就算 ${stockList} 如今還在風暴裡起伏，我也會學會不再為紙上富貴哭！
+
+[Bridge: Stripped-Back Solo Piano & Whispered Healing Realization]
+[Female Vocalist]
+How do I let go of a high I never cashed in my hand?
+終於明白放過那個沒賣在最高點的自己，才能迎向新的明天！
+
+[Final Chorus: Cathartic Emotional Piano & Strings Finale!]
+[Female Vocalist + Soft Male Harmony]
+${hookLineZh}
+告別昔日 ${stockList} 的紙上幽靈—Every night I'm dancing with your ghost...
+
+[Outro: Fading Solo Piano & Distant Cello]
+(Dancing with your ghost... 下一次高點，我一定記得先落袋為安。)
+[End]`;
+
+  const lyricsEn = `[Intro: Intimate 75 BPM B Major Late-Night Solo Piano & Soft Echoing Cello (${bpm} BPM)]
+[Delicate Breathy Female Vocals]
+(Every night I'm dancing with your ghost...)
+(Staring at the old green screenshots of a high I never sold...)
+
+[Verse 1: Minimalist Piano & Vulnerable Breathy Female Vocals]
+[Female Vocalist - Sasha Alex Sloan Style]
+Yelling at the sky, staring at the crimson candle screen
+Scrolling through a screenshot of the greatest gain I've ever seen
+Paper profits doubled up, thought the green wave had no end
+Now I'm waking in the dark with a broken chart I can't mend!
+
+[Pre-Chorus: Swelling Cello & Echoing Slow Percussion]
+[Female Vocalist]
+Told myself it's just a dip, swore I'd hold until the peak
+Now that unrealized fortune is a shadow way too faint to speak!
+
+[Chorus: Heartbreaking 75 BPM Indie Pop Ballad Hook & Sweeping Strings!]
+[Female Vocalist - Soaring Tearful Falsetto]
+${hookLineEn}
+Watching ${stockListEn} swing beneath the midnight glow
+Learning how to take my profits before the red winds blow!
+
+[Verse 2: Late-Night 75 BPM Introspective 8-Bar Emotional Rap Feature!]
+[Male Vocalist - Raw Heartfelt 75 BPM 8-Bar Tight Rhyme]
+(Dancing with your ghost!) Three AM in silence with the brokerage app still bright
+Replaying every candle where I could've locked the height
+Paper profits felt like gold until the sudden selloff came
+Watching six-figure numbers vanish in a single red-day flame
+Tracking ${stockListEn} through the panic and the macro storm
+Realizing unbooked gains can never keep a portfolio warm
+Stop chasing the exact top, learn to scale out on the rise
+Leave the phantom highs behind and trade with clearer eyes!
+
+[Chorus: Full Cinematic Strings & Tearful Female Vocal Peak!]
+[Female Vocalist + Layered Ethereal Harmonies]
+${hookLineEn}
+Watching ${stockListEn} swing beneath the midnight glow
+Learning how to take my profits before the red winds blow!
+
+[Bridge: Stripped-Back Solo Piano & Whispered Healing Realization]
+[Female Vocalist]
+How do I move on from a peak I never locked in cash?
+Letting go of yesterday's ghost is how I rise above the crash!
+
+[Final Chorus: Cathartic Emotional Piano & Strings Finale!]
+[Female Vocalist + Soft Male Harmony]
+${hookLineEn}
+Letting go of ${stockListEn} phantom highs—Every night I'm dancing with your ghost...
+
+[Outro: Fading Solo Piano & Distant Cello]
+(Dancing with your ghost... next time we scale out and lock the gain.)
+[End]`;
+
+  return {
+    zh: {
+      title: "與未實現獲利的幽靈共舞！Dancing With Your Ghost (75 BPM 深夜鋼琴催淚抒情神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI深夜催淚鋼琴】《與未實現獲利的幽靈共舞》｜致敬 Sasha Alex Sloan〈Dancing With Your Ghost〉75 BPM 破防神曲`,
+        `《與未實現獲利的幽靈共舞》｜「翻著昔日翻倍的截圖，每晚我都與那抹獲利幽靈共舞…」紙上富貴催淚神曲`,
+        `曾經賺過卻沒賣，比沒買到更痛！👻💔 致敬〈Dancing With Your Ghost〉深夜盯盤破防神曲！`
+      ],
+      ytDesc: `👻💔「我整夜沒睡，告訴自己一切都會好起來！(I stay up all night, tell myself I'm alright!) 每晚我都與那抹未實現獲利的幽靈共舞！(Every night I'm dancing with your ghost!)」
+致敬 Sasha Alex Sloan 全球極致催淚神曲〈Dancing With Your Ghost〉，這首《與未實現獲利的幽靈共舞》獻給所有曾經看著帳面翻倍沒按下賣出、深夜翻著舊高點截圖暗自神傷，最終學會建立停利紀律的投資人！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM B 大調深夜孤獨純鋼琴 × 溫暖大提琴交響弦樂與緩慢心跳鼓點
+• 催淚副歌：「${hookLineZh}」
+• Sasha Alex Sloan 風格空靈脆弱氣音 × 75 BPM 深夜復盤 ${stockList} 八連押走心說唱！
+
+💬 你相簿裡也還留著一張「當時沒賣的最高點獲利截圖」嗎？留言區抱團取暖 👻📈！
+
+#台股 #美股 #DancingWithYourGhost #SashaAlexSloan #未實現獲利 #紙上富貴 #停利紀律 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "與未實現獲利的幽靈共舞！Dancing With Your Ghost (Unrealized Gains / 75 BPM Emotional Piano Ballad)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Dancing With Your Ghost (Sasha Alex Sloan Stock Parody) | 75 BPM Unrealized Gains Piano Ballad`,
+        `"Paper Gains I Never Took!" 👻💔 Late-Night Emotional Indie Pop Ballad for Traders`,
+        `Scrolling Through Old Green Screenshots at 3 AM! 😭📉 Heartbreaking Trader Ballad`
+      ],
+      ytDesc: `👻💔 "I stay up all night, tell myself I'm alright—every night I'm dancing with your ghost!"
+Inspired by Sasha Alex Sloan's heartbreaking classic "Dancing With Your Ghost", this intimate 75 BPM piano ballad captures the quiet ache of watching unrealized profits vanish—and finding the discipline to take gains on leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM B major intimate solo piano, melancholic cello & sweeping cinematic strings
+• Tearful Hook: "${hookLineEn}"
+• Delicate breathy female vocals paired with a raw late-night 75 BPM introspective male rap verse!
+
+💬 Do you still have an old screenshot of unrealized gains you wish you had locked in? Share below 👻📈!
+
+#DancingWithYourGhost #SashaAlexSloan #UnrealizedGains #TakeProfits #TradingPsychology #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildCharlieWeDontTalkPackage(p, bpm, flags) {
@@ -18567,6 +18755,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "sasha-dancingghost") {
+    return buildSashaDancingGhostPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "charlie-wedonttalk") {
     return buildCharlieWeDontTalkPackage(p, bpm, {
       hasNvda,
@@ -19679,6 +19878,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "sasha-dancingghost": "ballad-emo",
   "charlie-wedonttalk": "jazz-chill",
   "naughtyboy-lalala": "dark-club",
   "asher-herewithyou": "dark-club",
