@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "A_HekkBbd1M": {
+    title: "M2M《The Day You Went Away》94 BPM Y2K 清脆木吉他流行 × 賣飛的那一天！雙女聲神曲",
+    bpm: 94,
+    preset: "m2m-dayyouwentaway",
+    vibe: "標誌性 94 BPM B 小調 Y2K 清脆木吉他刷弦、輕快甜美傷感挪威流行鼓點 × M2M 雙女聲和聲副歌（「九點二十五分按下賣出鍵！喔，為什麼你要一路狂飆頭也不回！I cried on the day you went away! 我心碎在賣飛的那一天！」）× 紙手下車懊悔八連押 Y2K 流行說唱！",
+    dna: ["🎸 94 BPM B小調 Y2K 清脆木吉他刷弦×雙女聲", "😭 \"The Day You Went Away!\" 賣飛的那一天", "⏰ 九點二十五分剛賣出就噴漲停×回憶殺", "🎤 甜美傷感雙女聲和聲×清爽八連押流行說唱"]
+  },
   "w0eKzj2agZc": {
     title: "Darin《Be What You Wanna Be》105 BPM 歐陸舞曲流行 × 你想當哪種股神都行！勵志神曲",
     bpm: 105,
@@ -615,6 +622,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "m2m-dayyouwentaway": {
+    nameZh: "🎸 M2M《The Day You Went Away》風：94 BPM Y2K 清脆木吉他流行 ×「賣飛的那一天！」雙女聲神曲 (94 BPM)",
+    defaultBpm: 94,
+    sunoStyleZh:
+      "Nostalgic Y2K 2000s Norwegian Acoustic Teen Pop & Bittersweet Female Duo Anthem (M2M 'The Day You Went Away' style), {BPM} BPM, B minor crisp bright strumming acoustic guitar riff, light bouncy 2000s pop-R&B drum groove, warm subtle strings, sweet clear youthful female duo harmonizing in Mandarin-English on the iconic bittersweet hook ('喔，為什麼你要一路狂飆頭也不回！I cried on the day you went away!') paired with a clean 94 BPM Y2K acoustic pop-rap verse",
+    sunoStyleEn:
+      "Nostalgic Y2K 2000s Norwegian Acoustic Teen Pop & Bittersweet Female Duo Anthem (M2M 'The Day You Went Away' style), {BPM} BPM, B minor crisp bright strumming acoustic guitar riff, light bouncy 2000s pop-R&B drum groove, warm subtle strings, sweet clear youthful female duo harmonizing on the iconic bittersweet hook ('Oh, why did you have to run away—I cried on the day you went away!') paired with a clean 94 BPM Y2K acoustic pop-rap verse",
+    sunoExclude: "heavy distorted metal guitars, aggressive screaming, dark horror drone, loud chaotic dubstep, harsh bass distortion",
+    dnaTags: ["🎸 94 BPM B小調 Y2K 清脆木吉他刷弦×雙女聲", "😭 \"The Day You Went Away!\" 賣飛的那一天", "⏰ 九點二十五分剛賣出就噴漲停×回憶殺", "🎤 甜美傷感雙女聲和聲×清爽八連押流行說唱"]
+  },
   "darin-bewhatyouwanna": {
     nameZh: "🌟 Darin《Be What You Wanna Be》風：105 BPM 歐陸舞曲流行 ×「你想當哪種股神都行！」勵志神曲 (105 BPM)",
     defaultBpm: 105,
@@ -1499,8 +1516,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "darin-bewhatyouwanna",
-  bpm: 105,
+  preset: "m2m-dayyouwentaway",
+  bpm: 94,
   topics: new Set([
     "taiexBlackMon",
     "tslaSpacexSplit",
@@ -4532,6 +4549,177 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildM2MDayYouWentAwayPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "喔，為什麼你要一路狂飆頭也不回！(Oh, why did you have to fly away?) 成交回報亮起的那瞬間，我還以為自己逃過一劫！誰知你連拉三根漲停板，我心碎在賣飛的那一天！(I cried on the day you went away!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "Oh, why did you have to run away? You took off right after I clicked sell—I cried on the day you went away! Now you're flying to the moon while I'm stuck watching from the bay—the day you went away!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Crisp 94 BPM B Minor Y2K Strumming Acoustic Guitar & Sweet Female Duo Harmonies (${bpm} BPM)]
+[Clear Youthful Female Duo]
+(94 BPM B小調清脆Y2K木吉他刷弦與甜美雙女聲和聲響起...)
+(九點二十五分按下賣出鍵，我在你賣飛起飛的那一天流下眼淚...)
+
+[Verse 1: Bright Acoustic Guitar & Sweet Nostalgic Female Duo Vocals]
+[Female Duo - M2M Style]
+我一直在想當時怎麼會手賤把你賣掉
+明明抱了整整半年才剛等到均線翻揚起跑
+盤中一點微幅震盪就嚇得我心臟狂跳
+急著落袋賺個便當錢卻沒看見主升段正要來到！
+
+[Pre-Chorus: Light Bouncy 2000s Pop Drums & Bittersweet Harmony]
+[Female Duo]
+其實我永遠記得那天的日期和分秒，週一早上九點二十五分剛過完
+成交回報一跳出來，你就像搭上火箭再也沒有回頭看！
+
+[Chorus: Iconic 94 BPM Y2K Bittersweet Acoustic Pop Hook!]
+[Female Duo - Sweet Layered Harmonies]
+${hookLineZh}
+看著 ${stockList} 突破前高越飛越遠，留我在車下懷念賣飛的那一天！
+
+[Verse 2: Clean 94 BPM Y2K Acoustic Pop-Rap 8-Bar Feature!]
+[Vocalist - Crisp Nostalgic 94 BPM 8-Bar Tight Rhyme]
+(The day you went away!) 洗盤那幾天我看著綠K心裡越想越慌張
+終於等到翻紅賺了三趴就迫不及待全數清倉
+沒想到我一按下賣出鍵主力就像收到訊號開槍
+委買大單瞬間湧進 ${stockList} 直接鎖死漲停閃閃發亮
+後來它翻了一倍又翻兩倍我只能每天打開自選股張望
+每次想追回來又怕買在山頂被套在最高的地方
+原來股市裡最痛的不是套牢而是提早下車的遺憾漫長
+擦乾眼淚記住教訓下次抱緊趨勢絕不輕易放手離場！
+
+[Chorus: Full Warm Strings & Sweet Female Duo Sing-Along!]
+[Female Duo + Layered Y2K Harmonies]
+${hookLineZh}
+看著 ${stockList} 突破前高越飛越遠，留我在車下懷念賣飛的那一天！
+
+[Bridge: Stripped-Back Acoustic Guitar & Sweet Nostalgic Recall]
+[Female Duo]
+Remember date and time, opening bell just twenty-five after nine
+謝謝你教會我什麼是長線格局，下一檔飆股我會穩穩抱到未來！
+
+[Final Chorus: Cathartic Y2K Acoustic Pop Duo Finale!]
+[Female Duo + Bright Guitar Strums]
+${hookLineZh}
+不再錯失 ${stockList} 的主升段—I remember the day you went away!
+
+[Outro: Crisp Strumming Acoustic Guitar Fade]
+(The day you went away... 下一次，我一定穩穩抱到山頂！)
+[End]`;
+
+  const lyricsEn = `[Intro: Crisp 94 BPM B Minor Y2K Strumming Acoustic Guitar & Sweet Female Duo Harmonies (${bpm} BPM)]
+[Clear Youthful Female Duo]
+(Crisp Y2K acoustic guitar strumming in...)
+(Monday twenty-five after nine—the exact minute I sold before the breakout!)
+
+[Verse 1: Bright Acoustic Guitar & Sweet Nostalgic Female Duo Vocals]
+[Female Duo - M2M Style]
+Well, I wonder could it be when I sold you for a tiny gain
+Shaken out by one red bar right before the breakout train
+Held you quiet through the dip, waited half a year to shine
+Then I clicked the market sell right before you crossed the line!
+
+[Pre-Chorus: Light Bouncy 2000s Pop Drums & Bittersweet Harmony]
+[Female Duo]
+I remember date and time, Monday morning twenty-five after nine
+The second that my order filled, you rocketed past every resistance line!
+
+[Chorus: Iconic 94 BPM Y2K Bittersweet Acoustic Pop Hook!]
+[Female Duo - Sweet Layered Harmonies]
+${hookLineEn}
+Seeing ${stockListEn} soar beyond my reach
+Teaching paper hands the hardest lesson charts can teach!
+
+[Verse 2: Clean 94 BPM Y2K Acoustic Pop-Rap 8-Bar Feature!]
+[Vocalist - Crisp Nostalgic 94 BPM 8-Bar Tight Rhyme]
+(The day you went away!) Three months of sideways chop made my patience wear thin
+Took a quick three-percent profit thinking I had booked a win
+Next morning massive volume hit and candles turned electric bright
+${stockListEn} breaking out like fireworks lighting up the night
+Kept you on my watchlist just to torture my own eyes
+Watching every new all-time high climbing up the skies
+Lesson learned the hard way—never sell a winner just from fear
+Next breakout that I catch I'm holding steady all the year!
+
+[Chorus: Full Warm Strings & Sweet Female Duo Sing-Along!]
+[Female Duo + Layered Y2K Harmonies]
+${hookLineEn}
+Seeing ${stockListEn} soar beyond my reach
+Teaching paper hands the hardest lesson charts can teach!
+
+[Bridge: Stripped-Back Acoustic Guitar & Sweet Nostalgic Recall]
+[Female Duo]
+Oh, I remember date and time, Monday morning twenty-five after nine
+Next time I find a leader like you, I'm riding out the whole incline!
+
+[Final Chorus: Cathartic Y2K Acoustic Pop Duo Finale!]
+[Female Duo + Bright Guitar Strums]
+${hookLineEn}
+Holding onto ${stockListEn} next time—never again the day you went away!
+
+[Outro: Crisp Strumming Acoustic Guitar Fade]
+(The day you went away... diamond hands from here on out!)
+[End]`;
+
+  return {
+    zh: {
+      title: "賣飛的那一天！The Day You Went Away (M2M 94 BPM Y2K 清脆木吉他雙女聲神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI Y2K回憶殺神曲】《賣飛的那一天！The Day You Went Away》｜致敬 M2M 94 BPM 清脆木吉他雙女聲神曲`,
+        `《賣飛的那一天！》｜「九點二十五分按下賣出鍵，結果連拉三根漲停板！」最痛紙手回憶殺`,
+        `一賣出主力就點火起飛！🎸😭 致敬 M2M〈The Day You Went Away〉超洗腦賣飛神曲！`
+      ],
+      ytDesc: `🎸😭「九點二十五分按下賣出鍵！喔，為什麼你要一路狂飆頭也不回！(I cried on the day you went away!)」
+致敬挪威經典雙人女團 M2M Y2K 回憶殺神曲〈The Day You Went Away〉，這首《賣飛的那一天！》獻給所有為了賺便當錢把 ${stockList} 賣在起漲點、看著它一路翻倍只能在車下流淚的紙手戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM B 小調標誌性 Y2K 清脆木吉他刷弦 × 輕快甜美傷感 2000s 流行鼓點
+• 超洗腦回憶殺副歌：「${hookLineZh}」
+• M2M 風格甜美清澈雙女聲和聲 × 94 BPM 賣飛懊悔八連押流行說唱！
+
+💬 你最痛的一次「剛賣出就連噴漲停」是哪一檔股票？留言區分享你的日期與時間 🎸📈！
+
+#台股 #美股 #TheDayYouWentAway #M2M #賣飛 #起漲點 #Y2K回憶殺 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "賣飛的那一天！The Day You Went Away (Sold Before The Breakout / 94 BPM Y2K Acoustic Pop)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `The Day You Went Away (M2M Stock Market Parody) | 94 BPM Y2K Acoustic Paper-Hands Anthem`,
+        `"Monday 9:25 AM—Sold Right Before the Breakout!" 🎸😭 Nostalgic 2000s Pop Duo Song`,
+        `When You Take a 3% Profit & Watch It Double! 📈💔 M2M-Style Acoustic Pop Rap`
+      ],
+      ytDesc: `🎸😭 "I remember date and time, Monday morning twenty-five after nine—I cried on the day you went away!"
+Inspired by M2M's nostalgic Y2K classic "The Day You Went Away", this bittersweet 94 BPM acoustic pop duet captures the universal pain of selling winners like ${stockListEn} right before they rocket to the moon!
+
+🎧 Track Highlights:
+• ${bpm} BPM B minor crisp Y2K strumming acoustic guitar & light 2000s pop-R&B groove
+• Nostalgic Duo Hook: "${hookLineEn}"
+• Sweet youthful female harmonies paired with a clean 94 BPM acoustic pop-rap verse!
+
+💬 Which stock broke out the exact minute you clicked sell? Drop your story below 🎸📈!
+
+#TheDayYouWentAway #M2M #StockMarketParody #PaperHands #Y2KPop #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildDarinBeWhatYouWannaPackage(p, bpm, flags) {
@@ -19705,6 +19893,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "m2m-dayyouwentaway") {
+    return buildM2MDayYouWentAwayPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "darin-bewhatyouwanna") {
     return buildDarinBeWhatYouWannaPackage(p, bpm, {
       hasNvda,
@@ -20883,6 +21082,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "m2m-dayyouwentaway": "jazz-chill",
   "darin-bewhatyouwanna": "epic-anthem",
   "timbaland-apologize": "epic-anthem",
   "maroon5-sugar": "dark-club",
