@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "RkWQDDv_qdg": {
+    title: "Blue《All Rise》98 BPM 英倫男團 R&B × 全體起立！股市法庭審判神曲",
+    bpm: 98,
+    preset: "blue-allrise",
+    vibe: "標誌性 98 BPM C 小調 2000s 英倫男團 R&B 重擊節拍、放克律動與法庭開庭審判概念 × Blue 霸氣男團齊唱數拍副歌（「第一條罪狀是騙錢割韭菜！One for the money! 第二條罪狀是假利多耍賴！All rise! All rise! 全體起立，大盤全面上漲 All rise!」）× 拆穿莊家套路八連押英倫 R&B 說唱！",
+    dna: ["⚖️ 98 BPM C小調英倫男團 R&B×法庭審判重鼓", "🔥 \"All Rise!\" 全體起立審判假股神×全面上漲", "🎤 One/Two/Three/Four 數拍男團齊唱副歌", "⚡ 拆穿假利多與出貨套路×八連押 R&B 說唱"]
+  },
   "A_HekkBbd1M": {
     title: "M2M《The Day You Went Away》94 BPM Y2K 清脆木吉他流行 × 賣飛的那一天！雙女聲神曲",
     bpm: 94,
@@ -622,6 +629,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "blue-allrise": {
+    nameZh: "⚖️ Blue《All Rise》風：98 BPM 英倫男團 R&B ×「全體起立！股市法庭審判」神曲 (98 BPM)",
+    defaultBpm: 98,
+    sunoStyleZh:
+      "Punchy 2000s UK Boyband Pop-R&B & Hip-Hop Courtroom Anthem (Blue 'All Rise' style), {BPM} BPM, C minor hard-hitting bouncy R&B hip-hop drums, slick funky bassline, dramatic string hits, and smooth boyband vocal harmonies, confident male group Mandarin-English vocals belting the iconic rhythmic countdown hook ('第一條罪狀是騙錢割韭菜！One for the money! All rise! All rise! 大盤全面上漲 All rise!') paired with a razor-sharp 98 BPM UK R&B rap verse",
+    sunoStyleEn:
+      "Punchy 2000s UK Boyband Pop-R&B & Hip-Hop Courtroom Anthem (Blue 'All Rise' style), {BPM} BPM, C minor hard-hitting bouncy R&B hip-hop drums, slick funky bassline, dramatic string hits, and smooth boyband vocal harmonies, confident male group vocals belting the iconic rhythmic countdown hook ('One for the money and the fake pump rides—All rise! All rise!') paired with a razor-sharp 98 BPM UK R&B rap verse",
+    sunoExclude: "slow sleepy acoustic lullaby, heavy distorted death metal screaming, dark horror drone, country twang, chaotic dubstep",
+    dnaTags: ["⚖️ 98 BPM C小調英倫男團 R&B×法庭審判重鼓", "🔥 \"All Rise!\" 全體起立審判假股神×全面上漲", "🎤 One/Two/Three/Four 數拍男團齊唱副歌", "⚡ 拆穿假利多與出貨套路×八連押 R&B 說唱"]
+  },
   "m2m-dayyouwentaway": {
     nameZh: "🎸 M2M《The Day You Went Away》風：94 BPM Y2K 清脆木吉他流行 ×「賣飛的那一天！」雙女聲神曲 (94 BPM)",
     defaultBpm: 94,
@@ -1516,8 +1533,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "m2m-dayyouwentaway",
-  bpm: 94,
+  preset: "blue-allrise",
+  bpm: 98,
   topics: new Set([
     "taiexBlackMon",
     "tslaSpacexSplit",
@@ -4549,6 +4566,177 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildBlueAllRisePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "第一條罪狀是騙錢割韭菜！(One for the money!) 第二條罪狀是假利多硬拗耍賴！(Two for the lie!) 全體起立！(All rise! All rise!) 第三條罪狀是半夜群組亂喊單！(Three for the calls!) 第四條罪狀是演戲出貨裝無奈！全體起立！大盤全面上漲 All rise!";
+  const hookLineEn =
+    currentState.customHook ||
+    "One for the money and the fake pump rides! It's two for the guidance that you denied! All rise! All rise! Three for the margin calls you've been making! It's four for the breakouts you've been faking! All rise! Let the real bulls All rise!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Punchy 98 BPM C Minor 2000s UK Boyband R&B Drums & Courtroom Gavel Hits (${bpm} BPM)]
+[Confident Male Group Harmonies]
+(Your honor, please! 股市法庭現在開庭，全體起立 All rise!)
+(98 BPM C小調英倫男團 R&B 重鼓響起，今天就來審判市場假利多！)
+
+[Verse 1: Bouncy R&B Hip-Hop Groove & Smooth Boyband Lead Vocals]
+[Male Group - Blue Style]
+庭上請看證據一號他們盤前狂吹這檔必飆
+說什麼內線消息穩賺不賠叫散戶閉眼全敲
+結果開高走低拉高出貨自己偷偷在盤後落跑
+如今證據確鑿帳面全紅全綠今天別想輕易逃掉！
+
+[Pre-Chorus: Dramatic String Stabs & Layered Boyband Harmonies]
+[Male Group]
+我把每一筆分點籌碼都攤在法官面前打開
+你的假突破真出貨，今天在股市法庭徹底攤牌！
+
+[Chorus: Iconic 98 BPM UK Boyband Countdown Anthem Hook!]
+[Full Male Group Harmony + Powerful Gang Vocals]
+${hookLineZh}
+挺起胸膛抱緊 ${stockList} 真業績王牌，讓多頭氣勢全場 All rise!
+
+[Verse 2: Sharp 98 BPM UK R&B Hip-Hop 8-Bar Rap Feature!]
+[Vocalist - Slick Confident 98 BPM 8-Bar Tight Rhyme]
+(All rise, all rise!) 法槌敲下今天輪到清醒的散戶站上主場
+投顧蓋牌四張只吹漲停一張的把戲早就被我拆穿看光
+外資隔日沖早盤偷拉尾盤倒貨留下一根長上影線荒唐
+看穿莊家套路我只把資金鎖進 ${stockList} 護城河中央
+財報數據攤開檢驗每一季毛利成長才是鐵證如山硬朗
+不信免錢群組助教也不當跟風追高的盲目綿羊
+一是紀律二是風控三是耐心四是格局越做越寬廣
+股市法庭宣判多頭勝訴全體起立迎接主升段起航！
+
+[Chorus: Full 2000s R&B Groove & Anthem Sing-Along!]
+[Full Male Group Harmony]
+${hookLineZh}
+挺起胸膛抱緊 ${stockList} 真業績王牌，讓多頭氣勢全場 All rise!
+
+[Bridge: Smooth R&B Acapella-Tinted Harmonies & Verdict Drop]
+[Male Group]
+I rest my case, your honor—看懂籌碼真相不再被騙
+宣判假利多無期徒刑，真正績優股重返榮耀明天！
+
+[Final Chorus: Maximum 98 BPM UK Boyband Courtroom Finale!]
+[Full Male Group + Soaring Ad-libs]
+${hookLineZh}
+見證 ${stockList} 真實力起飛—All rise! All rise!
+
+[Outro: Punchy R&B Drums & Gavel Slam]
+(I rest my case! 股市法庭休庭，多頭全體起立 All rise!)
+[End]`;
+
+  const lyricsEn = `[Intro: Punchy 98 BPM C Minor 2000s UK Boyband R&B Drums & Courtroom Gavel Hits (${bpm} BPM)]
+[Confident Male Group Harmonies]
+(Your honor, please! Court is now in session—All rise!)
+(Punchy 98 BPM UK boyband R&B drums kicking in!)
+
+[Verse 1: Bouncy R&B Hip-Hop Groove & Smooth Boyband Lead Vocals]
+[Male Group - Blue Style]
+Your honor, please, gotta believe what I say on the tape tonight
+They pumped the fake headlines swearing every breakout was right
+Dumped their heavy bags at the open while retail bought the peak
+Now the evidence is on the chart and the alibi is weak!
+
+[Pre-Chorus: Dramatic String Stabs & Layered Boyband Harmonies]
+[Male Group]
+Every dark-pool print and insider filing's right here on the floor
+You can't hide behind a fake pump story anymore!
+
+[Chorus: Iconic 98 BPM UK Boyband Countdown Anthem Hook!]
+[Full Male Group Harmony + Powerful Gang Vocals]
+${hookLineEn}
+Standing tall with ${stockListEn} on the stand
+Court is in session—real earnings rule the land!
+
+[Verse 2: Sharp 98 BPM UK R&B Hip-Hop 8-Bar Rap Feature!]
+[Vocalist - Slick Confident 98 BPM 8-Bar Tight Rhyme]
+(All rise, all rise!) Gavel hits the bench as smart retail takes control
+Calling out the shady gurus playing games with every soul
+Fake alerts, paid promos, hiding every losing trade
+While we study real cash flow on ${stockListEn} unafraid
+One is discipline, two is sizing, three is patience on the dip
+Four is locking steady profits without losing your grip
+The verdict's in—no more falling for the Wall Street lies
+Stand up for your portfolio and watch the green candles rise!
+
+[Chorus: Full 2000s R&B Groove & Anthem Sing-Along!]
+[Full Male Group Harmony]
+${hookLineEn}
+Standing tall with ${stockListEn} on the stand
+Court is in session—real earnings rule the land!
+
+[Bridge: Smooth R&B Acapella-Tinted Harmonies & Verdict Drop]
+[Male Group]
+I rest my case, your honor—the tape never tells a lie
+Throw out the hype and let the real winners touch the sky!
+
+[Final Chorus: Maximum 98 BPM UK Boyband Courtroom Finale!]
+[Full Male Group + Soaring Ad-libs]
+${hookLineEn}
+Riding ${stockListEn} to the verdict—All rise! All rise!
+
+[Outro: Punchy R&B Drums & Gavel Slam]
+(I rest my case! Court adjourned—real bulls All rise!)
+[End]`;
+
+  return {
+    zh: {
+      title: "全體起立！股市法庭審判 All Rise (Blue 98 BPM 英倫男團 R&B 神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI英倫男團R&B】《全體起立！股市法庭審判 All Rise》｜致敬 Blue〈All Rise〉98 BPM 審判假股神神曲`,
+        `《全體起立！股市法庭審判》｜「一為騙錢二為耍賴！All rise! All rise!」拆穿假利多與大盤全面上漲神曲`,
+        `股市法庭現在開庭！⚖️🔥 致敬 Blue〈All Rise〉最帥英倫男團 R&B 散戶反擊神曲！`
+      ],
+      ytDesc: `⚖️🔥「第一條罪狀是騙錢割韭菜！(One for the money!) 第二條罪狀是假利多硬拗耍賴！全體起立！(All rise! All rise!)」
+致敬英倫傳奇男團 Blue 2000s 經典 R&B 審判神曲〈All Rise〉，這首《全體起立！股市法庭審判》用雙關「All Rise＝全體起立審判假股神 × 大盤全面上漲」，獻給所有看穿套路、抱緊 ${stockList} 真業績的清醒贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM C 小調 2000s 英倫男團重擊 Pop-R&B 鼓點 × 放克低音與戲劇弦樂
+• 超洗腦數拍男團齊唱副歌：「${hookLineZh}」
+• Blue 風格絲滑男團和聲 × 98 BPM 股市法庭宣判八連押 R&B 說唱！
+
+💬 如果股市法庭開庭，你最想把哪種「市場套路」送上被告席審判？留言區敲法槌 ⚖️📈！
+
+#台股 #美股 #AllRise #Blue #英倫男團 #股市法庭 #拆穿假利多 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "全體起立！股市法庭審判 All Rise (Market Courtroom / 98 BPM UK Boyband R&B Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `All Rise (Blue Stock Market Courtroom Parody) | 98 BPM 2000s UK Boyband R&B Anthem`,
+        `"One for the Money, Two for the Fake Pump!" ⚖️🔥 Calling Out Wall Street Lies`,
+        `Market Court Is in Session—Real Bulls All Rise! 📈🎶 Punchy 98 BPM Pop-R&B Banger`
+      ],
+      ytDesc: `⚖️🔥 "One for the money and the fake pump rides! Two for the guidance that you denied! All rise! All rise!"
+Inspired by British boyband Blue's iconic 2000s Pop-R&B anthem "All Rise", this punchy 98 BPM courtroom jam puts shady market hype on trial—while celebrating real earnings on leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM C minor hard-hitting 2000s UK Pop-R&B drums, funky bassline & dramatic string stabs
+• Iconic Countdown Boyband Hook: "${hookLineEn}"
+• Smooth male group harmonies paired with a razor-sharp 98 BPM R&B rap verse!
+
+💬 What shady market trick would you put on trial first? Drop your verdict below ⚖️📈!
+
+#AllRise #Blue #StockMarketParody #UKBoyband #TradingDiscipline #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildM2MDayYouWentAwayPackage(p, bpm, flags) {
@@ -19893,6 +20081,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "blue-allrise") {
+    return buildBlueAllRisePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "m2m-dayyouwentaway") {
     return buildM2MDayYouWentAwayPackage(p, bpm, {
       hasNvda,
@@ -21082,6 +21281,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "blue-allrise": "epic-anthem",
   "m2m-dayyouwentaway": "jazz-chill",
   "darin-bewhatyouwanna": "epic-anthem",
   "timbaland-apologize": "epic-anthem",
