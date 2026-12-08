@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "H7HmzwI67ec": {
+    title: "Owl City & Carly Rae Jepsen《Good Time》126 BPM 陽光電音流行 × 進場永遠是好時機！男女對唱神曲",
+    bpm: 126,
+    preset: "owlcity-goodtime",
+    vibe: "標誌性 126 BPM E♭ 大調陽光亮晶晶合成器 Riff、活力四拍 Dance-Pop 拍手鼓點 × Owl City 清亮男聲與 Carly Rae Jepsen 甜美活力女聲歡樂對唱副歌（「Whoa-oh-oh-oh! 紀律進場永遠是好時機！It's always a good time! 根本不用猜高低點！」）× 定期定額佛系複利八連押陽光說唱！",
+    dna: ["☀️ 126 BPM E♭大調陽光合成器×四拍派對鼓點", "🎉 \"It's Always a Good Time!\" 紀律進場永遠是好時機", "🎤 Owl City × Carly Rae Jepsen 活力男女大合唱", "📈 定期定額不猜低點×陽光複利八連押說唱"]
+  },
   "JKxn2ZukzwY": {
     title: "Alec Benjamin《Let Me Down Slowly》150 BPM 憂鬱吉他流行 × 要跌也請你慢慢跌！散戶求饒神曲",
     bpm: 150,
@@ -587,6 +594,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "owlcity-goodtime": {
+    nameZh: "☀️ Owl City & Carly Rae Jepsen《Good Time》風：126 BPM 陽光電音流行 ×「進場永遠是好時機！」男女對唱神曲 (126 BPM)",
+    defaultBpm: 126,
+    sunoStyleZh:
+      "Sunny Euphoric Synth-Pop & Feel-Good Dance-Pop Duet Anthem (Owl City & Carly Rae Jepsen 'Good Time' style), {BPM} BPM, Eb major sparkling bright synth leads, energetic four-on-the-floor pop-dance beat, upbeat handclaps, and infectious 'Whoa-oh-oh-oh' gang chants, bright clear male and bubbly sweet female Mandarin-English duet singing the joyful hook ('Whoa-oh-oh-oh! 紀律進場永遠是好時機！It's always a good time!') paired with an upbeat 126 BPM feel-good compounding rap verse",
+    sunoStyleEn:
+      "Sunny Euphoric Synth-Pop & Feel-Good Dance-Pop Duet Anthem (Owl City & Carly Rae Jepsen 'Good Time' style), {BPM} BPM, Eb major sparkling bright synth leads, energetic four-on-the-floor pop-dance beat, upbeat handclaps, and infectious 'Whoa-oh-oh-oh' gang chants, bright clear male and bubbly sweet female duet singing the joyful hook ('Whoa-oh-oh-oh! We don't even have to time the low—it's always a good time!') paired with an upbeat 126 BPM feel-good compounding rap verse",
+    sunoExclude: "dark depressing ballad, heavy distorted death metal, aggressive screaming, horror drone, slow sleepy lullaby",
+    dnaTags: ["☀️ 126 BPM E♭大調陽光合成器×四拍派對鼓點", "🎉 \"It's Always a Good Time!\" 紀律進場永遠是好時機", "🎤 Owl City × Carly Rae Jepsen 活力男女大合唱", "📈 定期定額不猜低點×陽光複利八連押說唱"]
+  },
   "alec-letmedown": {
     nameZh: "📉 Alec Benjamin《Let Me Down Slowly》風：150 BPM 憂鬱吉他流行 ×「要跌也請你慢慢跌！」散戶求饒神曲 (150 BPM)",
     defaultBpm: 150,
@@ -1431,8 +1448,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "alec-letmedown",
-  bpm: 150,
+  preset: "owlcity-goodtime",
+  bpm: 126,
   topics: new Set([
     "taiexBlackMon",
     "tslaSpacexSplit",
@@ -4464,6 +4481,187 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildOwlCityGoodTimePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Whoa-oh-oh-oh! 紀律進場永遠是好時機！(It's always a good time!) Whoa-oh-oh-oh! 根本不用猜高低點，複利滾雪球永遠是好時機！(We don't even have to try, it's always a good time!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "Whoa-oh-oh-oh! It's always a good time! Whoa-oh-oh-oh! We don't even have to time the low—with discipline, it's always a good time!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Sparkling 126 BPM Eb Major Sunny Synth Lead & Upbeat 'Whoa-oh-oh-oh' Chants (${bpm} BPM)]
+[Bright Male & Sweet Female Duet]
+(Whoa-oh-oh-oh-oh, whoa-oh-oh-oh! It's always a good time!)
+(別再猜低點跟高點，紀律佈局永遠是好時機！)
+
+[Verse 1: Bouncy Synth-Pop Beat & Clear Bright Male Vocals]
+[Male Vocalist - Owl City Style]
+早上九點醒來配著冰美式心情正好
+昨晚美股震盪也沒打亂我定期定額的步調
+不用熬夜死盯五檔跳動也不用對著K線狂叫
+買進績優龍頭拉長週期每天開盤都能輕鬆微笑！
+
+[Pre-Chorus: Upbeat Handclaps & Rising Synth Swell]
+[Male] 好久沒感覺操盤這麼輕鬆又自在
+[Female] 管他大盤漲跌洗盤，只要紀律在手就精彩！
+
+[Chorus: Euphoric 126 BPM Feel-Good Dance-Pop Duet Hook!]
+[Male & Female Duet + Gang 'Whoa-oh-oh-oh' Vocals]
+${hookLineZh}
+定期佈局 ${stockList} 跟著趨勢走，紅K綠K都是撿便宜的節奏！
+
+[Verse 2: Bubbly Sweet Female Verse & Crisp Dance-Pop Groove]
+[Female Vocalist - Carly Rae Jepsen Style]
+週末約朋友喝咖啡聊聊旅行不再為帳面心煩
+以前追高殺低每天焦慮得像在走鋼索一樣難堪
+現在把閒錢分批投入好公司讓時間幫我承擔
+醒來領完股息再看淨值創高人生原來可以這麼簡單！
+
+[Chorus: Full Sparkling Synth-Pop Duet Sing-Along!]
+[Male & Female Duet]
+${hookLineZh}
+定期佈局 ${stockList} 跟著趨勢走，紅K綠K都是撿便宜的節奏！
+
+[Verse 3: Upbeat 126 BPM Sunny Synth-Pop 8-Bar Rap Feature!]
+[Vocalist - Energetic Bouncy 126 BPM 8-Bar Tight Rhyme]
+(It's always a good time!) 有人天天想抄在最低點結果等到天荒地老還在觀望
+有人追高開滿槓桿一遇震盪就被洗出市場
+我把投資變成像呼吸一樣自然不緊張不慌張
+分批卡位 ${stockList} 跟著產業龍頭一路向上成長
+跌下來是週年慶特價讓我用更少錢撿進貨倉
+漲上去就配著音樂舉杯慶祝獲利綻放光芒
+不猜明天的漲跌只管把複利雪球穩穩滾大滾壯
+睡得安穩賺得長久這才是真正財富自由的好時光！
+
+[Bridge: Handclap Breakdown & Joyful Duet Call-and-Response]
+[Male] Doesn't matter if it's a dip or a breakout climbing high
+[Female] 只要紀律站在身邊，每天開盤都是最棒的舞台！
+
+[Final Chorus: Maximum 126 BPM Festival Sing-Along Finale!]
+[Male & Female Duet + Full Crowd 'Whoa-oh-oh-oh' Choir]
+${hookLineZh}
+長抱 ${stockList} 享受複利—Whoa-oh-oh-oh! It's always a good time!
+
+[Outro: Sparkling Synth Lead & Upbeat Handclap Fade]
+(Whoa-oh-oh-oh! 紀律佈局，永遠都是好時機！)
+[End]`;
+
+  const lyricsEn = `[Intro: Sparkling 126 BPM Eb Major Sunny Synth Lead & Upbeat 'Whoa-oh-oh-oh' Chants (${bpm} BPM)]
+[Bright Male & Sweet Female Duet]
+(Whoa-oh-oh-oh-oh, whoa-oh-oh-oh! It's always a good time!)
+(Stop guessing the exact bottom—with discipline, it's always a good time!)
+
+[Verse 1: Bouncy Synth-Pop Beat & Clear Bright Male Vocals]
+[Male Vocalist - Owl City Style]
+Woke up on the right side of the market with my coffee warm
+Slept right through the overnight futures and the macro storm
+No more stressing every tick or chasing red-and-green alarms
+Auto-investing in the leaders keeps me living with open arms!
+
+[Pre-Chorus: Upbeat Handclaps & Rising Synth Swell]
+[Male] It's been a long time since trading felt this light and free
+[Female] Whether bulls or bears show up, compounding works for me!
+
+[Chorus: Euphoric 126 BPM Feel-Good Dance-Pop Duet Hook!]
+[Male & Female Duet + Gang 'Whoa-oh-oh-oh' Vocals]
+${hookLineEn}
+Stacking shares of ${stockListEn} on every steady climb
+Green days celebrate, red days discount—it's always a good time!
+
+[Verse 2: Bubbly Sweet Female Verse & Crisp Dance-Pop Groove]
+[Female Vocalist - Carly Rae Jepsen Style]
+Dropped my phone into my pocket, left the panic feeds behind
+Used to sweat on every headline losing peace of mind
+Now my steady DCA plan does the heavy lift all day
+While I'm laughing with my friends as dividends roll my way!
+
+[Chorus: Full Sparkling Synth-Pop Duet Sing-Along!]
+[Male & Female Duet]
+${hookLineEn}
+Stacking shares of ${stockListEn} on every steady climb
+Green days celebrate, red days discount—it's always a good time!
+
+[Verse 3: Upbeat 126 BPM Sunny Synth-Pop 8-Bar Rap Feature!]
+[Vocalist - Energetic Bouncy 126 BPM 8-Bar Tight Rhyme]
+(It's always a good time!) Everybody waiting for the exact bottom misses out the ride
+While the levered gamblers get wiped out on the sudden tide
+Keep your sizing smart and let your steady weekly buys flow
+Backing ${stockListEn} where the real long-term profits grow
+When the market dips it's a holiday sale on quality names
+When the breakout roars we raise a glass and dodge the panic games
+Time in the market beats timing the top every single year
+Turn the synth up loud—the bull-run party's always right here!
+
+[Bridge: Handclap Breakdown & Joyful Duet Call-and-Response]
+[Male] Doesn't matter if we're buying the dip or riding the high
+[Female] With a calm long-term plan, we don't even have to try!
+
+[Final Chorus: Maximum 126 BPM Festival Sing-Along Finale!]
+[Male & Female Duet + Full Crowd 'Whoa-oh-oh-oh' Choir]
+${hookLineEn}
+Compounding ${stockListEn} all year—Whoa-oh-oh-oh! It's always a good time!
+
+[Outro: Sparkling Synth Lead & Upbeat Handclap Fade]
+(Whoa-oh-oh-oh! Stay steady, it's always a good time!)
+[End]`;
+
+  return {
+    zh: {
+      title: "進場永遠是好時機！Good Time (126 BPM 陽光電音流行男女對唱神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI陽光電音對唱】《進場永遠是好時機！Good Time》｜致敬 Owl City & Carly Rae Jepsen 126 BPM 定期定額神曲`,
+        `《進場永遠是好時機！》｜「紅K慶祝綠K撿便宜！Whoa-oh-oh-oh! It's always a good time!」佛系複利對唱神曲`,
+        `別再猜最低點了！☀️🎉 致敬〈Good Time〉最陽光正能量的台美股定期定額神曲！`
+      ],
+      ytDesc: `☀️🎉「Whoa-oh-oh-oh! 紀律進場永遠是好時機！(It's always a good time!) 根本不用猜高低點，複利滾雪球永遠是好時機！」
+致敬 Owl City & Carly Rae Jepsen 經典陽光對唱神曲〈Good Time〉，這首《進場永遠是好時機！》獻給所有告別盯盤焦慮、用定期定額穩穩佈局 ${stockList} 享受時間複利的快樂投資人！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM E♭ 大調陽光亮晶晶合成器 Riff × 四拍活力 Dance-Pop 拍手鼓點
+• 超洗腦大合唱：「${hookLineZh}」
+• Owl City 清亮男聲 × Carly Rae Jepsen 甜美活力女聲 × 126 BPM 陽光複利八連押說唱！
+
+💬 你是「猜底派」還是「定期定額 Good Time 派」？留言區分享你的存股清單 ☀️📈！
+
+#台股 #美股 #GoodTime #OwlCity #CarlyRaeJepsen #定期定額 #佛系存股 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "進場永遠是好時機！Good Time (Always a Good Time to DCA / 126 BPM Sunny Synth-Pop Duet)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Always a Good Time to DCA (Owl City & Carly Rae Jepsen 'Good Time' Stock Parody) | 126 BPM Synth-Pop`,
+        `"We Don't Even Have to Time the Low!" ☀️🎉 Feel-Good Compounding Duet Anthem`,
+        `Green Days Celebrate, Red Days Discount! 🔥📈 Upbeat 126 BPM Investor Party Song`
+      ],
+      ytDesc: `☀️🎉 "Whoa-oh-oh-oh! We don't even have to time the low—with discipline, it's always a good time!"
+Inspired by Owl City & Carly Rae Jepsen's feel-good classic "Good Time", this sparkling 126 BPM synth-pop duet celebrates stress-free dollar-cost averaging into quality leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM Eb major bright synth leads, upbeat handclaps & infectious 'Whoa-oh-oh-oh' chants
+• Joyful Duet Hook: "${hookLineEn}"
+• Clear male & bubbly female vocals paired with an energetic 126 BPM compounding rap verse!
+
+💬 What's your favorite ticker to DCA rain or shine? Drop it below ☀️📈!
+
+#GoodTime #OwlCity #CarlyRaeJepsen #DCA #LongTermInvesting #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildAlecLetMeDownPackage(p, bpm, flags) {
@@ -18943,6 +19141,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "owlcity-goodtime") {
+    return buildOwlCityGoodTimePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "alec-letmedown") {
     return buildAlecLetMeDownPackage(p, bpm, {
       hasNvda,
@@ -20077,6 +20286,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "owlcity-goodtime": "dark-club",
   "alec-letmedown": "jazz-chill",
   "sasha-dancingghost": "ballad-emo",
   "charlie-wedonttalk": "jazz-chill",
