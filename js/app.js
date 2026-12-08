@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "TbLT12eg-lw": {
+    title: "Michael Learns To Rock《Take Me to Your Heart》122 BPM 經典軟搖滾 × 帶我飛回成本價！吻別套牢神曲",
+    bpm: 122,
+    preset: "mltr-takemetoyourheart",
+    vibe: "標誌性 122 BPM（61 Half-Time）F♯ 大調深情鋼琴、溫暖電吉他 Solo 與歐陸軟搖滾抒情節拍（張學友《吻別》經典英文版）× MLTR 萬人大合唱副歌（「帶我飛回成本價，帶我飛向主升段！Take me to your chart, take me to the green! 握緊我的手別讓我等到白頭，讓我見證奇蹟真的會成真！」）× 與套牢吻別八連押走心說唱！",
+    dna: ["🎹 122 BPM F♯大調經典《吻別》軟搖滾鋼琴吉他", "💚 \"Take Me to The Green!\" 帶我飛回成本價", "❄️ 躲過股災風雪×與套牢吻別見證奇蹟", "🎤 溫柔深情男聲大合唱×走心八連押說唱"]
+  },
   "RkWQDDv_qdg": {
     title: "Blue《All Rise》98 BPM 英倫男團 R&B × 全體起立！股市法庭審判神曲",
     bpm: 98,
@@ -629,6 +636,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "mltr-takemetoyourheart": {
+    nameZh: "💚 Michael Learns To Rock《Take Me to Your Heart》風：122 BPM 經典軟搖滾 ×「帶我飛回成本價！吻別套牢」神曲 (122 BPM)",
+    defaultBpm: 122,
+    sunoStyleZh:
+      "Classic European Soft Rock & Heartfelt Pop Ballad Anthem (Michael Learns To Rock 'Take Me to Your Heart' / Jacky Cheung 'Kiss Goodbye' style), {BPM} BPM (61 half-time sway), F# major emotional resonant piano chords, warm melodic electric guitar solo, lush nostalgic strings, and steady soft-rock ballad drums, warm clear tender male Mandarin-English vocalist singing the iconic sing-along hook ('帶我飛回成本價，帶我飛向主升段！Show me that wonders can be true!') paired with a heartfelt half-time soft-rock rap verse",
+    sunoStyleEn:
+      "Classic European Soft Rock & Heartfelt Pop Ballad Anthem (Michael Learns To Rock 'Take Me to Your Heart' style), {BPM} BPM (61 half-time sway), F# major emotional resonant piano chords, warm melodic electric guitar solo, lush nostalgic strings, and steady soft-rock ballad drums, warm clear tender male vocalist singing the iconic sing-along hook ('Take me to your chart, take me to the green—show me that wonders can be true!') paired with a heartfelt half-time soft-rock rap verse",
+    sunoExclude: "heavy distorted death metal, aggressive screaming, fast hyperpop EDM, dark horror drone, chaotic dubstep",
+    dnaTags: ["🎹 122 BPM F♯大調經典《吻別》軟搖滾鋼琴吉他", "💚 \"Take Me to The Green!\" 帶我飛回成本價", "❄️ 躲過股災風雪×與套牢吻別見證奇蹟", "🎤 溫柔深情男聲大合唱×走心八連押說唱"]
+  },
   "blue-allrise": {
     nameZh: "⚖️ Blue《All Rise》風：98 BPM 英倫男團 R&B ×「全體起立！股市法庭審判」神曲 (98 BPM)",
     defaultBpm: 98,
@@ -1533,8 +1550,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "blue-allrise",
-  bpm: 98,
+  preset: "mltr-takemetoyourheart",
+  bpm: 122,
   topics: new Set([
     "taiexBlackMon",
     "tslaSpacexSplit",
@@ -4566,6 +4583,177 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildMLTRTakeMeToYourHeartPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "帶我飛回成本價，帶我飛向主升段！(Take me to your chart, take me to the green!) 握緊我的手別讓我等到白頭，讓我見證複利奇蹟真的會成真！(Show me that wonders can be true!) 他們說趨勢總有盡頭，唯有好公司的價值永垂不朽！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Take me to your chart, take me to the green! Give me your hand before my hair turns gray and lean! Show me what a bull run is, show me that wonders can be true! They say nothing lasts forever—except real compounding with you!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Warm 122 BPM (61 Half-Time) F# Major Emotional Piano & Classic Soft-Rock Electric Guitar (${bpm} BPM)]
+[Tender Clear Male Ballad Vocals]
+(122 BPM F♯大調經典深情鋼琴與溫暖電吉他抒情軟搖滾前奏...)
+(躲過股災的風雪，這次我們與套牢吻別，一起飛向主升段！)
+
+[Verse 1: Nostalgic Piano & Warm Soft-Rock Male Vocals]
+[Male Vocalist - MLTR Style]
+躲在暴跌的風雪裡頭看著螢幕綠光閃耀
+市場裡人人恐慌逃命把好股全都廉價丟掉
+我在紛亂的新聞標題中努力尋找真正價值的記號
+卻只聽見空頭在耳邊大聲嘲笑說多頭早就散掉！
+
+[Pre-Chorus: Swelling Strings & Melodic Guitar Build]
+[Male Vocalist]
+這麼多妖股來來去去，讓我早已看透泡沫有多蒼白
+只想找一檔能長抱一輩子的龍頭，陪我安穩走過每個風雨未來！
+
+[Chorus: Iconic 122 BPM Classic Soft-Rock Sing-Along Ballad Hook!]
+[Male Vocalist + Warm Stadium Backing Choir]
+${hookLineZh}
+牽起 ${stockList} 與過去的套牢吻別，迎向最燦爛的翻倍季節！
+
+[Verse 2: Heartfelt 122 BPM Half-Time Soft-Rock 8-Bar Rap Feature!]
+[Vocalist - Warm Emotional 8-Bar Tight Rhyme]
+(Take me to your heart!) 還記得套在山頂吹冷風的那幾個漫長晚上
+每天打開對帳單嘆氣心裡卻捨不得砍在地板上
+後來我學會研究財報把爛股全數清倉換股療傷
+把資金集中抱緊 ${stockList} 跟著產業趨勢重新起航
+熬過寒冬才懂真正的護城河不怕短線利空衝撞
+配息一筆一筆領回來把持有成本慢慢往下壓降
+終於看見長紅突破前高那刻眼眶忍不住微微發燙
+與過去盲目追高的自己溫柔吻別展開全新篇章！
+
+[Chorus: Full Warm Strings, Electric Guitar & Sing-Along Peak!]
+[Male Vocalist + Layered Nostalgic Harmonies]
+${hookLineZh}
+牽起 ${stockList} 與過去的套牢吻別，迎向最燦爛的翻倍季節！
+
+[Bridge: Soaring Melodic Electric Guitar Solo & Emotional Lift]
+[Male Vocalist]
+Standing on a mountain high, looking at the green candles under the sky
+告別所有焦慮與迷惘，我們與套牢吻別邁向新明天！
+
+[Final Chorus: Maximum Classic Soft-Rock Sing-Along Finale!]
+[Male Vocalist + Full Crowd Choir]
+${hookLineZh}
+長抱 ${stockList} 見證奇蹟—Show me that wonders can be true!
+
+[Outro: Tender Piano & Warm Electric Guitar Fade]
+(Take me to the green... 與套牢溫柔吻別，迎接長紅明天。)
+[End]`;
+
+  const lyricsEn = `[Intro: Warm 122 BPM (61 Half-Time) F# Major Emotional Piano & Classic Soft-Rock Electric Guitar (${bpm} BPM)]
+[Tender Clear Male Ballad Vocals]
+(Warm F# major piano and nostalgic soft-rock guitar rolling in...)
+(Hiding from the market storm—time to kiss the red days goodbye!)
+
+[Verse 1: Nostalgic Piano & Warm Soft-Rock Male Vocals]
+[Male Vocalist - MLTR Style]
+Hiding from the market rain and snow, watching panic fill the street
+Trying to forget the red-day crash while I get back on my feet
+Looking at a crowded screen of hype, searching for a stock that's true
+Holding steady through the winter storm waiting for a breakout view!
+
+[Pre-Chorus: Swelling Strings & Melodic Guitar Build]
+[Male Vocalist]
+So many tickers come and go, flashing bright before they fade away
+I just need one solid leader that can carry me through every day!
+
+[Chorus: Iconic 122 BPM Classic Soft-Rock Sing-Along Ballad Hook!]
+[Male Vocalist + Warm Stadium Backing Choir]
+${hookLineEn}
+Holding ${stockListEn} through the darkest night
+Kissing all the red days goodbye as we step into the light!
+
+[Verse 2: Heartfelt 122 BPM Half-Time Soft-Rock 8-Bar Rap Feature!]
+[Vocalist - Warm Emotional 8-Bar Tight Rhyme]
+(Take me to your heart!) Remember sitting in the drawdown staring at the crimson screen
+Wishing I had never chased a rumour built on an empty dream
+Cleaned up the portfolio and let the broken tickers slide
+Put my faith in ${stockListEn} with real earnings on my side
+Every dividend payout lowers down the cost I paid
+Turning years of patient holding into the smartest move I made
+Now the breakout clears the ceiling and the winter storm is gone
+Kissing yesterday's mistakes goodbye to greet a brand-new dawn!
+
+[Chorus: Full Warm Strings, Electric Guitar & Sing-Along Peak!]
+[Male Vocalist + Layered Nostalgic Harmonies]
+${hookLineEn}
+Holding ${stockListEn} through the darkest night
+Kissing all the red days goodbye as we step into the light!
+
+[Bridge: Soaring Melodic Electric Guitar Solo & Emotional Lift]
+[Male Vocalist]
+Standing on a mountain high, watching green candles light the sky
+No more chasing fragile hype—it's time to kiss the red goodbye!
+
+[Final Chorus: Maximum Classic Soft-Rock Sing-Along Finale!]
+[Male Vocalist + Full Crowd Choir]
+${hookLineEn}
+Compounding ${stockListEn} with patience—Show me that wonders can be true!
+
+[Outro: Tender Piano & Warm Electric Guitar Fade]
+(Take me to the green... kissing every drawdown goodbye.)
+[End]`;
+
+  return {
+    zh: {
+      title: "帶我飛回成本價！Take Me to Your Heart (MLTR 122 BPM 經典《吻別》軟搖滾神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI經典軟搖滾】《帶我飛回成本價！Take Me to Your Heart》｜致敬 MLTR & 吻別 122 BPM 解套催淚神曲`,
+        `《帶我飛回成本價！》｜「握緊我的手別讓我等到白頭，讓我見證奇蹟會成真！」吻別套牢大合唱`,
+        `熬過股災風雪，與套牢溫柔吻別！💚🎹 致敬〈Take Me to Your Heart〉跨世代經典改編神曲！`
+      ],
+      ytDesc: `💚🎹「帶我飛回成本價，帶我飛向主升段！(Take me to your chart, take me to the green!) 讓我見證複利奇蹟真的會成真！(Show me that wonders can be true!)」
+致敬 Michael Learns To Rock 跨世紀經典軟搖滾〈Take Me to Your Heart〉（張學友《吻別》英文神曲），這首《帶我飛回成本價！》獻給所有熬過股災寒冬、抱緊 ${stockList} 與過去的套牢溫柔吻別的長線贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM（61 Half-Time）F♯ 大調深情鋼琴 × 溫暖電吉他 Solo 與經典歐陸軟搖滾抒情鼓點
+• 全場萬人大合唱副歌：「${hookLineZh}」
+• MLTR 風格溫柔深情男聲 × 與套牢吻別八連押走心軟搖滾說唱！
+
+💬 你也曾在哪一檔好股身上「熬過寒冬終於解套翻倍」嗎？留言區分享你的奇蹟故事 💚📈！
+
+#台股 #美股 #TakeMeToYourHeart #MLTR #吻別 #解套 #價值投資 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "帶我飛回成本價！Take Me to Your Heart (Take Me to The Green / 122 BPM Classic Soft Rock)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Take Me to The Green (MLTR 'Take Me to Your Heart' Stock Parody) | 122 BPM Classic Soft Rock`,
+        `"Show Me That Wonders Can Be True!" 💚🎹 Nostalgic Soft-Rock Ballad for Long-Term Holders`,
+        `Kissing Red Drawdowns Goodbye! 📈🎸 Classic MLTR-Style Emotional Investor Anthem`
+      ],
+      ytDesc: `💚🎹 "Take me to your chart, take me to the green—show me that wonders can be true!"
+Inspired by Michael Learns To Rock's timeless soft-rock ballad "Take Me to Your Heart", this heartfelt 122 BPM anthem celebrates surviving market winters and compounding patiently in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM (61 half-time) F# major emotional piano, warm melodic electric guitar solo & classic soft-rock drums
+• Sing-Along Ballad Hook: "${hookLineEn}"
+• Tender clear male vocals paired with a heartfelt half-time soft-rock rap verse!
+
+💬 Which long-term holding survived a brutal winter and rewarded your patience? Drop it below 💚📈!
+
+#TakeMeToYourHeart #MLTR #StockMarketParody #SoftRockBallad #LongTermInvesting #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildBlueAllRisePackage(p, bpm, flags) {
@@ -20081,6 +20269,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "mltr-takemetoyourheart") {
+    return buildMLTRTakeMeToYourHeartPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "blue-allrise") {
     return buildBlueAllRisePackage(p, bpm, {
       hasNvda,
@@ -21281,6 +21480,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "mltr-takemetoyourheart": "ballad-emo",
   "blue-allrise": "epic-anthem",
   "m2m-dayyouwentaway": "jazz-chill",
   "darin-bewhatyouwanna": "epic-anthem",
