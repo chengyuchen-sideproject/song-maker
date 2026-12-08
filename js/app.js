@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "3AtDnEC4zak": {
+    title: "Charlie Puth ft. Selena Gomez《We Don't Talk Anymore》100 BPM 熱帶流行 R&B × 我們不再報明牌了！男女對唱神曲",
+    bpm: 100,
+    preset: "charlie-wedonttalk",
+    vibe: "標誌性 100 BPM C♯ 小調清爽熱帶風悶音電吉他撥弦、輕快 Tropical Pop-R&B 律動 × Charlie Puth 絲滑假音與 Selena Gomez 溫柔毒舌男女對唱副歌（「我們不再聊股票了！We don't talk anymore! 像從前那樣每天互相報明牌！」）× 戒掉群組明牌八連押清爽說唱！",
+    dna: ["🎸 100 BPM C♯小調熱帶風悶音電吉他撥弦", "💔 \"We Don't Talk Anymore!\" 我們不再報明牌了", "🎤 Charlie Puth 絲滑假音×Selena Gomez 男女對唱", "🌴 Tropical Pop-R&B 律動×戒明牌八連押說唱"]
+  },
   "3O1_3zBUKM8": {
     title: "Naughty Boy ft. Sam Smith《La La La》125 BPM 英倫 UK Garage × 捂起耳朵聽不見！空頭雜音 La La La",
     bpm: 125,
@@ -566,6 +573,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "charlie-wedonttalk": {
+    nameZh: "💔 Charlie Puth ft. Selena Gomez《We Don't Talk Anymore》風：100 BPM 熱帶流行 R&B ×「我們不再報明牌了！」男女對唱神曲 (100 BPM)",
+    defaultBpm: 100,
+    sunoStyleZh:
+      "Smooth Tropical Pop & Sleek Dance-Pop R&B Duet (Charlie Puth ft. Selena Gomez 'We Don't Talk Anymore' style), {BPM} BPM, C# minor iconic crisp muted tropical electric guitar pluck riff, bouncy soft dance-pop drums, warm marimba-tinted synth bass, silky soaring male falsetto and breathy emotive female Mandarin-English duet singing the bittersweet catchy hook ('我們不再聊股票了！We don't talk anymore, like we used to do!') paired with a crisp 100 BPM tropical pop-rap verse",
+    sunoStyleEn:
+      "Smooth Tropical Pop & Sleek Dance-Pop R&B Duet (Charlie Puth ft. Selena Gomez 'We Don't Talk Anymore' style), {BPM} BPM, C# minor iconic crisp muted tropical electric guitar pluck riff, bouncy soft dance-pop drums, warm marimba-tinted synth bass, silky soaring male falsetto and breathy emotive female duet singing the bittersweet catchy hook ('We don't talk anymore, like we used to do—no more group-chat stock tips!') paired with a crisp 100 BPM tropical pop-rap verse",
+    sunoExclude: "heavy distorted metal guitars, aggressive screaming, dark horror drone, slow sleepy orchestral dirge, harsh noise",
+    dnaTags: ["🎸 100 BPM C♯小調熱帶風悶音電吉他撥弦", "💔 \"We Don't Talk Anymore!\" 我們不再報明牌了", "🎤 Charlie Puth 絲滑假音×Selena Gomez 男女對唱", "🌴 Tropical Pop-R&B 律動×戒明牌八連押說唱"]
+  },
   "naughtyboy-lalala": {
     nameZh: "🙉 Naughty Boy ft. Sam Smith《La La La》風：125 BPM 英倫 UK Garage ×「捂起耳朵聽不見！空頭雜音 La La La」神曲 (125 BPM)",
     defaultBpm: 125,
@@ -1380,8 +1397,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "naughtyboy-lalala",
-  bpm: 125,
+  preset: "charlie-wedonttalk",
+  bpm: 100,
   topics: new Set([
     "taiexBlackMon",
     "tslaSpacexSplit",
@@ -4413,6 +4430,191 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildCharlieWeDontTalkPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "我們不再聊股票了！(We don't talk anymore!) 像從前那樣每天互相報明牌！(Like we used to do!) 以前說好一起發大財，如今群組安靜只剩風聲在徘徊！";
+  const hookLineEn =
+    currentState.customHook ||
+    "We don't talk anymore! Like we used to do—no more group-chat stock tips! What was all of it for? Oh, we don't talk anymore, like we used to do!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、特斯拉";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Tesla";
+
+  const lyricsZh = `[Intro: Iconic 100 BPM C# Minor Crisp Muted Tropical Guitar Pluck Riff & Soft Pop-R&B Pulse (${bpm} BPM)]
+[Silky Male Falsetto + Breathy Female Harmony]
+(We don't talk anymore, we don't talk anymore...)
+(以前群組天天聊股票，現在安靜得像沒認識過！)
+
+[Verse 1: Smooth Tropical Pop Groove & Silky Male Vocals]
+[Male Vocalist - Charlie Puth Style]
+記得從前我們每天開盤前都在群組狂聊
+你喊著這檔一定噴出叫我跟著閉眼全敲
+說好一起財富自由飛去海島喝著香檳慶祝榮耀
+怎麼才過一個禮拜對帳單就綠到連訊息都不敢發一條！
+
+[Pre-Chorus: Rising Falsetto & Warm Synth Bass Swell]
+[Male Vocalist]
+我只想問你最近解套了沒，是不是還躲在螢幕後面發呆
+明明昨天還在互相報明牌，怎麼突然已讀不回把群組退開！
+
+[Chorus: Catchy 100 BPM Tropical Dance-Pop Hook & Male Falsetto!]
+[Male Vocalist + Layered Pop Harmonies]
+${hookLineZh}
+就算 ${stockList} 又掀起新波瀾，我們也不再互相報明牌！
+
+[Verse 2: Breathy Emotive Female Verse & Muted Guitar Groove]
+[Female Vocalist - Selena Gomez Style]
+我聽朋友說你最近換了新群組又在喊買單
+還記得上次聽你歐印結果直接被套在高山
+你說這波絕對反彈叫我千萬別怕勇敢加碼承擔
+害我每天關燈吃麵對著綠K懷疑人生有多難堪！
+
+[Chorus: Male & Female Duet Harmony Hook!]
+[Male & Female Duet]
+${hookLineZh}
+就算 ${stockList} 又掀起新波瀾，我們也不再互相報明牌！
+
+[Verse 3: Crisp 100 BPM Tropical Pop-R&B 8-Bar Rap Feature!]
+[Vocalist - Smooth Bouncy 100 BPM 8-Bar Tight Rhyme]
+(We don't talk anymore!) 以前群組熱鬧得像菜市場從早吵到晚上
+漲停板一鎖死大家截圖炫耀誰比誰更狂妄
+結果黑色星期一大盤狂殺全部人瞬間集體神隱逃亡
+有人刪了看盤軟體有人把頭貼換成公園紙箱
+誰報的明牌套最深誰就默默把群組通知靜音關上
+現在我只研究 ${stockList} 的營收獲利與真實方向
+靠山山會倒靠明牌會套唯有紀律風控才最硬朗
+不再瞎跟風不再聽八卦自己看懂K線才是真正稱王！
+
+[Bridge: Stripped-Back Guitar Plucks & Emotional Duet Call-and-Response]
+[Male] 不要再問我明天到底會不會開高反彈回來
+[Female] 你的明牌就像一場甜蜜的災難我已徹底看開
+[Duet] 各自安好守住紀律，祝我們都能在多頭裡贏回精彩！
+
+[Final Chorus: Full 100 BPM Tropical Pop-R&B Duet Finale!]
+[Male & Female Duet + Soaring Falsetto Ad-libs]
+${hookLineZh}
+守住 ${stockList} 自己的劇本—We don't talk anymore, like we used to do!
+
+[Outro: Iconic Muted Tropical Guitar Riff Fade]
+(Oh, we don't talk anymore... 戒掉明牌，各自發財！)
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic 100 BPM C# Minor Crisp Muted Tropical Guitar Pluck Riff & Soft Pop-R&B Pulse (${bpm} BPM)]
+[Silky Male Falsetto + Breathy Female Harmony]
+(We don't talk anymore, we don't talk anymore...)
+(Used to trade tips every morning, now the group chat's quiet!)
+
+[Verse 1: Smooth Tropical Pop Groove & Silky Male Vocals]
+[Male Vocalist - Charlie Puth Style]
+We used to text before the bell every single morning light
+Calling out the next hot ticker swearing it would rocket tonight
+Said we'd buy a yacht together once our call options hit the sky
+Now the group chat's dead silent and nobody's saying hi!
+
+[Pre-Chorus: Rising Falsetto & Warm Synth Bass Swell]
+[Male Vocalist]
+I just hope you're not still bag-holding all the dips I told you to buy
+Left my messages on read ever since that red candle made us cry!
+
+[Chorus: Catchy 100 BPM Tropical Dance-Pop Hook & Male Falsetto!]
+[Male Vocalist + Layered Pop Harmonies]
+${hookLineEn}
+Even when ${stockListEn} move the tape and start to roar
+We trade our own plan now—we don't talk anymore!
+
+[Verse 2: Breathy Emotive Female Verse & Muted Guitar Groove]
+[Female Vocalist - Selena Gomez Style]
+I heard you found another Discord chasing every shiny play
+Still remember when your "sure thing" blew half my gains away
+You swore the dip was over, told me diamond-hand the pain
+While I stared at crimson candles praying for a green-day rain!
+
+[Chorus: Male & Female Duet Harmony Hook!]
+[Male & Female Duet]
+${hookLineEn}
+Even when ${stockListEn} move the tape and start to roar
+We trade our own plan now—we don't talk anymore!
+
+[Verse 3: Crisp 100 BPM Tropical Pop-R&B 8-Bar Rap Feature!]
+[Vocalist - Smooth Bouncy 100 BPM 8-Bar Tight Rhyme]
+(We don't talk anymore!) Group chat used to pop off twenty-four-seven loud
+Posting green screenshots flexing heavy to the crowd
+Then Black Monday hit the tape and everybody ghosted fast
+Turned off notifications trying to forget the past
+No more blind alerts, no more chasing hype on cue
+Reading real earnings on ${stockListEn} with a calmer view
+Risk control and discipline are all I ever need
+Trading quiet on my own is how I finally succeed!
+
+[Bridge: Stripped-Back Guitar Plucks & Emotional Duet Call-and-Response]
+[Male] Oh, it's such a shame how bad tips broke our trading crew
+[Female] I'm better off alone sticking to the charts I actually knew
+[Duet] Wish you green days ahead, even if we don't talk like we used to do!
+
+[Final Chorus: Full 100 BPM Tropical Pop-R&B Duet Finale!]
+[Male & Female Duet + Soaring Falsetto Ad-libs]
+${hookLineEn}
+Trading ${stockListEn} on our own—We don't talk anymore, like we used to do!
+
+[Outro: Iconic Muted Tropical Guitar Riff Fade]
+(Oh, we don't talk anymore... no more bad tips, just green flips!)
+[End]`;
+
+  return {
+    zh: {
+      title: "我們不再報明牌了！We Don't Talk Anymore (100 BPM 熱帶流行 R&B 男女對唱神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI熱帶流行對唱】《我們不再報明牌了！We Don't Talk Anymore》｜致敬 Charlie Puth & Selena Gomez 100 BPM 群組靜音神曲`,
+        `《我們不再報明牌了！》｜「以前說好一起發大財，如今群組安靜像沒認識過！」男女假音對唱 R&B 神曲`,
+        `自從互相報明牌套牢後，群組再也沒人講話了！💔📉 致敬〈We Don't Talk Anymore〉最真實散戶神曲！`
+      ],
+      ytDesc: `💔📉「我們不再聊股票了！(We don't talk anymore!) 像從前那樣每天互相報明牌！(Like we used to do!)」
+致敬 Charlie Puth ft. Selena Gomez 全球破三十億播放經典男女對唱神曲〈We Don't Talk Anymore〉，這首《我們不再報明牌了！》獻給所有經歷過群組互害套牢、決定戒掉明牌改靠自己研究 ${stockList} 穩健獲利的清醒交易者！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM C♯ 小調標誌性清爽熱帶風悶音電吉他撥弦 × 輕快 Tropical Dance-Pop R&B 律動
+• 超洗腦副歌：「${hookLineZh}」
+• Charlie Puth 絲滑假音 × Selena Gomez 溫柔毒舌反擊 × 100 BPM 戒明牌八連押清爽說唱！
+
+💬 你也曾因為跟朋友互相報明牌套牢，結果群組從此安靜嗎？留言區分享 💔📈！
+
+#台股 #美股 #WeDontTalkAnymore #CharliePuth #SelenaGomez #報明牌 #散戶共鳴 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "我們不再報明牌了！We Don't Talk Anymore (No More Stock Tips / 100 BPM Tropical Pop-R&B Duet)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `We Don't Talk Anymore (Charlie Puth & Selena Gomez Stock Parody) | 100 BPM Tropical Pop-R&B Duet`,
+        `"No More Group-Chat Stock Tips!" 💔📉 Silky Male & Female Duet for Recovering Tip-Chasers`,
+        `When Bad Stock Tips Kill the Group Chat! 🔥📈 100 BPM Tropical Pop Trader Anthem`
+      ],
+      ytDesc: `💔📉 "We don't talk anymore, like we used to do—no more group-chat stock tips!"
+Inspired by Charlie Puth & Selena Gomez's multi-billion-view classic "We Don't Talk Anymore", this sleek Tropical Pop-R&B duet tells the all-too-real story of trading group chats going dead silent after bad tips—and choosing quiet discipline on leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM C# minor iconic crisp muted tropical guitar pluck riff & bouncy dance-pop R&B groove
+• Catchy Duet Hook: "${hookLineEn}"
+• Silky male falsetto & breathy female counter-verse paired with a crisp 100 BPM tropical pop-rap verse!
+
+💬 Did a bad stock tip ever turn your trading group chat completely silent? Drop your story below 💔📈!
+
+#WeDontTalkAnymore #CharliePuth #SelenaGomez #StockMarketParody #TradingGroupChat #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildNaughtyBoyLaLaLaPackage(p, bpm, flags) {
@@ -18365,6 +18567,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "charlie-wedonttalk") {
+    return buildCharlieWeDontTalkPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "naughtyboy-lalala") {
     return buildNaughtyBoyLaLaLaPackage(p, bpm, {
       hasNvda,
@@ -19466,6 +19679,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "charlie-wedonttalk": "jazz-chill",
   "naughtyboy-lalala": "dark-club",
   "asher-herewithyou": "dark-club",
   "avicii-waitingforlove": "dark-club",
