@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "09R8_2nJtjg": {
+    title: "Maroon 5《Sugar》120 BPM 復古迪斯可放克 × 國安糖漿！紅K來點甜頭神曲",
+    bpm: 120,
+    preset: "maroon5-sugar",
+    vibe: "標誌性 120 BPM C♯ 大調甜蜜復古 Disco-Pop 弦樂、彈跳放克電吉他刷弦與 Slap Bass × Adam Levine 絲滑高亢假音副歌（「Sugar! Yes, please! 給我一口紅K甜頭跟國安糖漿！Won't you come and put it down on me?」）× 跌深反彈與高息甜頭八連押放克說唱！",
+    dna: ["🍬 120 BPM C♯大調復古迪斯可放克×電吉他刷弦", "📈 \"Sugar! Yes, Please!\" 國安糖漿與紅K甜頭", "🎤 Adam Levine 絲滑高亢假音×甜蜜副歌爆發", "🕺 四拍迪斯可舞池律動×反彈慶功八連押說唱"]
+  },
   "H7HmzwI67ec": {
     title: "Owl City & Carly Rae Jepsen《Good Time》126 BPM 陽光電音流行 × 進場永遠是好時機！男女對唱神曲",
     bpm: 126,
@@ -594,6 +601,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "maroon5-sugar": {
+    nameZh: "🍬 Maroon 5《Sugar》風：120 BPM 復古迪斯可放克 ×「國安糖漿！紅K來點甜頭」神曲 (120 BPM)",
+    defaultBpm: 120,
+    sunoStyleZh:
+      "Sweet Glossy Disco-Pop & Retro Funk-Pop Party Anthem (Maroon 5 'Sugar' style), {BPM} BPM, C# major crisp bouncy funk electric guitar strums, groovy slap bassline, shimmering disco strings, and punchy four-on-the-floor dance drums, silky soaring high-register male falsetto Mandarin-English vocalist singing the irresistible hook ('Sugar! Yes, please! 給我一口紅K甜頭跟國安糖漿！Won't you come and put it down on me?') paired with a slick 120 BPM disco-funk rap verse",
+    sunoStyleEn:
+      "Sweet Glossy Disco-Pop & Retro Funk-Pop Party Anthem (Maroon 5 'Sugar' style), {BPM} BPM, C# major crisp bouncy funk electric guitar strums, groovy slap bassline, shimmering disco strings, and punchy four-on-the-floor dance drums, silky soaring high-register male falsetto vocalist singing the irresistible hook ('Sugar! Yes, please! Won't you come and put a green candle on me?') paired with a slick 120 BPM disco-funk rap verse",
+    sunoExclude: "heavy distorted death metal, dark depressing funeral dirge, aggressive screaming, horror drone, chaotic noise",
+    dnaTags: ["🍬 120 BPM C♯大調復古迪斯可放克×電吉他刷弦", "📈 \"Sugar! Yes, Please!\" 國安糖漿與紅K甜頭", "🎤 Adam Levine 絲滑高亢假音×甜蜜副歌爆發", "🕺 四拍迪斯可舞池律動×反彈慶功八連押說唱"]
+  },
   "owlcity-goodtime": {
     nameZh: "☀️ Owl City & Carly Rae Jepsen《Good Time》風：126 BPM 陽光電音流行 ×「進場永遠是好時機！」男女對唱神曲 (126 BPM)",
     defaultBpm: 126,
@@ -1448,8 +1465,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "owlcity-goodtime",
-  bpm: 126,
+  preset: "maroon5-sugar",
+  bpm: 120,
   topics: new Set([
     "taiexBlackMon",
     "tslaSpacexSplit",
@@ -4481,6 +4498,177 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildMaroon5SugarPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Sugar! Yes, please! 給我一口紅K甜頭跟國安糖漿！(Won't you come and put it down on me?) 我就在這等著多頭大反彈，給我一點甜蜜漲停板！(Need a little sweetness in my portfolio tonight!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "Sugar! Yes, please! Won't you come and put a green candle on me? I'm right here, 'cause I need a little bull-run love and a little dividend sweetness! Sugar! Yes, please!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Glossy 120 BPM C# Major Bouncy Funk Guitar Strums & Disco Four-on-the-Floor Groove (${bpm} BPM)]
+[Silky High Male Falsetto]
+(Sugar! Yes, please! 給我一口紅K甜頭！)
+(120 BPM 迪斯可放克吉他響起，國安糖漿進場護盤！)
+
+[Verse 1: Funky Muted Guitar & Smooth Male Pop Vocals]
+[Male Vocalist - Adam Levine Style]
+我剛被昨天那根長黑K砸得渾身快垮掉
+帳戶一片青青草原讓我急需一點多頭擁抱
+不管大盤怎麼洗盤我都盼著反彈訊號來到
+快給我一點甜蜜紅K把所有恐慌全部融化掉！
+
+[Pre-Chorus: Rising Disco Strings & Silky Falsetto Climb]
+[Male Vocalist]
+我不想再吃綠K苦瓜，也不想熬夜盯盤發呆
+只要外資回頭買超，這波甜蜜行情馬上就能嗨起來！
+
+[Chorus: Irresistible 120 BPM Disco-Funk Hook & Soaring Falsetto!]
+[Male Vocalist + Layered Pop-Funk Harmonies]
+${hookLineZh}
+看著 ${stockList} 帶頭翻紅點火，這口甜蜜反彈把空頭全融化過！
+
+[Verse 2: Slick 120 BPM Retro Disco-Funk 8-Bar Rap Feature!]
+[Vocalist - Groovy Rhythmic 120 BPM 8-Bar Tight Rhyme]
+(Sugar, yes please!) 經歷完黑色星期一的震撼教育全場都缺糖
+營業員電話還沒掛斷我就盼著官股出來護盤幫忙
+融資清洗乾淨浮額甩光籌碼變得無比輕盈清爽
+看 ${stockList} 領軍反攻紅K一根比一根更亮
+加上季配息月月領現金股利直接匯進我的銀行
+誰說股市只有眼淚與恐慌我們也能跳著迪斯可歡唱
+跌深撿便宜甜頭放口袋這波節奏美得像婚禮現場
+雙手舉高跟著放克節拍迎接最甜蜜的多頭主升浪！
+
+[Chorus: Full Shimmering Disco Strings & High Falsetto Peak!]
+[Male Vocalist + Party Backing Choir]
+${hookLineZh}
+看著 ${stockList} 帶頭翻紅點火，這口甜蜜反彈把空頭全融化過！
+
+[Bridge: Funky Electric Guitar Groove & Sweet Falsetto Breakdown]
+[Male Vocalist]
+I want that red velvet candle, I want that sweet green rebound tonight!
+苦盡甘來守過震盪，最甜的複利果實就在眼前綻放！
+
+[Final Chorus: Maximum 120 BPM Disco-Funk Wedding-Crasher Party Finale!]
+[Male Vocalist + Full Falsetto Choir]
+${hookLineZh}
+抱緊 ${stockList} 享受甜頭—Sugar! Yes, please! Put that green rally down on me!
+
+[Outro: Groovy Slap Bass & Funk Guitar Fade]
+(Sugar! Yes, please... 紅K甜頭配股息，今晚繼續開派對！)
+[End]`;
+
+  const lyricsEn = `[Intro: Glossy 120 BPM C# Major Bouncy Funk Guitar Strums & Disco Four-on-the-Floor Groove (${bpm} BPM)]
+[Silky High Male Falsetto]
+(Sugar! Yes, please! Pour a little green rally on me!)
+(Funky guitar strums kicking in—time to turn the red tape sweet!)
+
+[Verse 1: Funky Muted Guitar & Smooth Male Pop Vocals]
+[Male Vocalist - Adam Levine Style]
+I'm hurting, baby, I'm broken down from yesterday's brutal red
+I need your green-candle loving to clear the panic out my head
+When the selloff hits my portfolio I'm craving a sweet rebound
+Turn this shaky bear trap back into the sweetest bull run around!
+
+[Pre-Chorus: Rising Disco Strings & Silky Falsetto Climb]
+[Male Vocalist]
+I don't wanna be needing a margin call, I just wanna stay in the green
+Bring back that sweet liquidity—the sweetest rally I've ever seen!
+
+[Chorus: Irresistible 120 BPM Disco-Funk Hook & Soaring Falsetto!]
+[Male Vocalist + Layered Pop-Funk Harmonies]
+${hookLineEn}
+Watching ${stockListEn} bounce right off the floor
+Pour that sweet breakout rally—give us even more!
+
+[Verse 2: Slick 120 BPM Retro Disco-Funk 8-Bar Rap Feature!]
+[Vocalist - Groovy Rhythmic 120 BPM 8-Bar Tight Rhyme]
+(Sugar, yes please!) After a bitter red-day flush every trader needs a taste
+Smart money stepping off the sidelines moving in with zero waste
+Margin leverage washed away, the chart is looking light and clean
+Watching ${stockListEn} paint the board in glowing neon green
+Quarterly dividends hitting my account like icing on the cake
+Turning every heavy pullback into the sweetest move I make
+Funky bassline bouncing as the shorts run for the door
+Crash the wedding on the bears—we're dancing on the trading floor!
+
+[Chorus: Full Shimmering Disco Strings & High Falsetto Peak!]
+[Male Vocalist + Party Backing Choir]
+${hookLineEn}
+Watching ${stockListEn} bounce right off the floor
+Pour that sweet breakout rally—give us even more!
+
+[Bridge: Funky Electric Guitar Groove & Sweet Falsetto Breakdown]
+[Male Vocalist]
+I want that sweet green breakout, I want that dividend flow tonight
+One taste of a strong rebound makes the whole portfolio alright!
+
+[Final Chorus: Maximum 120 BPM Disco-Funk Wedding-Crasher Party Finale!]
+[Male Vocalist + Full Falsetto Choir]
+${hookLineEn}
+Riding ${stockListEn} into the green—Sugar! Yes, please! Put it down on me!
+
+[Outro: Groovy Slap Bass & Funk Guitar Fade]
+(Sugar! Yes, please... sweet dividends and green candles all night!)
+[End]`;
+
+  return {
+    zh: {
+      title: "國安糖漿！紅K來點甜頭 Sugar (Maroon 5 120 BPM 復古迪斯可放克神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI迪斯可放克神曲】《國安糖漿！紅K來點甜頭 Sugar》｜致敬 Maroon 5〈Sugar〉120 BPM 跌深反彈神曲`,
+        `《國安糖漿！紅K來點甜頭》｜「Sugar! Yes, please! 給我一口甜蜜紅K與高股息！」絲滑假音放克派對`,
+        `大盤暴跌後全場急需補糖！🍬📈 致敬〈Sugar〉最甜蜜洗腦的台美股反彈慶功神曲！`
+      ],
+      ytDesc: `🍬📈「Sugar! Yes, please! 給我一口紅K甜頭跟國安糖漿！(Won't you come and put it down on me?)」
+致敬 Maroon 5 全球破四十億播放超甜經典神曲〈Sugar〉，這首《國安糖漿！紅K來點甜頭》獻給所有剛經歷急殺洗盤、盼著 ${stockList} 帶頭翻紅與配息甜頭入袋的樂觀多頭！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM C♯ 大調復古迪斯可弦樂 × 彈跳放克電吉他刷弦與 Slap Bass 四拍舞曲
+• 超洗腦假音副歌：「${hookLineZh}」
+• Adam Levine 風格絲滑高亢假音 × 120 BPM 跌深反彈慶功八連押放克說唱！
+
+💬 你今天最需要哪一檔股票給你一口「Sugar 紅K甜頭」？留言區許願 🍬📈！
+
+#台股 #美股 #Sugar #Maroon5 #國安糖漿 #紅K反彈 #高股息 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "國安糖漿！紅K來點甜頭 Sugar (Sweet Green Rebound / 120 BPM Retro Disco-Funk Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Sweet Green Rebound (Maroon 5 'Sugar' Stock Market Parody) | 120 BPM Disco-Funk Anthem`,
+        `"Sugar! Yes, Please! Put a Green Candle on Me!" 🍬📈 Groovy Falsetto Trader Party Song`,
+        `When Dividends & Rebounds Hit Just Right! 🔥🕺 120 BPM Funk-Pop Bull Run Banger`
+      ],
+      ytDesc: `🍬📈 "Sugar! Yes, please! Won't you come and put a green candle on me?"
+Inspired by Maroon 5's 4-billion-view funk-pop classic "Sugar", this glossy 120 BPM disco-funk anthem celebrates sweet market rebounds and dividend payouts on leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM C# major bouncy funk guitar strums, groovy slap bass & shimmering disco strings
+• Irresistible Falsetto Hook: "${hookLineEn}"
+• Silky soaring male falsetto paired with a slick 120 BPM disco-funk rap verse!
+
+💬 Which ticker do you need to pour some green-candle Sugar on your account today? Drop it below 🍬📈!
+
+#Sugar #Maroon5 #StockMarketParody #DiscoFunk #GreenRebound #Dividends #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildOwlCityGoodTimePackage(p, bpm, flags) {
@@ -19141,6 +19329,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "maroon5-sugar") {
+    return buildMaroon5SugarPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "owlcity-goodtime") {
     return buildOwlCityGoodTimePackage(p, bpm, {
       hasNvda,
@@ -20286,6 +20485,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "maroon5-sugar": "dark-club",
   "owlcity-goodtime": "dark-club",
   "alec-letmedown": "jazz-chill",
   "sasha-dancingghost": "ballad-emo",
