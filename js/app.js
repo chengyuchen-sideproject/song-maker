@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "h_D3VFfhvs4": {
+    title: "Michael Jackson《Smooth Criminal》118 BPM 80s 暗黑放克舞曲 × 散戶你還好嗎？你被主力滑順收割啦！",
+    bpm: 118,
+    preset: "mj-smoothcriminal",
+    vibe: "標誌性 118 BPM A 小調心跳開場、急促斷奏合成器 Bassline、80s 暗黑放克舞曲鼓點與 45 度反重力傾身律動 × MJ 經典連珠炮副歌（「散戶你還好嗎？Annie, are you okay? 你被莊家滑順收割、精準掃掉停損啦！You've been hit by, you've been struck by a Smooth Criminal! Ow!」）× 揭穿莊家暗池洗盤八連押放克快嘴說唱！",
+    dna: ["🎩 118 BPM A小調心跳開場×急促斷奏合成器 Bass", "⚡ \"Annie, Are You Okay?\" 散戶你還好嗎×主力滑順收割", "🕶️ 45度反重力傾身×揭穿暗池掃停損犯罪現場", "🎤 MJ 爆發嘶吼「Ow! Hee-hee!」×八連押放克說唱"]
+  },
   "F2RnxZnubCM": {
     title: "Céline Dion《My Heart Will Go On》99 BPM 史詩凱爾特交響抒情 × 鐵達尼級股災不沉！我的多頭之心永遠不斷線",
     bpm: 99,
@@ -643,6 +650,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "mj-smoothcriminal": {
+    nameZh: "🎩 Michael Jackson《Smooth Criminal》風：118 BPM 80s 暗黑放克舞曲 ×「散戶你還好嗎？主力滑順收割」神曲 (118 BPM)",
+    defaultBpm: 118,
+    sunoStyleZh:
+      "80s Dark Funk Dance-Pop & New Jack Swing Thriller Groove (Michael Jackson 'Smooth Criminal' style), {BPM} BPM, A minor dramatic heartbeat intro, iconic relentless staccato synth bassline, crisp punchy 80s snare & claps, sharp brass stabs, electric funky pop male Mandarin-English vocalist delivering rapid-fire rhythmic hooks ('散戶你還好嗎？Annie, are you okay? 你被莊家滑順收割啦！Smooth Criminal! Ow!') with signature sharp vocal ad-libs ('Hee-hee!', 'Ow!') paired with a razor-sharp 118 BPM funk rap verse",
+    sunoStyleEn:
+      "80s Dark Funk Dance-Pop & New Jack Swing Thriller Groove (Michael Jackson 'Smooth Criminal' style), {BPM} BPM, A minor dramatic heartbeat intro, iconic relentless staccato synth bassline, crisp punchy 80s snare & claps, sharp brass stabs, electric funky pop male vocalist delivering rapid-fire rhythmic hooks ('Retail, are you okay? You've been hit by, you've been struck by a Smooth Criminal! Ow!') with signature sharp vocal ad-libs ('Hee-hee!', 'Ow!') paired with a razor-sharp 118 BPM funk rap verse",
+    sunoExclude: "slow acoustic folk ballad, country twang, heavy death metal screaming, sleepy lo-fi ambient",
+    dnaTags: ["🎩 118 BPM A小調心跳開場×急促斷奏合成器 Bass", "⚡ \"Annie, Are You Okay?\" 散戶你還好嗎×主力滑順收割", "🕶️ 45度反重力傾身×揭穿暗池掃停損犯罪現場", "🎤 MJ 爆發嘶吼「Ow! Hee-hee!」×八連押放克說唱"]
+  },
   "celine-myheartwillgoon": {
     nameZh: "🚢 Céline Dion《My Heart Will Go On》風：99 BPM 史詩凱爾特交響抒情 ×「鐵達尼級股災不沉！我的帳戶撐下去」神曲 (99 BPM)",
     defaultBpm: 99,
@@ -1567,8 +1584,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "celine-myheartwillgoon",
-  bpm: 99,
+  preset: "mj-smoothcriminal",
+  bpm: 118,
   topics: new Set([
     "tsmcExDivUsd",
     "taiex38633Twd33",
@@ -4600,6 +4617,175 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildMJSmoothCriminalPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "散戶你還好嗎？Annie, are you okay? 說說你還好嗎？盤面瞬間反轉全場嚇傻！你被莊家滑順收割、精準掃掉停損啦！You've been hit by, you've been struck by—a Smooth Criminal! Ow!";
+  const hookLineEn =
+    currentState.customHook ||
+    "Retail, are you okay? So, retail, are you okay? Are you okay, Annie?! You've been hit by, you've been struck by—a Smooth Criminal! Stop-loss swept clean in the dark, yeah, a Smooth Market Criminal! Ow!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Dramatic Heartbeat & Iconic 118 BPM A Minor Staccato Synth Bassline (${bpm} BPM)]
+[Sharp 80s Funk Claps & Brass Hits]
+(砰、砰、砰、砰... 118 BPM 心跳聲與急促斷奏合成器 Bassline 轟然炸開！)
+(Ow! 45度反重力傾身進場—誰又在暗池偷偷掃掉散戶停損？)
+
+[Verse 1: Rapid-Fire Staccato Funk Groove & Crisp Male Vocals]
+[Male Vocalist - MJ Style, Sharp Rhythmic Delivery]
+開盤一秒鐘主力悄悄溜進五檔委買設下圈套
+假突破點火誘多讓散戶通通追高把籌碼塞飽
+突然一記長黑灌殺像午夜狙擊根本來不及逃
+對帳單上留下整片綠印記像犯罪現場般殘暴！(Ow!)
+
+[Pre-Chorus: Rising Synth Tension & Punchy Snare Build]
+[Male Vocalist]
+他悄悄潛進分時線，在你最貪心的瞬間瞬間翻盤
+剛砍在阿呆谷的下一秒，他反手拉高把你套路看穿！(Hee-hee!)
+
+[Chorus: Iconic 118 BPM Rapid-Fire Dark Funk Dance-Pop Hook!]
+[Male Vocalist + Punchy 80s Backing Vocals]
+${hookLineZh}
+盯緊 ${stockList} 的籌碼暗戰，別再當主力眼中的提款犯！
+
+[Verse 2: Razor-Sharp 118 BPM Funk 8-Bar Rap Feature!]
+[Rapper - High-Energy 8-Bar Tight Rhyme over Staccato Bass]
+(Hee-hee! Shamone!) 別問為什麼你一買就套一砍就噴上高樓
+暗池分點隔日沖早就把你的停損點位徹底看透
+假利多新聞滿天飛其實全是主力出貨的完美藉口
+尾盤神祕黑手四十五度傾身把散戶籌碼全數偷走
+別再當追高殺低的受害者趕快把衝動下單的手收
+盯緊 ${stockList} 的真量價節奏把風控紀律做到足夠
+看懂外資借券與法人的底牌就能識破每場陰謀
+下次主力再來洗盤我反手接刀笑著站上多頭船頭！(Ow!)
+
+[Chorus: Full 80s Brass Stabs, Funky Guitar & High-Voltage Hook!]
+[Male Vocalist + Layered Harmonies]
+${hookLineZh}
+盯緊 ${stockList} 的籌碼暗戰，別再當主力眼中的提款犯！
+
+[Bridge: Heartbeat Breakdown & 45-Degree Anti-Gravity Lean Drop!]
+[Male Vocalist - Intense Whisper into Explosive Scream]
+So they came into the market, left red candles on the carpet! 誰在盤後偷拉偷倒
+學會看懂籌碼的腳印，這次換我們把主力的節奏牢牢抓牢！(Aow!)
+
+[Final Chorus: Maximum 118 BPM Dancefloor Climax Finale!]
+[Male Vocalist + Full Brass & Crowd Chants]
+${hookLineZh}
+看穿 ${stockList} 的暗池真相—You've been struck by a Smooth Criminal!
+
+[Outro: Iconic Staccato Bassline & Sharp Vocal Ad-Libs Fade]
+(Annie, are you okay? 散戶你還好嗎？守住紀律，別被滑順收割！Hee-hee! Ow!)
+[End]`;
+
+  const lyricsEn = `[Intro: Dramatic Heartbeat & Iconic 118 BPM A Minor Staccato Synth Bassline (${bpm} BPM)]
+[Sharp 80s Funk Claps & Brass Hits]
+(Thump, thump, thump... relentless 118 BPM staccato synth bassline drops in!)
+(Ow! 45-degree lean onto the trading floor—who swept the stops in the dark?)
+
+[Verse 1: Rapid-Fire Staccato Funk Groove & Crisp Male Vocals]
+[Male Vocalist - MJ Style, Sharp Rhythmic Delivery]
+As the opening bell rang loud, a shadow slipped into the crowd
+Fake breakout lit the ticker screen, making greedy buyers proud
+Then a sudden red candle struck before your finger hit the key
+Left red stains across your screen with nowhere left for bulls to flee! (Ow!)
+
+[Pre-Chorus: Rising Synth Tension & Punchy Snare Build]
+[Male Vocalist]
+He ran underneath the order book, swept your stop-loss with a grin
+The second that you panic-sold, he flipped it green to take the win! (Hee-hee!)
+
+[Chorus: Iconic 118 BPM Rapid-Fire Dark Funk Dance-Pop Hook!]
+[Male Vocalist + Punchy 80s Backing Vocals]
+${hookLineEn}
+Track ${stockListEn} on the tape tonight—step out of the shadow and into the light!
+
+[Verse 2: Razor-Sharp 118 BPM Funk 8-Bar Rap Feature!]
+[Rapper - High-Energy 8-Bar Tight Rhyme over Staccato Bass]
+(Hee-hee! Shamone!) Ever wonder why it dumps the very second that you buy
+Dark-pool whales and algos watch your stop-loss sitting high
+Flashing hype across the news while quietly unloading size
+Forty-five-degree lean stealing shares right underneath your eyes
+Stop chasing every shiny trap, track ${stockListEn} with care
+Read the volume and the tape so you don't get caught unaware
+Spot the footprints of smart money before the breakdown hits the floor
+Flip the script on Wall Street sharks—no smooth criminal anymore! (Ow!)
+
+[Chorus: Full 80s Brass Stabs, Funky Guitar & High-Voltage Hook!]
+[Male Vocalist + Layered Harmonies]
+${hookLineEn}
+Track ${stockListEn} on the tape tonight—step out of the shadow and into the light!
+
+[Bridge: Heartbeat Breakdown & 45-Degree Anti-Gravity Lean Drop!]
+[Male Vocalist - Intense Whisper into Explosive Scream]
+They came into the order book, left red candles on the floor
+Now we read the volume footprints—we ain't falling anymore! (Aow!)
+
+[Final Chorus: Maximum 118 BPM Dancefloor Climax Finale!]
+[Male Vocalist + Full Brass & Crowd Chants]
+${hookLineEn}
+Outsmarting the tape on ${stockListEn}—You've been struck by a Smooth Criminal!
+
+[Outro: Iconic Staccato Bassline & Sharp Vocal Ad-Libs Fade]
+(Retail, are you okay? Watch the tape, guard your stops! Hee-hee! Ow!)
+[End]`;
+
+  return {
+    zh: {
+      title: "散戶你還好嗎？Smooth Criminal (Michael Jackson 118 BPM 80s 暗黑放克主力收割神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI暗黑放克舞曲】《散戶你還好嗎？Smooth Criminal》｜致敬 Michael Jackson 118 BPM 主力掃停損神曲`,
+        `《你被主力滑順收割啦！》｜「Annie, are you okay? 散戶你還好嗎？」45度傾身×揭穿暗池洗盤神曲`,
+        `一買就套、一砍就噴？🎩⚡ 致敬 MJ〈Smooth Criminal〉80s 放克股海犯罪現場改編！`
+      ],
+      ytDesc: `🎩⚡「散戶你還好嗎？Annie, are you okay? 你被莊家滑順收割、精準掃掉停損啦！(You've been struck by a Smooth Criminal! Ow!)」
+致敬流行樂之王 Michael Jackson 傳世神曲〈Smooth Criminal〉，這首 118 BPM 80s 暗黑放克神曲帶你直擊 ${stockList} 的盤中籌碼犯罪現場，看穿假突破、暗池倒貨與隔日沖洗盤套路！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM A 小調經典心跳開場 × 急促斷奏合成器 Bassline × 銳利 80s 銅管與放克舞曲鼓點
+• MJ 標誌性連珠炮副歌與「Ow! / Hee-hee!」招牌吶喊：「${hookLineZh}」
+• 揭穿主力暗池洗盤八連押放克快嘴說唱，教你從受害者變身看懂籌碼的贏家！
+
+💬 你也曾遇過「剛掃完停損就 V 轉噴出」的 Smooth Criminal 嗎？留言區通緝那檔股票 🎩📉！
+
+#台股 #美股 #SmoothCriminal #MichaelJackson #主力洗盤 #掃停損 #籌碼分析 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "散戶你還好嗎？Smooth Criminal (Smooth Market Criminal / 118 BPM 80s Dark Funk Pop)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Smooth Market Criminal (Michael Jackson 'Smooth Criminal' Stock Parody) | 118 BPM 80s Funk`,
+        `"Retail, Are You Okay?" 🎩⚡ 80s Dark Funk Anthem About Stop-Loss Hunts & Dark-Pool Whales`,
+        `You've Been Struck by a Smooth Market Criminal! 📈🕺 MJ-Inspired Wall Street Funk Parody`
+      ],
+      ytDesc: `🎩⚡ "Retail, are you okay? You've been hit by, you've been struck by—a Smooth Market Criminal! Ow!"
+Inspired by Michael Jackson's iconic 1987 masterpiece "Smooth Criminal", this razor-sharp 118 BPM dark funk anthem exposes fake breakouts, stop-loss hunts, and dark-pool shakeouts in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM A minor heartbeat intro, relentless staccato synth bassline, punchy 80s claps & sharp brass stabs
+• Rapid-Fire Iconic Hook: "${hookLineEn}"
+• Paired with a tight 8-bar funk rap verse on reading volume footprints and outsmarting Wall Street whales!
+
+💬 Ever get stop-hunted right before a massive V-shaped reversal? Drop your crime-scene ticker below 🎩📉!
+
+#SmoothCriminal #MichaelJackson #StockMarketParody #80sFunk #StopLossHunt #TradingHumor #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildCelineMyHeartWillGoOnPackage(p, bpm, flags) {
@@ -20457,6 +20643,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "mj-smoothcriminal") {
+    return buildMJSmoothCriminalPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "celine-myheartwillgoon") {
     return buildCelineMyHeartWillGoOnPackage(p, bpm, {
       hasNvda,
@@ -21679,6 +21876,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "mj-smoothcriminal": "dark-club",
   "celine-myheartwillgoon": "ballad-emo",
   "mltr-takemetoyourheart": "ballad-emo",
   "blue-allrise": "epic-anthem",
