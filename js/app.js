@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "-tJYN-eG1zk": {
+    title: "Queen《We Will Rock You》81 BPM 體育館跺腳搖滾聖歌 × 咚咚啪！我們要軋爆空頭！",
+    bpm: 81,
+    preset: "queen-wewillrockyou",
+    vibe: "標誌性 81 BPM E 小調萬人體育館「咚、咚、啪！」(Stomp-Stomp-Clap) 震撼節拍、Freddie Mercury 霸氣口號大合唱與尾段 Brian May 狂暴電吉他 Solo 爆發 × Queen 傳世聖歌副歌（「我們要、我們要、軋爆你！We will, we will rock you! 多頭大軍集結鎖死漲停不客氣！」）× 強制回補軋空八連押搖滾戰歌說唱！",
+    dna: ["🥁 81 BPM 萬人體育館「咚咚啪」Stomp-Stomp-Clap", "🔥 \"We Will, We Will Squeeze You!\" 軋爆空頭戰歌", "🎸 尾段 Brian May 撕裂長空狂暴電吉他 Solo", "🎤 Freddie Mercury 霸氣萬人大合唱×八連押說唱"]
+  },
   "h_D3VFfhvs4": {
     title: "Michael Jackson《Smooth Criminal》118 BPM 80s 暗黑放克舞曲 × 散戶你還好嗎？你被主力滑順收割啦！",
     bpm: 118,
@@ -650,6 +657,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "queen-wewillrockyou": {
+    nameZh: "👑 Queen《We Will Rock You》風：81 BPM 體育館跺腳搖滾聖歌 ×「咚咚啪！我們要軋爆空頭」神曲 (81 BPM)",
+    defaultBpm: 81,
+    sunoStyleZh:
+      "Iconic Stadium Arena Rock & Stomp-Stomp-Clap Anthem (Queen 'We Will Rock You' style), {BPM} BPM, E minor, thunderous crowd foot-stomps and handclaps percussion ('stomp-stomp-clap') with minimal raw accompaniment until the explosive distorted Brian May-style electric guitar solo finale, commanding charismatic Freddie Mercury-style male Mandarin-English rock vocalist leading a massive stadium gang-vocal chant ('我們要、我們要、軋爆你！We will, we will rock you!') paired with a hard-hitting 81 BPM arena rap-rock verse",
+    sunoStyleEn:
+      "Iconic Stadium Arena Rock & Stomp-Stomp-Clap Anthem (Queen 'We Will Rock You' style), {BPM} BPM, E minor, thunderous crowd foot-stomps and handclaps percussion ('stomp-stomp-clap') with minimal raw accompaniment until the explosive distorted Brian May-style electric guitar solo finale, commanding charismatic Freddie Mercury-style male rock vocalist leading a massive stadium gang-vocal chant ('We will, we will rock you! We will, we will squeeze you!') paired with a hard-hitting 81 BPM arena rap-rock verse",
+    sunoExclude: "soft acoustic lullaby, gentle piano ballad, slow lo-fi chill, smooth jazz elevator music, whisper vocals",
+    dnaTags: ["🥁 81 BPM 萬人體育館「咚咚啪」Stomp-Stomp-Clap", "🔥 \"We Will, We Will Squeeze You!\" 軋爆空頭戰歌", "🎸 尾段 Brian May 撕裂長空狂暴電吉他 Solo", "🎤 Freddie Mercury 霸氣萬人大合唱×八連押說唱"]
+  },
   "mj-smoothcriminal": {
     nameZh: "🎩 Michael Jackson《Smooth Criminal》風：118 BPM 80s 暗黑放克舞曲 ×「散戶你還好嗎？主力滑順收割」神曲 (118 BPM)",
     defaultBpm: 118,
@@ -1584,8 +1601,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "mj-smoothcriminal",
-  bpm: 118,
+  preset: "queen-wewillrockyou",
+  bpm: 81,
   topics: new Set([
     "tsmcExDivUsd",
     "taiex38633Twd33",
@@ -4617,6 +4634,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildQueenWeWillRockYouPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "我們要、我們要、軋爆你！(We will, we will rock you!) 咚咚啪！多頭大軍集結鎖死漲停不客氣！我們要、我們要、軋爆你！(We will, we will squeeze you!) 把空頭籌碼徹底碾碎震撼全場第一！";
+  const hookLineEn =
+    currentState.customHook ||
+    "We will, we will rock you! Stomp, stomp, clap—bulls are breaking right through! We will, we will squeeze you! Short sellers running for the exit while the green candles shoot!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Thunderous 81 BPM Stadium Stomp-Stomp-Clap Percussion (${bpm} BPM)]
+[Massive Arena Crowd Stomping & Clapping]
+(咚、咚、啪！咚、咚、啪！81 BPM 萬人體育館跺腳拍手震天響起！)
+(全場多頭散戶起立！今天開盤，準備好把空頭徹底軋爆了嗎？)
+
+[Verse 1: Raw Rhythmic Stomp-Stomp-Clap & Commanding Male Rock Vocals]
+[Male Rock Vocalist - Freddie Mercury Style]
+老兄你是個滿腦熱血的小散戶在盤中大聲叫嚷
+喊著今天就要抄底反殺把空頭防線通通撞破解放
+對帳單上還沾著昨日停損的泥巴卻依舊目光發亮
+高舉著你的多頭大旗準備在開盤瞬間橫掃全場！唱吧！
+
+[Chorus: Iconic 81 BPM Stadium Gang-Vocal Arena Chant!]
+[Male Vocalist + 50,000-Crowd Stadium Choir]
+${hookLineZh}
+帶著 ${stockList} 衝破天花板，讓全世界聽見我們的吶喊！
+
+[Verse 2: Hard-Hitting 81 BPM Stomp-Stomp-Clap 8-Bar Rap-Rock Feature!]
+[Rapper - Commanding 8-Bar Tight Rhyme over Stomp-Stomp-Clap]
+(Stomp! Stomp! Clap!) 聽這八十一拍體育館跺腳掌聲響徹整個交易所步道
+外資借券空單堆成山以為把散戶嚇跑就能輕鬆狂撈
+突然買盤爆量點火直接把五檔委賣牆整排轟爆
+盯緊 ${stockList} 帶量長紅穿頭空軍瞬間全體尖叫
+融券強制回補的警報聲在螢幕上瘋狂閃爍狂跳
+誰叫他們逆勢做空挑釁產業趨勢把真龍頭看小
+我們手握現股鑽石心態跟著紀律節奏穩穩出招
+咚咚啪的鼓點敲響主升段這場多頭逆襲絕對狂飆！
+
+[Chorus: Maximum Arena Crowd Stomp-Stomp-Clap Chant!]
+[Male Vocalist + Massive Stadium Choir]
+${hookLineZh}
+帶著 ${stockList} 衝破天花板，讓全世界聽見我們的吶喊！
+
+[Bridge: Blistering Brian May-Style Distorted Electric Guitar Solo Explosion!]
+[Screaming Red Special Electric Guitar Solo + Roaring Crowd]
+經歷過無數次洗盤你成了眼神沉穩的操盤老將不慌不亂
+電吉他撕裂長空的那一刻，多頭主升段正式點燃引爆全盤！
+
+[Final Chorus: Full Electric Guitar & Stadium Sing-Along Climax!]
+[Male Vocalist + Full Crowd Choir]
+${hookLineZh}
+鎖定 ${stockList} 強勢突破—We will, we will rock you!
+
+[Outro: Screaming Electric Guitar Riff & Final Thunderous Stomp-Stomp-Clap!]
+(咚、咚、啪！We will, we will squeeze you! 多頭大軍，震撼全場！)
+[End]`;
+
+  const lyricsEn = `[Intro: Thunderous 81 BPM Stadium Stomp-Stomp-Clap Percussion (${bpm} BPM)]
+[Massive Arena Crowd Stomping & Clapping]
+(STOMP! STOMP! CLAP! STOMP! STOMP! CLAP! 81 BPM stadium thunder shakes the floor!)
+(Every diamond-hand bull on your feet—time to rock the market!)
+
+[Verse 1: Raw Rhythmic Stomp-Stomp-Clap & Commanding Male Rock Vocals]
+[Male Rock Vocalist - Freddie Mercury Style]
+Buddy, you're a retail bull making big noise on the trading street
+Gonna be a market legend someday standing firmly on your feet
+You got red ink on your ledger, big disgrace
+Waving your diamond hands all over the place—singing!
+
+[Chorus: Iconic 81 BPM Stadium Gang-Vocal Arena Chant!]
+[Male Vocalist + 50,000-Crowd Stadium Choir]
+${hookLineEn}
+Riding ${stockListEn} straight through the ceiling—feel the stadium shaking!
+
+[Verse 2: Hard-Hitting 81 BPM Stomp-Stomp-Clap 8-Bar Rap-Rock Feature!]
+[Rapper - Commanding 8-Bar Tight Rhyme over Stomp-Stomp-Clap]
+(Stomp! Stomp! Clap!) Feel the eighty-one BPM thunder shaking every Wall Street floor
+Short sellers stacked their borrowed shares thinking they had won the war
+Then volume hits the ask and blows the ceiling off the chart
+${stockListEn} surging green right from the opening bell start
+Margin-call sirens ringing loud as bears scramble to buy back
+Every forced short-covering candle adds more fuel to the attack
+No leverage traps, just patient cash and discipline on display
+Hear the stadium stomp and clap—the bulls just took the day!
+
+[Chorus: Maximum Arena Crowd Stomp-Stomp-Clap Chant!]
+[Male Vocalist + Massive Stadium Choir]
+${hookLineEn}
+Riding ${stockListEn} straight through the ceiling—feel the stadium shaking!
+
+[Bridge: Blistering Brian May-Style Distorted Electric Guitar Solo Explosion!]
+[Screaming Red Special Electric Guitar Solo + Roaring Crowd]
+Buddy, you're a seasoned trader now, calm eyes staring down the storm
+When the Red Special guitar screams, watch the breakout take its form!
+
+[Final Chorus: Full Electric Guitar & Stadium Sing-Along Climax!]
+[Male Vocalist + Full Crowd Choir]
+${hookLineEn}
+Squeezing the shorts on ${stockListEn}—We will, we will rock you!
+
+[Outro: Screaming Electric Guitar Riff & Final Thunderous Stomp-Stomp-Clap!]
+(STOMP! STOMP! CLAP! We will, we will squeeze you!)
+[End]`;
+
+  return {
+    zh: {
+      title: "咚咚啪！我們要軋爆空頭！We Will Rock You (Queen 81 BPM 體育館跺腳搖滾聖歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI體育館搖滾聖歌】《咚咚啪！我們要軋爆空頭！We Will Rock You》｜致敬 Queen 81 BPM 軋空戰歌`,
+        `《我們要、我們要、軋爆你！》｜「咚咚啪！」萬人跺腳拍手×融券強制回補搖滾大合唱`,
+        `空頭借券全被轟爆！👑🔥 致敬皇后合唱團〈We Will Rock You〉史詩股海軋空改編！`
+      ],
+      ytDesc: `👑🔥「我們要、我們要、軋爆你！(We will, we will rock you!) 咚咚啪！多頭大軍集結鎖死漲停不客氣！」
+致敬搖滾天團 Queen 皇后合唱團傳世體育館聖歌〈We Will Rock You〉，這首 81 BPM 跺腳拍手戰歌獻給所有在 ${stockList} 主升段與融券強制回補潮中，用紀律與氣勢把空頭徹底軋爆的多頭王者！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM E 小調標誌性萬人「咚、咚、啪！」(Stomp-Stomp-Clap) 震撼節拍 × 尾段 Brian May 狂暴電吉他 Solo 爆發
+• Freddie Mercury 霸氣萬人大合唱副歌：「${hookLineZh}」
+• 融券回補軋空八連押搖滾饒舌，每一個拍點都直接踩在多頭爆發點上！
+
+💬 你最難忘哪一場「空頭被軋到懷疑人生」的經典戰役？留言區一起咚咚啪 👑📈！
+
+#台股 #美股 #WeWillRockYou #Queen #皇后合唱團 #軋空 #漲停 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "咚咚啪！我們要軋爆空頭！We Will Rock You (We Will Squeeze You / 81 BPM Arena Rock Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `We Will Squeeze You (Queen 'We Will Rock You' Stock Parody) | 81 BPM Stadium Rock Anthem`,
+        `"Stomp, Stomp, Clap—Short Sellers Running!" 👑🔥 Arena Rock Short-Squeeze Chant for Bulls`,
+        `We Will, We Will Rock You (Wall Street Edition)! 📈🎸 Queen-Inspired Short-Squeeze Anthem`
+      ],
+      ytDesc: `👑🔥 "We will, we will rock you! Stomp, stomp, clap—we will, we will squeeze you!"
+Inspired by Queen's immortal stadium rock anthem "We Will Rock You", this 81 BPM stomp-stomp-clap battle chant celebrates explosive short squeezes and breakout rallies in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM E minor thunderous stadium stomp-stomp-clap percussion building into a blistering Brian May-style electric guitar solo
+• Massive Arena Gang-Vocal Hook: "${hookLineEn}"
+• Paired with a hard-hitting 8-bar rap-rock verse on forced short covering and disciplined conviction!
+
+💬 What's the wildest short squeeze you've ever witnessed on the tape? Drop the ticker below 👑📈!
+
+#WeWillRockYou #Queen #ShortSqueeze #StockMarketParody #ArenaRock #DiamondHands #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildMJSmoothCriminalPackage(p, bpm, flags) {
@@ -20643,6 +20819,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "queen-wewillrockyou") {
+    return buildQueenWeWillRockYouPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "mj-smoothcriminal") {
     return buildMJSmoothCriminalPackage(p, bpm, {
       hasNvda,
@@ -21876,6 +22063,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "queen-wewillrockyou": "punk-rock",
   "mj-smoothcriminal": "dark-club",
   "celine-myheartwillgoon": "ballad-emo",
   "mltr-takemetoyourheart": "ballad-emo",
