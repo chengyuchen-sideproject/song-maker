@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "GxBSyx85Kp8": {
+    title: "Usher ft. Lil Jon & Ludacris《Yeah!》105 BPM Crunk&B 派對神曲 × 漲停啦！全場喊 YEAH! OKAY!",
+    bpm: 105,
+    preset: "usher-yeah",
+    vibe: "標誌性 105 BPM G 小調 2000s Crunk&B 魔性合成器 Riff、清脆三角鐵節拍與 Lil Jon 招牌「YEAH! OKAY! WHAT?!」狂暴喊麥 × Usher 絲滑 R&B 派對副歌（「YEAH! 帳戶全紅直接炸裂全場！OKAY! 漲停一字鎖死買盤排隊到天亮！」）× Ludacris 級炸場八連押 Crunk 饒舌！",
+    dna: ["🔥 105 BPM G小調魔性 Crunk&B 合成器×三角鐵", "🎉 \"YEAH! OKAY! WHAT?!\" 漲停鎖死全場喊麥", "🥂 不吃泡麵開香檳×帳戶全紅慶功夜店派對", "🎤 絲滑 R&B 副歌×Ludacris 級炸場八連押說唱"]
+  },
   "vEY_mg2y-rg": {
     title: "周深 × Sarah Connor《Just One Last Dance》124 BPM 天籟抒情 R&B × 最後一支舞！優雅停利落袋為安神曲",
     bpm: 124,
@@ -678,6 +685,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "usher-yeah": {
+    nameZh: "🔥 Usher ft. Lil Jon & Ludacris《Yeah!》風：105 BPM Crunk&B 派對神曲 ×「漲停啦！全場喊 YEAH! OKAY!」神曲 (105 BPM)",
+    defaultBpm: 105,
+    sunoStyleZh:
+      "2000s Club Crunk&B & Southern Hip-Hop R&B Banger (Usher feat. Lil Jon & Ludacris 'Yeah!' style), {BPM} BPM, G minor, iconic hypnotic repetitive saw-synth crunk riff, crisp metallic triangle percussion, booming 808 club kick and claps, smooth charismatic R&B male Mandarin-English lead vocalist trading high-energy hype shouts ('YEAH! OKAY! WHAT?! 帳戶全紅直接炸裂全場！') with a gravelly hype-man and a blazing Ludacris-style 105 BPM club rap verse",
+    sunoStyleEn:
+      "2000s Club Crunk&B & Southern Hip-Hop R&B Banger (Usher feat. Lil Jon & Ludacris 'Yeah!' style), {BPM} BPM, G minor, iconic hypnotic repetitive saw-synth crunk riff, crisp metallic triangle percussion, booming 808 club kick and claps, smooth charismatic R&B male lead vocalist trading high-energy hype shouts ('YEAH! OKAY! WHAT?! Limit-up green and we're owning the night!') with a gravelly hype-man and a blazing Ludacris-style 105 BPM club rap verse",
+    sunoExclude: "slow sad acoustic ballad, sleepy lo-fi ambient, country twang, classical waltz, heavy death metal",
+    dnaTags: ["🔥 105 BPM G小調魔性 Crunk&B 合成器×三角鐵", "🎉 \"YEAH! OKAY! WHAT?!\" 漲停鎖死全場喊麥", "🥂 不吃泡麵開香檳×帳戶全紅慶功夜店派對", "🎤 絲滑 R&B 副歌×Ludacris 級炸場八連押說唱"]
+  },
   "zhoushen-justonelastdance": {
     nameZh: "💃 周深 × Sarah Connor《Just One Last Dance》風：124 BPM 天籟抒情 R&B ×「最後一支舞！優雅停利」神曲 (124 BPM)",
     defaultBpm: 124,
@@ -1652,8 +1669,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "zhoushen-justonelastdance",
-  bpm: 124,
+  preset: "usher-yeah",
+  bpm: 105,
   topics: new Set([
     "tsmcExDivUsd",
     "taiex38633Twd33",
@@ -4685,6 +4702,175 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildUsherYeahPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "YEAH! (YEAH!) 帳戶全紅直接炸裂全場！(OKAY!) 漲停一字鎖死買盤排隊到天亮！(WHAT?!) YEAH! (YEAH!) 跟著多頭節拍把空頭全部甩在後方，今天不吃泡麵開香檳慶功派對嗨到發燙！(YEAH!)";
+  const hookLineEn =
+    currentState.customHook ||
+    "YEAH! (YEAH!) Limit-up green and we're owning the night! (OKAY!) Shorts getting squeezed under club-floor lights! (WHAT?!) YEAH! (YEAH!) Watch the whole portfolio rock the beat—champagne popping on Wall Street! (YEAH!)";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Iconic 105 BPM G Minor Crunk&B Synth Riff & Crisp Triangle Percussion (${bpm} BPM)]
+[Gravelly Hype-Man Shouts + Smooth R&B Ad-Libs]
+(YEAH! YEAH! 105 BPM 魔性合成器 Riff 與清脆三角鐵直接炸場！)
+(OKAY! 全場多頭準備好了嗎？今天開盤直接亮燈鎖死！LET'S GO!)
+
+[Verse 1: Smooth 2000s R&B Groove & Bouncy Club Vocals]
+[Smooth Male R&B Vocalist - Usher Style]
+九點開盤鐘聲一響我就盯著盤面心跳狂飆
+突然一筆大單點火直接把委賣牆整排轟爆
+旁邊的戰友舉起雙手對著螢幕興奮大聲尖叫
+這波主升段像派對重低音震得整個交易所搖！(YEAH!)
+
+[Pre-Chorus: Rising 808 Claps & Hype-Man Callout]
+[Smooth Male Vocalist + Hype-Man]
+Lil Jon 在耳邊大喊 OKAY，空軍還在猶豫要不要回補空單
+下一秒直接拉上漲停板，全場多頭齊聲歡呼把地板踏翻！(WHAT?!)
+
+[Chorus: Iconic 105 BPM Crunk&B Club Banger Hook!]
+[Smooth R&B Vocalist + Explosive Hype-Man Ad-Libs]
+${hookLineZh}
+帶著 ${stockList} 衝爆全場，今夜紅K閃耀無可阻擋！(YEAH!)
+
+[Verse 2: Blazing 105 BPM Ludacris-Style Crunk 8-Bar Rap Feature!]
+[Guest Rapper - Explosive 8-Bar Tight Rhyme over Crunk Synth Riff]
+(YEAH! OKAY!) 看我踩著一百零五拍 Crunk 重低音把空頭氣勢壓低
+昨晚熬夜做足財報與籌碼功課今天開盤精準出擊
+鎖定 ${stockList} 帶量突破前高一路狂飆從不客氣
+那些唱衰的冥燈反指標現在躲在螢幕後面嘆息
+不追虛胖題材只抓真業績龍頭穩穩展現操盤實力
+嚴守風控紀律把停損停利點位算得清清楚楚嚴密
+對帳單整排紅字閃耀今晚派對全場由我稱霸第一
+跟著三角鐵節拍高舉雙手喊出 YEAH 今晚帳戶亮眼無比！(OKAY!)
+
+[Chorus: Full Club 808 Bass, Synth Riff & Party Anthemic Peak!]
+[Smooth R&B Vocalist + Hype-Man Shouts]
+${hookLineZh}
+帶著 ${stockList} 衝爆全場，今夜紅K閃耀無可阻擋！(YEAH!)
+
+[Bridge: Hype-Man Call-and-Response Club Breakdown!]
+[Hype-Man + Crowd Chants]
+(YEAH! WHAT?! OKAY!) Take that, rewind it back! 主力大單點火全場尖叫
+把所有紅K連成派對燈光，今晚我們在多頭舞池裡盡情狂飆！(YEAH!)
+
+[Final Chorus: Maximum 105 BPM Crunk&B Dancefloor Climax!]
+[Full Cast + Stadium Party Chants]
+${hookLineZh}
+鎖死 ${stockList} 全場沸騰—YEAH! OKAY! WHAT?!
+
+[Outro: Iconic Synth Riff, Triangle Ping & Final Hype Shouts]
+(YEAH! OKAY! 漲停鎖死，開香檳慶功！)
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic 105 BPM G Minor Crunk&B Synth Riff & Crisp Triangle Percussion (${bpm} BPM)]
+[Gravelly Hype-Man Shouts + Smooth R&B Ad-Libs]
+(YEAH! YEAH! 105 BPM hypnotic crunk synth riff and crisp triangle drop in!)
+(OKAY! Every bull in the building put your hands up! LET'S GO!)
+
+[Verse 1: Smooth 2000s R&B Groove & Bouncy Club Vocals]
+[Smooth Male R&B Vocalist - Usher Style]
+Up in the market with my homies watching bids begin to fly
+Breakout candle lit the screen and shot straight toward the sky
+Triangle percussion hitting crisp as volume starts to roar
+Green candles bouncing heavy right across the trading floor! (YEAH!)
+
+[Pre-Chorus: Rising 808 Claps & Hype-Man Callout]
+[Smooth Male Vocalist + Hype-Man]
+Lil Jon yelling OKAY while the bears run out of time
+One more surge through resistance and the whole tape's gonna climb! (WHAT?!)
+
+[Chorus: Iconic 105 BPM Crunk&B Club Banger Hook!]
+[Smooth R&B Vocalist + Explosive Hype-Man Ad-Libs]
+${hookLineEn}
+Riding ${stockListEn} straight to the VIP—nothing stops this rally! (YEAH!)
+
+[Verse 2: Blazing 105 BPM Ludacris-Style Crunk 8-Bar Rap Feature!]
+[Guest Rapper - Explosive 8-Bar Tight Rhyme over Crunk Synth Riff]
+(YEAH! OKAY!) Watch me step into the open with that one-oh-five Crunk bounce
+Did my homework on the earnings so I'm ready to pounce
+Locked in ${stockListEn} when the volume broke the ceiling wide
+Now the short-sellers are panicking with nowhere left to hide
+No chasing hollow rumors, I just ride the real cash flow
+Trimming profits on the rip while keeping core shares low
+Account glowing neon green like a midnight VIP scene
+Throw your hands up shouting YEAH—we're the kings of the screen! (OKAY!)
+
+[Chorus: Full Club 808 Bass, Synth Riff & Party Anthemic Peak!]
+[Smooth R&B Vocalist + Hype-Man Shouts]
+${hookLineEn}
+Riding ${stockListEn} straight to the VIP—nothing stops this rally! (YEAH!)
+
+[Bridge: Hype-Man Call-and-Response Club Breakdown!]
+[Hype-Man + Crowd Chants]
+(YEAH! WHAT?! OKAY!) Take that, rewind it back, feel that synth riff hit the floor
+Hands up for the breakout bulls—now give the crowd some more! (YEAH!)
+
+[Final Chorus: Maximum 105 BPM Crunk&B Dancefloor Climax!]
+[Full Cast + Stadium Party Chants]
+${hookLineEn}
+Breaking out on ${stockListEn}—YEAH! OKAY! WHAT?!
+
+[Outro: Iconic Synth Riff, Triangle Ping & Final Hype Shouts]
+(YEAH! OKAY! Green tape, champagne tonight!)
+[End]`;
+
+  return {
+    zh: {
+      title: "漲停啦！Yeah! (Usher ft. Lil Jon & Ludacris 105 BPM Crunk&B 慶功派對神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI夜店派對Crunk&B】《漲停啦！Yeah!》｜致敬 Usher & Lil Jon 105 BPM 帳戶全紅慶功神曲`,
+        `《YEAH! OKAY! 漲停鎖死啦！》｜「今天不吃泡麵開香檳！」魔性合成器×三角鐵炸場神曲`,
+        `開盤大單點火全場暴動！🔥🥂 致敬〈Yeah!〉2000s 經典 Crunk&B 股海慶功派對改編！`
+      ],
+      ytDesc: `🔥🥂「YEAH! 帳戶全紅直接炸裂全場！OKAY! 漲停一字鎖死買盤排隊到天亮！WHAT?!」
+致敬 2000s 派對神曲之王 Usher ft. Lil Jon & Ludacris〈Yeah!〉，這首 105 BPM Crunk&B 慶功神曲獻給所有精準布局 ${stockList}、開盤看著長紅突破與漲停鎖死、今晚開香檳慶祝的多頭贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM G 小調魔性 Crunk&B 合成器 Riff × 清脆三角鐵節拍 × 重擊 808 夜店鼓組
+• Usher 絲滑 R&B 副歌 × Lil Jon 招牌「YEAH! / OKAY! / WHAT?!」喊麥：「${hookLineZh}」
+• Ludacris 級炸場八連押 Crunk 說唱，把做足功課、穩抓業績龍頭的爽感直接拉滿！
+
+💬 你帳戶哪一次「全紅大噴發」讓你忍不住大喊 YEAH!？留言區一起開香檳慶功 🔥📈！
+
+#台股 #美股 #Yeah #Usher #LilJon #Ludacris #漲停 #慶功 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "漲停啦！Yeah! (Limit-Up Yeah! / 105 BPM 2000s Crunk&B Club Banger)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Limit-Up Yeah! (Usher ft. Lil Jon & Ludacris 'Yeah!' Stock Parody) | 105 BPM Crunk&B`,
+        `"YEAH! OKAY! Champagne Popping on Wall Street!" 🔥🥂 2000s Club Banger for Green-Day Wins`,
+        `Short Squeeze Club Anthem! 📈🕺 Usher & Lil Jon-Inspired Trading Celebration Track`
+      ],
+      ytDesc: `🔥🥂 "YEAH! Limit-up green and we're owning the night! OKAY! Champagne popping on Wall Street!"
+Inspired by Usher, Lil Jon & Ludacris's immortal 2000s club banger "Yeah!", this 105 BPM Crunk&B party anthem celebrates massive green-day breakouts and disciplined wins in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM G minor hypnotic Crunk&B synth riff, crisp triangle percussion & booming 808 club claps
+• Smooth R&B Hook + Hype-Man Shouts: "${hookLineEn}"
+• Paired with a blazing Ludacris-style 8-bar club rap verse about doing your earnings homework and riding the breakout!
+
+💬 Which green-day breakout had you shouting YEAH! at your monitor? Drop the ticker below 🔥📈!
+
+#Yeah #Usher #LilJon #Ludacris #StockMarketParody #CrunkAndB #TradingCelebration #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildZhouShenJustOneLastDancePackage(p, bpm, flags) {
@@ -21377,6 +21563,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "usher-yeah") {
+    return buildUsherYeahPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "zhoushen-justonelastdance") {
     return buildZhouShenJustOneLastDancePackage(p, bpm, {
       hasNvda,
@@ -22654,6 +22851,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "usher-yeah": "dark-club",
   "zhoushen-justonelastdance": "ballad-emo",
   "avril-innocence": "ballad-emo",
   "maria-burning": "ballad-emo",
