@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "5eieXJpP-vU": {
+    title: "Maria Arredondo《Burning》136 BPM 北歐淒美搖滾抒情 × 帳戶在燃燒！從槓桿灰燼浴火重生神曲",
+    bpm: 136,
+    preset: "maria-burning",
+    vibe: "標誌性 136 BPM（68 Half-Time）G 小調北歐淒美電吉他、澎湃交響弦樂與清亮穿透女高音爆發 × Maria Arredondo 催淚副歌（「我在燃燒，帳戶在燃燒！I'm burning, I'm burning! 把盲目追高的心魔徹底燒掉，從套牢灰燼裡浴火重生迎向翻倍破曉！」）× 融資斷頭覺醒八連押走心搖滾說唱！",
+    dna: ["🔥 136 BPM G小調北歐淒美流行搖滾×澎湃弦樂", "💔 \"I'm Burning!\" 帳戶在燃燒×燒掉追高心魔", "🦅 告別過度槓桿×從套牢灰燼浴火重生翻紅", "🎤 清亮穿透女高音副歌×走心八連押搖滾說唱"]
+  },
   "-tJYN-eG1zk": {
     title: "Queen《We Will Rock You》81 BPM 體育館跺腳搖滾聖歌 × 咚咚啪！我們要軋爆空頭！",
     bpm: 81,
@@ -657,6 +664,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "maria-burning": {
+    nameZh: "🔥 Maria Arredondo《Burning》風：136 BPM 北歐淒美搖滾抒情 ×「帳戶在燃燒！浴火重生」神曲 (136 BPM)",
+    defaultBpm: 136,
+    sunoStyleZh:
+      "2000s Scandinavian Melancholic Pop-Rock Power Ballad (Maria Arredondo 'Burning' style), {BPM} BPM (68 half-time emotional pulse), G minor, weeping clean-to-soaring electric guitars, lush dramatic orchestral strings, emotional piano chords, crisp half-time rock drums, crystalline soaring female Mandarin-English vocalist belting the aching cathartic chorus ('我在燃燒，帳戶在燃燒！I'm burning, I'm burning! 從套牢灰燼裡浴火重生迎向翻倍破曉！') paired with a heartfelt half-time rock rap verse",
+    sunoStyleEn:
+      "2000s Scandinavian Melancholic Pop-Rock Power Ballad (Maria Arredondo 'Burning' style), {BPM} BPM (68 half-time emotional pulse), G minor, weeping clean-to-soaring electric guitars, lush dramatic orchestral strings, emotional piano chords, crisp half-time rock drums, crystalline soaring female vocalist belting the aching cathartic chorus ('I'm burning, my margin's burning—burning off the FOMO till I rise out of the ash!') paired with a heartfelt half-time rock rap verse",
+    sunoExclude: "happy bubblegum dance, goofy comedy novelty, aggressive death metal growls, chaotic dubstep, bouncy reggae",
+    dnaTags: ["🔥 136 BPM G小調北歐淒美流行搖滾×澎湃弦樂", "💔 \"I'm Burning!\" 帳戶在燃燒×燒掉追高心魔", "🦅 告別過度槓桿×從套牢灰燼浴火重生翻紅", "🎤 清亮穿透女高音副歌×走心八連押搖滾說唱"]
+  },
   "queen-wewillrockyou": {
     nameZh: "👑 Queen《We Will Rock You》風：81 BPM 體育館跺腳搖滾聖歌 ×「咚咚啪！我們要軋爆空頭」神曲 (81 BPM)",
     defaultBpm: 81,
@@ -1601,8 +1618,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "queen-wewillrockyou",
-  bpm: 81,
+  preset: "maria-burning",
+  bpm: 136,
   topics: new Set([
     "tsmcExDivUsd",
     "taiex38633Twd33",
@@ -4634,6 +4651,175 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildMariaBurningPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "我在燃燒，帳戶在燃燒！(I'm burning, I'm burning!) 槓桿跟融資利息把深夜燒到發燙求饒！可我不再逃跑，把盲目追高的心魔徹底燒掉，從套牢灰燼裡浴火重生迎向翻倍破曉！";
+  const hookLineEn =
+    currentState.customHook ||
+    "I'm burning, my margin's burning! Watching reckless leverage turn my quiet nights to flame! Still I'm learning, yeah, the tide is turning—burning off the FOMO till I rise out of the ash and claim the game!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Melancholic 136 BPM (68 Half-Time) G Minor Piano & Weeping Scandinavian Electric Guitar (${bpm} BPM)]
+[Crystalline Emotional Female Vocals]
+(136 BPM G小調北歐淒美鋼琴與清澈電吉他緩緩流淌...)
+(這場燒掉貪婪與盲目槓桿的烈火，終將把我們煉成無懼崩盤的贏家！)
+
+[Verse 1: Intimate Piano & Aching Melodic Female Vocals]
+[Female Vocalist - Maria Arredondo Style]
+冷清的房間只剩螢幕藍光映在疲憊的雙眼
+看著未實現損益一格一格往下墜落沒有終點
+曾經以為歐印追高就能一夜跨越財富界線
+如今才懂沒有風控的貪婪只會讓帳戶化作碎片！
+
+[Pre-Chorus: Swelling Orchestral Strings & Rock Drum Build]
+[Female Vocalist]
+我曾經只想快點翻倍，卻忽略風險正在背後悄悄張狂
+當火光吞沒錯誤的執念，才終於看清真正值得抱緊的方向！
+
+[Chorus: Soaring 136 BPM Half-Time Scandinavian Pop-Rock Hook!]
+[Female Vocalist + Lush Symphonic Strings & Power Guitars]
+${hookLineZh}
+重整籌碼鎖定 ${stockList} 穩步前行，讓這場烈火見證我的徹底覺醒！
+
+[Verse 2: Heartfelt 136 BPM Half-Time Rock 8-Bar Rap Feature!]
+[Rapper - Emotional 8-Bar Tight Rhyme over Sweeping Strings]
+(I'm burning!) 還記得滿倉開滿槓桿那晚心跳快到無法平靜
+隔天開盤直接跳空殺低融資追繳簡訊響個不停
+像置身火海裡看著帳面縮水整個人徹底清醒
+我咬牙砍掉投機妖股把籌碼全部轉回 ${stockList} 穩住陣營
+不再聽信群組明牌把每一份財報與現金流看清
+烈火燒掉急躁與浮誇留下鋼鐵般的交易紀律本領
+分批低接耐心等待均線翻揚終於看見轉折黎明
+這場火沒把我毀滅反而送我一步一步站上複利山頂！
+
+[Chorus: Full Power-Ballad Orchestra, Electric Guitars & Soaring Peak!]
+[Female Vocalist + Layered Emotional Harmonies]
+${hookLineZh}
+重整籌碼鎖定 ${stockList} 穩步前行，讓這場烈火見證我的徹底覺醒！
+
+[Bridge: Soaring Crystalline High-Note Belt & Electric Guitar Lift]
+[Female Vocalist]
+All I ever wanted was to see the green light! 讓烈火把過去的恐懼與後悔徹底燒開
+從灰燼裡展開翅膀，這次我帶著清醒與紀律迎向長紅未來！
+
+[Final Chorus: Maximum Cathartic Scandinavian Rock Ballad Finale!]
+[Female Vocalist + Full Strings & Stadium Drums]
+${hookLineZh}
+抱緊 ${stockList} 浴火重生—I'm burning brighter than before!
+
+[Outro: Tender Acoustic Guitar & Fading Piano Chords]
+(I'm burning... 燒掉焦慮與貪念，迎向最純粹的長紅明天。)
+[End]`;
+
+  const lyricsEn = `[Intro: Melancholic 136 BPM (68 Half-Time) G Minor Piano & Weeping Scandinavian Electric Guitar (${bpm} BPM)]
+[Crystalline Emotional Female Vocals]
+(G minor melancholic piano and clean electric guitar echoing softly...)
+(Let the fire burn off the FOMO—from the ashes, we rise again!)
+
+[Verse 1: Intimate Piano & Aching Melodic Female Vocals]
+[Female Vocalist - Maria Arredondo Style]
+Sitting in the dark as red candles light the midnight screen
+Chasing every dizzy spike like I was living in a dream
+Thought I had the market beat until the sudden reversal came
+Watching paper profits vanish in a brutal wall of flame!
+
+[Pre-Chorus: Swelling Orchestral Strings & Rock Drum Build]
+[Female Vocalist]
+All I ever wanted was a shortcut to the sky
+Now the fire clears the smoke so I can climb back steady and high!
+
+[Chorus: Soaring 136 BPM Half-Time Scandinavian Pop-Rock Hook!]
+[Female Vocalist + Lush Symphonic Strings & Power Guitars]
+${hookLineEn}
+Rebuilding steady with ${stockListEn}—stronger through the fire!
+
+[Verse 2: Heartfelt 136 BPM Half-Time Rock 8-Bar Rap Feature!]
+[Rapper - Emotional 8-Bar Tight Rhyme over Sweeping Strings]
+(I'm burning!) Remember when the margin call hit hard and turned the night to red
+Every reckless FOMO chase replaying loudly in my head
+Couldn't sleep while leveraged bets were bleeding tick by tick
+Cut the hype and learned the painful lesson double-quick
+Moved my capital to ${stockListEn} with a calm and measured plan
+Built a fortress out of cash flow where true conviction makes its stand
+Let the fire burn away the greed until the chart turns bright
+Rising from the market ashes stronger in the morning light!
+
+[Chorus: Full Power-Ballad Orchestra, Electric Guitars & Soaring Peak!]
+[Female Vocalist + Layered Emotional Harmonies]
+${hookLineEn}
+Rebuilding steady with ${stockListEn}—stronger through the fire!
+
+[Bridge: Soaring Crystalline High-Note Belt & Electric Guitar Lift]
+[Female Vocalist]
+All I ever wanted was to breathe without the fear
+Through the smoke and through the fire, now the green horizon's clear!
+
+[Final Chorus: Maximum Cathartic Scandinavian Rock Ballad Finale!]
+[Female Vocalist + Full Strings & Stadium Drums]
+${hookLineEn}
+Compounding ${stockListEn} from the ashes—I'm burning brighter than before!
+
+[Outro: Tender Acoustic Guitar & Fading Piano Chords]
+(I'm burning... burning off the noise, rising into the green.)
+[End]`;
+
+  return {
+    zh: {
+      title: "帳戶在燃燒！Burning (Maria Arredondo 136 BPM 北歐淒美搖滾浴火重生神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI北歐淒美搖滾】《帳戶在燃燒！Burning》｜致敬 Maria Arredondo 136 BPM 槓桿覺醒催淚神曲`,
+        `《我在燃燒，帳戶在燃燒！》｜「把盲目追高的心魔徹底燒掉！」清亮女高音×融資斷頭浴火重生`,
+        `燒掉 FOMO 與槓桿執念，從灰燼裡浴火重生！🔥🦅 致敬〈Burning〉北歐經典搖滾抒情改編！`
+      ],
+      ytDesc: `🔥🦅「我在燃燒，帳戶在燃燒！(I'm burning, I'm burning!) 把盲目追高的心魔徹底燒掉，從套牢灰燼裡浴火重生迎向翻倍破曉！」
+致敬挪威歌手 Maria Arredondo 經典北歐淒美流行搖滾神曲〈Burning〉，這首 136 BPM（68 Half-Time）催淚搖滾抒情曲獻給所有曾經歷融資追繳與追高重傷、最後痛定思痛回到 ${stockList} 基本面與交易紀律、浴火重生的投資人！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM（68 Half-Time）G 小調北歐淒美鋼琴 × 穿透感電吉他與澎湃交響弦樂
+• 清亮高亢女聲催淚爆發副歌：「${hookLineZh}」
+• 融資斷頭覺醒八連押走心搖滾說唱，把最痛的教訓煉成最強的複利紀律！
+
+💬 你也曾靠哪一次「最痛的虧損教訓」徹底覺醒、練出鋼鐵紀律嗎？留言區分享你的浴火重生故事 🔥📈！
+
+#台股 #美股 #Burning #MariaArredondo #交易紀律 #浴火重生 #風控 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "帳戶在燃燒！Burning (Burning Through the Ashes / 136 BPM Scandinavian Pop-Rock Ballad)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Burning Through the Ashes (Maria Arredondo 'Burning' Stock Parody) | 136 BPM Pop-Rock Ballad`,
+        `"I'm Burning, My Margin's Burning!" 🔥🦅 Emotional Scandinavian Rock Anthem for Trader Comebacks`,
+        `Rising From the Margin-Call Ashes! 📈🎸 Maria Arredondo-Inspired Investor Comeback Ballad`
+      ],
+      ytDesc: `🔥🦅 "I'm burning, my margin's burning—burning off the FOMO till I rise out of the ash and claim the game!"
+Inspired by Maria Arredondo's unforgettable 2000s Scandinavian pop-rock ballad "Burning", this 136 BPM (68 half-time) cathartic anthem tells the story of cutting reckless leverage and rebuilding with discipline in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM (68 half-time) G minor melancholic piano, weeping-to-soaring electric guitars & sweeping orchestral strings
+• Soaring Crystalline Female Hook: "${hookLineEn}"
+• Paired with a heartfelt 8-bar half-time rock rap verse about turning painful losses into unbreakable risk management!
+
+💬 What painful trading lesson finally burned away your FOMO for good? Share your comeback story below 🔥📈!
+
+#Burning #MariaArredondo #StockMarketParody #PopRockBallad #TradingDiscipline #RiskManagement #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildQueenWeWillRockYouPackage(p, bpm, flags) {
@@ -20819,6 +21005,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "maria-burning") {
+    return buildMariaBurningPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "queen-wewillrockyou") {
     return buildQueenWeWillRockYouPackage(p, bpm, {
       hasNvda,
@@ -22063,6 +22260,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "maria-burning": "ballad-emo",
   "queen-wewillrockyou": "punk-rock",
   "mj-smoothcriminal": "dark-club",
   "celine-myheartwillgoon": "ballad-emo",
