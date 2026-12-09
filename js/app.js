@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "LkIWmsP3c_s": {
+    title: "Fall Out Boy《Light Em Up》152 BPM 體育館核爆搖滾 × 點火鎖漲停！K線看穿你在暗池搞什麼鬼",
+    bpm: 152,
+    preset: "fob-lightemup",
+    vibe: "標誌性 152 BPM（76 Half-Time）D 小調體育館重擊戰鼓、撕裂破音電吉他音牆與 Patrick Stump 核爆高音吶喊 × Fall Out Boy 傳世點火副歌（「點火吧、點火、點火、點火！So light 'em up, up, up! I'm on fire! 我的K線早看穿你在暗池裡偷倒的爛戲牌！」）× 反殺暗池空軍八連押核爆搖滾說唱！",
+    dna: ["🔥 152 BPM D小調體育館核爆戰鼓×狂暴電吉他", "⚡ \"Light 'Em Up! I'm On Fire!\" 點火鎖漲停", "👁️ 看穿暗池借券與偷倒軌跡×反殺空軍防線", "🎤 核爆高音萬人吶喊×熱血八連押搖滾說唱"]
+  },
   "S4VhjseWv80": {
     title: "Sweetbox《Don't Push Me》110 BPM 古典嘻哈《月光奏鳴曲》× 別逼我砍倉！主力洗盤不交籌碼神曲",
     bpm: 110,
@@ -692,6 +699,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "fob-lightemup": {
+    nameZh: "🔥 Fall Out Boy《Light Em Up》風：152 BPM 體育館核爆搖滾 ×「點火鎖漲停！看穿暗池」戰歌 (152 BPM)",
+    defaultBpm: 152,
+    sunoStyleZh:
+      "Explosive Arena Pop-Rock & Stadium Anthem (Fall Out Boy 'My Songs Know What You Did In The Dark / Light Em Up' style), {BPM} BPM (76 half-time stomp), D minor, thunderous stomping stadium drums, roaring distorted electric guitar power chords, epic crowd 'Whoa-oh-oh' chants, powerhouse soaring male rock Mandarin-English vocalist belting the fiery hook ('點火吧、點火、點火、點火！So light 'em up, up, up! I'm on fire!') paired with an aggressive half-time rap-rock verse",
+    sunoStyleEn:
+      "Explosive Arena Pop-Rock & Stadium Anthem (Fall Out Boy 'My Songs Know What You Did In The Dark / Light Em Up' style), {BPM} BPM (76 half-time stomp), D minor, thunderous stomping stadium drums, roaring distorted electric guitar power chords, epic crowd 'Whoa-oh-oh' chants, powerhouse soaring male rock vocalist belting the fiery hook ('So light 'em up, up, up! I'm on fire! My charts know what you did in the dark!') paired with an aggressive half-time rap-rock verse",
+    sunoExclude: "soft acoustic lullaby, gentle elevator jazz, sleepy lo-fi chill, country acoustic twang, whisper vocals",
+    dnaTags: ["🔥 152 BPM D小調體育館核爆戰鼓×狂暴電吉他", "⚡ \"Light 'Em Up! I'm On Fire!\" 點火鎖漲停", "👁️ 看穿暗池借券與偷倒軌跡×反殺空軍防線", "🎤 核爆高音萬人吶喊×熱血八連押搖滾說唱"]
+  },
   "sweetbox-dontpushme": {
     nameZh: "🎻 Sweetbox《Don't Push Me》風：110 BPM 古典嘻哈《月光奏鳴曲》×「別逼我砍倉！不交籌碼」神曲 (110 BPM)",
     defaultBpm: 110,
@@ -1686,8 +1703,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "sweetbox-dontpushme",
-  bpm: 110,
+  preset: "fob-lightemup",
+  bpm: 152,
   topics: new Set([
     "tsmcExDivUsd",
     "taiex38633Twd33",
@@ -4719,6 +4736,175 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildFOBLightEmUpPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "點火吧、點火、點火、點火！(So light 'em up, up, up!) 買盤火力全開把盤面直接點燃燒起來！(I'm on fire!) 我的K線早看穿你在暗池裡偷倒的爛戲牌！(In the dark!) 紅K衝天引爆把空軍防線通通炸開！";
+  const hookLineEn =
+    currentState.customHook ||
+    "So light 'em up, up, up! Light 'em up, up, up! I'm on fire! My charts know what you did in the dark—now watch the green candles climb higher! Light 'em up, up, up! Every short-seller's running from the flame—I'm on fire!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Thunderous 152 BPM (76 Half-Time) D Minor Arena Stomp Drums & Crowd Claps (${bpm} BPM)]
+[Roaring Electric Guitar Swell + Stadium "Whoa-oh-oh" Chant]
+(152 BPM D小調體育館核爆戰鼓與狂暴電吉他音牆轟然炸開！)
+(暗池空頭以為沒人看見？現在開盤，直接點火鎖死漲停！LIGHT 'EM UP!)
+
+[Verse 1: Driving Arena Rock Stomp & Gritty High-Energy Male Vocals]
+[Powerhouse Male Rock Vocalist - Fall Out Boy Style]
+暗黑的夜盤裡莊家偷偷掛出大單想把市場嚇跑
+假利空新聞配合借券狂砸以為散戶通通會求饒
+別忘了籌碼足跡全都寫在成交量上根本藏不了
+開盤鐘聲一響多頭火藥引信瞬間就被直接點著！
+
+[Pre-Chorus: Rising Stadium Chant & Explosive Drum Fill]
+[Male Vocalist + Roaring Crowd]
+Oh-oh-oh-oh! 在黑夜裡偷襲的空頭別再繼續囂張
+我的K線全都知道你在暗池搞的鬼，現在換我們點火登場！
+
+[Chorus: Explosive 152 BPM Half-Time Arena Rock Anthem Hook!]
+[Male Rock Vocalist + Full Distorted Guitars & Stadium Choir]
+${hookLineZh}
+鎖定 ${stockList} 火力全開，把整片大盤點燃燒向未來！
+
+[Verse 2: Aggressive 152 BPM Half-Time Arena Rap-Rock 8-Bar Feature!]
+[Rapper - Explosive 8-Bar Tight Rhyme over Stomping Rock Drums]
+(Light 'em up!) 踩著一百五十二拍核爆戰鼓把空頭陣地直接掀翻
+以為躲在暗池裡偷偷借券砸盤就能神不知鬼不覺過關
+你的大單軌跡跟籌碼破綻早就被我的盤感徹底看穿
+資金大舉回流 ${stockList} 買盤湧入直接拉上漲停板
+空軍想逃命卻發現五檔委賣牆早被多頭掃光沒得換
+熬過黑暗洗盤才懂什麼叫做真正的紀律與不簡單
+火光直衝天際把整片螢幕燒成主升段最閃耀頂端
+全場跟著戰鼓齊聲高喊點火吧多頭主場稱霸全盤！
+
+[Chorus: Maximum Distorted Guitars, Stadium Stomps & Fiery Peak!]
+[Male Rock Vocalist + Massive Arena Gang Vocals]
+${hookLineZh}
+鎖定 ${stockList} 火力全開，把整片大盤點燃燒向未來！
+
+[Bridge: Soaring High-Note Belt & Thunderous Arena Claps]
+[Male Vocalist]
+My charts know what you did in the dark! 在暗處使壞的空頭如今全無退路可避
+把所有火力一次點燃，這場漲停烈火注定燒出史詩級奇蹟！
+
+[Final Chorus: Maximum 152 BPM Stadium Rock Climax Finale!]
+[Male Vocalist + Full Crowd Choir & Screaming Guitars]
+${hookLineZh}
+點燃 ${stockList} 衝破天際—So light 'em up, up, up! I'm on fire!
+
+[Outro: Final Guitar Power Chord & Roaring Stadium Chant]
+(In the dark! Light 'em up, up, up! 紅K點火，火力全開！)
+[End]`;
+
+  const lyricsEn = `[Intro: Thunderous 152 BPM (76 Half-Time) D Minor Arena Stomp Drums & Crowd Claps (${bpm} BPM)]
+[Roaring Electric Guitar Swell + Stadium "Whoa-oh-oh" Chant]
+(152 BPM D minor stomping stadium drums and distorted guitar walls ignite!)
+(Thought you could hide in the dark pool? Opening bell—LIGHT 'EM UP!)
+
+[Verse 1: Driving Arena Rock Stomp & Gritty High-Energy Male Vocals]
+[Powerhouse Male Rock Vocalist - Fall Out Boy Style]
+Be careful making wishes in the dark-pool midnight hour
+Short sellers stacked their hidden bets flexing borrowed power
+Every fakeout flush left fingerprints right across the tape
+Now the opening bell rings loud with no clean escape!
+
+[Pre-Chorus: Rising Stadium Chant & Explosive Drum Fill]
+[Male Vocalist + Roaring Crowd]
+Whoa-oh-oh-oh! You thought nobody watched you raid the floor
+My charts know what you did in the dark—hear the stadium roar!
+
+[Chorus: Explosive 152 BPM Half-Time Arena Rock Anthem Hook!]
+[Male Rock Vocalist + Full Distorted Guitars & Stadium Choir]
+${hookLineEn}
+Igniting ${stockListEn} straight through the sky—watch the breakout fly!
+
+[Verse 2: Aggressive 152 BPM Half-Time Arena Rap-Rock 8-Bar Feature!]
+[Rapper - Explosive 8-Bar Tight Rhyme over Stomping Rock Drums]
+(Light 'em up!) One-fifty-two BPM arena drums shaking every Wall Street wall
+Whales dumped in after-hours hoping retail bulls would fall
+Read the volume footprints clear, spotted every hidden trick
+${stockListEn} catching bids and lighting up the candle wick
+Short interest burning fast as forced buy-ins hit the screen
+Turning yesterday's red panic into blazing neon green
+No leverage traps, just steel conviction and a ruthless spark
+Yeah, my charts know everything you tried to hide in the dark!
+
+[Chorus: Maximum Distorted Guitars, Stadium Stomps & Fiery Peak!]
+[Male Rock Vocalist + Massive Arena Gang Vocals]
+${hookLineEn}
+Igniting ${stockListEn} straight through the sky—watch the breakout fly!
+
+[Bridge: Soaring High-Note Belt & Thunderous Arena Claps]
+[Male Vocalist]
+In the dark, in the dark—every hidden short is coming to light
+Strike the match on the opening bell and watch the breakout ignite!
+
+[Final Chorus: Maximum 152 BPM Stadium Rock Climax Finale!]
+[Male Vocalist + Full Crowd Choir & Screaming Guitars]
+${hookLineEn}
+Firing up ${stockListEn} tonight—So light 'em up, up, up! I'm on fire!
+
+[Outro: Final Guitar Power Chord & Roaring Stadium Chant]
+(In the dark! Light 'em up, up, up! I'm on fire!)
+[End]`;
+
+  return {
+    zh: {
+      title: "點火鎖漲停！Light Em Up (Fall Out Boy 152 BPM 體育館核爆搖滾反殺戰歌)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI體育館核爆搖滾】《點火鎖漲停！Light Em Up》｜致敬 Fall Out Boy 152 BPM 反殺暗池空軍戰歌`,
+        `《點火吧、點火、點火！I'm On Fire!》｜「K線早看穿你在暗池搞什麼鬼！」核爆高音×紅K炸場`,
+        `開盤大單點火轟爆空頭防線！🔥⚡ 致敬〈Light Em Up〉史詩級搖滾漲停戰歌！`
+      ],
+      ytDesc: `🔥⚡「點火吧、點火、點火、點火！(So light 'em up, up, up!) I'm on fire! 我的K線早看穿你在暗池裡偷倒的爛戲牌！」
+致敬搖滾天團 Fall Out Boy 核爆體育館神曲〈My Songs Know What You Did In The Dark (Light Em Up)〉，這首 152 BPM（76 Half-Time）狂暴流行搖滾戰歌獻給所有看穿夜盤暗池籌碼軌跡、在 ${stockList} 開盤點火瞬間反殺空軍的熱血贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM（76 Half-Time）D 小調體育館重擊戰鼓 × 撕裂破音電吉他音牆 × 萬人「Whoa-oh-oh」吶喊
+• Patrick Stump 核爆高音副歌：「${hookLineZh}」
+• 反殺暗池空軍八連押核爆搖滾說唱，把開盤點火直衝漲停板的熱血感拉到最高！
+
+💬 你最爽的一次「開盤直接點火拉上漲停、把空軍全數燒爆」是哪一檔？留言區大喊 Light 'Em Up 🔥📈！
+
+#台股 #美股 #LightEmUp #FallOutBoy #點火漲停 #軋空 #暗池籌碼 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "點火鎖漲停！Light Em Up (Light The Tape Up / 152 BPM Explosive Arena Pop-Rock)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Light The Tape Up (Fall Out Boy 'Light Em Up' Stock Parody) | 152 BPM Arena Pop-Rock`,
+        `"My Charts Know What You Did In The Dark!" 🔥⚡ Explosive Short-Squeeze Stadium Rock Anthem`,
+        `So Light 'Em Up, Up, Up—I'm On Fire! 📈🎸 Fall Out Boy-Inspired Breakout Battle Track`
+      ],
+      ytDesc: `🔥⚡ "So light 'em up, up, up! I'm on fire! My charts know what you did in the dark—now watch the green candles climb higher!"
+Inspired by Fall Out Boy's explosive stadium anthem "My Songs Know What You Did In The Dark (Light Em Up)", this 152 BPM (76 half-time) arena rock banger celebrates catching dark-pool footprints and igniting massive breakouts in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM (76 half-time) D minor stomping stadium drums, roaring distorted guitars & massive crowd chants
+• Fiery Powerhouse Rock Hook: "${hookLineEn}"
+• Paired with a fierce 8-bar arena rap-rock verse about squeezing hidden shorts into blazing green candles!
+
+💬 Which explosive opening-bell breakout felt like lighting a match on a powder keg? Drop it below 🔥📈!
+
+#LightEmUp #FallOutBoy #StockMarketParody #ArenaRock #ShortSqueeze #DarkPool #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildSweetboxDontPushMePackage(p, bpm, flags) {
@@ -21749,6 +21935,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "fob-lightemup") {
+    return buildFOBLightEmUpPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "sweetbox-dontpushme") {
     return buildSweetboxDontPushMePackage(p, bpm, {
       hasNvda,
@@ -23048,6 +23245,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "fob-lightemup": "punk-rock",
   "sweetbox-dontpushme": "epic-anthem",
   "usher-yeah": "dark-club",
   "zhoushen-justonelastdance": "ballad-emo",
