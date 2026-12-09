@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "F2RnxZnubCM": {
+    title: "Céline Dion《My Heart Will Go On》99 BPM 史詩凱爾特交響抒情 × 鐵達尼級股災不沉！我的多頭之心永遠不斷線",
+    bpm: 99,
+    preset: "celine-myheartwillgoon",
+    vibe: "標誌性 99 BPM E 大調愛爾蘭哨笛 (Tin Whistle) 開場、磅礴電影交響弦樂與尾段升 Key（A♭ 大調）鐵肺女高音爆發（電影《鐵達尼號》經典主題曲）× Céline Dion 史詩大合唱副歌（「不管多近、多遠，套在山頂或深淵！Near, far, wherever you are! 我都相信我的多頭之心永遠不斷線！」）× 熬過冰山股災八連押走心交響說唱！",
+    dna: ["🪈 99 BPM E大調愛爾蘭哨笛×史詩交響弦樂", "🚢 \"My Bull Heart Will Go On!\" 鐵達尼級股災不沉", "💎 熬過冰山崩盤×鑽石手跨過深淵見證翻紅", "🎤 鐵肺美聲女高音升Key大合唱×走心八連押說唱"]
+  },
   "TbLT12eg-lw": {
     title: "Michael Learns To Rock《Take Me to Your Heart》122 BPM 經典軟搖滾 × 帶我飛回成本價！吻別套牢神曲",
     bpm: 122,
@@ -636,6 +643,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "celine-myheartwillgoon": {
+    nameZh: "🚢 Céline Dion《My Heart Will Go On》風：99 BPM 史詩凱爾特交響抒情 ×「鐵達尼級股災不沉！我的帳戶撐下去」神曲 (99 BPM)",
+    defaultBpm: 99,
+    sunoStyleZh:
+      "Cinematic Orchestral Power Ballad & Celtic Pop Anthem (Celine Dion 'My Heart Will Go On' / Titanic Love Theme style), {BPM} BPM, E major modulating to Ab major for the soaring climax, iconic Irish tin whistle flute intro, lush sweeping orchestral strings, emotional piano arpeggios, dramatic timpani swells, powerhouse soaring female diva Mandarin-English vocals belting the iconic chorus ('不管多近、多遠，套在山頂或深淵！我都相信我的多頭之心永遠不斷線！') paired with a heartfelt cinematic orchestral rap verse",
+    sunoStyleEn:
+      "Cinematic Orchestral Power Ballad & Celtic Pop Anthem (Celine Dion 'My Heart Will Go On' / Titanic Love Theme style), {BPM} BPM, E major modulating to Ab major for the soaring climax, iconic Irish tin whistle flute intro, lush sweeping orchestral strings, emotional piano arpeggios, dramatic timpani swells, powerhouse soaring female diva vocals belting the iconic chorus ('Near, far, wherever the market may fall—I believe that my bull heart will outlast it all!') paired with a heartfelt cinematic orchestral rap verse",
+    sunoExclude: "heavy distorted death metal, aggressive screaming, chaotic hyperpop, harsh dubstep, lo-fi mumble trap",
+    dnaTags: ["🪈 99 BPM E大調愛爾蘭哨笛×史詩交響弦樂", "🚢 \"My Bull Heart Will Go On!\" 鐵達尼級股災不沉", "💎 熬過冰山崩盤×鑽石手跨過深淵見證翻紅", "🎤 鐵肺美聲女高音升Key大合唱×走心八連押說唱"]
+  },
   "mltr-takemetoyourheart": {
     nameZh: "💚 Michael Learns To Rock《Take Me to Your Heart》風：122 BPM 經典軟搖滾 ×「帶我飛回成本價！吻別套牢」神曲 (122 BPM)",
     defaultBpm: 122,
@@ -1550,8 +1567,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "mltr-takemetoyourheart",
-  bpm: 122,
+  preset: "celine-myheartwillgoon",
+  bpm: 99,
   topics: new Set([
     "tsmcExDivUsd",
     "taiex38633Twd33",
@@ -4583,6 +4600,177 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildCelineMyHeartWillGoOnPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "不管多近、多遠，套在山頂或深淵！(Near, far, wherever you are!) 我都相信我的多頭之心永遠不斷線！(I believe that the bull heart does go on!) 再一次推開主升段的門簾，我的本金撐過冰山風雪，帳戶永遠撐下去直到翻紅那天！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Near, far, wherever the market may fall! I believe that my bull heart will outlast it all! Once more, you break through resistance's door—and you're safe in my diamond hands, my portfolio will go on and on!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Iconic 99 BPM E Major Irish Tin Whistle Flute & Sweeping Orchestral Strings (${bpm} BPM)]
+[Soft Ethereal Female Diva Vocals]
+(99 BPM E大調經典愛爾蘭哨笛獨奏與磅礴交響弦樂緩緩升起...)
+(鐵達尼級的股災冰山都撞不沉，我的多頭之心永遠不斷線！)
+
+[Verse 1: Delicate Piano Arpeggios & Emotional Power Ballad Vocals]
+[Female Diva Vocalist - Celine Dion Style]
+每個夜盤盯著螢幕我看見紅K在遠方閃耀
+就算冰山級的利空撞擊大盤我也不曾輕易逃跑
+跨過千點崩盤的冰冷海水我把籌碼緊緊抱牢
+我知道只要基本面沒變這艘巨輪終究會再次起錨！
+
+[Pre-Chorus: Swelling Strings & Dramatic Timpani Build]
+[Female Diva Vocalist]
+行情來了又走，多少追高散戶在恐慌中溺水沉沒離開
+只有真正的鑽石手站上船頭張開雙臂，迎接破曉主升段到來！
+
+[Chorus: Iconic 99 BPM Cinematic Orchestral Power Ballad Hook!]
+[Female Diva Vocalist + Lush Symphonic Choir]
+${hookLineZh}
+抱緊 ${stockList} 穿越暴風雪，見證我們的多頭傳奇絕不完結！
+
+[Verse 2: Heartfelt 99 BPM Cinematic Orchestral 8-Bar Rap Feature!]
+[Rapper - Emotional 8-Bar Tight Rhyme over Sweeping Strings]
+(Every night in my charts!) 還記得大盤撞上冰山全場尖叫的那個深夜現場
+融資斷頭的救生艇一艘艘沉沒在無止盡的恐慌巨浪
+身邊的人都勸我快點砍在地板別再死守這份倔強
+我翻開財報看清護城河把資金重新鎖定 ${stockList} 穩住方向
+不開過度槓桿就能在暴風雪裡安然度過每一次重創
+現金流與耐心是我最堅固的船身不怕空頭瘋狂衝撞
+當烏雲散去哨笛聲再度響起長紅突破前高閃耀金光
+鐵達尼級的股災都擊不沉我這顆經歷淬鍊的多頭心臟！
+
+[Chorus: Full Orchestra, Dramatic Percussion & Soaring Vocals!]
+[Female Diva Vocalist + Layered Symphonic Harmonies]
+${hookLineZh}
+抱緊 ${stockList} 穿越暴風雪，見證我們的多頭傳奇絕不完結！
+
+[Bridge: Epic Key-Change Climax! E Major to Ab Major Soaring High-Note Belt]
+[Female Diva Vocalist - Maximum Powerhouse Belt]
+You're here, there's nothing I fear! 就算大浪打濕我的眼眶也絕不退讓半步向前
+抱緊好股守住紀律，我的多頭之心穿越暴風雨永遠不斷線！
+
+[Final Chorus: Maximum Key-Changed Symphonic Stadium Finale!]
+[Female Diva Vocalist + Full Orchestra & Crowd Choir]
+${hookLineZh}
+複利 ${stockList} 永不沉沒—My bull heart will go on and on!
+
+[Outro: Tender Irish Tin Whistle & Soft Piano Fade]
+(Near, far, wherever the chart goes... 我的多頭之心永遠不斷線。)
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic 99 BPM E Major Irish Tin Whistle Flute & Sweeping Orchestral Strings (${bpm} BPM)]
+[Soft Ethereal Female Diva Vocals]
+(Iconic Celtic tin whistle floating over warm cinematic strings...)
+(Not even a Titanic-sized crash can sink real diamond hands!)
+
+[Verse 1: Delicate Piano Arpeggios & Emotional Power Ballad Vocals]
+[Female Diva Vocalist - Celine Dion Style]
+Every night in my charts, I see you, I feel the trend
+Even when iceberg crashes hit and bears call it the end
+Far across the red-sea panic and the margin-call cold
+You have shown me why true conviction is worth more than gold!
+
+[Pre-Chorus: Swelling Strings & Dramatic Timpani Build]
+[Female Diva Vocalist]
+Hype may come and go, washing fragile leverage out to sea
+Standing on the bow with diamond hands, watching compounding set us free!
+
+[Chorus: Iconic 99 BPM Cinematic Orchestral Power Ballad Hook!]
+[Female Diva Vocalist + Lush Symphonic Choir]
+${hookLineEn}
+Sailing with ${stockListEn} through the darkest tide
+Diamond hands unbroken with conviction on our side!
+
+[Verse 2: Heartfelt 99 BPM Cinematic Orchestral 8-Bar Rap Feature!]
+[Rapper - Emotional 8-Bar Tight Rhyme over Sweeping Strings]
+Yeah, remember when the iceberg cracked the tape and lit the warning flare
+Over-leveraged ships went under while the panic filled the air
+Half the crowd jumped overboard and dumped their shares right at the low
+While I checked the balance sheets and let real fundamentals glow
+Holding steady in ${stockListEn} without chasing borrowed debt
+Every winter drawdown is a discipline test I won't forget
+Now the tin whistle rises as the breakout clears the frozen sea
+Not even a Titanic crash can sink the bull inside of me!
+
+[Chorus: Full Orchestra, Dramatic Percussion & Soaring Vocals!]
+[Female Diva Vocalist + Layered Symphonic Harmonies]
+${hookLineEn}
+Sailing with ${stockListEn} through the darkest tide
+Diamond hands unbroken with conviction on our side!
+
+[Bridge: Epic Key-Change Climax! E Major to Ab Major Soaring High-Note Belt]
+[Female Diva Vocalist - Maximum Powerhouse Belt]
+You're here, there's nothing I fear, my account is safe from the storm
+Through every crash and every wave, my diamond hands stay warm!
+
+[Final Chorus: Maximum Key-Changed Symphonic Stadium Finale!]
+[Female Diva Vocalist + Full Orchestra & Crowd Choir]
+${hookLineEn}
+Compounding ${stockListEn} forever—My bull heart will go on and on!
+
+[Outro: Tender Irish Tin Whistle & Soft Piano Fade]
+(Near, far, wherever the chart goes... my bull heart will go on.)
+[End]`;
+
+  return {
+    zh: {
+      title: "鐵達尼級股災不沉！My Heart Will Go On (Céline Dion 99 BPM 史詩凱爾特交響抒情神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI史詩交響抒情】《鐵達尼級股災不沉！My Heart Will Go On》｜致敬 Céline Dion 99 BPM 鑽石手催淚神曲`,
+        `《我的多頭之心永遠不斷線！》｜「不管多近、多遠，套在山頂或深淵！」愛爾蘭哨笛×鐵肺升Key大合唱`,
+        `冰山級崩盤都撞不沉我的帳戶！🚢💎 致敬〈My Heart Will Go On〉《鐵達尼號》史詩股海改編神曲！`
+      ],
+      ytDesc: `🚢💎「不管多近、多遠，套在山頂或深淵！(Near, far, wherever you are!) 我都相信我的多頭之心永遠不斷線！(My bull heart will go on!)」
+致敬 Céline Dion 跨世紀史詩神曲〈My Heart Will Go On〉（電影《鐵達尼號》經典主題曲），這首《鐵達尼級股災不沉！》獻給所有在暴跌冰山風雪中抱緊 ${stockList}、不開過度槓桿、用紀律與耐心撐到翻紅破曉的鑽石手！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM E 大調標誌性愛爾蘭哨笛 (Tin Whistle) 開場 × 磅礴電影交響弦樂 × 尾段升 Key（A♭ 大調）核爆高潮
+• 史詩鐵肺女高音大合唱副歌：「${hookLineZh}」
+• 熬過冰山股災八連押走心交響說唱，唱出散戶最真實的堅持與重生！
+
+💬 你也曾撐過哪一場「鐵達尼級股災」最後迎來翻紅奇蹟嗎？留言區分享你的不沉傳說 🚢📈！
+
+#台股 #美股 #MyHeartWillGoOn #CelineDion #鐵達尼號 #鑽石手 #價值投資 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "鐵達尼級股災不沉！My Heart Will Go On (My Bull Heart Will Go On / 99 BPM Cinematic Power Ballad)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `My Bull Heart Will Go On (Celine Dion 'My Heart Will Go On' Stock Parody) | 99 BPM Cinematic Ballad`,
+        `"Near, Far, Wherever the Market May Fall!" 🚢💎 Titanic-Style Orchestral Anthem for Diamond Hands`,
+        `Unsinkable Through Iceberg Market Crashes! 📈🪈 Celine Dion-Inspired Investor Power Ballad`
+      ],
+      ytDesc: `🚢💎 "Near, far, wherever the market may fall—I believe that my bull heart will outlast it all!"
+Inspired by Céline Dion's legendary Titanic love theme "My Heart Will Go On", this 99 BPM cinematic orchestral power ballad celebrates disciplined diamond-hand investors sailing through iceberg-level market crashes with leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM E major modulating to A♭ major climax, iconic Irish tin whistle intro, sweeping symphonic strings & dramatic timpani
+• Soaring Powerhouse Diva Hook: "${hookLineEn}"
+• Paired with a heartfelt 8-bar cinematic orchestral rap verse about surviving margin-call storms!
+
+💬 Which brutal market crash felt like hitting an iceberg—and how did you survive it? Drop your story below 🚢📈!
+
+#MyHeartWillGoOn #CelineDion #Titanic #StockMarketParody #PowerBallad #DiamondHands #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildMLTRTakeMeToYourHeartPackage(p, bpm, flags) {
@@ -20269,6 +20457,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "celine-myheartwillgoon") {
+    return buildCelineMyHeartWillGoOnPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "mltr-takemetoyourheart") {
     return buildMLTRTakeMeToYourHeartPackage(p, bpm, {
       hasNvda,
@@ -21480,6 +21679,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "celine-myheartwillgoon": "ballad-emo",
   "mltr-takemetoyourheart": "ballad-emo",
   "blue-allrise": "epic-anthem",
   "m2m-dayyouwentaway": "jazz-chill",
