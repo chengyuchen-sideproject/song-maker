@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "S4VhjseWv80": {
+    title: "Sweetbox《Don't Push Me》110 BPM 古典嘻哈《月光奏鳴曲》× 別逼我砍倉！主力洗盤不交籌碼神曲",
+    bpm: 110,
+    preset: "sweetbox-dontpushme",
+    vibe: "標誌性 110 BPM C♯ 小調貝多芬《月光奏鳴曲》古典鋼琴與戲劇弦樂採樣 × 硬派 2000s 嘻哈鼓點與颯爽女聲爆發 × 經典反擊副歌（「別再逼我！Don't push me! 主力洗盤別想把我逼到臨界邊緣失控翻盤！絕不把好股籌碼便宜割在地板！」）× 抗衡深水洗盤八連押古典嘻哈說唱！",
+    dna: ["🎻 110 BPM C♯小調貝多芬《月光奏鳴曲》×古典嘻哈", "⚡ \"Don't Push Me!\" 別逼我砍倉×主力洗盤不交籌碼", "🛡️ 看穿假跌破與利空誘空×守住紀律低接加倉", "🎤 颯爽冷豔女聲副歌×硬核八連押交響饒舌"]
+  },
   "GxBSyx85Kp8": {
     title: "Usher ft. Lil Jon & Ludacris《Yeah!》105 BPM Crunk&B 派對神曲 × 漲停啦！全場喊 YEAH! OKAY!",
     bpm: 105,
@@ -685,6 +692,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "sweetbox-dontpushme": {
+    nameZh: "🎻 Sweetbox《Don't Push Me》風：110 BPM 古典嘻哈《月光奏鳴曲》×「別逼我砍倉！不交籌碼」神曲 (110 BPM)",
+    defaultBpm: 110,
+    sunoStyleZh:
+      "2000s Classical Crossover Hip-Hop & Dramatic Orchestral Pop-Rap (Sweetbox 'Don't Push Me' sampling Beethoven's Moonlight Sonata style), {BPM} BPM, C# minor, haunting classical Moonlight Sonata piano arpeggios and sweeping dramatic violin strings fused with punchy 2000s boom-bap hip-hop drums and deep bass, fierce poised female Mandarin-English vocalist belting the defiant chorus ('別再逼我！Don't push me! 主力洗盤別想把我逼到臨界邊緣失控翻盤！') paired with a razor-sharp 110 BPM orchestral hip-hop rap verse",
+    sunoStyleEn:
+      "2000s Classical Crossover Hip-Hop & Dramatic Orchestral Pop-Rap (Sweetbox 'Don't Push Me' sampling Beethoven's Moonlight Sonata style), {BPM} BPM, C# minor, haunting classical Moonlight Sonata piano arpeggios and sweeping dramatic violin strings fused with punchy 2000s boom-bap hip-hop drums and deep bass, fierce poised female vocalist belting the defiant chorus ('Don't push me, 'cause I'm right on the edge—my shares are locked tight, you ain't getting them from me!') paired with a razor-sharp 110 BPM orchestral hip-hop rap verse",
+    sunoExclude: "goofy bubblegum pop, country twang, happy ukulele reggae, chaotic hyperpop, heavy death metal screaming",
+    dnaTags: ["🎻 110 BPM C♯小調貝多芬《月光奏鳴曲》×古典嘻哈", "⚡ \"Don't Push Me!\" 別逼我砍倉×主力洗盤不交籌碼", "🛡️ 看穿假跌破與利空誘空×守住紀律低接加倉", "🎤 颯爽冷豔女聲副歌×硬核八連押交響饒舌"]
+  },
   "usher-yeah": {
     nameZh: "🔥 Usher ft. Lil Jon & Ludacris《Yeah!》風：105 BPM Crunk&B 派對神曲 ×「漲停啦！全場喊 YEAH! OKAY!」神曲 (105 BPM)",
     defaultBpm: 105,
@@ -1669,8 +1686,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "usher-yeah",
-  bpm: 105,
+  preset: "sweetbox-dontpushme",
+  bpm: 110,
   topics: new Set([
     "tsmcExDivUsd",
     "taiex38633Twd33",
@@ -4702,6 +4719,175 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildSweetboxDontPushMePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "別再逼我！(Don't push me!) 主力洗盤別想把我逼到臨界邊緣失控翻盤！我正努力穩住呼吸絕不把好股籌碼便宜割在地板！別再逼我！(Don't push me!) 越想嚇我出場我越要冷靜抱牢看穿你全部手段！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Don't push me, 'cause I'm right on the edge! Trying not to lose my cool while whales raid the ledge! Don't push me when you're shaking the tree—my shares are locked tight, you ain't getting them from me!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Iconic 110 BPM C# Minor Beethoven Moonlight Sonata Piano & Punchy Hip-Hop Beat (${bpm} BPM)]
+[Dramatic Classical Violins + Crisp Boom-Bap Snare]
+(110 BPM C♯小調貝多芬《月光奏鳴曲》古典鋼琴遇上硬核嘻哈重鼓震撼響起...)
+(主力故意灌破支撐想逼我割肉？別再逼我，這張籌碼我絕不交出去！)
+
+[Verse 1: Haunting Classical Strings & Poised Rhythmic Female Vocals]
+[Fierce Female Vocalist - Sweetbox Style]
+月光奏鳴曲在盤中響起五檔委賣突然瘋狂往下倒
+主力刻意灌破支撐線想逼散戶停損把籌碼通通吐掉
+媒體利空標題滿天飛把恐慌氣氛炒到最高點發酵
+可我盯著基本面冷靜微笑這套老戲碼我早就看飽！
+
+[Pre-Chorus: Rising Dramatic Violins & Tight Snare Roll]
+[Female Vocalist]
+他們以為砸盤就能讓我慌亂交出籌碼認命
+卻不知道每根假跌破的下影線只讓我更加清醒！
+
+[Chorus: Iconic 110 BPM Classical Hip-Hop Defiant Pop-Rap Hook!]
+[Female Vocalist + Lush Dramatic Orchestra & Boom-Bap Drums]
+${hookLineZh}
+抱緊 ${stockList} 守住底線，主力洗盤再兇也別想讓我妥協！
+
+[Verse 2: Razor-Sharp 110 BPM Classical Hip-Hop 8-Bar Rap Feature!]
+[Rapper - Commanding 8-Bar Tight Rhyme over Moonlight Sonata & Violins]
+(Don't push me!) 貝多芬的琴鍵撞上重鼓節拍像極了多空對決的戰場
+主力上下刷洗故意製造恐慌想看散戶心態當場潰散慌張
+只要沒開過度融資槓桿就算短線劇震也傷不了我的心臟
+把目光鎖定 ${stockList} 的長線護城河不再被分時雜音牽著亂逛
+多少次在暴跌邊緣差點按出賣出鍵卻靠著紀律穩住方向
+每一次深水洗盤都是在把浮額清乾淨替主升段鋪平道路起航
+你越是兇狠砸盤試探我的底線我越是冷靜分批低接加倉
+等古典弦樂迎來高潮長紅噴出那天看我穩坐贏家寶座稱王！
+
+[Chorus: Full Classical Orchestra, Heavy Hip-Hop Groove & Defiant Peak!]
+[Female Vocalist + Layered Dramatic Harmonies]
+${hookLineZh}
+抱緊 ${stockList} 守住底線，主力洗盤再兇也別想讓我妥協！
+
+[Bridge: Dramatic Moonlight Sonata Piano & Solo Violin Breakdown]
+[Female Vocalist]
+Push me to the edge, I won't break, I won't bend! 月光琴聲裡守住最後防線絕不放棄
+熬過洗盤最暗的深夜，明天開盤就是屬於鑽石手的反擊奇蹟！
+
+[Final Chorus: Maximum Classical Hip-Hop Orchestral Finale!]
+[Female Vocalist + Full Symphonic Strings & Heavy Drums]
+${hookLineZh}
+死守 ${stockList} 反擊稱王—Don't push me, I won't let go!
+
+[Outro: Haunting Moonlight Sonata Piano Arpeggio Fade]
+(Don't push me... 越洗越穩，籌碼牢牢在手。)
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic 110 BPM C# Minor Beethoven Moonlight Sonata Piano & Punchy Hip-Hop Beat (${bpm} BPM)]
+[Dramatic Classical Violins + Crisp Boom-Bap Snare]
+(Beethoven's Moonlight Sonata colliding with hard-hitting 110 BPM boom-bap drums...)
+(Whales raiding the support line? Don't push me—my diamond hands aren't folding!)
+
+[Verse 1: Haunting Classical Strings & Poised Rhythmic Female Vocals]
+[Fierce Female Vocalist - Sweetbox Style]
+Moonlight Sonata playing cold as red bars flood the morning screen
+Market makers slamming bids to make the whole floor turn obscene
+Headlines screaming panic loud to force my finger on the sell
+I've seen this classic shakeout script—I know the game too well!
+
+[Pre-Chorus: Rising Dramatic Violins & Tight Snare Roll]
+[Female Vocalist]
+They think a sudden drop will make me panic and fold
+Every fakeout wick just makes my diamond hands more bold!
+
+[Chorus: Iconic 110 BPM Classical Hip-Hop Defiant Pop-Rap Hook!]
+[Female Vocalist + Lush Dramatic Orchestra & Boom-Bap Drums]
+${hookLineEn}
+Locked into ${stockListEn} through the shakeout storm—holding my ground!
+
+[Verse 2: Razor-Sharp 110 BPM Classical Hip-Hop 8-Bar Rap Feature!]
+[Rapper - Commanding 8-Bar Tight Rhyme over Moonlight Sonata & Violins]
+(Don't push me!) Beethoven piano collides with one-ten boom-bap on the tape
+Whales driving price below support watching fragile hands escape
+No reckless margin on my books so they can't trigger forced defeat
+Holding steady in ${stockListEn} while panic floods the street
+Every wicked stop-loss sweep just clears the weak hands out of line
+Setting up the cleaner launch when real earnings start to shine
+Push harder on the downside and I quietly scale in more
+When the violins swell green, I'm still standing on the floor!
+
+[Chorus: Full Classical Orchestra, Heavy Hip-Hop Groove & Defiant Peak!]
+[Female Vocalist + Layered Dramatic Harmonies]
+${hookLineEn}
+Locked into ${stockListEn} through the shakeout storm—holding my ground!
+
+[Bridge: Dramatic Moonlight Sonata Piano & Solo Violin Breakdown]
+[Female Vocalist]
+Push me to the edge, I won't crack, I won't flee
+Discipline and patience hold the crown for me!
+
+[Final Chorus: Maximum Classical Hip-Hop Orchestral Finale!]
+[Female Vocalist + Full Symphonic Strings & Heavy Drums]
+${hookLineEn}
+Holding ${stockListEn} unbroken—Don't push me, I won't let go!
+
+[Outro: Haunting Moonlight Sonata Piano Arpeggio Fade]
+(Don't push me... calm mind, unshakable shares.)
+[End]`;
+
+  return {
+    zh: {
+      title: "別逼我砍倉！Don't Push Me (Sweetbox 110 BPM 古典嘻哈《月光奏鳴曲》反洗盤神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI古典嘻哈】《別逼我砍倉！Don't Push Me》｜致敬 Sweetbox《月光奏鳴曲》110 BPM 反洗盤神曲`,
+        `《主力洗盤別再逼我！》｜「絕不把好股籌碼便宜割在地板！」貝多芬琴聲×硬核嘻哈反擊神曲`,
+        `假跌破想騙走我的籌碼？🎻⚡ 致敬〈Don't Push Me〉古典交響嘻哈股海神曲！`
+      ],
+      ytDesc: `🎻⚡「別再逼我！(Don't push me!) 主力洗盤別想把我逼到臨界邊緣失控翻盤！絕不把好股籌碼便宜割在地板！」
+致敬古典嘻哈傳奇 Sweetbox 採樣貝多芬《月光奏鳴曲》神曲〈Don't Push Me〉，這首 110 BPM 古典交響饒舌獻給所有在 ${stockList} 深水洗盤與假跌破中看穿主力套路、絕不交出籌碼的冷靜贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM C♯ 小調貝多芬《月光奏鳴曲》鋼琴分解和弦 × 戲劇交響小提琴 × 硬派 2000s Boom-Bap 鼓組
+• 颯爽冷豔女聲反擊副歌：「${hookLineZh}」
+• 抗衡深水洗盤八連押古典嘻哈說唱，越洗越穩、靜待長紅噴出稱王！
+
+💬 你曾死守哪一檔股票「差點被主力洗出場，最後咬牙抱住反而大賺」？留言區分享 🎻📈！
+
+#台股 #美股 #DontPushMe #Sweetbox #月光奏鳴曲 #反洗盤 #籌碼戰 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "別逼我砍倉！Don't Push Me (Don't Shake Me Out / 110 BPM Classical Hip-Hop Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Don't Shake Me Out (Sweetbox 'Don't Push Me' Stock Parody) | 110 BPM Classical Hip-Hop`,
+        `"Don't Push Me—My Shares Are Locked Tight!" 🎻⚡ Moonlight Sonata Boom-Bap Anti-Shakeout Anthem`,
+        `Beethoven Meets Wall Street! 📈🎹 Sweetbox-Inspired Classical Hip-Hop Diamond-Hands Track`
+      ],
+      ytDesc: `🎻⚡ "Don't push me, 'cause I'm right on the edge—my shares are locked tight, you ain't getting them from me!"
+Inspired by Sweetbox's legendary classical-hip-hop crossover "Don't Push Me" (sampling Beethoven's Moonlight Sonata), this 110 BPM orchestral boom-bap anthem celebrates resisting brutal shakeouts and holding strong in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM C# minor Moonlight Sonata piano arpeggios, dramatic violins & punchy 2000s boom-bap drums
+• Fierce Defiant Female Hook: "${hookLineEn}"
+• Paired with a razor-sharp 8-bar classical hip-hop rap verse on surviving fakeouts without leverage!
+
+💬 Which brutal shakeout almost got you to sell right before a massive rally? Drop the ticker below 🎻📈!
+
+#DontPushMe #Sweetbox #MoonlightSonata #ClassicalHipHop #StockMarketParody #DiamondHands #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildUsherYeahPackage(p, bpm, flags) {
@@ -21563,6 +21749,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "sweetbox-dontpushme") {
+    return buildSweetboxDontPushMePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "usher-yeah") {
     return buildUsherYeahPackage(p, bpm, {
       hasNvda,
@@ -22851,6 +23048,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "sweetbox-dontpushme": "epic-anthem",
   "usher-yeah": "dark-club",
   "zhoushen-justonelastdance": "ballad-emo",
   "avril-innocence": "ballad-emo",
