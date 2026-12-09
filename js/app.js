@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "vEY_mg2y-rg": {
+    title: "周深 × Sarah Connor《Just One Last Dance》124 BPM 天籟抒情 R&B × 最後一支舞！優雅停利落袋為安神曲",
+    bpm: 124,
+    preset: "zhoushen-justonelastdance",
+    vibe: "標誌性 124 BPM（62 Half-Time）B 小調深情鋼琴、電影感澎湃弦樂與周深空靈天籟假音爆發（致敬 Sarah Connor 經典情歌 Live 版）× 優雅停利副歌（「再跳最後一支舞吧！Just one last dance! 趁高檔量能還沒完全轉淡，別貪最後一口魚尾肉，優雅停利轉身把現金落袋為安！」）× 高手停利紀律八連押抒情 R&B 說唱！",
+    dna: ["💃 124 BPM B小調空靈天籟假音×電影交響弦樂 R&B", "✨ \"Just One Last Dance!\" 派對熄燈前最後一支舞", "💰 不貪魚尾肉×高檔優雅停利落袋為安", "🎤 周深空靈高音神演繹×絲滑八連押抒情說唱"]
+  },
   "hFlJZKrG2Uw": {
     title: "Avril Lavigne《Innocence》138 BPM 鋼琴弦樂抒情搖滾 × 新手的純真！找回不貪心複利初心神曲",
     bpm: 138,
@@ -671,6 +678,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "zhoushen-justonelastdance": {
+    nameZh: "💃 周深 × Sarah Connor《Just One Last Dance》風：124 BPM 天籟抒情 R&B ×「最後一支舞！優雅停利」神曲 (124 BPM)",
+    defaultBpm: 124,
+    sunoStyleZh:
+      "Ethereal Cinematic Pop-R&B Power Ballad (Zhou Shen live cover of Sarah Connor 'Just One Last Dance' style), {BPM} BPM (62 half-time waltz sway), B minor, tender resonant piano, lush weeping orchestral strings, smooth slow-jam R&B drum groove, breathtaking angelic countertenor Mandarin-English vocals soaring effortlessly into heavenly falsetto on the bittersweet chorus ('再跳最後一支舞吧！Just one last dance! 優雅停利轉身把現金落袋為安！') paired with a silky melodic R&B rap verse",
+    sunoStyleEn:
+      "Ethereal Cinematic Pop-R&B Power Ballad (Zhou Shen live cover of Sarah Connor 'Just One Last Dance' style), {BPM} BPM (62 half-time waltz sway), B minor, tender resonant piano, lush weeping orchestral strings, smooth slow-jam R&B drum groove, breathtaking angelic countertenor vocals soaring effortlessly into heavenly falsetto on the bittersweet chorus ('Just one last dance before we take the gain—lock the profits in and walk away!') paired with a silky melodic R&B rap verse",
+    sunoExclude: "heavy distorted metal, harsh screaming, fast chaotic EDM, aggressive hardstyle, goofy comedy",
+    dnaTags: ["💃 124 BPM B小調空靈天籟假音×電影交響弦樂 R&B", "✨ \"Just One Last Dance!\" 派對熄燈前最後一支舞", "💰 不貪魚尾肉×高檔優雅停利落袋為安", "🎤 周深空靈高音神演繹×絲滑八連押抒情說唱"]
+  },
   "avril-innocence": {
     nameZh: "✨ Avril Lavigne《Innocence》風：138 BPM 鋼琴弦樂抒情搖滾 ×「新手的純真！回歸複利初心」神曲 (138 BPM)",
     defaultBpm: 138,
@@ -1635,8 +1652,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "avril-innocence",
-  bpm: 138,
+  preset: "zhoushen-justonelastdance",
+  bpm: 124,
   topics: new Set([
     "tsmcExDivUsd",
     "taiex38633Twd33",
@@ -4668,6 +4685,175 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildZhouShenJustOneLastDancePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "再跳最後一支舞吧！(Just one last dance!) 在多頭派對熄燈前把這段獲利跳得燦爛！趁高檔量能還沒完全轉淡，別貪最後一口魚尾肉讓帳面回吐遺憾！再跳最後一支舞吧，優雅停利轉身把現金落袋為安！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Just one last dance before we take the gain! Before the bull-run music fades into the pouring rain! Don't get greedy for the final tick—lock the profits in while the bids are thick! Just one last dance, then walk away with cash in hand!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Ethereal 124 BPM (62 Half-Time) B Minor Piano & Sweeping Cinematic Strings (${bpm} BPM)]
+[Angelic Countertenor Soft Vocals]
+(124 BPM B小調深情鋼琴與電影交響弦樂優雅流淌，空靈天籟聲線緩緩響起...)
+(牛市派對最燦爛的時刻，跳完這最後一支舞，我們優雅停利、落袋為安！)
+
+[Verse 1: Intimate Piano & Silky Soulful R&B Countertenor Vocals]
+[Countertenor Vocalist - Zhou Shen Style]
+我們曾在大盤起漲的黎明並肩把主升段擁抱
+看著帳面紅字一路狂奔把所有空頭雜音甩掉
+如今高檔爆出長上影線提醒我盛宴終將散場退潮
+在離場按鍵按下之前讓我們再為這波行情輕輕舞蹈！
+
+[Pre-Chorus: Swelling Orchestral Strings & Smooth R&B Groove]
+[Countertenor Vocalist]
+我知道曲終人散以前，市場總愛讓人沉醉在暴漲的夢境
+唯有懂得在掌聲最響時離場，才算守住這場勝利的清醒！
+
+[Chorus: Soaring 124 BPM Half-Time Heavenly Falsetto Power Ballad Hook!]
+[Countertenor Vocalist + Lush Symphonic Strings & R&B Beat]
+${hookLineZh}
+謝謝 ${stockList} 陪我走過這段璀璨，把最美的獲利留在帳戶裡面！
+
+[Verse 2: Silky 124 BPM Half-Time Melodic R&B 8-Bar Rap Feature!]
+[Rapper - Smooth 8-Bar Tight Rhyme over Emotional Strings & R&B Beat]
+(Just one last dance!) 會買的只是徒弟懂得優雅停利的才是真正高手
+高檔爆量留上影線其實早就給了我們離場的溫柔藉口
+多少人曾經帳面翻倍卻因為貪心魚尾最後跌落高樓
+我笑著把 ${stockList} 分批獲利了結不再被盤面情緒牽走
+紙上富貴再美都只是幻影唯有現金進袋才算真正足夠
+看穿莊家拉高出貨的節奏把這波豐收寫進帳戶裡頭
+告別這段完美波段絕不戀戰識破高檔誘多每場陰謀
+等下一次回檔支撐浮現我再帶著滿手現金優雅搶籌！
+
+[Chorus: Full Cinematic Orchestra, R&B Groove & Heavenly High-Note Peak!]
+[Countertenor Vocalist + Layered Angelic Harmonies]
+${hookLineZh}
+謝謝 ${stockList} 陪我走過這段璀璨，把最美的獲利留在帳戶裡面！
+
+[Bridge: Breathtaking Angelic Falsetto Climax & Sweeping Strings]
+[Countertenor Vocalist - Ethereal Soaring Belt]
+Before we say goodbye, let the green candles shine one more time! 謝謝你陪我走過這段璀璨主升曲線
+在最美的高點優雅謝幕轉身，把最棒的獲利記憶永遠留在心間！
+
+[Final Chorus: Maximum Ethereal Live-Concert Power Ballad Finale!]
+[Countertenor Vocalist + Full Orchestra & Reverb Tail]
+${hookLineZh}
+優雅停利 ${stockList}—Just one last dance, before we take the gain!
+
+[Outro: Tender Piano Arpeggio & Fading Angelic Falsetto]
+(Just one last dance... 優雅轉身，落袋為安。)
+[End]`;
+
+  const lyricsEn = `[Intro: Ethereal 124 BPM (62 Half-Time) B Minor Piano & Sweeping Cinematic Strings (${bpm} BPM)]
+[Angelic Countertenor Soft Vocals]
+(B minor grand piano and sweeping strings rising into a heavenly vocal hum...)
+(Before the bull-run chandelier dims—just one last dance, then lock in the win!)
+
+[Verse 1: Intimate Piano & Silky Soulful R&B Countertenor Vocals]
+[Countertenor Vocalist - Zhou Shen Style]
+We rode the breakout from the bottom when nobody believed the trend
+Watched the green candles climb so high we hoped it wouldn't end
+Now the volume spikes with upper wicks beneath the ceiling light
+So hold me close on this final wave before we say goodnight!
+
+[Pre-Chorus: Swelling Orchestral Strings & Smooth R&B Groove]
+[Countertenor Vocalist]
+I know the crowd still wants to chase the very final peak
+But knowing when to bow and leave is strength, not being weak!
+
+[Chorus: Soaring 124 BPM Half-Time Heavenly Falsetto Power Ballad Hook!]
+[Countertenor Vocalist + Lush Symphonic Strings & R&B Beat]
+${hookLineEn}
+Grateful for ${stockListEn} on this golden run—bowing out gracefully with the battle won!
+
+[Verse 2: Silky 124 BPM Half-Time Melodic R&B 8-Bar Rap Feature!]
+[Rapper - Smooth 8-Bar Tight Rhyme over Emotional Strings & R&B Beat]
+(Just one last dance!) Anybody can buy a rally, only pros know when to sell
+Before the euphoria cracks and rings the reversal warning bell
+Seen too many paper fortunes vanish waiting for one more dime
+So I'm trimming ${stockListEn} gracefully right on disciplined time
+No regrets if it runs a little higher after I step off the floor
+Realized cash in the account beats hollow screenshots at the door
+Thankful for the ride we shared through every breakout night
+Taking profits with a smile while the chandelier's still bright!
+
+[Chorus: Full Cinematic Orchestra, R&B Groove & Heavenly High-Note Peak!]
+[Countertenor Vocalist + Layered Angelic Harmonies]
+${hookLineEn}
+Grateful for ${stockListEn} on this golden run—bowing out gracefully with the battle won!
+
+[Bridge: Breathtaking Angelic Falsetto Climax & Sweeping Strings]
+[Countertenor Vocalist - Ethereal Soaring Belt]
+Before we say goodbye, let the final green candle gleam
+Step off the floor a winner and wake up living the dream!
+
+[Final Chorus: Maximum Ethereal Live-Concert Power Ballad Finale!]
+[Countertenor Vocalist + Full Orchestra & Reverb Tail]
+${hookLineEn}
+Locking gains on ${stockListEn}—Just one last dance, before we say goodbye!
+
+[Outro: Tender Piano Arpeggio & Fading Angelic Falsetto]
+(Just one last dance... calm exit, cash in hand.)
+[End]`;
+
+  return {
+    zh: {
+      title: "最後一支舞！Just One Last Dance (周深 × Sarah Connor 124 BPM 天籟優雅停利神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI天籟抒情R&B】《最後一支舞！Just One Last Dance》｜致敬周深 × Sarah Connor 124 BPM 優雅停利神曲`,
+        `《再跳最後一支舞吧！》｜「會買的是徒弟，懂得停利的才是高手！」空靈假音×不貪魚尾落袋為安`,
+        `派對熄燈前優雅轉身！💃💰 致敬周深〈Just One Last Dance〉最美獲利了結神曲！`
+      ],
+      ytDesc: `💃💰「再跳最後一支舞吧！(Just one last dance!) 趁高檔量能還沒完全轉淡，別貪最後一口魚尾肉，優雅停利轉身把現金落袋為安！」
+致敬周深驚豔全場的 Live 天籟演繹 × Sarah Connor 經典抒情 R&B〈Just One Last Dance〉，這首 124 BPM（62 Half-Time）空靈交響抒情曲獻給所有在 ${stockList} 主升段大豐收後、懂得克制貪念、在最美高點優雅獲利了結的成熟贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM（62 Half-Time）B 小調深情鋼琴 × 電影感澎湃弦樂 × 絲滑慢節奏 R&B 鼓組
+• 空靈天籟假音爆發副歌：「${hookLineZh}」
+• 停利紀律八連押絲滑抒情說唱，唱出「紙上富貴不如落袋為安」的最高操盤智慧！
+
+💬 你最得意的一次「優雅賣在相對高點、成功避開大回檔」是哪一檔股票？留言區分享你的最後一支舞 💃📈！
+
+#台股 #美股 #JustOneLastDance #周深 #SarahConnor #獲利了結 #停利 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "最後一支舞！Just One Last Dance (One Last Dance to Take Profits / 124 BPM Ethereal R&B Ballad)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `One Last Dance to Take Profits (Zhou Shen / Sarah Connor 'Just One Last Dance' Parody) | 124 BPM R&B`,
+        `"Just One Last Dance Before We Take the Gain!" 💃💰 Ethereal Power Ballad for Disciplined Exits`,
+        `Knowing When to Bow Out on Top! 📈🎻 Heavenly Countertenor R&B Anthem for Locking In Profits`
+      ],
+      ytDesc: `💃💰 "Just one last dance before we take the gain—lock the profits in while the bids are thick!"
+Inspired by Zhou Shen's breathtaking live rendition of Sarah Connor's classic "Just One Last Dance", this 124 BPM (62 half-time) ethereal R&B power ballad celebrates the art of disciplined profit-taking in leaders like ${stockListEn} before the party lights go out!
+
+🎧 Track Highlights:
+• ${bpm} BPM (62 half-time) B minor tender piano, lush sweeping orchestral strings & silky slow-jam R&B drums
+• Angelic Countertenor Falsetto Hook: "${hookLineEn}"
+• Paired with a smooth 8-bar melodic R&B rap verse on why realized gains beat hollow screenshots!
+
+💬 What's the cleanest profit-taking exit you've ever executed right before a pullback? Drop the ticker below 💃📈!
+
+#JustOneLastDance #ZhouShen #SarahConnor #StockMarketParody #ProfitTaking #TradingDiscipline #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildAvrilInnocencePackage(p, bpm, flags) {
@@ -21191,6 +21377,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "zhoushen-justonelastdance") {
+    return buildZhouShenJustOneLastDancePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "avril-innocence") {
     return buildAvrilInnocencePackage(p, bpm, {
       hasNvda,
@@ -22457,6 +22654,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "zhoushen-justonelastdance": "ballad-emo",
   "avril-innocence": "ballad-emo",
   "maria-burning": "ballad-emo",
   "queen-wewillrockyou": "punk-rock",
