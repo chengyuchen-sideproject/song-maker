@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "RgKAFK5djSk": {
+    title: "Wiz Khalifa ft. Charlie Puth《See You Again》80 BPM 催淚鋼琴嘻哈 × 山頂再見！好久不見紅K老友",
+    bpm: 80,
+    preset: "wiz-seeyouagain",
+    vibe: "標誌性 80 BPM B♭ 大調催淚原聲鋼琴、溫暖交響弦樂、Charlie Puth 招牌穿透假音副歌與 Wiz Khalifa 走心旋律嘻哈說唱 × 史詩重逢副歌（「好久不見了我的紅K老友！It's been a long day without you, my friend! 等我們再次相見在歷史新高路口，我會把熬過熊市的故事從頭說到尾不保留！」）× 熬過漫長寒冬八連押催淚鋼琴說唱！",
+    dna: ["🎹 80 BPM B♭大調催淚原聲鋼琴×史詩弦樂嘻哈", "🌅 \"When I See You Again!\" 歷史新高山頂再見", "🤝 熬過漫長熊市寒冬×重逢主升段紅K老友", "🎤 Charlie Puth 穿透假音副歌×Wiz 走心八連押說唱"]
+  },
   "r_OOdAGhTmk": {
     title: "Katie Sky《Monsters》88 BPM 治癒系英倫民謠 × 我看見你的心魔！當你的股海燈塔神曲",
     bpm: 88,
@@ -713,6 +720,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "wiz-seeyouagain": {
+    nameZh: "🌅 Wiz Khalifa ft. Charlie Puth《See You Again》風：80 BPM 催淚鋼琴嘻哈 ×「山頂再見！好久不見紅K老友」神曲 (80 BPM)",
+    defaultBpm: 80,
+    sunoStyleZh:
+      "Emotional Cinematic Piano Hip-Hop & Pop-Rap Tribute Ballad (Wiz Khalifa feat. Charlie Puth 'See You Again' style), {BPM} BPM, Bb major, iconic heartfelt grand piano chord progression, warm sweeping orchestral strings, crisp emotional 80 BPM hip-hop drums, soaring tender male falsetto Mandarin-English hook ('好久不見了我的紅K老友！It's been a long day without you, my friend! When I see you again!') paired with sincere laid-back melodic hip-hop rap verses",
+    sunoStyleEn:
+      "Emotional Cinematic Piano Hip-Hop & Pop-Rap Tribute Ballad (Wiz Khalifa feat. Charlie Puth 'See You Again' style), {BPM} BPM, Bb major, iconic heartfelt grand piano chord progression, warm sweeping orchestral strings, crisp emotional 80 BPM hip-hop drums, soaring tender male falsetto hook ('It's been a long bear run without you, my green friend—I'll tell you all about it when I see you green again!') paired with sincere laid-back melodic hip-hop rap verses",
+    sunoExclude: "heavy distorted metal, aggressive screaming, fast chaotic EDM, harsh dubstep, goofy comedy novelty",
+    dnaTags: ["🎹 80 BPM B♭大調催淚原聲鋼琴×史詩弦樂嘻哈", "🌅 \"When I See You Again!\" 歷史新高山頂再見", "🤝 熬過漫長熊市寒冬×重逢主升段紅K老友", "🎤 Charlie Puth 穿透假音副歌×Wiz 走心八連押說唱"]
+  },
   "katiesky-monsters": {
     nameZh: "🏮 Katie Sky《Monsters》風：88 BPM 治癒系英倫民謠 ×「我看見你的心魔！股海燈塔」暖心神曲 (88 BPM)",
     defaultBpm: 88,
@@ -1737,8 +1754,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "katiesky-monsters",
-  bpm: 88,
+  preset: "wiz-seeyouagain",
+  bpm: 80,
   topics: new Set([
     "tsmcExDivUsd",
     "taiex38633Twd33",
@@ -4770,6 +4787,173 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildWizSeeYouAgainPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "好久不見了我的紅K老友！(It's been a long day without you, my friend!) 沒有主升段的日子走了好遠好久！等我們再次相見在歷史新高路口，(When I see you again!) 我會把熬過熊市的故事從頭說到尾不保留！Oh-oh-oh-oh!";
+  const hookLineEn =
+    currentState.customHook ||
+    "It's been a long bear run without you, my green friend! And I'll tell you all about it when we hit new highs again! We've come a long way from where the bottom began—oh, I'll tell you all about it when I see you green again! Oh-oh-oh-oh!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Iconic 80 BPM Bb Major Heartfelt Grand Piano & Warm Strings (${bpm} BPM)]
+[Soaring Male Falsetto Vocalist - Charlie Puth Style]
+(80 BPM B♭大調催淚原聲鋼琴緩緩落下...)
+(好久不見了，歷史新高與主升段老友！熬過熊市，我們終將在山頂再見！)
+
+[Chorus: Iconic 80 BPM Emotional Falsetto Piano Ballad Hook!]
+[Male Falsetto Vocalist + Lush Strings]
+${hookLineZh}
+
+[Verse 1: Laid-Back Heartfelt 80 BPM Hip-Hop Flow]
+[Male Rapper - Wiz Khalifa Style]
+還記得當初我們一起從起漲點並肩啟航
+誰能想到熊市岔路把你我分開在兩個方向
+每次打開自選股清單總會想起那段輝煌
+我知道只要守住初心終究會在山頂再次碰上！
+
+[Pre-Chorus: Swelling Piano & Warm Orchestral Lift]
+[Male Falsetto Vocalist]
+我們從寂靜的低谷走來，一路扛過風雨沒有走散
+當多頭的引擎再次轟鳴，這條複利長路終將圓滿！
+
+[Chorus: Full Piano, Crisp 80 BPM Hip-Hop Drums & Falsetto Peak!]
+[Male Falsetto Vocalist + Layered Harmonies]
+${hookLineZh}
+帶著 ${stockList} 穿越漫長黑夜，直到我們在歷史新高再次相見！
+
+[Verse 2: Sincere 80 BPM Piano Hip-Hop 8-Bar Rap Feature!]
+[Male Rapper - Heartfelt 8-Bar Tight Rhyme over Grand Piano & Strings]
+(Yeah, uh!) 曾經滿手紅字意氣風發以為牛市永遠不會老
+直到大盤急轉直下把所有浮躁跟驕傲全都洗掉
+身邊的戰友一個接一個砍在阿呆谷轉身逃跑
+只有真正懂價值的兄弟留在場上抱緊 ${stockList} 不動搖
+把每一份財報當成地圖在漫長寒冬裡默默煎熬
+不開過度槓桿才能把僅存的現金籌碼當成珍寶
+時間是最忠誠的朋友總在絕望盡頭亮起轉折訊號
+等下一次新高重逢那天我們舉杯對著山頂微笑！
+
+[Bridge: Soaring Charlie Puth-Style Falsetto High-Note Climax!]
+[Male Falsetto Vocalist + Full Sweeping Strings]
+So let the light guide your way! 記住這份並肩作戰的溫暖記憶
+下一個歷史新高我們一定會見證奇蹟！(Oh-oh-oh-oh!)
+
+[Final Chorus: Maximum Emotional Piano-Hip-Hop Sing-Along Finale!]
+[Male Falsetto Vocalist + Full Orchestra & Crowd Choir]
+${hookLineZh}
+長抱 ${stockList} 終將重逢—When I see you again!
+
+[Outro: Tender Grand Piano Solo & Soft Falsetto Fade]
+(When I see you again... 歷史新高路口，不見不散。)
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic 80 BPM Bb Major Heartfelt Grand Piano & Warm Strings (${bpm} BPM)]
+[Soaring Male Falsetto Vocalist - Charlie Puth Style]
+(80 BPM Bb major emotional grand piano chords ringing warmly...)
+(It's been a long bear market without you, my green friend!)
+
+[Chorus: Iconic 80 BPM Emotional Falsetto Piano Ballad Hook!]
+[Male Falsetto Vocalist + Lush Strings]
+${hookLineEn}
+
+[Verse 1: Laid-Back Heartfelt 80 BPM Hip-Hop Flow]
+[Male Rapper - Wiz Khalifa Style]
+How could we forget the rallies when we stood side by side
+Riding every breakout candle with conviction and with pride
+Then a bear-market fork split the highway into two
+Now I'm holding steady till the green road leads back to you!
+
+[Pre-Chorus: Swelling Piano & Warm Orchestral Lift]
+[Male Falsetto Vocalist]
+We've come so far from the quiet bottom floor
+And when the bull engine roars, we'll meet at the top once more!
+
+[Chorus: Full Piano, Crisp 80 BPM Hip-Hop Drums & Falsetto Peak!]
+[Male Falsetto Vocalist + Layered Harmonies]
+${hookLineEn}
+Holding ${stockListEn} down the long road—waiting for the green sunrise!
+
+[Verse 2: Sincere 80 BPM Piano Hip-Hop 8-Bar Rap Feature!]
+[Male Rapper - Heartfelt 8-Bar Tight Rhyme over Grand Piano & Strings]
+(Yeah, uh!) First we both go out our way and the market vibe is strong
+What's small turned to a fortune when we stayed patient for the long
+Then the winter drawdown hit and washed the hype right off the street
+Half the crowd jumped off the road and accepted quick defeat
+Kept my faith in ${stockListEn} while the storm clouds rolled across
+No leverage traps, just cash-flow strength turning every dip to boss
+Every scar along the journey taught us how to hold the line
+When the breakout hits all-time highs, watch our diamond patience shine!
+
+[Bridge: Soaring Charlie Puth-Style Falsetto High-Note Climax!]
+[Male Falsetto Vocalist + Full Sweeping Strings]
+So let the light guide your way, hold every lesson till the day
+Every storm clears out the sky and brings the bull run back to stay!
+
+[Final Chorus: Maximum Emotional Piano-Hip-Hop Sing-Along Finale!]
+[Male Falsetto Vocalist + Full Orchestra & Crowd Choir]
+${hookLineEn}
+Compounding ${stockListEn} all the way—When I see you green again!
+
+[Outro: Tender Grand Piano Solo & Soft Falsetto Fade]
+(When I see you again... right back at all-time highs.)
+[End]`;
+
+  return {
+    zh: {
+      title: "山頂再見！See You Again (Wiz Khalifa & Charlie Puth 80 BPM 催淚鋼琴嘻哈重逢神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI催淚鋼琴嘻哈】《山頂再見！See You Again》｜致敬 Wiz Khalifa & Charlie Puth 80 BPM 重逢神曲`,
+        `《好久不見了我的紅K老友！》｜「等我們再次相見在歷史新高路口！」鋼琴假音×走心嘻哈催淚大合唱`,
+        `獻給熬過漫長熊市、靜待新高的投資戰友！🌅🎹 致敬〈See You Again〉史詩股海改編！`
+      ],
+      ytDesc: `🌅🎹「好久不見了我的紅K老友！(It's been a long day without you, my friend!) 等我們再次相見在歷史新高路口，我會把熬過熊市的故事從頭說到尾不保留！」
+致敬《玩命關頭 7》史詩催淚神曲 Wiz Khalifa ft. Charlie Puth〈See You Again〉，這首 80 BPM 催淚鋼琴嘻哈獻給所有熬過熊市岔路、守住 ${stockList} 價值與紀律、靜待與歷史新高重逢的長線戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM B♭ 大調標誌性催淚原聲鋼琴 × 溫暖交響弦樂 × 80 BPM 俐落嘻哈鼓組
+• Charlie Puth 穿透假音大合唱副歌：「${hookLineZh}」
+• Wiz Khalifa 走心旋律八連押鋼琴說唱，寫給每個不棄不離的長期投資人！
+
+💬 你最想對哪一檔「好久沒創歷史新高、但你依然抱緊」的老友說一聲 See You Again？留言區點名 🌅📈！
+
+#台股 #美股 #SeeYouAgain #WizKhalifa #CharliePuth #歷史新高 #長期投資 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "山頂再見！See You Again (See You Green Again / 80 BPM Emotional Piano Hip-Hop)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `See You Green Again (Wiz Khalifa & Charlie Puth 'See You Again' Stock Parody) | 80 BPM Piano Rap`,
+        `"It's Been a Long Bear Run Without You, My Green Friend!" 🌅🎹 Emotional Investor Tribute Anthem`,
+        `Meeting Back at All-Time Highs! 📈🎻 Wiz Khalifa & Charlie Puth-Inspired Trading Ballad`
+      ],
+      ytDesc: `🌅🎹 "It's been a long bear run without you, my green friend—and I'll tell you all about it when we hit new highs again!"
+Inspired by Wiz Khalifa & Charlie Puth's immortal piano hip-hop anthem "See You Again", this 80 BPM emotional tribute celebrates holding through bear-market forks and waiting patiently for new highs in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM Bb major heartfelt grand piano chords, warm orchestral strings & crisp 80 BPM hip-hop drums
+• Soaring Falsetto Hook: "${hookLineEn}"
+• Paired with a sincere 8-bar melodic hip-hop verse about surviving winter drawdowns without reckless leverage!
+
+💬 Which long-term holding are you patiently waiting to greet back at all-time highs? Drop the ticker below 🌅📈!
+
+#SeeYouAgain #WizKhalifa #CharliePuth #StockMarketParody #PianoHipHop #LongTermInvesting #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildKatieSkyMonstersPackage(p, bpm, flags) {
@@ -22307,6 +22491,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "wiz-seeyouagain") {
+    return buildWizSeeYouAgainPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "katiesky-monsters") {
     return buildKatieSkyMonstersPackage(p, bpm, {
       hasNvda,
@@ -23639,6 +23834,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "wiz-seeyouagain": "ballad-emo",
   "katiesky-monsters": "ballad-emo",
   "alanwalker-thespectre": "dark-club",
   "fob-lightemup": "punk-rock",
