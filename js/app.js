@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "r_OOdAGhTmk": {
+    title: "Katie Sky《Monsters》88 BPM 治癒系英倫民謠 × 我看見你的心魔！當你的股海燈塔神曲",
+    bpm: 88,
+    preset: "katiesky-monsters",
+    vibe: "標誌性 88 BPM D♭ 大調溫暖木吉他指彈、治癒鋼琴和弦與溫柔清澈英倫女聲 × Katie Sky 暖心副歌（「我看見你的心魔，也懂你套牢的痛感！I see your monsters, I see your pain! 讓我當你的股海燈塔，照亮黑夜不再孤單！」）× 告別盯盤內耗八連押治癒系民謠說唱！",
+    dna: ["🎸 88 BPM D♭大調溫暖木吉他×治癒鋼琴民謠流行", "🏮 \"I'll Be Your Lighthouse!\" 當你的股海燈塔", "💛 趕走追高恐慌心魔×告別套牢內耗迎向翻紅", "🎤 清澈溫柔英倫女聲×暖心八連押治癒說唱"]
+  },
   "wJnBTPUQS5A": {
     title: "Alan Walker《The Spectre》128 BPM 賽博電音 EDM × 量化幽靈！We Live, We Love, We Lie 盤面神曲",
     bpm: 128,
@@ -706,6 +713,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "katiesky-monsters": {
+    nameZh: "🏮 Katie Sky《Monsters》風：88 BPM 治癒系英倫民謠 ×「我看見你的心魔！股海燈塔」暖心神曲 (88 BPM)",
+    defaultBpm: 88,
+    sunoStyleZh:
+      "Heartwarming British Indie Acoustic Folk-Pop Ballad (Katie Sky 'Monsters' style), {BPM} BPM, Db major, gentle strummed acoustic guitar, warm resonant piano chords, soft uplifting strings and tender snare pulse, clear comforting British female Mandarin-English vocalist singing the healing hook ('我看見你的心魔，也懂你套牢的痛感！讓我當你的股海燈塔，照亮黑夜不再孤單！') paired with a warm reflective acoustic rap verse",
+    sunoStyleEn:
+      "Heartwarming British Indie Acoustic Folk-Pop Ballad (Katie Sky 'Monsters' style), {BPM} BPM, Db major, gentle strummed acoustic guitar, warm resonant piano chords, soft uplifting strings and tender snare pulse, clear comforting British female vocalist singing the healing hook ('I see your monsters, I see your red-day pain—I'll be your lighthouse shining through the rain!') paired with a warm reflective acoustic rap verse",
+    sunoExclude: "heavy distorted metal, aggressive screaming, harsh club dubstep, chaotic hyperpop, dark horror industrial",
+    dnaTags: ["🎸 88 BPM D♭大調溫暖木吉他×治癒鋼琴民謠流行", "🏮 \"I'll Be Your Lighthouse!\" 當你的股海燈塔", "💛 趕走追高恐慌心魔×告別套牢內耗迎向翻紅", "🎤 清澈溫柔英倫女聲×暖心八連押治癒說唱"]
+  },
   "alanwalker-thespectre": {
     nameZh: "🎧 Alan Walker《The Spectre》風：128 BPM 賽博電音 EDM ×「量化幽靈！We Live, We Love, We Lie」神曲 (128 BPM)",
     defaultBpm: 128,
@@ -1720,8 +1737,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "alanwalker-thespectre",
-  bpm: 128,
+  preset: "katiesky-monsters",
+  bpm: 88,
   topics: new Set([
     "tsmcExDivUsd",
     "taiex38633Twd33",
@@ -4753,6 +4770,175 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildKatieSkyMonstersPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "我看見你的心魔，也懂你套牢的痛感！(I see your monsters, I see your pain!) 把你的焦慮交給我，我幫你把恐慌全驅散！讓我當你的股海燈塔，照亮黑夜不再孤單！(I'll be your lighthouse!) 就算熊市再漫長，總會等到翻紅的那天！";
+  const hookLineEn =
+    currentState.customHook ||
+    "I see your monsters, I see your red-day pain! Tell me your worries, I'll chase the fear away! I'll be your lighthouse shining through the pouring rain—when the market's dark and cold, I'll guide you green again!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Warm 88 BPM Db Major Acoustic Guitar Fingerpicking & Gentle Piano (${bpm} BPM)]
+[Tender Comforting British Female Vocals]
+(88 BPM D♭大調溫暖木吉他與治癒鋼琴緩緩響起...)
+(深夜看著綠色對帳單睡不著嗎？讓我當你的股海燈塔，陪你把心魔趕跑！)
+
+[Verse 1: Intimate Acoustic Guitar & Soothing Storytelling Female Vocals]
+[Female Vocalist - Katie Sky Style]
+你總是在關燈以後對著綠色對帳單默默苦笑
+心裡住著一隻叫追高殺低的怪獸害你睡不著
+每次大盤急殺都在孤單的黑夜裡反覆煎熬
+別害怕你不是一個人，讓我陪你把陰霾全趕跑！
+
+[Pre-Chorus: Warm Swelling Piano & Soft Uplifting Strings]
+[Female Vocalist]
+當你覺得帳戶灰暗、沒有勇氣把明天打開
+記得抬頭看看遠方，那盞守候紀律的燈火永遠都在！
+
+[Chorus: Heartwarming 88 BPM Indie Folk-Pop Healing Hook!]
+[Female Vocalist + Warm Acoustic Strums & Gentle Harmonies]
+${hookLineZh}
+慢慢調整腳步抱緊 ${stockList}，黑夜過去就會看見最暖的晨光！
+
+[Verse 2: Warm Reflective 88 BPM Acoustic Pop 8-Bar Rap Feature!]
+[Rapper - Gentle Comforting 8-Bar Tight Rhyme over Acoustic Guitar & Piano]
+(I see your monsters!) 每個交易者心底都藏著害怕賠光積蓄的那份慌張
+打開社群看別人天天曬對帳單心裡更覺得孤單受傷
+其實再厲害的高手也都曾經在股災夜裡迷失方向
+深呼吸把情緒放下重新檢視 ${stockList} 的基本面力量
+把過度槓桿關掉留好預備現金才能睡得安穩舒暢
+別跟心魔硬碰硬用分批布局把時間築成穩固城牆
+當你願意原諒過去的錯誤紀律就會成為最暖的陽光
+讓我當你的股海燈塔陪你穿過迷霧走向長紅遠方！
+
+[Chorus: Full Warm Strings, Acoustic Guitar & Comforting Sing-Along!]
+[Female Vocalist + Layered Healing Choir]
+${hookLineZh}
+慢慢調整腳步抱緊 ${stockList}，黑夜過去就會看見最暖的晨光！
+
+[Bridge: Tender Acoustic Guitar & Uplifting Vocal Harmony]
+[Female Vocalist]
+I'll be your lighthouse, I'll make it okay! 就算暴風雨再大也有燈火為你亮起
+放下內耗與自責，溫柔守住紀律終會迎來最美的長紅奇蹟！
+
+[Final Chorus: Maximum Warmth Indie Folk-Pop Finale!]
+[Female Vocalist + Full Acoustic Band & Strings]
+${hookLineZh}
+陪你穩守 ${stockList}—I'll be your lighthouse, I'll make it okay!
+
+[Outro: Soft Acoustic Guitar Chord & Warm Piano Fade]
+(I'll be your lighthouse... 一切都會好起來的。)
+[End]`;
+
+  const lyricsEn = `[Intro: Warm 88 BPM Db Major Acoustic Guitar Fingerpicking & Gentle Piano (${bpm} BPM)]
+[Tender Comforting British Female Vocals]
+(Warm Db major acoustic guitar and soft piano glowing gently...)
+(Wide awake staring at red candles? I'll be your lighthouse tonight!)
+
+[Verse 1: Intimate Acoustic Guitar & Soothing Storytelling Female Vocals]
+[Female Vocalist - Katie Sky Style]
+You're sitting wide awake at night staring at a falling chart
+Every shadow of a drawdown weighing heavy on your heart
+The monster of FOMO whispering you'll never make it back
+Take a breath and let my calm light pull you off that track!
+
+[Pre-Chorus: Warm Swelling Piano & Soft Uplifting Strings]
+[Female Vocalist]
+When the red sea rises high and you feel all alone
+Look toward the steady beam that leads your portfolio home!
+
+[Chorus: Heartwarming 88 BPM Indie Folk-Pop Healing Hook!]
+[Female Vocalist + Warm Acoustic Strums & Gentle Harmonies]
+${hookLineEn}
+Steady steps with ${stockListEn}—morning always follows night!
+
+[Verse 2: Warm Reflective 88 BPM Acoustic Pop 8-Bar Rap Feature!]
+[Rapper - Gentle Comforting 8-Bar Tight Rhyme over Acoustic Guitar & Piano]
+(I see your monsters!) Every trader fights a quiet battle underneath the screen
+Scrolling past loud bragging posts while wishing yours were green
+Even seasoned legends stumbled hard before they found their stride
+So drop the heavy leverage and let patience be your guide
+Anchor down in ${stockListEn} with a plan you can defend
+Keep cash ready on the side so dips become your friend
+Forgive the past mistakes, let discipline light up the night
+I'll be your lighthouse till your morning charts turn bright!
+
+[Chorus: Full Warm Strings, Acoustic Guitar & Comforting Sing-Along!]
+[Female Vocalist + Layered Healing Choir]
+${hookLineEn}
+Steady steps with ${stockListEn}—morning always follows night!
+
+[Bridge: Tender Acoustic Guitar & Uplifting Vocal Harmony]
+[Female Vocalist]
+I'll be your lighthouse, I'll make it okay—no storm can last forever
+Through every bear-market wave, we'll sail back green together!
+
+[Final Chorus: Maximum Warmth Indie Folk-Pop Finale!]
+[Female Vocalist + Full Acoustic Band & Strings]
+${hookLineEn}
+Sailing calm with ${stockListEn}—I'll be your lighthouse, I'll make it okay!
+
+[Outro: Soft Acoustic Guitar Chord & Warm Piano Fade]
+(I'll be your lighthouse... everything's gonna be okay.)
+[End]`;
+
+  return {
+    zh: {
+      title: "我看見你的心魔！Monsters (Katie Sky 88 BPM 治癒系股海燈塔暖心神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI治癒系民謠】《我看見你的心魔！Monsters》｜致敬 Katie Sky 88 BPM 股海燈塔暖心神曲`,
+        `《讓我當你的股海燈塔！》｜「我看見你的心魔，也懂你套牢的痛感！」溫暖木吉他×告別盯盤內耗`,
+        `送給每個深夜套牢睡不著的投資人 🏮💛 致敬〈Monsters〉最溫柔的股海治癒神曲！`
+      ],
+      ytDesc: `🏮💛「我看見你的心魔，也懂你套牢的痛感！(I see your monsters, I see your pain!) 讓我當你的股海燈塔，照亮黑夜不再孤單！」
+致敬英倫治癒系才女 Katie Sky 暖心神曲〈Monsters〉，這首 88 BPM 溫暖木吉他與鋼琴民謠獻給所有在熊市震盪裡焦慮失眠的投資人——放下槓桿與自責，慢慢回到 ${stockList} 的基本面與紀律，黑夜過去終會迎來晨光！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM D♭ 大調溫暖木吉他指彈 × 治癒系原聲鋼琴 × 柔和交響弦樂伴奏
+• 清澈溫柔英倫女聲暖心副歌：「${hookLineZh}」
+• 告別盯盤內耗八連押治癒說唱，給所有曾經受傷的散戶一個最溫柔的擁抱！
+
+💬 如果現在有一個朋友正因為套牢很焦慮，你會想對他說哪一句鼓勵的話？留言區點亮燈塔 🏮📈！
+
+#台股 #美股 #Monsters #KatieSky #股海燈塔 #治癒神曲 #價值投資 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "我看見你的心魔！Monsters (I'll Be Your Lighthouse / 88 BPM Healing Indie Folk-Pop)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `I'll Be Your Lighthouse (Katie Sky 'Monsters' Stock Parody) | 88 BPM Healing Indie Folk-Pop`,
+        `"I See Your Monsters, I See Your Red-Day Pain!" 🏮💛 Comforting Acoustic Anthem for Traders`,
+        `For Every Investor Awake at 3 AM! 📈🎸 Katie Sky-Inspired Market Healing Ballad`
+      ],
+      ytDesc: `🏮💛 "I see your monsters, I see your red-day pain—I'll be your lighthouse shining through the pouring rain!"
+Inspired by Katie Sky's heartwarming acoustic anthem "Monsters", this 88 BPM indie folk-pop ballad offers calm encouragement to every investor battling drawdown anxiety—reminding you to drop reckless leverage and rebuild steadily with leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM Db major gentle acoustic guitar, warm piano chords & comforting string harmonies
+• Tender Healing Female Hook: "${hookLineEn}"
+• Paired with a warm, reflective 8-bar acoustic rap verse on forgiving past trades and finding peace in discipline!
+
+💬 What's one calming reminder that helps you stay grounded during a red market week? Share it below 🏮📈!
+
+#Monsters #KatieSky #StockMarketParody #IndieFolkPop #TraderMentalHealth #LongTermInvesting #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildAlanWalkerTheSpectrePackage(p, bpm, flags) {
@@ -22121,6 +22307,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "katiesky-monsters") {
+    return buildKatieSkyMonstersPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "alanwalker-thespectre") {
     return buildAlanWalkerTheSpectrePackage(p, bpm, {
       hasNvda,
@@ -23442,6 +23639,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "katiesky-monsters": "ballad-emo",
   "alanwalker-thespectre": "dark-club",
   "fob-lightemup": "punk-rock",
   "sweetbox-dontpushme": "epic-anthem",
