@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "wJnBTPUQS5A": {
+    title: "Alan Walker《The Spectre》128 BPM 賽博電音 EDM × 量化幽靈！We Live, We Love, We Lie 盤面神曲",
+    bpm: 128,
+    preset: "alanwalker-thespectre",
+    vibe: "標誌性 128 BPM C♯ 小調魔性電音主旋律 Drop、賽博空靈合成器氛圍與 Alan Walker 傳奇「We live, we love, we lie!」迷因聖歌 × 電音大合唱副歌（「我們活著、我們愛著、我們卻說不追高！盤中幽靈演算法在五檔之間神出鬼沒呼嘯！戴上帽T穿過雜音風暴，在電音 Drop 裡迎來長紅破曉！」）× 識破高頻演算法八連押賽博電音說唱！",
+    dna: ["🎧 128 BPM C♯小調魔性電音 Lead Drop×賽博氛圍", "👻 \"We Live, We Love, We Lie!\" 量化幽靈盤面", "🧥 戴上帽T穿過高頻演算法迷霧×冷靜紀律出擊", "🎤 空靈電音男聲副歌×俐落八連押賽博說唱"]
+  },
   "LkIWmsP3c_s": {
     title: "Fall Out Boy《Light Em Up》152 BPM 體育館核爆搖滾 × 點火鎖漲停！K線看穿你在暗池搞什麼鬼",
     bpm: 152,
@@ -699,6 +706,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "alanwalker-thespectre": {
+    nameZh: "🎧 Alan Walker《The Spectre》風：128 BPM 賽博電音 EDM ×「量化幽靈！We Live, We Love, We Lie」神曲 (128 BPM)",
+    defaultBpm: 128,
+    sunoStyleZh:
+      "Euphoric Electro House & Cyberpunk Progressive EDM Anthem (Alan Walker 'The Spectre' style), {BPM} BPM, C# minor, atmospheric reverberant synth pads, hypnotic pitched lead synth melody drop, driving four-on-the-floor festival kick, crisp claps and risers, clear ethereal male Mandarin-English EDM vocalist singing the iconic hook ('我們活著、我們愛著、我們卻說不追高！We live, we love, we lie!') paired with a slick 128 BPM cyberpunk EDM rap verse",
+    sunoStyleEn:
+      "Euphoric Electro House & Cyberpunk Progressive EDM Anthem (Alan Walker 'The Spectre' style), {BPM} BPM, C# minor, atmospheric reverberant synth pads, hypnotic pitched lead synth melody drop, driving four-on-the-floor festival kick, crisp claps and risers, clear ethereal male EDM vocalist singing the iconic hook ('We live, we love, we lie—swore I wouldn't chase the green candle racing through the sky!') paired with a slick 128 BPM cyberpunk EDM rap verse",
+    sunoExclude: "slow acoustic folk ballad, country twang, heavy death metal screaming, sleepy jazz lounge",
+    dnaTags: ["🎧 128 BPM C♯小調魔性電音 Lead Drop×賽博氛圍", "👻 \"We Live, We Love, We Lie!\" 量化幽靈盤面", "🧥 戴上帽T穿過高頻演算法迷霧×冷靜紀律出擊", "🎤 空靈電音男聲副歌×俐落八連押賽博說唱"]
+  },
   "fob-lightemup": {
     nameZh: "🔥 Fall Out Boy《Light Em Up》風：152 BPM 體育館核爆搖滾 ×「點火鎖漲停！看穿暗池」戰歌 (152 BPM)",
     defaultBpm: 152,
@@ -1703,8 +1720,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "fob-lightemup",
-  bpm: 152,
+  preset: "alanwalker-thespectre",
+  bpm: 128,
   topics: new Set([
     "tsmcExDivUsd",
     "taiex38633Twd33",
@@ -4736,6 +4753,175 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAlanWalkerTheSpectrePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "我們活著、我們愛著、我們卻說不追高！(We live, we love, we lie!) 盤中幽靈演算法在五檔之間神出鬼沒呼嘯！你聽見我喊著漲停名字衝破雲霄？(Can you hear me?!) 戴上帽T穿過雜音風暴，在電音 Drop 裡迎來長紅破曉！";
+  const hookLineEn =
+    currentState.customHook ||
+    "We live, we love, we lie! Swore I wouldn't chase the green candle racing through the sky! Hello, hello, can you hear me as the breakout starts to fly?! Through the algo spectre fog—watch the bulls electrify!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Atmospheric 128 BPM C# Minor Cyberpunk Synth Pads & Hypnotic Pluck (${bpm} BPM)]
+[Ethereal Male EDM Vocals + Rising Snare Build]
+(128 BPM C♯小調賽博空靈合成器緩緩升起，魔性電音主旋律即將降臨...)
+(We live, we love, we lie! 戴上帽T，穿過演算法幽靈盤面！)
+
+[Verse 1: Atmospheric Reverb Piano & Clear Ethereal EDM Vocals]
+[Male EDM Vocalist - Alan Walker Style]
+哈囉哈囉你聽見我在深夜夜盤呼喊你的名字嗎在耳邊
+無形的演算法幽靈穿梭在每一根跳動閃爍的K線
+一秒拉升一秒急殺把人性貪婪恐懼全部考驗
+只有戴上冷靜面具的交易者才能看透迷霧終點！
+
+[Pre-Chorus: Rising Festival Snare Roll & Sweeping Synth Riser]
+[Male EDM Vocalist]
+空靈合成器堆疊把情緒推向臨界點不再慌張
+倒數三秒迎來電音核爆 Drop 看多頭強勢登場！(We live, we love, we lie!)
+
+[Chorus + Drop: Iconic 128 BPM Alan Walker Pitched Lead Synth Drop!]
+[Male EDM Vocalist + Euphoric Four-on-the-Floor Festival Drop]
+${hookLineZh}
+鎖定 ${stockList} 跟著魔性電音節拍起飛，把所有雜音徹底甩在身後！
+
+[Verse 2: Slick 128 BPM Cyberpunk Progressive EDM 8-Bar Rap Feature!]
+[Rapper - Crisp 8-Bar Tight Rhyme over Driving Electro House Beat]
+(We live, we love, we lie!) 踩著一百二十八拍賽博電音節奏眼神保持絕對冷靜
+高頻演算法像幽靈一樣在五檔委買之間來去無影
+每次盤中拉抬都發誓絕不追高結果手指卻按個不停
+關掉雜音把核心資金鎖定 ${stockList} 徹底保持清醒
+看穿假突破的幻象把每一筆交易紀律執行得透明
+財報現金流與產業護城河早就把勝率邏輯算得徹底透清
+不被情緒牽著鼻子走才能在演算法叢林裡發揮真本領
+跟著電音主旋律一路狂飆衝破壓力牆站上複利之頂！
+
+[Chorus + Drop: Full Festival Synth Lead, Driving Bass & Euphoric Peak!]
+[Male EDM Vocalist + Layered Anthem Chords]
+${hookLineZh}
+鎖定 ${stockList} 跟著魔性電音節拍起飛，把所有雜音徹底甩在身後！
+
+[Bridge: Atmospheric Breakdown & Hypnotic Vocal Chop Build]
+[Male EDM Vocalist]
+Hello, hello, can you hear me? 穿過數據幽靈的迷霧與重重障礙
+當 128 BPM 電音副歌再次降臨，多頭奇蹟就在眼前盛開！
+
+[Final Chorus + Massive Festival Drop Finale!]
+[Full Synth Lead + Four-on-the-Floor Club Kick]
+${hookLineZh}
+引領 ${stockList} 穿越迷霧—We live, we love, we lie!
+
+[Outro: Echoing Pitched Synth Lead & Fading Cyberpunk Pad]
+(We live, we love, we lie... 保持冷靜，看穿盤面幽靈。)
+[End]`;
+
+  const lyricsEn = `[Intro: Atmospheric 128 BPM C# Minor Cyberpunk Synth Pads & Hypnotic Pluck (${bpm} BPM)]
+[Ethereal Male EDM Vocals + Rising Snare Build]
+(128 BPM C# minor atmospheric synth pads rising into the iconic electro lead...)
+(We live, we love, we lie—hoodie on, eyes locked on the tape!)
+
+[Verse 1: Atmospheric Reverb Piano & Clear Ethereal EDM Vocals]
+[Male EDM Vocalist - Alan Walker Style]
+Hello, hello, can you hear me through the midnight ticker glow
+Silent quant machines and spectres moving bids right down below
+Every flash crash is a phantom built to shake your steady hand
+Put the hoodie on, ignore the noise, and hold your chosen stand!
+
+[Pre-Chorus: Rising Festival Snare Roll & Sweeping Synth Riser]
+[Male EDM Vocalist]
+Rising synth chords building pressure right before the opening light
+Three, two, one—the EDM drop turns the whole chart bright!
+
+[Chorus + Drop: Iconic 128 BPM Alan Walker Pitched Lead Synth Drop!]
+[Male EDM Vocalist + Euphoric Four-on-the-Floor Festival Drop]
+${hookLineEn}
+Riding ${stockListEn} through the neon tape—pure electro lift!
+
+[Verse 2: Slick 128 BPM Cyberpunk Progressive EDM 8-Bar Rap Feature!]
+[Rapper - Crisp 8-Bar Tight Rhyme over Driving Electro House Beat]
+(We live, we love, we lie!) One-twenty-eight BPM electric pulse cutting through the Wall Street haze
+High-frequency ghosts flashing fakeouts in a digital maze
+Told myself I wouldn't FOMO, pulled my reckless finger back
+Locked into ${stockListEn} and put my whole plan back on track
+No chasing shadowy illusions when the real earnings lead the wave
+Calm precision beats the panic when the market won't behave
+Let the iconic Walker synth drop echo loud across the night
+Riding real conviction till the portfolio shines bright!
+
+[Chorus + Drop: Full Festival Synth Lead, Driving Bass & Euphoric Peak!]
+[Male EDM Vocalist + Layered Anthem Chords]
+${hookLineEn}
+Riding ${stockListEn} through the neon tape—pure electro lift!
+
+[Bridge: Atmospheric Breakdown & Hypnotic Vocal Chop Build]
+[Male EDM Vocalist]
+Hello, hello, can you feel the breakout rhythm in the air
+Step out of the spectre shadows—diamond hands are everywhere!
+
+[Final Chorus + Massive Festival Drop Finale!]
+[Full Synth Lead + Four-on-the-Floor Club Kick]
+${hookLineEn}
+Leading ${stockListEn} into the green—We live, we love, we lie!
+
+[Outro: Echoing Pitched Synth Lead & Fading Cyberpunk Pad]
+(We live, we love, we lie... calm mind through the algo storm.)
+[End]`;
+
+  return {
+    zh: {
+      title: "量化幽靈！The Spectre (Alan Walker 128 BPM 賽博電音 EDM 演算法盤面神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI賽博電音EDM】《量化幽靈！The Spectre》｜致敬 Alan Walker 128 BPM 演算法盤面神曲`,
+        `《We Live, We Love, We Lie!》｜「每次發誓不追高，手指卻按個不停！」魔性電音 Drop 股海神曲`,
+        `戴上帽T穿過高頻演算法迷霧！🎧👻 致敬 Alan Walker〈The Spectre〉賽博電音改編！`
+      ],
+      ytDesc: `🎧👻「我們活著、我們愛著、我們卻說不追高！(We live, we love, we lie!) 盤中幽靈演算法在五檔之間神出鬼沒呼嘯！」
+致敬電音鬼才 Alan Walker 傳奇神曲〈The Spectre〉，這首 128 BPM 賽博漸進電音 EDM 獻給所有在高頻程式交易與盤中假突破迷霧中、依然保持冷靜並鎖定 ${stockList} 核心價值的賽博交易者！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM C♯ 小調賽博空靈合成器氛圍 × 標誌性魔性電音主旋律 Drop × 音樂節四拍重鼓
+• 空靈電音男聲洗腦副歌：「${hookLineZh}」
+• 識破高頻演算法八連押賽博電音說唱，戴上帽T、關掉雜音，跟著 Drop 衝上複利之頂！
+
+💬 你也曾對自己發誓「這次絕對不追高」結果一秒手滑下單嗎？留言區一起喊 We live, we love, we lie 🎧📈！
+
+#台股 #美股 #TheSpectre #AlanWalker #WeLiveWeLoveWeLie #演算法交易 #電音EDM #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "量化幽靈！The Spectre (The Algo Spectre / 128 BPM Cyberpunk Electro House EDM)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `The Algo Spectre (Alan Walker 'The Spectre' Stock Parody) | 128 BPM Cyberpunk EDM Anthem`,
+        `"We Live, We Love, We Lie—Swore I Wouldn't Chase!" 🎧👻 Electro House Anthem for Modern Traders`,
+        `Outsmarting High-Frequency Ghosts! 📈⚡ Alan Walker-Inspired Progressive EDM Trading Track`
+      ],
+      ytDesc: `🎧👻 "We live, we love, we lie—swore I wouldn't chase the green candle racing through the sky!"
+Inspired by Alan Walker's iconic electro-house anthem "The Spectre", this 128 BPM cyberpunk EDM track celebrates staying cool through high-frequency algo fakeouts and locking into real leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM C# minor atmospheric synth pads, iconic pitched lead synth festival drop & driving four-on-the-floor kick
+• Euphoric EDM Vocal Hook: "${hookLineEn}"
+• Paired with a crisp 8-bar cyberpunk EDM rap verse on beating FOMO and trading with calm precision!
+
+💬 Ever swear "I won't chase this breakout" right before clicking Buy anyway? Drop a 👻 below!
+
+#TheSpectre #AlanWalker #WeLiveWeLoveWeLie #StockMarketParody #EDM #AlgoTrading #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildFOBLightEmUpPackage(p, bpm, flags) {
@@ -21935,6 +22121,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "alanwalker-thespectre") {
+    return buildAlanWalkerTheSpectrePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "fob-lightemup") {
     return buildFOBLightEmUpPackage(p, bpm, {
       hasNvda,
@@ -23245,6 +23442,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "alanwalker-thespectre": "dark-club",
   "fob-lightemup": "punk-rock",
   "sweetbox-dontpushme": "epic-anthem",
   "usher-yeah": "dark-club",
