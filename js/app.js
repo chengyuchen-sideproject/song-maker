@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "hFlJZKrG2Uw": {
+    title: "Avril Lavigne《Innocence》138 BPM 鋼琴弦樂抒情搖滾 × 新手的純真！找回不貪心複利初心神曲",
+    bpm: 138,
+    preset: "avril-innocence",
+    vibe: "標誌性 138 BPM（69 Half-Time）C♯ 小調純淨鋼琴獨奏開場、緩緩堆疊的交響弦樂與艾薇兒清澈真摯高音爆發 × 走心抒情副歌（「這份投資的純真多麼耀眼！This innocence is brilliant! 找回剛開戶時那份單純信念，不開槓桿不貪婪就能安穩賺錢！」）× 懷念新手無腦定期定額八連押走心說唱！",
+    dna: ["🎹 138 BPM C♯小調純淨鋼琴×澎湃交響弦樂抒情搖滾", "✨ \"This Innocence Is Brilliant!\" 找回新手純真初心", "🌱 告別過度當沖與雜音×回歸單純定期定額複利", "🎤 艾薇兒清澈爆發女聲×走心八連押鋼琴說唱"]
+  },
   "5eieXJpP-vU": {
     title: "Maria Arredondo《Burning》136 BPM 北歐淒美搖滾抒情 × 帳戶在燃燒！從槓桿灰燼浴火重生神曲",
     bpm: 136,
@@ -664,6 +671,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "avril-innocence": {
+    nameZh: "✨ Avril Lavigne《Innocence》風：138 BPM 鋼琴弦樂抒情搖滾 ×「新手的純真！回歸複利初心」神曲 (138 BPM)",
+    defaultBpm: 138,
+    sunoStyleZh:
+      "2000s Emotional Piano & Orchestral Strings Pop-Rock Power Ballad (Avril Lavigne 'Innocence' style), {BPM} BPM (69 half-time sway), C# minor, pure delicate acoustic piano intro swelling into lush sweeping strings and warm rock ballad drums, clear heartfelt soaring female Mandarin-English vocalist belting the sincere uplifting chorus ('這份投資的純真多麼耀眼！This innocence is brilliant! 找回剛開戶時那份單純信念！') paired with a reflective half-time piano rap verse",
+    sunoStyleEn:
+      "2000s Emotional Piano & Orchestral Strings Pop-Rock Power Ballad (Avril Lavigne 'Innocence' style), {BPM} BPM (69 half-time sway), C# minor, pure delicate acoustic piano intro swelling into lush sweeping strings and warm rock ballad drums, clear heartfelt soaring female vocalist belting the sincere uplifting chorus ('This innocence is brilliant, I hope that it will stay—back when I bought great leaders and simply walked away!') paired with a reflective half-time piano rap verse",
+    sunoExclude: "aggressive death metal, chaotic EDM trap, harsh autotune club beat, goofy comedy novelty, heavy dubstep",
+    dnaTags: ["🎹 138 BPM C♯小調純淨鋼琴×澎湃交響弦樂抒情搖滾", "✨ \"This Innocence Is Brilliant!\" 找回新手純真初心", "🌱 告別過度當沖與雜音×回歸單純定期定額複利", "🎤 艾薇兒清澈爆發女聲×走心八連押鋼琴說唱"]
+  },
   "maria-burning": {
     nameZh: "🔥 Maria Arredondo《Burning》風：136 BPM 北歐淒美搖滾抒情 ×「帳戶在燃燒！浴火重生」神曲 (136 BPM)",
     defaultBpm: 136,
@@ -1618,8 +1635,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "maria-burning",
-  bpm: 136,
+  preset: "avril-innocence",
+  bpm: 138,
   topics: new Set([
     "tsmcExDivUsd",
     "taiex38633Twd33",
@@ -4651,6 +4668,175 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAvrilInnocencePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "這份投資的純真多麼耀眼！(This innocence is brilliant!) 我多希望能永遠留在心間！這一刻的長紅如此完美，請別輕易走遠！找回剛開戶時那份單純信念，不開槓桿不貪婪就能安穩賺錢！";
+  const hookLineEn =
+    currentState.customHook ||
+    "This innocence is brilliant, I hope that it will stay! Back when I bought great leaders and simply walked away! This simple plan is perfect, please don't fade out of sight—keep that pure beginner's patience shining steady and bright!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Pure 138 BPM (69 Half-Time) C# Minor Acoustic Piano Solo (${bpm} BPM)]
+[Tender Clear Female Vocals]
+(138 BPM C♯小調純淨鋼琴獨奏緩緩落下...)
+(懷念當年剛開戶、不懂當沖槓桿、只會傻傻定期定額就賺錢的純真！)
+
+[Verse 1: Delicate Piano Chords & Sincere Storytelling Female Vocals]
+[Female Vocalist - Avril Lavigne Style]
+醒來時看著陽光照在桌面沒有盤中焦慮喧囂
+想起剛開戶那天傻傻定期定額什麼指標都不知道
+那時候沒聽過融資斷頭也不會天天盯著當沖亂炒
+反而安安穩穩抱著好公司看著帳戶一年比一年高！
+
+[Pre-Chorus: Warm Swelling Strings & Gentle Cymbal Build]
+[Female Vocalist]
+後來學了太多線型與花招，卻在追高殺低裡迷失了心態
+直到滿身傷痕才終於明白，最簡單純粹的紀律才最厲害！
+
+[Chorus: Soaring 138 BPM Half-Time Piano-Strings Power Ballad Hook!]
+[Female Vocalist + Lush Sweeping Orchestra]
+${hookLineZh}
+安穩長抱 ${stockList} 靜待花開，讓時間把最美的複利帶回來！
+
+[Verse 2: Reflective 138 BPM Half-Time Piano-Rock 8-Bar Rap Feature!]
+[Rapper - Sincere 8-Bar Tight Rhyme over Emotional Piano & Strings]
+(This innocence is brilliant!) 懷念當年新手運氣爆棚買完就關掉軟體去睡大覺到天亮
+不像後來裝滿五個看盤螢幕卻天天被假突破跟洗盤打傷
+群組裡大師每天喊著翻倍飆股把人心攪得無比慌張
+我決定關掉雜音把籌碼重新放回 ${stockList} 找回最初的純淨方向
+不再為三分鐘的紅黑K線心跳加速把好睡眠全數典當
+回歸最單純的定期定額與長線複利把時間築成最硬防線城牆
+原來股市裡最高段的武功就是守住新手那顆不貪心的心房
+找回那份閃耀的投資純真陪我安穩穿越每段牛熊浪潮稱王！
+
+[Chorus: Full Orchestra, Power Ballad Drums & Soaring Vocal Peak!]
+[Female Vocalist + Layered Emotional Harmonies]
+${hookLineZh}
+安穩長抱 ${stockList} 靜待花開，讓時間把最美的複利帶回來！
+
+[Bridge: Emotional Piano Swell & Raw Soaring High-Note Belt]
+[Female Vocalist]
+It's a state of bliss, you think you're dreaming! 別讓市場的雜音偷走平靜呼吸
+守住這份簡單而耀眼的初心，時間終將為你寫下最美的複利奇蹟！
+
+[Final Chorus: Maximum Heartfelt Piano-Strings Ballad Finale!]
+[Female Vocalist + Full Symphonic Strings]
+${hookLineZh}
+抱緊 ${stockList} 守住初心—This innocence is brilliant, I hope that it will stay!
+
+[Outro: Pure Acoustic Piano Solo Fading Gently]
+(This innocence is brilliant... 越單純，越長久。)
+[End]`;
+
+  const lyricsEn = `[Intro: Pure 138 BPM (69 Half-Time) C# Minor Acoustic Piano Solo (${bpm} BPM)]
+[Tender Clear Female Vocals]
+(Pure C# minor acoustic piano chords ringing softly in the morning light...)
+(Remember when investing was simple, calm, and brilliant?)
+
+[Verse 1: Delicate Piano Chords & Sincere Storytelling Female Vocals]
+[Female Vocalist - Avril Lavigne Style]
+Waking up I see the morning sun without a single chart in view
+Thinking back to day-one trades when everything was calm and true
+Didn't know what margin meant, never chased a midnight spike
+Just bought and held the strongest names and let compounding strike!
+
+[Pre-Chorus: Warm Swelling Strings & Gentle Cymbal Build]
+[Female Vocalist]
+Then I learned a hundred indicators just to overtrade the day
+Losing all that quiet peace along the noisy way!
+
+[Chorus: Soaring 138 BPM Half-Time Piano-Strings Power Ballad Hook!]
+[Female Vocalist + Lush Sweeping Orchestra]
+${hookLineEn}
+Holding ${stockListEn} with a peaceful mind—leaving all the market noise behind!
+
+[Verse 2: Reflective 138 BPM Half-Time Piano-Rock 8-Bar Rap Feature!]
+[Rapper - Sincere 8-Bar Tight Rhyme over Emotional Piano & Strings]
+(This innocence is brilliant!) Remember when you opened your first account and kept the strategy clean
+No five-monitor stress, no panic staring at a flashing screen
+Back before the hype alerts and leverage turned your hair to gray
+You simply dollar-cost averaged and watched your savings climb each day
+So I'm clearing out the clutter, locking in ${stockListEn} for the long
+Turning off the rumor feed where reckless traders go wrong
+Turns out the smartest edge in Wall Street is keeping your mind pure and light
+Holding onto that beginner's grace through every market night!
+
+[Chorus: Full Orchestra, Power Ballad Drums & Soaring Vocal Peak!]
+[Female Vocalist + Layered Emotional Harmonies]
+${hookLineEn}
+Holding ${stockListEn} with a peaceful mind—leaving all the market noise behind!
+
+[Bridge: Emotional Piano Swell & Raw Soaring High-Note Belt]
+[Female Vocalist]
+It's a state of bliss, you think you're dreaming, calm amidst the storm
+Keep that simple patience close and watch your future form!
+
+[Final Chorus: Maximum Heartfelt Piano-Strings Ballad Finale!]
+[Female Vocalist + Full Symphonic Strings]
+${hookLineEn}
+Compounding ${stockListEn} with calm—This innocence is brilliant, I hope that it will stay!
+
+[Outro: Pure Acoustic Piano Solo Fading Gently]
+(This innocence is brilliant... simple, patient, and free.)
+[End]`;
+
+  return {
+    zh: {
+      title: "新手的純真！Innocence (Avril Lavigne 138 BPM 鋼琴弦樂找回複利初心神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI鋼琴抒情搖滾】《新手的純真！Innocence》｜致敬 Avril Lavigne 138 BPM 找回定期定額初心神曲`,
+        `《這份投資的純真多麼耀眼！》｜「剛開戶不懂當沖反而賺最多！」艾薇兒風鋼琴弦樂催淚大合唱`,
+        `學了滿身指標反而虧錢？✨🎹 致敬〈Innocence〉回歸簡單複利的走心投資神曲！`
+      ],
+      ytDesc: `✨🎹「這份投資的純真多麼耀眼！(This innocence is brilliant!) 找回剛開戶時那份單純信念，不開槓桿不貪婪就能安穩賺錢！」
+致敬搖滾小天后 Avril Lavigne 催淚鋼琴神曲〈Innocence〉，這首 138 BPM（69 Half-Time）鋼琴弦樂抒情搖滾獻給所有在股海繞了一大圈、最後決定關掉雜音、回到 ${stockList} 單純定期定額與長線複利的成熟投資人！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM（69 Half-Time）C♯ 小調純淨原聲鋼琴獨奏開場 × 漸進澎湃交響弦樂與抒情搖滾鼓組
+• 艾薇兒清澈真摯高音爆發副歌：「${hookLineZh}」
+• 懷念新手無腦存股八連押走心鋼琴說唱，寫給每個想找回平靜睡眠的投資人！
+
+💬 你剛開戶「什麼都不懂時買的第一檔股票」，如果抱到今天是不是早就翻倍了？留言區分享 ✨📈！
+
+#台股 #美股 #Innocence #AvrilLavigne #艾薇兒 #定期定額 #價值投資 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "新手的純真！Innocence (Beginner's Innocence / 138 BPM Piano-Strings Power Ballad)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Beginner's Innocence (Avril Lavigne 'Innocence' Stock Parody) | 138 BPM Piano Power Ballad`,
+        `"This Innocence Is Brilliant!" ✨🎹 Heartfelt Piano-Strings Anthem About Keeping Investing Simple`,
+        `Back When You Just Bought & Held! 📈🎻 Avril Lavigne-Inspired Long-Term Compounding Ballad`
+      ],
+      ytDesc: `✨🎹 "This innocence is brilliant, I hope that it will stay—back when I bought great leaders and simply walked away!"
+Inspired by Avril Lavigne's heartfelt piano ballad "Innocence", this 138 BPM (69 half-time) orchestral pop-rock anthem celebrates dropping noisy overtrading and returning to calm, simple compounding in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM (69 half-time) C# minor pure acoustic piano intro building into lush sweeping strings and warm rock ballad drums
+• Soaring Sincere Female Hook: "${hookLineEn}"
+• Paired with a reflective 8-bar piano rap verse about why beginner simplicity often beats complex overtrading!
+
+💬 What was the very first stock you ever bought—and how much would it be worth if you'd never touched it? Drop it below ✨📈!
+
+#Innocence #AvrilLavigne #StockMarketParody #PianoBallad #LongTermInvesting #DollarCostAveraging #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildMariaBurningPackage(p, bpm, flags) {
@@ -21005,6 +21191,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "avril-innocence") {
+    return buildAvrilInnocencePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "maria-burning") {
     return buildMariaBurningPackage(p, bpm, {
       hasNvda,
@@ -22260,6 +22457,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "avril-innocence": "ballad-emo",
   "maria-burning": "ballad-emo",
   "queen-wewillrockyou": "punk-rock",
   "mj-smoothcriminal": "dark-club",
