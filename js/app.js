@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "U7mPqycQ0tQ": {
+    title: "少女時代 SNSD《Gee》100 BPM 閃耀泡泡糖電音 × Gee Gee Gee！開盤亮燈鎖死神曲",
+    bpm: 100,
+    preset: "snsd-gee",
+    vibe: "標誌性 100 BPM C♯ 小調閃耀 2000s 泡泡糖電音琶音合成器、清脆 Rhodes 電鋼琴和弦、彈跳電音貝斯與招牌口白開場（「Uh-huh! Listen up, my first bull-run story!」）× 少女時代洗腦神級副歌（「Gee, gee, gee, gee, baby, baby, baby! 紅K開盤直接亮燈鎖死擋不住！帳戶翻倍心跳加速光芒太炫目，抱緊龍頭今天直接飛上雲端！」）× 初戀般心動八連押泡泡糖電音說唱！",
+    dna: ["✨ 100 BPM 2000s 閃耀泡泡糖電音×Rhodes 電鋼琴", "💖 \"Gee Gee Gee Baby!\" 開盤亮燈鎖死心動神曲", "🚀 箱型整理爆量突破×多頭排列初戀般翻倍驚喜", "🎤 甜美女團多層次合聲×輕快八連押泡泡糖說唱"]
+  },
   "L1nf1kXGRLA": {
     title: "Wonder Girls《Nobody》131 BPM 60s 摩城復古舞曲 × 除了這檔飆股我誰都不要！專情死抱神曲",
     bpm: 131,
@@ -741,6 +748,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "snsd-gee": {
+    nameZh: "✨ 少女時代 SNSD《Gee》風：100 BPM 閃耀泡泡糖電音 ×「Gee Gee Gee！開盤亮燈鎖死」神曲 (100 BPM)",
+    defaultBpm: 100,
+    sunoStyleZh:
+      "Sparkling 2000s K-Pop Bubblegum Electropop & Bouncy Girl-Group Dance Anthem (Girls' Generation 'Gee' style), {BPM} BPM, C# minor, bright shimmering synth arpeggiators, crisp Rhodes electric piano chords, punchy synth bass, tight claps and upbeat dance-pop drums, cute playful spoken intro ('Uh-huh! Listen up!') into hyper-catchy layered female group Mandarin-English chorus ('Gee, gee, gee, gee, baby, baby, baby! 紅K開盤直接亮燈鎖死擋不住！') paired with a bubbly upbeat female pop-rap verse",
+    sunoStyleEn:
+      "Sparkling 2000s K-Pop Bubblegum Electropop & Bouncy Girl-Group Dance Anthem (Girls' Generation 'Gee' style), {BPM} BPM, C# minor, bright shimmering synth arpeggiators, crisp Rhodes electric piano chords, punchy synth bass, tight claps and upbeat dance-pop drums, cute playful spoken intro ('Uh-huh! Listen up!') into hyper-catchy layered female group chorus ('Gee, gee, gee, gee, baby, baby, baby! Green candles shooting past the ceiling, driving bears crazy!') paired with a bubbly upbeat female pop-rap verse",
+    sunoExclude: "heavy distorted death metal, aggressive screaming, dark horror industrial, slow depressing ballad, harsh dubstep",
+    dnaTags: ["✨ 100 BPM 2000s 閃耀泡泡糖電音×Rhodes 電鋼琴", "💖 \"Gee Gee Gee Baby!\" 開盤亮燈鎖死心動神曲", "🚀 箱型整理爆量突破×多頭排列初戀般翻倍驚喜", "🎤 甜美女團多層次合聲×輕快八連押泡泡糖說唱"]
+  },
   "wondergirls-nobody": {
     nameZh: "🎺 Wonder Girls《Nobody》風：131 BPM 60s 摩城復古舞曲 ×「除了這檔飆股誰都不要！」神曲 (131 BPM)",
     defaultBpm: 131,
@@ -1805,8 +1822,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "wondergirls-nobody",
-  bpm: 131,
+  preset: "snsd-gee",
+  bpm: 100,
   topics: new Set([
     "tsmcRev5619Fill",
     "taiex39600Pcb",
@@ -4838,6 +4855,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildSnsdGeePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Gee, gee, gee, gee, baby, baby, baby！紅K開盤直接亮燈鎖死擋不住！Gee, gee, gee, gee, baby, baby, baby！帳戶翻倍心跳加速光芒太炫目！看著這波主升漲勢一路狂飆太夢幻，Oh, gee, gee, gee—抱緊龍頭今天直接飛上雲端！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Gee, gee, gee, gee, baby, baby, baby! Green candles shooting past the ceiling, driving bears crazy! Gee, gee, gee, gee, baby, baby, baby! Heartbeat racing as the breakout flips the whole screen hazy! First-time bull-run magic sparkling bright and shining true—Oh, gee, gee, gee, locking limit-up with diamond hands on you!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Sparkling 100 BPM 2000s Bubblegum Electropop Synth Arpeggio & Rhodes Chords (${bpm} BPM)]
+[Playful Female Spoken Intro]
+(Uh-huh! Listen up, my first bull-run story! 100 BPM 閃耀泡泡糖電音合成器全面點亮！)
+(開盤一亮燈就心跳加速，這就是抓到主升段飆股的初戀感覺！)
+
+[Verse 1: Bouncy 100 BPM K-Pop Bubblegum Electropop Groove]
+[Bright Cheerful Female Girl-Group Vocals]
+早上九點打開手機螢幕亮起一道驚喜
+原本整理好幾週的箱型突然爆量崛起
+心臟撲通撲通跳得像初戀一樣著迷
+這檔籌碼越洗越穩根本是天賜奇蹟！
+
+[Pre-Chorus: Shimmering Synth Riser & Crisp Claps]
+[Sweet Multi-Layered Female Vocals]
+別再猶豫盯著五檔傻傻等它往下掉
+突破瞬間跟著量能上車嘴角直接往上翹！
+
+[Chorus: Iconic 100 BPM Hyper-Catchy "Gee Gee Gee" Electropop Hook!]
+[Full Girl-Group Layered Harmonies + Bouncy Synth Bass]
+${hookLineZh}
+帶著 ${stockList} 一起亮燈鎖死，Gee, gee, gee—心動翻倍就是現在！
+
+[Verse 2: Bubbly 100 BPM Girl-Group 8-Bar Pop-Rap Feature!]
+[Playful Confident Female Rapper - Tight 8-Bar Rhyme over Sparkling Synth Groove]
+(Uh-huh, listen!) 第一次遇見這麼乾淨俐落的突破形態
+均線多頭排列整齊得像伸展台走秀登場開拍
+外資投信同步買超把空頭防線全數拆解翻牌
+自選股裡 ${stockList} 領軍表態氣勢誰能替代
+以前追高總會慌張現在把紀律全部攤開
+拉回守住支撐就像收到市場寫來的甜蜜告白
+停損守好不開槓桿才能笑看盤勢自由搖擺
+跟著這波粉紅牛市大喊一聲 Gee 直接發財！
+
+[Bridge: Dreamy Rhodes Breakdown & Sparkling Vocal Run!]
+[Sweet Female Lead Vocalist + Shimmering Synth Pads]
+不管盤中突然刮起多少震盪風浪
+只要買在起漲點，每天開盤都像戀愛一樣閃亮！(Gee, gee, gee!)
+
+[Final Chorus: Maximum 100 BPM Bubblegum Electropop Sing-Along Finale!]
+[Full Girl-Group Harmonies + Explosive Synth Arpeggio & Handclaps]
+${hookLineZh}
+抱緊 ${stockList} 甜蜜翻倍—Gee, gee, gee, gee, baby, baby!
+
+[Outro: Sparkling Synth Fade & Cute Giggle]
+(Gee, gee, gee... 初戀般的漲停紅K，每天都好甜！)
+[End]`;
+
+  const lyricsEn = `[Intro: Sparkling 100 BPM 2000s Bubblegum Electropop Synth Arpeggio & Rhodes Chords (${bpm} BPM)]
+[Playful Female Spoken Intro]
+(Uh-huh! Listen up, my first bull-run story! 100 BPM sparkling electropop synths kicking off!)
+(One green breakout candle and my heart starts racing like a first crush!)
+
+[Verse 1: Bouncy 100 BPM K-Pop Bubblegum Electropop Groove]
+[Bright Cheerful Female Girl-Group Vocals]
+Nine a.m. I check my phone and catch a sparkling green surprise
+Weeks of quiet sideways base just launched into the skies
+Heartbeat bouncing like a first crush glowing on the screen
+Cleanest volume breakout that this trader's ever seen!
+
+[Pre-Chorus: Shimmering Synth Riser & Crisp Claps]
+[Sweet Multi-Layered Female Vocals]
+Stop hesitating on the bid while momentum starts to climb
+Catch the clean breakout candle right on schedule, right on time!
+
+[Chorus: Iconic 100 BPM Hyper-Catchy "Gee Gee Gee" Electropop Hook!]
+[Full Girl-Group Layered Harmonies + Bouncy Synth Bass]
+${hookLineEn}
+Riding ${stockListEn} past the moon—Gee, gee, gee, green breakout coming soon!
+
+[Verse 2: Bubbly 100 BPM Girl-Group 8-Bar Pop-Rap Feature!]
+[Playful Confident Female Rapper - Tight 8-Bar Rhyme over Sparkling Synth Groove]
+(Uh-huh, listen!) First time seeing moving averages line up so neat
+Every dip gets scooped right up to a sparkling pop-dance beat
+Institutions piling in while short sellers start to sweat
+Watching ${stockListEn} prove the cleanest setup yet
+Used to panic on a pullback, now I keep my checklist bright
+Size it smart with zero margin so I sleep well every night
+Glowing candles on the chart make the whole portfolio shine
+Shout out Gee at closing bell when every target hits the line!
+
+[Bridge: Dreamy Rhodes Breakdown & Sparkling Vocal Run!]
+[Sweet Female Lead Vocalist + Shimmering Synth Pads]
+Even when a sudden shakeout tries to steal the glow
+Hold your golden entry tight and watch the green wave grow! (Gee, gee, gee!)
+
+[Final Chorus: Maximum 100 BPM Bubblegum Electropop Sing-Along Finale!]
+[Full Girl-Group Harmonies + Explosive Synth Arpeggio & Handclaps]
+${hookLineEn}
+Compounding ${stockListEn} all the way—Gee, gee, gee, gee, baby, baby!
+
+[Outro: Sparkling Synth Fade & Cute Giggle]
+(Gee, gee, gee... sweet limit-up green all day long!)
+[End]`;
+
+  return {
+    zh: {
+      title: "Gee Gee Gee！開盤亮燈鎖死 (少女時代 SNSD 100 BPM 閃耀泡泡糖電音心動神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI泡泡糖電音】《Gee Gee Gee！開盤亮燈鎖死》｜致敬少女時代 SNSD 100 BPM 心動漲停神曲`,
+        `《Gee Gee Gee Baby Baby!》｜「紅K開盤直接亮燈擋不住！」少女時代風格超洗腦股海電音改編`,
+        `抓到主升段就像談初戀一樣心動！✨💖 致敬少女時代〈Gee〉100 BPM 泡泡糖電音神曲！`
+      ],
+      ytDesc: `✨💖「Gee, gee, gee, gee, baby, baby, baby！紅K開盤直接亮燈鎖死擋不住！帳戶翻倍心跳加速光芒太炫目，抱緊龍頭今天直接飛上雲端！」
+致敬 K-Pop 傳奇國民神曲少女時代 SNSD〈Gee〉，這首 100 BPM 閃耀泡泡糖電音舞曲獻給所有抓到箱型突破起漲點、抱緊 ${stockList} 享受初戀般翻倍心動的投資戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM C♯ 小調 2000s 閃耀泡泡糖電音琶音合成器 × 清脆 Rhodes 電鋼琴 × 彈跳電音貝斯
+• 甜美女團多層次大合唱副歌：「${hookLineZh}」
+• 輕快八連押泡泡糖說唱，紀錄多頭排列與守紀律拉回加碼的甜蜜翻倍瞬間！
+
+💬 哪一檔股票曾經一開盤亮燈就讓你像初戀一樣「Gee Gee Gee」心跳加速？留言區分享 ✨📈！
+
+#台股 #美股 #少女時代 #SNSD #Gee #泡泡糖電音 #漲停板 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "Gee Gee Gee！開盤亮燈鎖死 (Gee Breakout Baby / 100 BPM K-Pop Bubblegum Electropop)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Gee Breakout Baby (Girls' Generation 'Gee' Stock Market Parody) | 100 BPM K-Pop Electropop`,
+        `"Gee, Gee, Gee, Baby! Green Candles Shooting Past the Ceiling!" ✨💖 Bubblegum Trader Anthem`,
+        `First Bull-Run Crush! 📈🎶 Girls' Generation-Inspired 2000s K-Pop Investing Parody`
+      ],
+      ytDesc: `✨💖 "Gee, gee, gee, gee, baby, baby, baby! Green candles shooting past the ceiling, driving bears crazy!"
+Inspired by Girls' Generation's iconic K-Pop classic "Gee", this 100 BPM sparkling bubblegum electropop anthem captures that first-crush heartbeat when a clean base finally breaks out in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM C# minor shimmering 2000s synth arpeggios, crisp Rhodes chords & bouncy synth bass
+• Hyper-Catchy Girl-Group Hook: "${hookLineEn}"
+• Paired with a bubbly 8-bar pop-rap verse celebrating clean moving averages, zero margin, and glowing green screens!
+
+💬 Which breakout ticker gave you that instant "Gee Gee Gee" heartbeat? Drop it below ✨📈!
+
+#GirlsGeneration #SNSD #Gee #KPopParody #BubblegumPop #StockMarketMusic #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildWonderGirlsNobodyPackage(p, bpm, flags) {
@@ -23019,6 +23195,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "snsd-gee") {
+    return buildSnsdGeePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "wondergirls-nobody") {
     return buildWonderGirlsNobodyPackage(p, bpm, {
       hasNvda,
@@ -24395,6 +24582,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "snsd-gee": "dark-club",
   "wondergirls-nobody": "dark-club",
   "turtles-bingo": "dark-club",
   "tara-daybyday": "dark-club",
