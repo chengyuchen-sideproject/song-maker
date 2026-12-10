@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "z-rftpZ7kCY": {
+    title: "f(x)《Hot Summer》123 BPM 盛夏電音舞曲 × 滾燙牛市熱浪！紅K高溫警報神曲",
+    bpm: 123,
+    preset: "fx-hotsummer",
+    vibe: "標誌性 123 BPM D 大調 2011 SM 閃亮鋸齒合成器電音舞曲、重拍四拍電子鼓機、彈跳合成貝斯與 Amber 風格帥氣中性女聲饒舌 × f(x) 洗腦盛夏副歌（「Hot Summer, ah, hot, hot summer! 資金熱浪滾燙把全場盤勢直接燒爆！紅K高溫警報連拉漲停一路狂飆，牛市盛夏太滾燙今天帳戶紅到閃耀！」）× 酷暑冷靜控倉八連押盛夏電音說唱！",
+    dna: ["☀️ 123 BPM D大調 2011 盛夏鋸齒電音×重拍合成貝斯", "🔥 \"Hot Summer!\" 資金熱浪滾燙×紅K高溫警報", "🕶️ 戴上墨鏡乘主升熱浪×冷靜控倉不怕酷暑洗盤", "🎤 潮感女團合聲×Amber 風格帥氣八連押電音 Rap"]
+  },
   "5M69TE1yzt4": {
     title: "T-ara《Cry Cry》115 BPM 佛朗明哥韓流舞曲 × 哭吧空頭！西班牙吉他多頭反殺神曲",
     bpm: 115,
@@ -783,6 +790,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "fx-hotsummer": {
+    nameZh: "☀️ f(x)《Hot Summer》風：123 BPM 盛夏電音舞曲 ×「滾燙牛市熱浪！紅K高溫警報」神曲 (123 BPM)",
+    defaultBpm: 123,
+    sunoStyleZh:
+      "Sleek 2011 K-Pop Summer Electropop & Dance-Pop Anthem (f(x) 'Hot Summer' style), {BPM} BPM, D major, driving sawtooth and pulse synth hooks, heavy punchy synth bassline, crisp four-on-the-floor electronic drums and claps, stylish layered female girl-group Mandarin-English chorus ('Hot Summer, ah, hot, hot summer! 資金熱浪滾燙把全場盤勢直接燒爆！紅K高溫警報連拉漲停一路狂飆！') paired with a cool tomboyish female electropop rap verse",
+    sunoStyleEn:
+      "Sleek 2011 K-Pop Summer Electropop & Dance-Pop Anthem (f(x) 'Hot Summer' style), {BPM} BPM, D major, driving sawtooth and pulse synth hooks, heavy punchy synth bassline, crisp four-on-the-floor electronic drums and claps, stylish layered female girl-group chorus ('Hot Summer, ah, hot, hot summer! Cash-flow heatwave blazing till the ceiling melts away—scorching green rally here to stay!') paired with a cool tomboyish female electropop rap verse",
+    sunoExclude: "slow depressing ballad, country acoustic twang, heavy death metal screaming, sleepy lo-fi jazz",
+    dnaTags: ["☀️ 123 BPM D大調 2011 盛夏鋸齒電音×重拍合成貝斯", "🔥 \"Hot Summer!\" 資金熱浪滾燙×紅K高溫警報", "🕶️ 戴上墨鏡乘主升熱浪×冷靜控倉不怕酷暑洗盤", "🎤 潮感女團合聲×Amber 風格帥氣八連押電音 Rap"]
+  },
   "tara-crycry": {
     nameZh: "🎸 T-ara《Cry Cry》風：115 BPM 佛朗明哥韓流舞曲 ×「哭吧空頭！多頭反殺」神曲 (115 BPM)",
     defaultBpm: 115,
@@ -1907,8 +1924,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "tara-crycry",
-  bpm: 115,
+  preset: "fx-hotsummer",
+  bpm: 123,
   topics: new Set([
     "tsmcRev5619Fill",
     "taiex39600Pcb",
@@ -4940,6 +4957,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildFxHotSummerPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Hot Summer, ah, hot, hot summer！資金熱浪滾燙把全場盤勢直接燒爆！Hot Summer, ah, hot, hot summer！紅K高溫警報連拉漲停一路狂飆！穿上墨鏡跟著主升熱浪把空頭烤焦，Hot Summer, ah, hot, hot—牛市盛夏太滾燙今天帳戶紅到閃耀！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Hot Summer, ah, hot, hot summer! Cash-flow heatwave blazing till the ceiling melts away! Hot Summer, ah, hot, hot summer! Limit-up green candles burning brighter every day! Put your shades on, ride the bull wave, watch the shorts decay—Hot Summer, ah, hot, hot, scorching green rally here to stay!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、美光";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Micron";
+
+  const lyricsZh = `[Intro: Driving 123 BPM D Major Sawtooth Electropop Synths & Punchy Four-on-the-Floor Bass (${bpm} BPM)]
+[Stylish Girl-Group Ad-Libs + Crisp Claps]
+(Hot Summer! 123 BPM D大調盛夏鋸齒電音合成器熱浪來襲！)
+(資金熱浪直接拉響高溫警報，戴上墨鏡迎接今天滾燙的紅K狂飆！)
+
+[Verse 1: Sleek 123 BPM Summer Electropop Girl-Group Groove]
+[Cool Stylized Female Vocals + Driving Synth Bass]
+開盤溫度計瞬間衝破沸點全場熱浪滾燙
+成交量像夏日雷陣雨瘋狂灌進交易場
+融券空頭滿頭大汗躲在冷氣房裡發慌
+我戴上墨鏡鎖定強勢股享受這波多頭陽光！
+
+[Pre-Chorus: Pulsing Sawtooth Synth Build & Sharp Hi-Hats]
+[Layered Female Group Vocals]
+別再懷疑這場熱錢派對會不會太快散開
+趁著量能滾燙多頭排列，先把獲利穩穩收進口袋！
+
+[Chorus: Explosive 123 BPM Electropop "Hot Summer" Hook!]
+[Full Girl-Group Chorus + Heavy Synth Bass & Claps]
+${hookLineZh}
+帶著 ${stockList} 衝進資金熱浪，Hot Summer—紅K高溫一路發燙！
+
+[Verse 2: Cool Tomboyish 123 BPM Electropop 8-Bar Rap Feature! (Amber Style)]
+[Confident Cool Female Rapper - Tight 8-Bar Rhyme over Sawtooth Synth Beat]
+(Yeah, it's getting hot!) 太陽曬到柏油路發燙盤面熱度更是無敵
+從早盤點火到午盤噴出全場買氣直衝天際
+誰說夏天容易五窮六絕今年資金根本沒休息
+看 ${stockList} 領軍發燙把空頭防線熔到底
+盤中偶爾來場陣雨洗盤不過是降溫小洗禮
+守好停損分批獲利才不會在酷暑裡頭中暑暈迷
+喝口冰水冷靜控倉讓複利雪球在盛夏裡升級
+戴上耳機跟著電音大喊 Hot Summer 寫下傳奇！
+
+[Bridge: Shimmering Electro-Pop Breakdown & Cool Vocal Glide!]
+[Smooth Female Lead Vocalist + Atmospheric Synth Pads]
+就算盤勢熱到發燙像站在赤道正午陽光端
+懂風控的獵人最冷靜，在滾燙牛市裡優雅收割滿盤！(Hot Summer!)
+
+[Final Chorus: Maximum 123 BPM Scorching Summer Electropop Finale!]
+[Full Girl-Group Harmonies + Explosive Sawtooth Synths & Festival Energy]
+${hookLineZh}
+抱緊 ${stockList} 滾燙翻倍—Hot Summer, ah, hot, hot summer!
+
+[Outro: Crisp Synth Bass Fade & Sunglasses Click]
+(Hot Summer, ah, hot, hot... 盛夏多頭熱浪，紅K永不降溫！)
+[End]`;
+
+  const lyricsEn = `[Intro: Driving 123 BPM D Major Sawtooth Electropop Synths & Punchy Four-on-the-Floor Bass (${bpm} BPM)]
+[Stylish Girl-Group Ad-Libs + Crisp Claps]
+(Hot Summer! 123 BPM D major sawtooth electropop synths turning up the heat!)
+(Cash-flow heatwave flashing red-hot—put your shades on and ride the green surge!)
+
+[Verse 1: Sleek 123 BPM Summer Electropop Girl-Group Groove]
+[Cool Stylized Female Vocals + Driving Synth Bass]
+Opening bell thermometer just shattered past the peak
+Heavy volume pouring in like summer lightning streak
+Short sellers sweating bullets hiding underneath the shade
+I rock my shades and ride the trend on every clean trade made!
+
+[Pre-Chorus: Pulsing Sawtooth Synth Build & Sharp Hi-Hats]
+[Layered Female Group Vocals]
+Don't freeze up watching heatwaves roll across the glowing screen
+Step into the summer surge and paint the whole chart green!
+
+[Chorus: Explosive 123 BPM Electropop "Hot Summer" Hook!]
+[Full Girl-Group Chorus + Heavy Synth Bass & Claps]
+${hookLineEn}
+Riding ${stockListEn} through the heat—Hot Summer, scorching Wall Street beat!
+
+[Verse 2: Cool Tomboyish 123 BPM Electropop 8-Bar Rap Feature! (Amber Style)]
+[Confident Cool Female Rapper - Tight 8-Bar Rhyme over Sawtooth Synth Beat]
+(Yeah, it's getting hot!) Pavement sizzling outside, tape is burning even more
+Breakout rockets firing off right from the opening floor
+They told us sell in May and go, we laughed and stacked the bid
+Watching ${stockListEn} blow right past the upper lid
+Quick midday showers shake the tree just cooling off the steam
+I keep my stops tight, grab the dip, and ride the summer dream
+Ice-cold focus in the heat, zero margin in the flame
+Turn the electro synths up loud—Hot Summer's in the game!
+
+[Bridge: Shimmering Electro-Pop Breakdown & Cool Vocal Glide!]
+[Smooth Female Lead Vocalist + Atmospheric Synth Pads]
+Even when the bull heat climbs to record-breaking highs
+Ice-cold discipline stays cool beneath the neon skies! (Hot Summer!)
+
+[Final Chorus: Maximum 123 BPM Scorching Summer Electropop Finale!]
+[Full Girl-Group Harmonies + Explosive Sawtooth Synths & Festival Energy]
+${hookLineEn}
+Compounding ${stockListEn} in the sun—Hot Summer, ah, hot, hot summer!
+
+[Outro: Crisp Synth Bass Fade & Sunglasses Click]
+(Hot Summer, ah, hot, hot... ice-cold focus, scorching green returns!)
+[End]`;
+
+  return {
+    zh: {
+      title: "滾燙牛市熱浪！Hot Summer (f(x) 123 BPM 盛夏電音高溫警報神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI盛夏電音】《滾燙牛市熱浪！Hot Summer》｜致敬 f(x) 123 BPM 資金狂潮高溫警報神曲`,
+        `《Hot Summer! 資金熱浪把盤勢直接燒爆！》｜f(x) 風格鋸齒合成器×帥氣女聲饒舌股海改編`,
+        `成交量爆衝、帳戶紅到發燙必聽！☀️🔥 致敬 f(x)〈Hot Summer〉123 BPM 電音神曲！`
+      ],
+      ytDesc: `☀️🔥「Hot Summer, ah, hot, hot summer！資金熱浪滾燙把全場盤勢直接燒爆！紅K高溫警報連拉漲停一路狂飆，牛市盛夏太滾燙今天帳戶紅到閃耀！」
+致敬二代韓流時尚電音女團 f(x) 經典神曲〈Hot Summer〉，這首 123 BPM D 大調盛夏鋸齒電音舞曲獻給所有在資金熱浪中鎖定 ${stockList}、戴上墨鏡冷靜控倉收割多頭紅利的投資戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM D 大調 2011 SM 標誌性鋸齒合成器電音 × 重拍四拍電子鼓機 × 彈跳合成貝斯
+• 潮感女團洗腦盛夏副歌：「${hookLineZh}」
+• 致敬 Amber 風格帥氣八連押電音說唱，在滾燙盤勢裡保持冰水般的紀律控倉！
+
+💬 最近哪一檔飆股燙到讓你直呼「Hot Summer」？留言區報上熱度最高標的 ☀️📈！
+
+#台股 #美股 #fx #HotSummer #盛夏電音 #牛市熱浪 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "滾燙牛市熱浪！Hot Summer (Hot Summer Bull Heatwave / 123 BPM K-Pop Electropop)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Hot Summer Bull Heatwave (f(x) 'Hot Summer' Stock Market Parody) | 123 BPM K-Pop Electropop`,
+        `"Hot Summer! Cash-Flow Heatwave Blazing Till the Ceiling Melts!" ☀️🔥 Bull-Run Anthem`,
+        `2011 Sawtooth Electropop + Cool Tomboy Rap! 📈🕶️ f(x)-Inspired Trading Parody`
+      ],
+      ytDesc: `☀️🔥 "Hot Summer, ah, hot, hot summer! Cash-flow heatwave blazing till the ceiling melts away—scorching green rally here to stay!"
+Inspired by f(x)'s iconic 2011 electropop classic "Hot Summer", this 123 BPM D major dance anthem celebrates staying ice-cold and disciplined while riding scorching breakouts in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM D major driving sawtooth/pulse synths, heavy synth bass & crisp four-on-the-floor claps
+• Stylish Girl-Group Hook: "${hookLineEn}"
+• Paired with a cool 8-bar tomboyish electropop rap verse on ignoring "Sell in May" and keeping stops tight!
+
+💬 Which scorching ticker is turning up the "Hot Summer" heat in your portfolio right now? Drop it below ☀️📈!
+
+#fx #HotSummer #KPopParody #Electropop #StockMarketMusic #BullMarket #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildTaraCryCryPackage(p, bpm, flags) {
@@ -24075,6 +24251,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "fx-hotsummer") {
+    return buildFxHotSummerPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "tara-crycry") {
     return buildTaraCryCryPackage(p, bpm, {
       hasNvda,
@@ -25517,6 +25704,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "fx-hotsummer": "dark-club",
   "tara-crycry": "dark-club",
   "snsd-oh": "dark-club",
   "tara-loveydovey": "dark-club",
