@@ -1757,11 +1757,11 @@ let currentState = {
   preset: "wiz-seeyouagain",
   bpm: 80,
   topics: new Set([
-    "tsmcExDivUsd",
-    "taiex38633Twd33",
-    "nvda10qStorm",
-    "tslaSpacexSplit",
-    "warshFedHike",
+    "tsmcRev5619Fill",
+    "taiex39600Pcb",
+    "nvda1DollarSalary",
+    "fedHike2027Hawk",
+    "us23HrNightTrade",
     "nvda",
     "tsmc",
     "tariff",
@@ -1779,14 +1779,14 @@ let currentState = {
 };
 
 const ALL_TOPIC_KEYS = [
-  "tsmcExDivUsd",
-  "taiex38633Twd33",
-  "nvda10qStorm",
+  "tsmcRev5619Fill",
+  "taiex39600Pcb",
+  "nvda1DollarSalary",
+  "fedHike2027Hawk",
+  "us23HrNightTrade",
+  "muAvgoSemiRally",
   "tslaSpacexSplit",
-  "warshFedHike",
   "anthropicIpoOpenai",
-  "gold3800BtcQuantum",
-  "soxRoutSoftWin",
   "nvda",
   "tsmc",
   "tariff",
@@ -1869,108 +1869,136 @@ const ALL_TOPIC_KEYS = [
 ];
 
 const RANDOM_STOCK_POOL = [
-  { zh: "台積電 (2330) 明日 12/10 除息 7 元首度開放外資美元領息與 2,100 大關保衛戰", en: "TSMC 2330 going ex-dividend NT$7 on Dec 10 with first USD payout option", tag: "#台積電除息" },
-  { zh: "輝達 (NVDA) 延交 10-Q 跌近腰斬與黃仁勳明日 12/10 眾院閉門聽證", en: "NVIDIA NVDA 10-Q delay near 50% drawdown & Dec 10 House hearing", tag: "#輝達NVDA" },
-  { zh: "特斯拉 (TSLA) 終止與 SpaceX 合併血崩逾 10% 與木頭姊 ARK 逆勢抄底", en: "Tesla TSLA plunging over 10% post-SpaceX split while ARK buys the dip", tag: "#特斯拉TSLA" },
-  { zh: "博通 (AVGO) 財報前哨戰與客製化 AI 晶片 ASIC 需求試金石", en: "Broadcom AVGO earnings watch as next major AI silicon demand test", tag: "#博通AVGO" },
+  { zh: "台積電 (2330) 除息 7 元早盤秒填息與 11 月營收 5,619 億創次高市占衝 74%", en: "TSMC 2330 instant NT$7 ex-div fill & NT$561.9B Nov sales with 74% foundry share", tag: "#台積電秒填息" },
+  { zh: "輝達 (NVDA) 壓線補交 10-Q 終結連跌與黃仁勳年薪砍剩 1 美元放棄 1.89 億股權", en: "NVIDIA NVDA filing 10-Q before deadline & Jensen Huang cutting base salary to $1", tag: "#輝達NVDA" },
+  { zh: "美光 (MU) 股票回購限制解禁飆漲點燃記憶體與費半強彈行情", en: "Micron MU surging as buyback restrictions expire to spark SOX rebound", tag: "#美光MU" },
+  { zh: "博通 (AVGO) 財報財測優於預期穩住 AI 客製化晶片 ASIC 多頭軍心", en: "Broadcom AVGO beating guidance to anchor custom AI ASIC silicon demand", tag: "#博通AVGO" },
+  { zh: "聯發科 (2454) 狂飆逾 5% 衝上 3,795 元領軍 ASIC 與 IC 設計走強", en: "MediaTek 2454 surging over 5% to NT$3,795 leading Taiwan ASIC & IC design", tag: "#聯發科2454" },
+  { zh: "定穎投控 (3715) 領銜 PCB 族群漲停潮成為台股人氣焦點", en: "Dynamic Holding 3715 leading Taiwan PCB limit-up breakout wave", tag: "#PCB漲停潮" },
+  { zh: "楠梓電 (2316) 強勢亮燈漲停與高階 AI 印刷電路板資金熱潮", en: "WUS Printed Circuit 2316 locking limit-up amid AI PCB rotation", tag: "#楠梓電2316" },
+  { zh: "特斯拉 (TSLA) 終止與 SpaceX 合併雙位數急殺後回歸自駕與機器人考驗", en: "Tesla TSLA post-SpaceX merger split refocusing on standalone EV & robotics", tag: "#特斯拉TSLA" },
   { zh: "Anthropic (超級 IPO) 募資破 800 億美元改寫歷史與 AI 獲利檢驗潮", en: "Anthropic historic $80B mega-IPO shifting AI focus to real profits", tag: "#AnthropicIPO" },
-  { zh: "Meta (META) 逆勢大漲領軍科技資金從硬體轉進軟體避風港", en: "Meta Platforms META leading software rotation away from chip volatility", tag: "#Meta軟體輪動" },
-  { zh: "超微 (AMD) 費半重挫 3.96% 領跌晶片族群與估值劇烈修正", en: "AMD sliding near 5% as Philadelphia Semiconductor Index tumbles 3.96%", tag: "#超微AMD" },
-  { zh: "美光 (MU) 記憶體晶片高檔急殺反映半導體籌碼調節", en: "Micron MU sharp pullback amid broad semiconductor profit-taking", tag: "#美光MU" },
-  { zh: "蘋果 (AAPL) 逆勢抗跌穩居全球市值王寶座與科技避險首選", en: "Apple AAPL resilient safe haven holding the global #1 market-cap crown", tag: "#蘋果AAPL" },
-  { zh: "元大台灣50 (0050) 盤中零股熱潮與台股量縮 38,633 點存股防線", en: "Yuanta Taiwan 50 ETF 0050 retail odd-lot inflows defending TAIEX 38,633", tag: "#0050存股" },
-  { zh: "黃金現貨 (GLD) 避險熱錢狂湧突破 3,800 美元歷史大關", en: "Spot Gold GLD surging past $3,800/oz on safe-haven inflows", tag: "#黃金3800美元" },
-  { zh: "比特幣 (BTC) 遭遇量子加密恐慌拋售與 ETF 資金外流洗盤", en: "Bitcoin BTC sharp pullback amid quantum encryption fears & ETF outflows", tag: "#比特幣量子恐慌" },
-  { zh: "聯發科 (2454) 邊緣 AI 旗艦與台股三萬八千六百點防線權值指標", en: "MediaTek 2454 edge-AI flagship defending TAIEX 38,633 support", tag: "#聯發科2454" },
-  { zh: "鴻海 (2317) AI 伺服器機櫃重挫測底與 2027 獲利收割主力", en: "Foxconn 2317 AI server racks testing support for 2027 harvest", tag: "#鴻海2317" },
-  { zh: "台達電 (2308) 高檔洗盤測撐與 AI 電源液冷長線核心", en: "Delta Electronics 2308 sharp shakeout & AI liquid-cooling core", tag: "#台達電2308" },
-  { zh: "廣達 (2382) 雲端資料中心 AI 伺服器大廠", en: "Quanta 2382 cloud data-center AI server powerhouse", tag: "#廣達2382" },
-  { zh: "奇鋐 (3017) 雙相水冷散熱模組劇烈洗盤", en: "AVC liquid-cooling thermal modules sharp shakeout", tag: "#水冷散熱" },
-  { zh: "光聖 (6442) 光通訊矽光子飆股", en: "Ezconn optical silicon photonics leader", tag: "#光通訊CPO" },
-  { zh: "世芯-KY (3661) AI 與 ASIC 客製化晶片", en: "Alchip custom AI ASIC silicon", tag: "#千金股ASIC" },
+  { zh: "蘋果 (AAPL) 穩健現金流科技避風港與 AI 桌面機械臂新品布局", en: "Apple AAPL resilient cash-flow haven & AI desktop robotics pipeline", tag: "#蘋果AAPL" },
+  { zh: "元大台灣50 (0050) 台股盤中衝 39,600 逼近 4 萬大關存股核心防線", en: "Yuanta Taiwan 50 ETF 0050 riding TAIEX push toward the 40,000 milestone", tag: "#0050存股" },
+  { zh: "緯穎 (6669) 11 月營收創歷史新高與 AI 液冷伺服器千金王者", en: "Wiwynn 6669 record November sales & AI liquid-cooled server powerhouse", tag: "#緯穎6669" },
+  { zh: "廣達 (2382) 11 月營收創高年增飆升與雲端 AI 伺服器主力", en: "Quanta 2382 record November revenue surge & cloud AI server leader", tag: "#廣達2382" },
+  { zh: "鴻海 (2317) AI 伺服器機櫃長線收割與權值多空風向球", en: "Foxconn 2317 AI server racks & heavyweight market barometer", tag: "#鴻海2317" },
+  { zh: "台達電 (2308) AI 電源與液冷散熱長線核心防線", en: "Delta Electronics 2308 AI power supply & liquid-cooling core", tag: "#台達電2308" },
+  { zh: "奇鋐 (3017) 雙相水冷散熱模組多空洗盤焦點", en: "AVC liquid-cooling thermal modules high-beta play", tag: "#水冷散熱" },
+  { zh: "光聖 (6442) 光通訊矽光子 CPO 人氣飆股", en: "Ezconn optical silicon photonics CPO leader", tag: "#光通訊CPO" },
+  { zh: "世芯-KY (3661) 雲端大廠自研 AI 晶片 ASIC 擴散受惠股", en: "Alchip 3661 custom cloud AI ASIC expansion beneficiary", tag: "#千金股ASIC" },
+  { zh: "創意 (3443) IP 與 ASIC 客製晶片買盤點火指標", en: "GUC 3443 IP & custom AI ASIC momentum leader", tag: "#創意3443" },
   { zh: "AES-KY (6781) BBU 伺服器備援電池", en: "AES-KY BBU server battery backup unit", tag: "#BBU概念股" },
-  { zh: "微軟 (MSFT) 逆勢抗跌與企業級 AI 代理資安佈局", en: "Microsoft MSFT resilient software fortress & enterprise AI agent security", tag: "#微軟MSFT" },
-  { zh: "元大台灣50正2 (00631L) 槓桿教主遭遇連日重挫大洗禮", en: "Yuanta Taiwan 50 Daily 2X Leverage ETF battling multi-day volatility", tag: "#正2教派" },
-  { zh: "緯穎 (6669) AI 液冷伺服器千金股", en: "Wiwynn AI liquid-cooled server leader", tag: "#緯穎6669" },
-  { zh: "台光電 (2383) AI 伺服器高階銅箔基板", en: "Elite Material high-speed AI server CCL", tag: "#台光電2383" },
+  { zh: "微軟 (MSFT) 抗震軟體堡壘與企業級 AI 代理資安佈局", en: "Microsoft MSFT resilient software fortress & enterprise AI agent security", tag: "#微軟MSFT" },
+  { zh: "元大台灣50正2 (00631L) 台股四萬點關前劇烈震盪槓桿教主", en: "Yuanta Taiwan 50 Daily 2X Leverage ETF riding TAIEX 40K volatility", tag: "#正2教派" },
+  { zh: "台光電 (2383) AI 伺服器高階銅箔基板 CCL 王者", en: "Elite Material high-speed AI server CCL champion", tag: "#台光電2383" },
   { zh: "川湖 (2059) AI 伺服器滑軌千金王者", en: "King Slide AI server rail-kit champion", tag: "#川湖2059" },
   { zh: "健策 (3653) 均熱片水冷散熱大廠", en: "Jentech heat-spreader liquid-cooling leader", tag: "#健策3653" },
   { zh: "富邦金 (2881) 金融現金流與高股息防禦護盤主力", en: "Fubon Financial cash-flow dividend fortress in choppy markets", tag: "#金融存股" },
   { zh: "帕蘭泰爾 (PLTR) 國防 AI 軟體大數據神股", en: "Palantir defense AI ontology engine", tag: "#PLTR" },
-  { zh: "IonQ (IONQ) 量子運算妖股雲霄飛車", en: "IonQ quantum computing rollercoaster rocket", tag: "#量子運算" },
-  { zh: "Vistra (VST) AI 資料中心核電電力霸主", en: "Vistra AI data-center nuclear power surge", tag: "#核電概念股" }
+  { zh: "亞馬遜 (AMZN) 雲端現金流巨頭與高利率環境防禦科技權值", en: "Amazon AMZN cloud cash-flow giant & resilient mega-cap haven", tag: "#亞馬遜AMZN" },
+  { zh: "Vistra (VST) AI 資料中心核電電力霸主", en: "Vistra AI data-center nuclear power surge", tag: "#核電概念股" },
+  { zh: "台玻 (1802) 成交量放大與玻纖布傳產輪動人氣股", en: "Taiwan Glass 1802 surging volume & fiberglass rotation play", tag: "#台玻1802" }
 ];
 
 const TRADING_KEYWORD_ENGINE = {
-  tsmcExDivUsd: {
+  tsmcRev5619Fill: {
     zh: [
-      "護國神山明天除息七塊錢全場緊盯開盤，首度開放外資美元領息震撼整個投資圈",
-      "台積電盤中急測兩千一百大關守住底線，明天開盤蒸發五十五點多空再度正面開戰",
-      "高檔震盪填息路考驗神山真正的能耐，外資提款投信硬扛誰能笑著收下股息紅包袋"
+      "護國神山除息七元早盤直接秒填息，十一月營收五千六百億再寫歷史次高傳奇",
+      "前十一月衝破五兆市占狂飆七十四趴，基本面無敵卻撞上外資月線籌碼拉鋸廝殺",
+      "兩千一百一收盤震盪洗掉短線浮額籌碼，AI晶圓霸主在手長線多頭誰敢輕易看垮"
     ],
     en: [
-      "TSMC goes ex-dividend tomorrow paying seven bucks a share, first-ever US-dollar payout gives foreign funds a fresh affair",
-      "Defending twenty-one-hundred while the index takes a fifty-five-point hit, fast fill or deep discount tests every semiconductor bull's grit",
-      "Taiwan's silicon fortress faces foreign selling on the tape, hold the line for dividend rebound while nervous traders try to escape"
+      "TSMC goes ex-div seven bucks and fills the gap at open bell, five-sixty-billion monthly sales prove AI chip demand is doing well",
+      "Seventy-four percent global share breaks five trillion year to date, foreign profit-taking meets the twenty-one-ten heavyweight",
+      "Fundamentals screaming bullish while the short-term charts collide, Taiwan's silicon titan still controls the global AI tide"
     ],
-    tagZh: "#台積電除息7元 #外資美元領息 #守2100大關",
-    tagEn: "#TSMCExDividend #USDPayout #TSMC2330"
+    tagZh: "#台積電秒填息 #11月營收5619億 #市占74趴",
+    tagEn: "#TSMCInstantFill #TSMC561B #TSMC2330"
   },
-  taiex38633Twd33: {
+  taiex39600Pcb: {
     zh: [
-      "台股盤中狂殺六百點終場再跌三百四十三點難逃，成交量急縮到五千四百億全場屏息不敢亂跑",
-      "加權指數退守三萬八千六百點外資續砍三百五，新台幣再度貶破三十三大關熱錢抽離腳步急促",
-      "連續重挫過後觀望氣氛籠罩整個台北交易戰場，量縮測底別亂接刀等權值止穩再來反攻稱王"
+      "台股早盤狂噴九百點直逼四萬大關震撼全場，終場震盪收漲兩百四守住三萬八千八氣勢昂揚",
+      "PCB族群全面暴走楠梓電定穎集體亮燈漲停，資金從權值擴散中小型題材把熱度徹底點醒",
+      "聯發科飆漲逾五趴直衝三千七百九十五元領軍，ASIC客製晶片點火台股輪動節奏快如疾風行雲"
     ],
     en: [
-      "Taipei slides three-forty-three after a six-hundred-point intraday dive, volume shrinks to five-forty billion as cautious bulls fight to survive",
-      "Foreign funds dump thirty-five billion more while the Taiwan dollar breaks thirty-three, currency pressure drains liquidity as hot money starts to flee",
-      "Holding near thirty-eight-six-hundred in a quiet pre-Fed freeze, smart hands wait for volume confirmation before riding the next breeze"
+      "Taipei rockets nine hundred intraday knocking on the forty-thousand door, closing up two-forty-six above thirty-eight-eight-eighty on the floor",
+      "PCB board makers lock limit-up as small-cap volume starts to roar, traders chase the hot rotation while big caps catch their breath once more",
+      "MediaTek leaps over five percent past thirty-seven-ninety-five, custom ASIC silicon keeps Taiwan's bull momentum alive"
     ],
-    tagZh: "#台股量縮跌343點 #新台幣貶破33元 #外資賣超350億",
-    tagEn: "#TAIEX38633 #TWD33 #ForeignOutflows"
+    tagZh: "#台股衝39600 #PCB漲停潮 #聯發科3795",
+    tagEn: "#TAIEX40KWatch #PCBLimitUp #MediaTek2454"
   },
-  nvda10qStorm: {
+  nvda1DollarSalary: {
     zh: [
-      "輝達延交十Q季報自爆內控缺失拉響警報，股價從十月高點近乎腰斬讓晶片多頭集體尖叫",
-      "黃仁勳明天十二月十號直奔眾院閉門聽證過招，華府緊咬出口管制與台灣出貨把算力帝國推向風暴",
-      "治理烏雲撞上高估值修正空頭趁勢步步進逼，再硬的AI信仰碰上財報黑箱也得先把風控牢記"
+      "輝達壓線補交十Q季報驚險拆彈終結連跌陰霾，財報疑雲暫時散去讓華爾街多頭終於喘口氣來",
+      "黃仁勳自砍年薪剩一美元震撼全球財經頭條，放棄近兩億美元股權兩零二八前不領獎酬夠狂傲",
+      "從估值神壇回落考驗皮衣教主真實護城河底氣，一美元年薪宣示破釜沉舟要帶算力帝國絕地反擊"
     ],
     en: [
-      "Nvidia delays its ten-Q report exposing internal control flaws, nearly cut in half from October peaks giving every bull a pause",
-      "Jensen heads into tomorrow's closed-door House hearing under heat, export-control probes from Washington keep chip sentiment off its feet",
-      "Governance clouds and Capitol Hill pressure shake the silicon king, when audit doubts hit crowded longs discipline is everything"
+      "Nvidia files its late ten-Q right before the deadline rings, snapping multi-day selloffs as relief across the chip floor swings",
+      "Jensen cuts his base pay down to one lone dollar on the sheet, forfeiting near two hundred million equity to take the heat",
+      "No stock awards till twenty-eight a bold move in the silicon storm, Wall Street watches if the AI king can hold his golden form"
     ],
-    tagZh: "#輝達延交10Q #黃仁勳1210聽證 #NVDA近腰斬",
-    tagEn: "#Nvidia10QDelay #JensenHouseHearing #NVDASelloff"
+    tagZh: "#輝達補交10Q #黃仁勳1美元年薪 #NVDA止跌",
+    tagEn: "#Nvidia10QFiled #JensenOneDollar #NVDA"
+  },
+  fedHike2027Hawk: {
+    zh: [
+      "聯準會如期升息一碼利率推上四點二五區間，鷹派點陣圖更預告明年續升兩碼震撼華爾街視線",
+      "通膨黏著度難纏讓寬鬆美夢瞬間被潑冷水醒來，盤中先殺後拉長債殖利率回落多空反覆激烈洗牌",
+      "高利率高原期還在拉長科技股估值難免劇烈晃動，撐過鷹派重拳的現金流王者才是真正多頭英雄"
+    ],
+    en: [
+      "The Fed delivers twenty-five bps lifting rates to four-two-five, hawkish dot-plot hints two more hikes keeping twenty-seven pressure alive",
+      "Sticky inflation cools the party right when FOMC takes seats, intraday whipsaws shake the tape before long Treasury yield retreats",
+      "Higher-for-longer gravity tests every stretched tech name in sight, only cash-rich compounders survive when central banks stay tight"
+    ],
+    tagZh: "#Fed升息一碼 #2027點陣圖放鷹 #利率425",
+    tagEn: "#FedRateHike #HawkishDotPlot #FOMC2026"
+  },
+  us23HrNightTrade: {
+    zh: [
+      "美股二十三小時夜盤新制正式上路點燃全天候戰場，台灣複委託券商搶先開通讓散戶白天就能盯盤下單狂搶",
+      "睡醒喝咖啡直接交易那斯達克再也不用熬夜爆肝，跨時區資金流動加速一秒就能跟上華爾街狂瀾",
+      "金管會表態台股暫不跟進緊盯六檔ADR連動風向，日盤夜盤無縫接軌小心過度交易把本金都賠光"
+    ],
+    en: [
+      "Twenty-three-hour US trading goes live across Nasdaq and Arca screens, Taipei brokers launch daytime access fueling round-the-clock market dreams",
+      "No more waiting up till midnight just to catch a Wall Street swing, global capital flows nonstop around the twenty-three-hour ring",
+      "Regulators keep Taipei hours steady watching six key ADRs align, nonstop markets tempt the gamblers so protect your cash and draw the line"
+    ],
+    tagZh: "#美股23小時交易 #台灣複委託夜盤 #金管會ADR",
+    tagEn: "#US23HourTrading #NasdaqNightSession #GlobalMarkets"
+  },
+  muAvgoSemiRally: {
+    zh: [
+      "美光回購限制解禁盤中狂飆直接點燃記憶體戰火，空頭回補踩踏拉升把前幾天的陰霾徹底燒破",
+      "博通財報財測全面超標穩住客製化AI晶片軍心，費城半導體強勢絕地反彈帶領科技多頭重拾自信",
+      "從記憶體到客製ASIC半導體買盤重新回流聚集，跌深反彈力道夠猛敢在恐慌低接的才能笑看奇蹟"
+    ],
+    en: [
+      "Micron buyback curbs expire sending memory chips into flight, short sellers scramble for the exit as semis ignite the night",
+      "Broadcom beats the Street with guidance lifting custom silicon cheer, Philadelphia semis roar right back and wipe away the fear",
+      "From HBM stacks to custom ASICs chip liquidity flows back fast, panic sellers miss the bounce while patient bulls outlast"
+    ],
+    tagZh: "#美光回購飆漲 #博通財測報喜 #費半強彈",
+    tagEn: "#MicronMU #BroadcomAVGO #SOXRebound"
   },
   tslaSpacexSplit: {
     zh: [
-      "特斯拉與SpaceX合併談判破局震撼引爆，單日血崩超過十趴把追高多頭全數打倒",
+      "特斯拉與SpaceX合併談判破局震撼引爆，雙位數急殺把追高多頭防線全數打倒",
       "估值條件始終喬不攏特別委員會宣告解散告吹，太空帝國與自駕夢分道揚鑣讓華爾街看得心碎",
-      "木頭姊ARK反手減碼輝達卻趁崩盤大舉抄底加倉，馬斯克獨自面對電動車肉搏戰誰能笑到終場"
+      "合體夢碎後市場重新檢視電動車與機器人真本事，馬斯克孤身迎戰高利率肉搏戰誰能撐到終場勝利"
     ],
     en: [
-      "Tesla calls off the SpaceX merger deal and takes a ten-percent dive, valuation gaps dissolve the dream as solo EV battles arrive",
+      "Tesla calls off the SpaceX merger deal and takes a double-digit dive, valuation gaps dissolve the dream as solo EV battles arrive",
       "Elon's twin-empire hype breaks apart right near the cycle top, special boards shut down the talks and leave momentum chasers to drop",
-      "Cathie Wood trims Nvidia hard and scoops the Tesla dip with nerve, bold contrarian bets collide right on the volatility curve"
+      "With megadeal dreams now off the board the standalone roadmap takes the test, autonomy and robotics must prove why Tesla stands above the rest"
     ],
-    tagZh: "#特斯拉SpaceX破局 #TSLA崩逾10趴 #木頭姊抄底",
-    tagEn: "#TeslaSpaceXSplit #TSLACrash #ARKInvest"
-  },
-  warshFedHike: {
-    zh: [
-      "聯準會主席華許年底升息一碼箭在弦上攤牌，核心通膨僵固不退加上政治施壓讓華爾街難猜",
-      "利率決議前夕市場屏息緊盯博通財報給出答案，高利率高原期遇上關稅陰影科技估值被迫重算",
-      "鷹派重拳撞上就業轉冷每次開會都是上下雙巴，沒綁好安全帶的重倉槓桿一秒就被掃出局外蒸發"
-    ],
-    en: [
-      "Fed Chair Kevin Warsh lines up a quarter-point year-end hike, stubborn inflation and political heat keep every trader on a spike",
-      "Wall Street holds its breath for rates and Broadcom's AI test, higher-for-longer borrowing costs put stretched tech multiples to rest",
-      "Hawkish guidance meets tariff fears before the final FOMC night, whipsaw candles hunt the stops when crowded longs hold too tight"
-    ],
-    tagZh: "#華許Fed升息一碼 #博通財報前哨戰 #高利率衝擊",
-    tagEn: "#KevinWarshFed #FedRateHike #BroadcomEarnings"
+    tagZh: "#特斯拉SpaceX破局 #TSLA急殺 #自駕機器人",
+    tagEn: "#TeslaSpaceXSplit #TSLA #AutonomousEV"
   },
   anthropicIpoOpenai: {
     zh: [
@@ -1985,34 +2013,6 @@ const TRADING_KEYWORD_ENGINE = {
     ],
     tagZh: "#Anthropic史詩IPO #OpenAI延後上市 #AI獲利檢驗",
     tagEn: "#AnthropicIPO #OpenAIDelay #AIProfits"
-  },
-  gold3800BtcQuantum: {
-    zh: [
-      "地緣戰火加上央行變數把避險熱錢全往貴金屬推高，國際金價勢如破竹衝破三千八百美元大關寫下榮耀",
-      "國家安全局推動量子加密引發幣圈恐慌性拋售狂潮，比特幣從高點劇烈回檔ETF資金撤出讓多頭哀嚎",
-      "當數位黃金遭遇量子威脅實體黃金重新站上避險王道，資產配置懂得股債金分散才不會在黑天鵝裡翻船傾倒"
-    ],
-    en: [
-      "Safe-haven cash floods into bullion pushing gold past thirty-eight hundred high, macro storms and central bank jitters send the yellow metal to the sky",
-      "Quantum encryption fears spark a sudden crypto panic selloff wave, Bitcoin pulls back hard from peaks as ETF outflows rattle the brave",
-      "When digital gold shakes under quantum headlines physical gold takes the crown, balanced portfolios survive the shock when single-bet trades go down"
-    ],
-    tagZh: "#黃金突破3800美元 #比特幣量子恐慌 #避險資金潮",
-    tagEn: "#Gold3800 #BitcoinQuantumFear #SafeHavenRush"
-  },
-  soxRoutSoftWin: {
-    zh: [
-      "費城半導體重挫近四趴把高估值硬體多頭殺翻，超微與美光集體跳水連帶AI供應鏈籌碼鬆動難堪",
-      "聰明錢火速撤離晶片戰場轉進軟體與金融避風港，Meta微軟蘋果抗跌加上高股息防禦穩住盤面風浪",
-      "從算力硬體輪動到軟體變現與現金流訊號夠亮，抱錯族群在半導體裡挨打不如順勢切換強勢板塊稱王"
-    ],
-    en: [
-      "Philadelphia semis plunge near four percent as chipmakers take the heat, stretched hardware multiples crack while AMD and Micron face defeat",
-      "Smart money bolts from volatile silicon into software and dividend ground, Meta and Apple hold the line while defensive cash flows rebound",
-      "The great rotation from hardware capex to platform cash is clear, chase the wrong side of the trade and watch your profits disappear"
-    ],
-    tagZh: "#費半重挫 #硬體轉軟體防禦 #高股息避風港",
-    tagEn: "#SOXRout #TechRotation #SoftwareOverChips"
   },
   nvda: {
     zh: [
@@ -3366,8 +3366,8 @@ function randomizeSongKeywords(notify = true) {
   // 每個分類（含最新即時時事與股市迷因）至少隨機挑 1~2 個，總共隨機挑 7~11 個不同關鍵字
   const groups = [
     [
-      "tsmcExDivUsd", "taiex38633Twd33", "nvda10qStorm", "tslaSpacexSplit",
-      "warshFedHike", "anthropicIpoOpenai", "gold3800BtcQuantum", "soxRoutSoftWin"
+      "tsmcRev5619Fill", "taiex39600Pcb", "nvda1DollarSalary", "fedHike2027Hawk",
+      "us23HrNightTrade", "muAvgoSemiRally", "tslaSpacexSplit", "anthropicIpoOpenai"
     ],
     [
       "nvda", "tsmc", "tariff", "BBU", "robot", "cpi", "aiAgent",
@@ -3523,7 +3523,7 @@ function bindEvents() {
   if (clearBtn) {
     clearBtn.addEventListener("click", () => {
       const defaults = new Set([
-        "tsmcExDivUsd", "taiex38633Twd33", "nvda10qStorm", "tslaSpacexSplit", "warshFedHike",
+        "tsmcRev5619Fill", "taiex39600Pcb", "nvda1DollarSalary", "fedHike2027Hawk", "us23HrNightTrade",
         "nvda", "tsmc", "tariff", "squeeze", "daytrade", "margincall", "wick", "options", "wendys", "inverse"
       ]);
       currentState.topics = new Set(defaults);
