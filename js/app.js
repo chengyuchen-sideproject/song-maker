@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "TGbwL8kSpEk": {
+    title: "少女時代 SNSD《Oh!》144 BPM 啦啦隊電音舞曲 × 多頭應援全壘打！Oh Oh Oh 神曲",
+    bpm: 144,
+    preset: "snsd-oh",
+    vibe: "標誌性 144 BPM F 大調高能美式校園啦啦隊泡泡糖電音、疾走四拍電子鼓機、閃亮合成銅管與體育場熱血應援喊聲 × 少女時代青春洗腦副歌（「Oh, oh, oh! 多頭衝鋒把前高壓力全轟爆！紅K全壘打直接飛出球場高聲叫好，啦啦隊揮著彩球幫你喊出最強翻倍口號！」）× 體育場應援八連押啦啦隊電音說唱！",
+    dna: ["📣 144 BPM F大調美式啦啦隊泡泡糖電音×合成銅管", "⚾ \"Oh! Oh! Oh!\" 多頭衝鋒全壘打×轟爆前高壓力", "🎉 體育場應援彩球加油棒×熱血破表主升段派對", "🎤 女團青春應援喊聲×疾速八連押啦啦隊電音 Rap"]
+  },
   "CJ0djllyqwY": {
     title: "T-ara《Lovey-Dovey》128 BPM 電音鬼步舞曲 × 僵屍股復活！爆量翻紅鬼步神曲",
     bpm: 128,
@@ -769,6 +776,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "snsd-oh": {
+    nameZh: "📣 少女時代 SNSD《Oh!》風：144 BPM 啦啦隊電音舞曲 ×「多頭應援全壘打！Oh Oh Oh」神曲 (144 BPM)",
+    defaultBpm: 144,
+    sunoStyleZh:
+      "High-Energy 2010 K-Pop Cheerleader Pep-Rally Bubblegum Electropop Anthem (Girls' Generation 'Oh!' style), {BPM} BPM, F major, fast driving four-on-the-floor electronic drums, sparkling upbeat electropop synths, bright synthetic brass accents and stadium cheerleader chants, energetic layered female girl-group Mandarin-English chorus ('Oh, oh, oh! 多頭衝鋒把前高壓力全轟爆！紅K全壘打直接飛出球場高聲叫好！') paired with a peppy fast-paced cheer-squad female rap verse",
+    sunoStyleEn:
+      "High-Energy 2010 K-Pop Cheerleader Pep-Rally Bubblegum Electropop Anthem (Girls' Generation 'Oh!' style), {BPM} BPM, F major, fast driving four-on-the-floor electronic drums, sparkling upbeat electropop synths, bright synthetic brass accents and stadium cheerleader chants, energetic layered female girl-group chorus ('Oh, oh, oh! Bulls are charging hard and smashing every wall in sight—grand-slam green candles soaring past the stadium light!') paired with a peppy fast-paced cheer-squad female rap verse",
+    sunoExclude: "slow depressing ballad, dark horror industrial, heavy death metal screaming, sleepy lo-fi jazz",
+    dnaTags: ["📣 144 BPM F大調美式啦啦隊泡泡糖電音×合成銅管", "⚾ \"Oh! Oh! Oh!\" 多頭衝鋒全壘打×轟爆前高壓力", "🎉 體育場應援彩球加油棒×熱血破表主升段派對", "🎤 女團青春應援喊聲×疾速八連押啦啦隊電音 Rap"]
+  },
   "tara-loveydovey": {
     nameZh: "🧟 T-ara《Lovey-Dovey》風：128 BPM 電音鬼步舞曲 ×「僵屍股復活！爆量翻紅」神曲 (128 BPM)",
     defaultBpm: 128,
@@ -1873,8 +1890,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "tara-loveydovey",
-  bpm: 128,
+  preset: "snsd-oh",
+  bpm: 144,
   topics: new Set([
     "tsmcRev5619Fill",
     "taiex39600Pcb",
@@ -4906,6 +4923,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildSnsdOhPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Oh, oh, oh！多頭衝鋒把前高壓力全轟爆！Oh, oh, oh！紅K全壘打直接飛出球場高聲叫好！啦啦隊揮著彩球幫你喊出最強翻倍口號，Oh, oh, oh—告訴全場今天這波漲勢我們勢不可擋最閃耀！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Oh, oh, oh! Bulls are charging hard and smashing every wall in sight! Oh, oh, oh! Grand-slam green candles soaring past the stadium light! Cheer squad waving pom-poms loud to hype the breakout night—Oh, oh, oh, tell the bears this winning streak is shining oh so bright!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、美光";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Micron";
+
+  const lyricsZh = `[Intro: High-Energy 144 BPM F Major Cheerleader Electropop Synths, Stadium Whistle & Pep-Rally Claps (${bpm} BPM)]
+[Cheer Squad Vocal Chants + Bright Synth Brass]
+(Go! Fight! Win! 144 BPM F大調美式啦啦隊泡泡糖電音全場熱血開喊！)
+(Oh! Oh! Oh! 揮起加油彩球，今天幫多頭戰友喊出滿壘全壘打！)
+
+[Verse 1: Fast-Paced 144 BPM Bubblegum Electropop Girl-Group Groove]
+[Bright Energetic Female Vocals]
+開盤哨聲響起換上球衣準備登場
+昨天震盪拉回只是暖身別先心慌
+看台全體起立舉起加油棒氣勢昂揚
+只要買點夠漂亮這局多頭穩穩稱王！
+
+[Pre-Chorus: Sparkling Synth Riser & Pep-Rally Snare Roll]
+[Sweet Multi-Layered Female Vocals]
+別再低頭看著綠字嘆氣發呆
+深呼吸聽見應援鼓聲，多頭反攻現在就開拍！
+
+[Chorus: Explosive 144 BPM Cheerleader Stadium "Oh! Oh! Oh!" Hook!]
+[Full Girl-Group Chorus + Driving Four-on-the-Floor Electropop]
+${hookLineZh}
+帶著 ${stockList} 轟出紅K全壘打，Oh, oh, oh—多頭冠軍獎盃直接拿！
+
+[Verse 2: Peppy 144 BPM Cheer-Squad Female 8-Bar Rap Feature!]
+[Confident Energetic Female Rapper - Tight 8-Bar Rhyme over Fast Electropop Beat]
+(Go! Fight! Win!) 球場大螢幕亮起紅字全場熱血沸騰崛起
+外資回頭大舉買超把空軍防線一路壓到底
+每一筆紀律進場都在為這波主升累積底氣
+看著 ${stockList} 帶頭衝刺全壘打直接飛向天際
+啦啦隊在場邊吶喊別被短線雜音輕易洗離
+守住均線支撐就能笑看帳戶數字不斷升級
+不開失控槓桿才配穩穩舉起冠軍獎盃勝利
+最後一局拉尾盤鎖死全場高喊 Oh 寫下奇蹟！
+
+[Bridge: Stadium Handclap Breakdown & High-Note Cheer Climax!]
+[Soaring Female Lead Vocalist + Crowd Chants]
+就算對手突然派出空軍聯手圍攻佈下難關
+聽見我們大喊 Oh! Oh! Oh! 帶著信念把勝利紅K直接鎖滿！(Oh, oh, oh!)
+
+[Final Chorus: Maximum 144 BPM Championship Pep-Rally Finale!]
+[Full Girl-Group Harmonies + Explosive Synth Brass & Confetti Energy]
+${hookLineZh}
+應援 ${stockList} 勢如破竹—Oh, oh, oh!
+
+[Outro: Stadium Whistle, Cheerleader Pom-Pom Shout & Synth Tag]
+(Oh, oh, oh! Go bulls! 多頭全勝，冠軍入袋！)
+[End]`;
+
+  const lyricsEn = `[Intro: High-Energy 144 BPM F Major Cheerleader Electropop Synths, Stadium Whistle & Pep-Rally Claps (${bpm} BPM)]
+[Cheer Squad Vocal Chants + Bright Synth Brass]
+(Go! Fight! Win! 144 BPM F major stadium cheerleader electropop firing up!)
+(Oh! Oh! Oh! Wave the pom-poms high—bulls are swinging for the grand slam today!)
+
+[Verse 1: Fast-Paced 144 BPM Bubblegum Electropop Girl-Group Groove]
+[Bright Energetic Female Vocals]
+Opening whistle blows and everybody hits the floor
+Yesterday's small pullback only warmed us up to score
+Bleachers jumping up and down with rally towels high
+Cleanest breakout setup sending green balls to the sky!
+
+[Pre-Chorus: Sparkling Synth Riser & Pep-Rally Snare Roll]
+[Sweet Multi-Layered Female Vocals]
+Stop staring at the red tape feeling down and out
+Hear the pep-squad drums ignite and let the scoreboard shout!
+
+[Chorus: Explosive 144 BPM Cheerleader Stadium "Oh! Oh! Oh!" Hook!]
+[Full Girl-Group Chorus + Driving Four-on-the-Floor Electropop]
+${hookLineEn}
+Cheering ${stockListEn} past the fence—Oh, oh, oh, rally energy intense!
+
+[Verse 2: Peppy 144 BPM Cheer-Squad Female 8-Bar Rap Feature!]
+[Confident Energetic Female Rapper - Tight 8-Bar Rhyme over Fast Electropop Beat]
+(Go! Fight! Win!) Stadium scoreboard flashing green across the upper deck
+Bears are calling timeouts fast while bulls stay right on check
+Every patient entry stacks the edge to clear the fence
+Leaders like ${stockListEn} keep the rally flow intense
+Cheerleaders on the sideline shouting never fold to fear
+Hold the moving-average line and watch the profits steer
+Zero reckless leverage keeps the trophy in our hands
+Closing-bell grand slam hits and shakes the roaring stands!
+
+[Bridge: Stadium Handclap Breakdown & High-Note Cheer Climax!]
+[Soaring Female Lead Vocalist + Crowd Chants]
+Even when the bears blitz hard to stall the final play
+Shout out Oh! Oh! Oh! And take the championship away! (Oh, oh, oh!)
+
+[Final Chorus: Maximum 144 BPM Championship Pep-Rally Finale!]
+[Full Girl-Group Harmonies + Explosive Synth Brass & Confetti Energy]
+${hookLineEn}
+Rallying ${stockListEn} to the top—Oh, oh, oh!
+
+[Outro: Stadium Whistle, Cheerleader Pom-Pom Shout & Synth Tag]
+(Oh, oh, oh! Go bulls! Championship green at the final buzzer!)
+[End]`;
+
+  return {
+    zh: {
+      title: "多頭應援全壘打！Oh! (少女時代 SNSD 144 BPM 啦啦隊電音應援神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI啦啦隊電音】《多頭應援全壘打！Oh!》｜致敬少女時代 SNSD 144 BPM 體育場應援破前高神曲`,
+        `《Oh, Oh, Oh! 多頭衝鋒把壓力線全轟爆！》｜少女時代風格青春啦啦隊股海大合唱`,
+        `開盤必聽超熱血多頭加油歌！📣⚾ 致敬少女時代〈Oh!〉144 BPM 泡泡糖電音改編！`
+      ],
+      ytDesc: `📣⚾「Oh, oh, oh！多頭衝鋒把前高壓力全轟爆！紅K全壘打直接飛出球場高聲叫好，啦啦隊揮著彩球幫你喊出最強翻倍口號！」
+致敬少女時代 SNSD 經典青春啦啦隊神曲〈Oh!〉，這首 144 BPM F 大調高能泡泡糖電音獻給所有準備挑戰前高、鎖定 ${stockList} 揮出翻倍全壘打的多頭戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM F 大調疾走四拍電子鼓機 × 閃亮泡泡糖電音合成器 × 體育場應援合成銅管
+• 青春女團洗腦應援副歌：「${hookLineZh}」
+• 疾速八連押啦啦隊電音說唱，幫你的核心持股熱血加油，迎戰最後一局拉尾盤鎖死！
+
+💬 你今天最想幫哪一檔持股揮彩球大喊「Oh! Oh! Oh!」衝過前高？留言區點名應援 📣📈！
+
+#台股 #美股 #少女時代 #SNSD #Oh #啦啦隊電音 #多頭應援 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "多頭應援全壘打！Oh! (Bull Rally Pep-Squad Oh! / 144 BPM K-Pop Cheerleader Electropop)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Bull Rally Pep-Squad Oh! (Girls' Generation 'Oh!' Stock Parody) | 144 BPM Cheerleader Electropop`,
+        `"Oh, Oh, Oh! Grand-Slam Green Candles Soaring Past the Light!" 📣⚾ Stadium Bull Anthem`,
+        `144 BPM Pep-Rally Electropop + Fast Cheer Rap! 📈🎉 Girls' Generation-Inspired Parody`
+      ],
+      ytDesc: `📣⚾ "Oh, oh, oh! Bulls are charging hard and smashing every wall in sight—grand-slam green candles soaring past the stadium light!"
+Inspired by Girls' Generation's iconic 2010 cheerleader anthem "Oh!", this 144 BPM F major bubblegum electropop banger brings pure stadium pep-rally hype to breakouts in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM F major fast four-on-the-floor drums, sparkling electropop synths & bright stadium brass
+• High-Energy Cheer-Squad Hook: "${hookLineEn}"
+• Paired with a fast 8-bar pep-rally rap verse on disciplined entries, zero leverage, and closing-bell grand slams!
+
+💬 Which ticker in your portfolio deserves a full stadium "Oh! Oh! Oh!" cheer today? Drop it below 📣📈!
+
+#GirlsGeneration #SNSD #Oh #KPopParody #CheerleaderPop #StockMarketMusic #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildTaraLoveyDoveyPackage(p, bpm, flags) {
@@ -23723,6 +23899,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "snsd-oh") {
+    return buildSnsdOhPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "tara-loveydovey") {
     return buildTaraLoveyDoveyPackage(p, bpm, {
       hasNvda,
@@ -25143,6 +25330,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "snsd-oh": "dark-club",
   "tara-loveydovey": "dark-club",
   "tara-rolypoly": "dark-club",
   "suju-sorrysorry": "dark-club",
