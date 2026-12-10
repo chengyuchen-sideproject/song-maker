@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "L1nf1kXGRLA": {
+    title: "Wonder Girls《Nobody》131 BPM 60s 摩城復古舞曲 × 除了這檔飆股我誰都不要！專情死抱神曲",
+    bpm: 131,
+    preset: "wondergirls-nobody",
+    vibe: "標誌性 131 BPM G♯ 小調 1960s 摩城復古靈魂樂女團編曲、熱血銅管號角、清脆拍手與鈴鼓節奏、彈跳電貝斯與 Yubin 招牌霸氣復古女聲饒舌 × 傳奇洗腦副歌（「I want nobody, nobody but you! 除了這檔龍頭飆股我誰都不要！別再推我那些妖股明牌瞎胡鬧，滿倉抱緊主升王者陪我衝雲霄！」）× 拒追雜毛妖股八連押摩城復古說唱！",
+    dna: ["🎺 131 BPM 60s 摩城復古銅管×拍手鈴鼓靈魂舞曲", "💍 \"Nobody, Nobody But You!\" 除了龍頭股誰都不要", "🛡️ 拒絕群組妖股雜毛明牌×專情死抱護城河王者", "🎤 復古女團合聲×Yubin 風格霸氣女聲八連押 Rap"]
+  },
   "fbIKYMimWmw": {
     title: "Turtles 烏龜組合《Bingo (빙고)》135 BPM 歡樂韓流復古舞曲 × 賓果！漲停連線全命中神曲",
     bpm: 135,
@@ -734,6 +741,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "wondergirls-nobody": {
+    nameZh: "🎺 Wonder Girls《Nobody》風：131 BPM 60s 摩城復古舞曲 ×「除了這檔飆股誰都不要！」神曲 (131 BPM)",
+    defaultBpm: 131,
+    sunoStyleZh:
+      "1960s Motown Retro Soul-Pop & K-Pop Girl-Group Dance Anthem (Wonder Girls 'Nobody' style), {BPM} BPM, G# minor, punchy vintage brass horn stabs, crisp handclaps and tambourine Motown backbeat drums, bouncy walking electric bass, sweeping retro strings, catchy doo-wop female group Mandarin-English chorus ('I want nobody, nobody but you! 除了這檔龍頭飆股我誰都不要！滿倉抱緊主升王者陪我衝雲霄！') paired with a sassy retro female rap verse",
+    sunoStyleEn:
+      "1960s Motown Retro Soul-Pop & K-Pop Girl-Group Dance Anthem (Wonder Girls 'Nobody' style), {BPM} BPM, G# minor, punchy vintage brass horn stabs, crisp handclaps and tambourine Motown backbeat drums, bouncy walking electric bass, sweeping retro strings, catchy doo-wop female group chorus ('I want nobody, nobody but you! No meme-stock hype can ever pull my eyes away from you—my diamond core is riding straight to blue!') paired with a sassy retro female rap verse",
+    sunoExclude: "heavy distorted metal, aggressive screaming, dark horror industrial, slow depressing lo-fi, harsh dubstep",
+    dnaTags: ["🎺 131 BPM 60s 摩城復古銅管×拍手鈴鼓靈魂舞曲", "💍 \"Nobody, Nobody But You!\" 除了龍頭股誰都不要", "🛡️ 拒絕群組妖股雜毛明牌×專情死抱護城河王者", "🎤 復古女團合聲×Yubin 風格霸氣女聲八連押 Rap"]
+  },
   "turtles-bingo": {
     nameZh: "🎯 Turtles 烏龜組合《Bingo》風：135 BPM 歡樂韓流復古舞曲 ×「賓果！漲停連線全命中」慶功神曲 (135 BPM)",
     defaultBpm: 135,
@@ -1788,8 +1805,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "turtles-bingo",
-  bpm: 135,
+  preset: "wondergirls-nobody",
+  bpm: 131,
   topics: new Set([
     "tsmcRev5619Fill",
     "taiex39600Pcb",
@@ -4821,6 +4838,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildWonderGirlsNobodyPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "I want nobody, nobody but you！(拍手！) 除了這檔龍頭飆股我誰都不要！I want nobody, nobody but you！別再推我那些妖股明牌瞎胡鬧！管它大盤怎麼震盪洗盤都不跑，Nobody, nobody but you—滿倉抱緊主升王者陪我衝雲霄！";
+  const hookLineEn =
+    currentState.customHook ||
+    "I want nobody, nobody but you! (Clap, clap!) No meme-stock hype can ever pull my eyes away from you! I want nobody, nobody but you! Through every whipsaw shakeout I stay loyal, bold, and true! Forget the noisy tips and flashing tickers passing through—Nobody, nobody but you, my diamond core is riding straight to blue!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、蘋果";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Apple";
+
+  const lyricsZh = `[Intro: Iconic 131 BPM 1960s Motown Handclaps, Tambourine & Punchy Brass Horn Stabs (${bpm} BPM)]
+[Retro Girl-Group Doo-Wop Harmonies]
+(131 BPM 1960s 摩城復古銅管號角、清脆拍手與彈跳貝斯華麗登場！)
+(別再報那些亂七八糟的妖股明牌啦！除了這檔龍頭飆股，我誰都不要！)
+
+[Verse 1: Bouncy 131 BPM Motown Soul-Pop Groove]
+[Playful Retro Female Girl-Group Vocals]
+市場每天都有新明牌在群組瘋狂推薦你
+追高換股兩面巴掌打得帳戶全無力
+後來才懂與其花心到處盲目追高低
+不如專情鎖定護城河最硬的真奇蹟！
+
+[Pre-Chorus: Sweeping 60s Strings & Doo-Wop Call-and-Response]
+[Lead Female Vocalist + Harmonies]
+管它外資每天借券倒貨裝作多難纏
+我看懂基本面底氣，只想抱緊你這張好單！
+
+[Chorus: Iconic 131 BPM Motown Brass & Clap-Along Hook!]
+[Full Retro Girl-Group Chorus + Punchy Horns]
+${hookLineZh}
+鎖定 ${stockList} 專情死抱到底，Nobody, nobody but you—長紅創高最無敵！
+
+[Verse 2: Sassy 131 BPM Retro Female 8-Bar Rap Feature! (Yubin Style)]
+[Confident Female Rapper - Tight 8-Bar Rhyme over Motown Groove & Handclaps]
+(Uh, listen up!) 那些花言巧語的投顧明牌別來我耳邊亂講
+昨天吹到天上今天跌停板誰還敢繼續盲從進場
+滿街都是短線妖股只會畫大餅把散戶套在山上
+我的自選清單裡頭只留 ${stockList} 穩坐王座中央
+財報營收會說話毛利夠硬才敢陪你闖風浪
+盤勢越是劇烈震盪我越冷靜逢低把籌碼收進囊
+不當花心韭菜到處追高把本金白白賠光
+除了這檔真龍頭我誰都不要就等主升段稱王！
+
+[Bridge: Dramatic 60s Motown Soul Breakdown & Brass Swell!]
+[Soaring Female Lead Vocalist + Sweeping Strings]
+就算黑天鵝突然降臨讓全場恐慌四處逃開
+我站在復古舞台中央微笑說：除了你，誰都無法替代！(Nobody, nobody!)
+
+[Final Chorus: Maximum 131 BPM Motown Retro Dance Finale!]
+[Full Girl-Group Harmonies + Explosive Horns & Crowd Handclaps]
+${hookLineZh}
+長抱 ${stockList} 絕不變心—I want nobody, nobody but you!
+
+[Outro: Crisp Handclaps, Brass Hit & Playful Wink]
+(I want nobody, nobody but you! 專情死抱龍頭股，翻倍就是這麼酷！)
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic 131 BPM 1960s Motown Handclaps, Tambourine & Punchy Brass Horn Stabs (${bpm} BPM)]
+[Retro Girl-Group Doo-Wop Harmonies]
+(131 BPM 1960s Motown brass horns, crisp handclaps and walking bass kicking in!)
+(Stop pitching sketchy hype stocks—I want nobody, nobody but my blue-chip king!)
+
+[Verse 1: Bouncy 131 BPM Motown Soul-Pop Groove]
+[Playful Retro Female Girl-Group Vocals]
+Every morning brings a hundred shiny rumors on the feed
+Chasing every random spike is how a trader starts to bleed
+Used to hop from chart to chart and always sell too soon
+Now I lock my heart on quality and dance right to the moon!
+
+[Pre-Chorus: Sweeping 60s Strings & Doo-Wop Call-and-Response]
+[Lead Female Vocalist + Harmonies]
+Let the bears keep talking loud and shaking up the floor
+I know the earnings moat is real—I'm never walking out that door!
+
+[Chorus: Iconic 131 BPM Motown Brass & Clap-Along Hook!]
+[Full Retro Girl-Group Chorus + Punchy Horns]
+${hookLineEn}
+Holding ${stockListEn} loyal to the top—Nobody, nobody but you, my rally never stops!
+
+[Verse 2: Sassy 131 BPM Retro Female 8-Bar Rap Feature! (Yubin Style)]
+[Confident Female Rapper - Tight 8-Bar Rhyme over Motown Groove & Handclaps]
+(Uh, listen up!) Don't slide into my watchlist with a sketchy penny play
+Pumping up on Monday morning, crashing out by Tuesday day
+Crowded chatrooms screaming targets trying hard to make me switch
+I keep ${stockListEn} locked inside my portfolio niche
+Margins real and cash flow heavy, never built on empty air
+When the market throws a tantrum I just scoop a cheaper share
+No more FOMO heartbreaks chasing rockets way past peak
+I want nobody but the compounder that wins week after week!
+
+[Bridge: Dramatic 60s Motown Soul Breakdown & Brass Swell!]
+[Soaring Female Lead Vocalist + Sweeping Strings]
+Even when the storm clouds roll across the trading hall
+I step up to the mic and sing: you're still the greatest of them all! (Nobody, nobody!)
+
+[Final Chorus: Maximum 131 BPM Motown Retro Dance Finale!]
+[Full Girl-Group Harmonies + Explosive Horns & Crowd Handclaps]
+${hookLineEn}
+Compounding ${stockListEn} with pure devotion—I want nobody, nobody but you!
+
+[Outro: Crisp Handclaps, Brass Hit & Playful Wink]
+(I want nobody, nobody but you! Stay loyal to the leader and watch the green break through!)
+[End]`;
+
+  return {
+    zh: {
+      title: "除了這檔飆股誰都不要！Nobody (Wonder Girls 131 BPM 60s 摩城復古死抱神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI摩城復古舞曲】《除了這檔飆股誰都不要！Nobody》｜致敬 Wonder Girls 131 BPM 60s 復古拍手死抱神曲`,
+        `《I Want Nobody Nobody But You!》｜「拒追妖股明牌！滿倉抱緊真龍頭！」Wonder Girls 風格復古銅管股海神曲`,
+        `獻給戒掉亂換股、專情死抱權值飆股的戰友！🎺💍 致敬 Wonder Girls〈Nobody〉摩城復古改編！`
+      ],
+      ytDesc: `🎺💍「I want nobody, nobody but you！(拍手！) 除了這檔龍頭飆股我誰都不要！別再推我那些妖股明牌瞎胡鬧，滿倉抱緊主升王者陪我衝雲霄！」
+致敬風靡全球的二代韓流傳奇神曲 Wonder Girls〈Nobody〉，這首 131 BPM 1960s 摩城復古靈魂舞曲獻給所有拒當花心韭菜、鎖定 ${stockList} 專情死抱到底的價值與波段戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM G♯ 小調 1960s 摩城復古銅管號角 × 招牌清脆拍手與鈴鼓節奏 × 彈跳電貝斯與華麗弦樂
+• 復古女團洗腦大合唱副歌：「${hookLineZh}」
+• 致敬 Yubin 霸氣復古女聲八連押說唱，狠嗆妖股明牌，專情死抱基本面最強龍頭！
+
+💬 你投資組合裡「Nobody, nobody but you！」絕對不換股的唯一真愛是哪一檔？留言區告白 🎺📈！
+
+#台股 #美股 #WonderGirls #Nobody #摩城復古 #韓流舞曲 #長期投資 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "除了這檔飆股誰都不要！Nobody (Nobody But My Blue-Chip / 131 BPM 60s Motown K-Pop)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Nobody But My Blue-Chip (Wonder Girls 'Nobody' Stock Parody) | 131 BPM 60s Motown K-Pop`,
+        `"I Want Nobody, Nobody But You!" 🎺💍 Rejecting Meme-Stock Hype Retro Girl-Group Anthem`,
+        `60s Motown Horns + Sassy Female Rap! 📈✨ Wonder Girls-Inspired Diamond-Hands Parody`
+      ],
+      ytDesc: `🎺💍 "I want nobody, nobody but you! No meme-stock hype can ever pull my eyes away from you—my diamond core is riding straight to blue!"
+Inspired by global 2nd-Gen K-Pop phenomenon Wonder Girls' "Nobody", this 131 BPM 1960s Motown soul-pop dance anthem celebrates ditching noisy penny-stock tips and staying fiercely loyal to powerhouse compounders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM G# minor punchy 60s Motown brass stabs, tambourine handclaps & bouncy walking bass
+• Iconic Retro Girl-Group Hook: "${hookLineEn}"
+• Paired with a sassy 8-bar retro female rap verse shutting down FOMO hype and scooping quality dips!
+
+💬 Which single blue-chip stock is your "Nobody, nobody but you" forever hold? Drop the ticker below 🎺📈!
+
+#WonderGirls #Nobody #KPopParody #MotownPop #StockMarketMusic #DiamondHands #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildTurtlesBingoPackage(p, bpm, flags) {
@@ -22843,6 +23019,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "wondergirls-nobody") {
+    return buildWonderGirlsNobodyPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "turtles-bingo") {
     return buildTurtlesBingoPackage(p, bpm, {
       hasNvda,
@@ -24208,6 +24395,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "wondergirls-nobody": "dark-club",
   "turtles-bingo": "dark-club",
   "tara-daybyday": "dark-club",
   "wiz-seeyouagain": "ballad-emo",
