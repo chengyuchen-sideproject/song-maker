@@ -1368,7 +1368,7 @@ const STYLE_PRESETS = {
     nameZh: "Adele《Someone Like You》風：催淚純鋼琴靈魂抒情 ×「下一檔飆股像你一樣」賣飛釋懷神曲 (135 BPM / 68 Half-Time)",
     defaultBpm: 135,
     sunoStyleZh:
-      "Heartbreaking minimalist Soul Pop Piano Ballad & Emotional Storytelling Rap-Ballad (Adele 'Someone Like You' style), {BPM} BPM half-time 68 BPM feel, A major flowing melancholic acoustic grand piano arpeggio accompaniment, raw deeply emotional husky powerhouse female soul vocalist soaring into a cathartic tearjerking chorus ('Never mind, I'll find a winner just like you! 沒關係，我會找到下一檔飆股像你一樣！有時行情能長留，有時卻只剩難受！') paired with an intimate reflective male melodic rap verse about selling a ten-bagger too early and finding peace, subtle warm cello swell at climax",
+      "Heartbreaking minimalist Soul Pop Piano Ballad & Emotional Storytelling Rap-Ballad (Adele 'Someone Like You' style), {BPM} BPM half-time 68 BPM feel, A major flowing melancholic acoustic grand piano arpeggio accompaniment, raw deeply emotional husky powerhouse female soul vocalist soaring into a cathartic tearjerking chorus ('Never mind, I'll find a winner just like you! 沒關係，我會找到下一檔飆股像你一樣！有時漲勢能長留，有時卻只剩難受！') paired with an intimate reflective male melodic rap verse about selling a ten-bagger too early and finding peace, subtle warm cello swell at climax",
     sunoStyleEn:
       "Heartbreaking minimalist Soul Pop Piano Ballad & Emotional Storytelling Ballad (Adele 'Someone Like You' style), {BPM} BPM half-time 68 BPM feel, A major flowing melancholic grand piano arpeggios, raw deeply emotional husky powerhouse female soul vocalist building from intimate vulnerability to a soaring cathartic chorus ('Never mind, I'll find a winner just like you, I wish nothing but new highs for you too, sometimes it lasts in green, sometimes it hurts instead!') paired with a heartfelt reflective male rap verse about selling a legendary stock too early and growing wiser",
     sunoExclude: "heavy EDM drops, aggressive metal guitars, fast club techno, trap airhorns, hyperpop autotune",
@@ -1905,7 +1905,7 @@ const ALL_TOPIC_KEYS = [
 const RANDOM_STOCK_POOL = [
   { zh: "台積電 (2330) 除息 7 元早盤秒填息與 11 月營收 5,619 億創次高市占衝 74%", en: "TSMC 2330 instant NT$7 ex-div fill & NT$561.9B Nov sales with 74% foundry share", tag: "#台積電秒填息" },
   { zh: "輝達 (NVDA) 壓線補交 10-Q 終結連跌與黃仁勳年薪砍剩 1 美元放棄 1.89 億股權", en: "NVIDIA NVDA filing 10-Q before deadline & Jensen Huang cutting base salary to $1", tag: "#輝達NVDA" },
-  { zh: "美光 (MU) 股票回購限制解禁飆漲點燃記憶體與費半強彈行情", en: "Micron MU surging as buyback restrictions expire to spark SOX rebound", tag: "#美光MU" },
+  { zh: "美光 (MU) 股票回購限制解禁飆漲點燃記憶體與費半強彈走勢", en: "Micron MU surging as buyback restrictions expire to spark SOX rebound", tag: "#美光MU" },
   { zh: "博通 (AVGO) 財報財測優於預期穩住 AI 客製化晶片 ASIC 多頭軍心", en: "Broadcom AVGO beating guidance to anchor custom AI ASIC silicon demand", tag: "#博通AVGO" },
   { zh: "聯發科 (2454) 狂飆逾 5% 衝上 3,795 元領軍 ASIC 與 IC 設計走強", en: "MediaTek 2454 surging over 5% to NT$3,795 leading Taiwan ASIC & IC design", tag: "#聯發科2454" },
   { zh: "定穎投控 (3715) 領銜 PCB 族群漲停潮成為台股人氣焦點", en: "Dynamic Holding 3715 leading Taiwan PCB limit-up breakout wave", tag: "#PCB漲停潮" },
@@ -2192,7 +2192,7 @@ const TRADING_KEYWORD_ENGINE = {
     zh: [
       "那根天地針長下影線剛掃掉我的停損關，馬上假跌破真穿頭直接拉上雲端",
       "主力刻意畫出破底長下影線洗出帶血籌碼陣，收盤卻拉回五日線上笑看風雲翻身",
-      "避雷針長上影線騙大家以為行情已經見頂，隔天跳空開高直接把仙人指路拉成飆漲行情"
+      "避雷針長上影線騙大家以為盤勢已經見頂，隔天跳空開高直接把仙人指路拉成飆漲奇景"
     ],
     en: [
       "That nasty stop-hunt lower wick swept my exit clean, fake breakdown into a vertical green machine",
@@ -2262,7 +2262,7 @@ const TRADING_KEYWORD_ENGINE = {
     zh: [
       "台指夜盤多空雙巴把心態洗到見底，選擇權莊家精算最大痛點笑著收割權利金利益",
       "外資期貨空單三萬口只是避險偽裝，看懂選擇權未平倉量支撐牆才知真正方向",
-      "隱含波動率飆升讓權利金貴得離譜難猜，莊家雙賣收租卻在突破大行情裡直接翻車重摔"
+      "隱含波動率飆升讓權利金貴得離譜難猜，莊家雙賣收租卻在突破大波段裡直接翻車重摔"
     ],
     en: [
       "Night session futures chopping both sides raw, options market makers pinning Max Pain by law",
@@ -2792,7 +2792,7 @@ const TRADING_KEYWORD_ENGINE = {
   },
   boxBreak: {
     zh: [
-      "盤整三個月的箱型區間終於帶量長紅突破，橫有多長豎有多高直接點燃波段噴出行情",
+      "盤整三個月的箱型區間終於帶量長紅突破，橫有多長豎有多高直接點燃波段噴出熱潮",
       "突破箱頂後量縮回測前高支撐不破，教科書等級的籌碼換手買點就在眼前浮現",
       "箱型整理最考驗耐心，別在震盪裡被洗掉，等那根關鍵帶量突破Ｋ棒再一舉進場"
     ],
@@ -2951,7 +2951,7 @@ const TRADING_KEYWORD_ENGINE = {
   trumpTrade: {
     zh: [
       "川普交易二點零席捲華爾街，關稅大棒、減稅紅利與去監管讓類股天天大風吹",
-      "白宮社群貼文一發就是千點行情，操盤手現在比讀財報還勤快刷新推文動態",
+      "白宮社群貼文一發就是千點震盪，操盤手現在比讀財報還勤快刷新推文動態",
       "製造業回流與能源鬆綁喊得震天響，美元強勢與美債殖利率同步拉扯全球熱錢",
       "政策風向轉得比Ｋ線還快，押對受惠板塊吃香喝辣、押錯關稅重災區直接躺平"
     ],
@@ -2998,7 +2998,7 @@ const TRADING_KEYWORD_ENGINE = {
   },
   nuclearAI: {
     zh: [
-      "AI 資料中心吃電像無底洞，科技巨頭搶簽核電重啟協議引爆重電與電力股大行情",
+      "AI 資料中心吃電像無底洞，科技巨頭搶簽核電重啟協議引爆重電與電力股大飆衝",
       "算力的盡頭其實是電力與變壓器，SMR 小型模組化核能成了矽谷最新的黃金密碼",
       "缺電焦慮讓台美重電股聯手狂飆，從電網升級到儲能設備訂單排到好幾年以後",
       "GPU 越塞越滿機房熱到發燙，核電加液冷散熱聯手扛起這場 AI 基建超級週期"
@@ -3016,7 +3016,7 @@ const TRADING_KEYWORD_ENGINE = {
     zh: [
       "Apple Intelligence 正式引爆邊緣 AI 換機潮，沉寂已久的蘋概股供應鏈終於等到春風",
       "庫克一出手就把端側推論塞進每支手機，鏡頭、聲學與機殼大廠營收跟著水漲船高",
-      "每逢秋季發表會前夕蘋概股先演預期行情，發表會當晚利多出盡還是再噴全看預購數字",
+      "每逢秋季發表會前夕蘋概股先演預期走勢，發表會當晚利多出盡還是再噴全看預購數字",
       "從雲端算力走向人手一台 AI 終端裝置，蘋果生態系的換機週期才正要拉開序幕"
     ],
     en: [
@@ -3049,7 +3049,7 @@ const TRADING_KEYWORD_ENGINE = {
       "政策組合拳暴力救市點燃陸港股狂飆，中概 ETF 單週暴漲讓踏空的人集體心癢難耐",
       "昨天還在喊沒救了今天直接溢價搶籌碼，陸股雲霄飛車考驗誰跑得比政策利多還快",
       "降準降息加消費補貼輪番端上桌，外資熱錢急著回補中概股把恆生指數拉出旱地拔蔥",
-      "追高溢價 ETF 最怕隔天折價回吐，政策市行情講求快狠準別把短線反彈抱成信仰"
+      "追高溢價 ETF 最怕隔天折價回吐，政策市走勢講求快狠準別把短線反彈抱成信仰"
     ],
     en: [
       "Surprise stimulus bazookas launching China and Hong Kong equities sky-high, leaving underweighted funds scrambling to buy",
@@ -5006,7 +5006,7 @@ function buildTaraDayByDayPackage(p, bpm, flags) {
 
 [Verse 1: Sleek 118 BPM K-Pop Synth-Dance Groove]
 [Emotive Female Girl-Group Vocals]
-開盤的長笛聲像在預告今天行情不簡單
+開盤的長笛聲像在預告今天盤勢不簡單
 主力在五檔之間來回誘空設下重重機關
 昨天才剛追高的人今天就被震盪嚇到腿軟
 我冷靜盯著均線支撐不被情緒牽著鼻子轉！
@@ -6180,7 +6180,7 @@ function buildZhouShenJustOneLastDancePackage(p, bpm, flags) {
 我們曾在大盤起漲的黎明並肩把主升段擁抱
 看著帳面紅字一路狂奔把所有空頭雜音甩掉
 如今高檔爆出長上影線提醒我盛宴終將散場退潮
-在離場按鍵按下之前讓我們再為這波行情輕輕舞蹈！
+在離場按鍵按下之前讓我們再為這波漲勢輕輕舞蹈！
 
 [Pre-Chorus: Swelling Orchestral Strings & Smooth R&B Groove]
 [Countertenor Vocalist]
@@ -7019,7 +7019,7 @@ function buildCelineMyHeartWillGoOnPackage(p, bpm, flags) {
 
 [Pre-Chorus: Swelling Strings & Dramatic Timpani Build]
 [Female Diva Vocalist]
-行情來了又走，多少追高散戶在恐慌中溺水沉沒離開
+盤勢來了又走，多少追高散戶在恐慌中溺水沉沒離開
 只有真正的鑽石手站上船頭張開雙臂，迎接破曉主升段到來！
 
 [Chorus: Iconic 99 BPM Cinematic Orchestral Power Ballad Hook!]
@@ -8046,7 +8046,7 @@ function buildMaroon5SugarPackage(p, bpm, flags) {
 [Pre-Chorus: Rising Disco Strings & Silky Falsetto Climb]
 [Male Vocalist]
 我不想再吃綠K苦瓜，也不想熬夜盯盤發呆
-只要外資回頭買超，這波甜蜜行情馬上就能嗨起來！
+只要外資回頭買超，這波甜蜜漲勢馬上就能嗨起來！
 
 [Chorus: Irresistible 120 BPM Disco-Funk Hook & Soaring Falsetto!]
 [Male Vocalist + Layered Pop-Funk Harmonies]
@@ -8369,7 +8369,7 @@ Inspired by Owl City & Carly Rae Jepsen's feel-good classic "Good Time", this sp
 function buildAlecLetMeDownPackage(p, bpm, flags) {
   const hookLineZh =
     currentState.customHook ||
-    "能不能找個方式，要跌也請你慢慢跌！(Could you find a way to let me down slowly?) 給散戶一點憐憫，別直接跳空跌停鎖死好不好！(A little sympathy, I hope you can show me!) 如果行情真要走，拜託溫柔一點 Let me down slowly!";
+    "能不能找個方式，要跌也請你慢慢跌！(Could you find a way to let me down slowly?) 給散戶一點憐憫，別直接跳空跌停鎖死好不好！(A little sympathy, I hope you can show me!) 如果盤勢真要走，拜託溫柔一點 Let me down slowly!";
   const hookLineEn =
     currentState.customHook ||
     "Could you find a way to let me down slowly? A little sympathy, I hope you can show me! If this rally's gotta go, don't gap down on the open—baby, let me down slowly!";
@@ -9941,7 +9941,7 @@ function buildColdplayHymnWeekendPackage(p, bpm, flags) {
 [Male Vocalist]
 經歷週一到週五的高低震盪與多空碰撞
 熬過深夜財報與非農數據的緊張滾燙
-就在我以為行情要熄火陷入迷茫的模樣
+就在我以為漲勢要熄火陷入迷茫的模樣
 一根帶量長紅K像奇蹟般把整個週末點亮！
 
 [Pre-Chorus: Rising Brass Horns & Ethereal Female Harmonies]
@@ -10133,7 +10133,7 @@ ${hookLineZh}
 [Verse 2: Laid-Back Confident Flo Rida Style 8-Bar Party Rap!]
 [Male Pop-Rapper - Smooth 104 BPM 8-Bar Tight Rhyme]
 (Whistle! Whistle! Let's go!) 從台北早盤一路吹到華爾街夜盤登場
-二十三小時行情不斷電，我卻絲毫不見慌張
+二十三小時盤面不斷電，我卻絲毫不見慌張
 把 ${stockList} 放進口袋裡當作長線核心寶藏
 盤中洗盤像海風吹過，根本吹不倒我的防線城牆
 Start real slow，不開爆槓桿就能睡得安穩香甜到天亮
@@ -10300,7 +10300,7 @@ Yeah, baby tonight—主力 DJ 點火讓我再次愛上這片紅海！
 [Verse 2: High-Energy Pitbull Style Party Rap Feature!]
 [Rapper - Explosive 120 BPM Pitbull Party Flow, 8-Bar Tight Rhyme]
 (Mr. Wall Street! Dale! Uno, dos, tres, cuatro!) 全場目光鎖定螢幕中央
-美股二十三小時夜盤不打烊，台美雙邊行情接力開唱
+美股二十三小時夜盤不打烊，台美雙邊盤勢接力開唱
 抱緊 ${stockList} 站上最閃耀的主流聚光燈方向
 空軍還在猜頂部在哪裡，我們的獲利早已衝破天花板之上
 Hear no FUD, see no fear，雜音和恐慌全部關在門外遠方
@@ -12653,7 +12653,7 @@ ${hookLineZh}
 相信你的系統與紀律，這就是我們的座右銘口號
 輪到你閃耀的時候別再排隊，全力以赴把獲利抓牢
 [Male Rapper - High-energy 127 BPM Afro-Latin festival tight-rhyming rap flow]
-全世界都在等著看 ${stockList} 能不能把行情引爆
+全世界都在等著看 ${stockList} 能不能把盤勢引爆
 別再猶豫觀望，今天就是你的主場準備全場尖叫
 過去每一次停損洗盤，都是為了今天蓄力起跑
 跌倒就立刻站起來拍拍灰塵，號角吹響全場狂歡歡笑！
@@ -12781,7 +12781,7 @@ Inspired by Shakira ft. Freshlyground's legendary 127 BPM World Cup anthem "Waka
 function buildCalvinWhatYouCameForPackage(p, bpm, flags) {
   const hookLineZh =
     currentState.customHook ||
-    "寶貝，這就是你進場守候的感動！(Baby, this is what you came for!) 每次這檔飆股一發動，就像閃電劃破多頭夜空！(Lightning strikes every time she moves!) 全場資金目光全都聚焦在它身上沸騰翻湧，而這波翻倍行情，正鎖定懂紀律的你！You, ooh-ooh!";
+    "寶貝，這就是你進場守候的感動！(Baby, this is what you came for!) 每次這檔飆股一發動，就像閃電劃破多頭夜空！(Lightning strikes every time she moves!) 全場資金目光全都聚焦在它身上沸騰翻湧，而這波翻倍漲勢，正鎖定懂紀律的你！You, ooh-ooh!";
   const hookLineEn =
     currentState.customHook ||
     "Baby, this is what you came for! Lightning strikes every time she moves! And everybody's watching her breakout, but she's looking at you, ooh-ooh!";
@@ -13659,7 +13659,7 @@ Inspired by Pharrell Williams' iconic 160 BPM retro neo-soul clap anthem "Happy"
 function buildPassengerLetHerGoPackage(p, bpm, flags) {
   const hookLineZh =
     currentState.customHook ||
-    "只有在行情熄火，才懂那道紅光有多好！只有在股災飄雪，才懷念多頭的暖陽照！只有在把飆股放手，才懂愛她有多煎熬！(Only know you loved that stock when you let her go!)";
+    "只有在漲勢熄火，才懂那道紅光有多好！只有在股災飄雪，才懷念多頭的暖陽照！只有在把飆股放手，才懂愛她有多煎熬！(Only know you loved that stock when you let her go!)";
   const hookLineEn =
     currentState.customHook ||
     "Well, you only need the green when the candles burn low, only miss the bull run when the bear starts to snow, only know you loved that stock when you let her go!";
@@ -13689,7 +13689,7 @@ ${hookLineZh}
 [Male Folk Vocalist]
 盯著冰冷螢幕上的未實現虧損單
 盼著有天翻倍美夢能夠永遠不散
-可行情來得太慢，賣飛卻只需要一瞬間
+可漲勢來得太慢，賣飛卻只需要一瞬間
 閉上雙眼全都是 ${stockList} 漲停的模樣
 也許有天你會明白為什麼每次都慌張
 因為只要一進場，所有信仰全都碎滿地傷
@@ -13707,7 +13707,7 @@ ${hookLineZh}
 心裡還是那股賣飛後的空虛與無奈
 因為財富來得太慢，洗盤卻總是來得太快
 [Male Melodic Rapper - Gentle, sincere, tight-rhyming acoustic folk-rap flow]
-其實早就知道 ${stockList} 是這波行情的真愛
+其實早就知道 ${stockList} 是這波多頭的真愛
 偏偏一根長黑回測就嚇到把籌碼全部甩賣
 隔天跳空鎖死漲停，眼淚掉在鍵盤上怎麼也擦不開
 總以為還有更低點能接回來，結果卻目送她直奔雲端再不回頭來
@@ -13815,7 +13815,7 @@ And you let her go...
         `《賣飛以後才懂她多好》Let Her Go｜「只有在把飆股放手，才懂愛她有多煎熬！」76 BPM 指彈木吉他神曲`,
         `一賣就噴漲停板！🍂💔 致敬 Passenger〈Let Her Go〉最催淚台美股紙手賣飛抒情歌！`
       ],
-      ytDesc: `🍂💔「只有在行情熄火，才懂那道紅光有多好！只有在把飆股放手，才懂愛她有多煎熬！(Only know you loved that stock when you let her go!)」
+      ytDesc: `🍂💔「只有在漲勢熄火，才懂那道紅光有多好！只有在把飆股放手，才懂愛她有多煎熬！(Only know you loved that stock when you let her go!)」
 致敬 Passenger 經典 76 BPM 指彈木吉他民謠神曲〈Let Her Go〉，這首《賣飛以後才懂她多好》唱給每一位曾在洗盤時把 ${stockList} 砍在阿呆谷、隔天卻目送她鎖死漲停的紙手戰友！
 
 🎧 曲風與編曲亮點：
@@ -13897,7 +13897,7 @@ ${hookLineZh}
 我們花了一整天覆盤，把每個支撐壓力都看透亮
 現在一切都到位，寶貝
 風控都就位，寶貝
-陪我收割翻倍行情絕對不累
+陪我收割翻倍波段絕對不累
 
 [Chorus: Full Warm Pop-R&B Groove & Layered Harmonies!]
 [Male Vocalist]
@@ -14635,7 +14635,7 @@ function buildKatyRoarPackage(p, bpm, flags) {
 [Verse 1: Restrained Confident Build Over Pulsing Piano & Drums]
 [Female Vocalist]
 過去我總是屏住呼吸，乖乖聽信群組的風向
-怕錯過行情不敢反抗，只能默默點頭退讓
+怕錯過漲勢不敢反抗，只能默默點頭退讓
 忘了自己也能主宰方向，任由主力推到斷頭邊緣搖晃
 沒有自己的交易信仰，才會每波陷阱都往裡頭撞
 
@@ -14836,7 +14836,7 @@ function buildOneDMidnightPackage(p, bpm, flags) {
 ${hookLineZh}
 高聲唱著——
 午夜夜盤的回憶！(Midnight Memories, oh-oh-oh!)
-不管多空行情走到哪裡都全力出擊
+不管多空盤勢走到哪裡都全力出擊
 絕不說放棄，直接——Do it, do it, do it, do it!
 
 [Verse 2: Bouncing Arena Guitar + High-Energy Rock-Rap Male Verse]
@@ -14855,7 +14855,7 @@ ${hookLineZh}
 [Full Male Group Harmony]
 ${hookLineZh}
 午夜夜盤的回憶！(Midnight Memories, oh-oh-oh!)
-不管多空行情走到哪裡都全力出擊
+不管多空盤勢走到哪裡都全力出擊
 Do it, do it, do it, do it!
 
 [Bridge: Stripped-Back Stomping Drums & Crowd Singalong Build!]
@@ -15747,12 +15747,12 @@ function buildAdeleSomeoneLikeYouPackage(p, bpm, flags) {
 ${hookLineZh}
 別忘了曾陪你築底的我，在低檔守候 ("Don't forget me," I beg)
 你像風一樣奔向天際，從不為誰停留 ("I remember," you said)
-有時行情能長留，有時卻只剩難受 (Sometimes it lasts in green, sometimes it hurts instead!)
-有時行情能長留，有時卻只剩難受
+有時漲勢能長留，有時卻只剩難受 (Sometimes it lasts in green, sometimes it hurts instead!)
+有時漲勢能長留，有時卻只剩難受
 
 [Verse 2: Nostalgic Piano Pulse + Intimate Reflective Male Melodic Rap Verse]
 [Female Vocalist]
-你知道行情飛得多快
+你知道漲勢飛得多快
 彷彿昨天才剛一起站上起漲舞台
 我們誕生在多頭狂歡的盛夏霧靄
 沉醉在連拉漲停的榮耀時代
@@ -15775,20 +15775,20 @@ ${hookLineZh}
 [Female Vocalist]
 ${hookLineZh}
 別忘了曾陪你築底的我，在低檔守候
-有時行情能長留，有時卻只剩難受
+有時漲勢能長留，有時卻只剩難受
 
 [Bridge: Raw Acapella-Like Piano Break Building to Emotional Climax]
 [Female Vocalist]
 沒有誰能替代，沒有誰能重演 (Nothing compares, no worries or cares)
 遺憾與失誤，全都刻進我的紀律裡面 (Regrets and mistakes, they're memories made)
-誰會想到這口行情的滋味，竟如此又苦又甜？(Who would have known how bittersweet this would taste?)
+誰會想到這口盤勢的滋味，竟如此又苦又甜？(Who would have known how bittersweet this would taste?)
 
 [Final Chorus: Maximum Soulful Powerhouse Climax Then Pulling Back to Tender Peace]
 [Female Vocalist]
 ${hookLineZh}
 帶著 ${stockList} 教會我的耐心，迎向下一道曙光！
 別忘了曾陪你築底的我，在低檔守候
-有時行情能長留，有時卻只剩難受
+有時漲勢能長留，有時卻只剩難受
 
 [Outro: Solo Piano Arpeggio Fading Gently Into Silence]
 沒關係，我會找到下一檔飆股像你一樣...
@@ -15878,7 +15878,7 @@ Sometimes it lasts in green, sometimes it hurts instead...
       lyrics: lyricsZh,
       ytTitles: [
         `【AI催淚純鋼琴】《下一檔飆股像你一樣》｜致敬 Adele〈Someone Like You〉！賣飛翻倍飆股的含淚告別與釋懷`,
-        `《下一檔飆股像你一樣》Someone Like You｜「有時行情能長留，有時卻只剩難受…」全網最催淚股市鋼琴抒情`,
+        `《下一檔飆股像你一樣》Someone Like You｜「有時漲勢能長留，有時卻只剩難受…」全網最催淚股市鋼琴抒情`,
         `賣飛在起漲點有多痛？🎹😭 致敬 Adele〈Someone Like You〉獻給每個把翻倍股賣早的交易員！`
       ],
       ytDesc: `🎹「沒關係，我會找到下一檔飆股像你一樣！祝你一路長紅，也祝我不再迷惘……」
@@ -16157,7 +16157,7 @@ Enjoy the ride! 我知道盤勢洗刷時你偶爾也想逃跑
 [Refrain: Heavy Subwoofer Bounce & Hypnotic Chant!]
 Uh, back it up! 低音砲震碎假利空的雜音！
 Uh, 獲利紅Ｋ亮得讓空頭全都看暈！
-Uh, 點燃行情把停損線守得像鋼筋！
+Uh, 點燃盤勢把停損線守得像鋼筋！
 Uh, Honda Civic doin' donuts in the rain!
 
 [Verse 2: Underdog Pride + Razor-Sharp Street-Smart Male Rap Verse]
@@ -16179,7 +16179,7 @@ I'd rather be a nobody than to be like everyone! (我寧願當默默賺錢的無
 [Chorus: Full Club Explosion, Heavy 808 Subwoofers & Layered Vocal Harmonies!]
 [Female Vocalist]
 ${hookLineZh}
-Enjoy the ride! 手握 ${stockList} 享受這趟行情狂飆！
+Enjoy the ride! 手握 ${stockList} 享受這趟漲勢狂飆！
 It's all a lie! 最強的草根贏家根本不在華爾街跟 L.A.！
 
 [Outro / Final Refrain: Trunk-Rattling Bass Fade & Swagger Ad-Libs]
@@ -16510,7 +16510,7 @@ function buildAlexWarrenPassengerPackage(p, bpm, flags) {
   const lyricsZh = `[Intro: Urgent Acoustic Guitar Strums & Driving Pop-Folk Rock Kick Drum (${bpm} BPM)]
 [Male Rock-Pop Vocalist - Alex Warren Gritty Passionate Style]
 (Pulsing rhythm kicks in — bright guitar riff rising)
-我知道這場行情從來不照劇本走，也不想聽起來像在抱怨什麼
+我知道這場盤勢從來不照劇本走，也不想聽起來像在抱怨什麼
 
 [Verse 1: Driving Upbeat Pop-Rock Pulse & Raw Confessional Vocals]
 [Male Vocalist]
@@ -18297,7 +18297,7 @@ function buildAvrilWhenYoureGonePackage(p, bpm, flags) {
 
   const lyricsZh = `[Intro: Delicate Melancholic Grand Piano Solo & Warm Sweeping Orchestral Cello (75 BPM)]
 [Fragile Emotional Female Vocal - Avril Style]
-我一直以為，多頭行情永遠不會離開……
+我一直以為，多頭漲勢永遠不會離開……
 直到螢幕染成一片沉默的綠，我才明白，原來失去本金是這麼安靜又這麼痛。
 
 [Verse 1: Intimate Breathy Female Vocal, Grand Piano Arpeggios & Soft Strings]
@@ -18662,7 +18662,7 @@ function buildKafehuEconomyCabinPackage(p, bpm, flags) {
 
   const lyricsZh = `[Intro: Airplane Cabin Seatbelt Chime (Ding-Dong!), Warm Jazzy Rhodes Piano Chords, Mellow Saxophone & Dusty Boom-Bap Drums (82 BPM)]
 [Rapper A - Kafe.Hu Style, deep magnetic laid-back spoken-word jazz flow]
-上段行情剛結束了一場大洗盤
+上段波段剛結束了一場大洗盤
 感謝所有在跌停板還沒放棄的夥伴
 但今天這根Ｋ線我沒現成的公式可以套
 所以靈魂繼續熬，盯著美股夜盤準備寫一個通宵……
@@ -19063,7 +19063,7 @@ Laugh out when you strike your guru pose
 ${hookLineZh}
 我看穿你在群組裡假裝算準每一根天地針的模樣
 讓我越看越無奈 (Makes me frustrated!)
-行情明明就是這樣，你卻被無本當沖跟五檔假單耍得團團轉
+盤勢明明就是這樣，你卻被無本當沖跟五檔假單耍得團團轉
 You fall, and you crawl, and you break
 然後在 T加2 交割日前把本金賠光，honesty, you promised me
 你說這次絕對一張不賣，結果一跌兩趴你就嚇得全部砍光
@@ -22012,7 +22012,7 @@ ${flags.hasTariff ? "不管關稅怎麼吹，看我會不會，會不會" : "不
 [Verse 2: Charismatic OG Male Rapper, humorous self-deprecating yet confident flow]
 他們笑我是個生活白癡，連水電費都會忘記繳
 但我一眼就能看出那根長下影線是主力在洗盤還是逃跑
-${flags.hasNvda ? "看那穿皮衣的男人閃電回歸，輝達單日暴衝三十個百分點\n當全世界還在懷疑 AI 是不是泡沫，我的買單早就已經成交在起點" : "看那算力狂潮席捲華爾街，科技股單日暴衝幾十個百分點\n當全世界還在懷疑行情是不是泡沫，我的買單早就已經成交在起點"}
+${flags.hasNvda ? "看那穿皮衣的男人閃電回歸，輝達單日暴衝三十個百分點\n當全世界還在懷疑 AI 是不是泡沫，我的買單早就已經成交在起點" : "看那算力狂潮席捲華爾街，科技股單日暴衝幾十個百分點\n當全世界還在懷疑牛市是不是泡沫，我的買單早就已經成交在起點"}
 我不會修電腦，不會換燈泡，不會拼 IKEA 的衣櫃
 但我算得出 CoWoS 的產能，算得出選擇權莊家的最大痛點位
 那些西裝筆挺的華爾街分析師，講話像在唸經文
@@ -23999,7 +23999,7 @@ function buildSongPackage() {
   }
 
   const verse3StartZh = hasSqueeze
-    ? "Yeah，收起你的空單，限空令下我才是行情的解藥\n每次洗盤後的拉抬，比軋空情節還要高調"
+    ? "Yeah，收起你的空單，限空令下我才是盤勢的解藥\n每次洗盤後的拉抬，比軋空情節還要高調"
     : "Yeah，收起你的猶豫，動能突破才是唯一的解藥\n每次拉回後的創高，比電影情節還要高調";
 
   const verse3StartEn = hasSqueeze
@@ -24046,7 +24046,7 @@ ${verse3StartZh}
 [Rapper] 剩下是無盡的恐懼 (你承認你砍低)
 [Rapper] 韭菜有小小的憧憬 (${hookWordZh})
 [Rapper] 這Ｋ線太過的鋒利 (就算斷頭出場)
-[Rapper] 是誰又吹起了行情 (明天還是一對)
+[Rapper] 是誰又吹起了漲勢 (明天還是一對)
 
 [Guitar Solo: Soulful electric guitar solo with heavy live drum fills]
 
