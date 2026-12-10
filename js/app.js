@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "_O9WsC4UAdE": {
+    title: "T-ara《Day by Day》118 BPM 淒美長笛韓流電音 × 一天又一天！複利熬出主升段神曲",
+    bpm: 118,
+    preset: "tara-daybyday",
+    vibe: "標誌性 118 BPM C♯ 小調淒美魔性長笛前奏、史詩二代韓流電音舞曲節拍、戲劇交響弦樂與霸氣中低音女聲饒舌 × T-ara 傳奇副歌（「一天又一天！Day by day! 看著盤面劇烈洗盤我依然不後退！熬過震盪低谷把複利雪球越滾越美，等到主升段噴出看帳戶直接翻倍！」）× 霸氣女聲八連押韓流電音說唱！",
+    dna: ["🪈 118 BPM C♯小調淒美魔性長笛主旋律×韓流電音", "🌙 \"Day by Day!\" 一天又一天複利熬出主升段", "💎 穿過五檔洗盤誘空×紀律停損靜待爆量翻倍", "🎤 韓流女團哀愁合唱×霸氣中低音女聲八連押 Rap"]
+  },
   "RgKAFK5djSk": {
     title: "Wiz Khalifa ft. Charlie Puth《See You Again》80 BPM 催淚鋼琴嘻哈 × 山頂再見！好久不見紅K老友",
     bpm: 80,
@@ -720,6 +727,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "tara-daybyday": {
+    nameZh: "🪈 T-ara《Day by Day》風：118 BPM 淒美長笛韓流電音 ×「一天又一天！複利熬出主升段」神曲 (118 BPM)",
+    defaultBpm: 118,
+    sunoStyleZh:
+      "Dramatic 2nd-Gen K-Pop Synth-Dance & Orchestral Flute Pop-Rap Anthem (T-ara 'Day by Day' style), {BPM} BPM, C# minor, iconic haunting melancholic flute melody intro and recurring flute hook, sleek 118 BPM electronic dance beat, dramatic cinematic strings, emotive Mandarin-English female girl-group chorus ('一天又一天！Day by day! 看著盤面劇烈洗盤我依然不後退！等到主升段噴出看帳戶直接翻倍！') paired with a fierce low-tone female rap verse",
+    sunoStyleEn:
+      "Dramatic 2nd-Gen K-Pop Synth-Dance & Orchestral Flute Pop-Rap Anthem (T-ara 'Day by Day' style), {BPM} BPM, C# minor, iconic haunting melancholic flute melody intro and recurring flute hook, sleek 118 BPM electronic dance beat, dramatic cinematic strings, emotive female girl-group chorus ('Day by day! Watching candles whip and shake, I never run away—compounding till the breakout comes to stay!') paired with a fierce low-tone female rap verse",
+    sunoExclude: "heavy distorted death metal, aggressive screaming, country acoustic twang, sleepy lo-fi jazz, goofy novelty comedy",
+    dnaTags: ["🪈 118 BPM C♯小調淒美魔性長笛主旋律×韓流電音", "🌙 \"Day by Day!\" 一天又一天複利熬出主升段", "💎 穿過五檔洗盤誘空×紀律停損靜待爆量翻倍", "🎤 韓流女團哀愁合唱×霸氣中低音女聲八連押 Rap"]
+  },
   "wiz-seeyouagain": {
     nameZh: "🌅 Wiz Khalifa ft. Charlie Puth《See You Again》風：80 BPM 催淚鋼琴嘻哈 ×「山頂再見！好久不見紅K老友」神曲 (80 BPM)",
     defaultBpm: 80,
@@ -1754,8 +1771,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "wiz-seeyouagain",
-  bpm: 80,
+  preset: "tara-daybyday",
+  bpm: 118,
   topics: new Set([
     "tsmcRev5619Fill",
     "taiex39600Pcb",
@@ -4787,6 +4804,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildTaraDayByDayPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "一天又一天！(Day by day!) 看著盤面劇烈洗盤我依然不後退！一天又一天！(Day by day!) 熬過震盪低谷把複利雪球越滾越美！把恐慌眼淚全部收進口袋裡不浪費，Day by day, day by day—等到主升段噴出看帳戶直接翻倍！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Day by day! Watching candles whip and shake, I never run away! Day by day! Through the red-tape storm I hold my ground and make it pay! Every drawdown turns to fuel, every lesson clears the way—Day by day, day by day, compounding till the breakout comes to stay!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、美光";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Micron";
+
+  const lyricsZh = `[Intro: Iconic 118 BPM C# Minor Haunting Flute Solo & Atmospheric Synth Pulse (${bpm} BPM)]
+[Dramatic Orchestral Strings + Melancholic Flute Hook]
+(118 BPM C♯小調標誌性淒美魔性長笛主旋律緩緩流瀉...)
+(一天又一天，穿過盤中洗盤風暴，我們終將熬出屬於自己的主升段！)
+
+[Verse 1: Sleek 118 BPM K-Pop Synth-Dance Groove]
+[Emotive Female Girl-Group Vocals]
+開盤的長笛聲像在預告今天行情不簡單
+主力在五檔之間來回誘空設下重重機關
+昨天才剛追高的人今天就被震盪嚇到腿軟
+我冷靜盯著均線支撐不被情緒牽著鼻子轉！
+
+[Pre-Chorus: Dramatic Sweeping Strings & Rising Electronic Beat]
+[Soaring Female Lead Vocalist]
+就算盤中急殺黑K把市場氣氛壓得像冰霜
+只要基本面沒變這場震盪就是最好的加碼時光！
+
+[Chorus: Iconic 118 BPM Haunting Flute & K-Pop Dance Anthem Hook!]
+[Layered Female Group Vocals + Driving Synth Beat]
+${hookLineZh}
+抱緊 ${stockList} 穿越每一道震盪暗夜，Day by day—直衝歷史新高新世界！
+
+[Verse 2: Fierce Low-Tone Female 8-Bar Rap Feature! (Hwayoung Style)]
+[Confident Female Rapper - Tight 8-Bar Rhyme over Flute Loop & Club Drums]
+(Yeah, listen!) 每天睜開雙眼就是籌碼與消息面的無情過招
+昨天還在喊崩盤的嘴臉今天翻多跑得比誰都焦躁
+外資借券砸盤洗掉浮額把追高散戶全數套牢
+我守在 ${stockList} 的關鍵支撐等量縮回測訊號
+別把本金交給盤中跳動的消息面去隨便主導
+每次回檔都是市場發給冷靜獵人的折扣紅包
+把停損停利寫進紀律裡頭不讓槓桿把我吞掉
+一天又一天累積實力等到噴出那天全場尖叫！
+
+[Bridge: Haunting C# Minor Flute Interlude & Dramatic High-Note Climax!]
+[Emotive Female Vocalist + Full Cinematic Strings]
+淒美的長笛在黑夜裡吹散了最後一絲遲疑
+當黎明紅K點亮天際，我們終將見證複利的奇蹟！(Day by day!)
+
+[Final Chorus: Maximum 118 BPM K-Pop Flute Dance Finale!]
+[Full Female Group Harmonies + Iconic Flute Hook & Orchestra]
+${hookLineZh}
+長抱 ${stockList} 穩步前行—Day by day, day by day!
+
+[Outro: Iconic Melancholic Flute Solo Fade Out]
+(Day by day... 一天又一天，複利終將開花。)
+[End]`;
+
+  const lyricsEn = `[Intro: Iconic 118 BPM C# Minor Haunting Flute Solo & Atmospheric Synth Pulse (${bpm} BPM)]
+[Dramatic Orchestral Strings + Melancholic Flute Hook]
+(118 BPM C# minor haunting flute melody drifting over sleek synth pads...)
+(Day by day, through every whipsaw storm, discipline builds the breakout!)
+
+[Verse 1: Sleek 118 BPM K-Pop Synth-Dance Groove]
+[Emotive Female Girl-Group Vocals]
+Haunting flute rings out before the opening bell can chime
+Sharks are sweeping stop-loss orders right on schedule every time
+Paper hands are panicking and dumping at the floor
+I stay locked on clean support and wait to settle up the score!
+
+[Pre-Chorus: Dramatic Sweeping Strings & Rising Electronic Beat]
+[Soaring Female Lead Vocalist]
+Even when the red tape cuts like winter through the night
+Strong conviction holds the line until the volume flips to bright!
+
+[Chorus: Iconic 118 BPM Haunting Flute & K-Pop Dance Anthem Hook!]
+[Layered Female Group Vocals + Driving Synth Beat]
+${hookLineEn}
+Holding ${stockListEn} through the noise—Day by day until we break away!
+
+[Verse 2: Fierce Low-Tone Female 8-Bar Rap Feature! (Hwayoung Style)]
+[Confident Female Rapper - Tight 8-Bar Rhyme over Flute Loop & Club Drums]
+(Yeah, listen!) Every single session is a battle on the live tape screen
+FOMO chasers flip from panic straight to reckless greed between
+Algorithms flash the fakeouts trying hard to break my nerve
+I keep eyes on ${stockListEn} riding clean along the curve
+Never let the noise or headlines hijack how I size a trade
+Every patient dip I scoop is how a real portfolio's made
+Strict stop-losses guard the downside, zero leverage in the flame
+Day by day I stack the edge until the breakout calls my name!
+
+[Bridge: Haunting C# Minor Flute Interlude & Dramatic High-Note Climax!]
+[Emotive Female Vocalist + Full Cinematic Strings]
+Let the silver flute dissolve the doubt inside the midnight haze
+When the green wave breaks the ceiling, watch the whole account ablaze! (Day by day!)
+
+[Final Chorus: Maximum 118 BPM K-Pop Flute Dance Finale!]
+[Full Female Group Harmonies + Iconic Flute Hook & Orchestra]
+${hookLineEn}
+Compounding ${stockListEn} all the way—Day by day, day by day!
+
+[Outro: Iconic Melancholic Flute Solo Fade Out]
+(Day by day... every candle builds the crown.)
+[End]`;
+
+  return {
+    zh: {
+      title: "一天又一天！Day by Day (T-ara 118 BPM 淒美長笛韓流電音複利神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI韓流長笛電音】《一天又一天！Day by Day》｜致敬 T-ara 118 BPM 淒美長笛×霸氣女聲饒舌股海神曲`,
+        `《一天又一天！看著洗盤我不退》｜「熬過震盪把複利越滾越美！」T-ara 風格 C♯小調長笛電音改編`,
+        `獻給每天盯盤守紀律、靜待翻倍的投資戰友！🪈🌙 致敬 T-ara〈Day by Day〉二代韓流股海神曲！`
+      ],
+      ytDesc: `🪈🌙「一天又一天！(Day by day!) 看著盤面劇烈洗盤我依然不後退！熬過震盪低谷把複利雪球越滾越美，等到主升段噴出看帳戶直接翻倍！」
+致敬二代韓流傳奇神曲 T-ara〈Day by Day〉，這首 118 BPM C♯ 小調淒美長笛電音舞曲獻給所有每天在盤面洗禮中守住 ${stockList} 紀律與停損、靠時間熬出主升段的投資戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM C♯ 小調標誌性淒美魔性長笛前奏 × 戲劇交響弦樂 × 二代韓流電音舞曲節拍
+• 女團哀愁大合唱副歌：「${hookLineZh}」
+• 霸氣中低音女聲八連押說唱，穿過五檔誘空與消息雜音，一天又一天累積翻倍實力！
+
+💬 你每天「Day by day」默默定期定額或死抱哪一檔核心持股？留言區點名 🪈📈！
+
+#台股 #美股 #Tara #DayByDay #韓流電音 #長笛神曲 #複利投資 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "一天又一天！Day by Day (Compounding Day by Day / 118 BPM K-Pop Flute Dance Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Compounding Day by Day (T-ara 'Day by Day' Stock Market Parody) | 118 BPM K-Pop Flute Synth-Dance`,
+        `"Day by Day, Through the Red-Tape Storm I Never Run Away!" 🪈🌙 Dramatic K-Pop Trader Anthem`,
+        `Haunting Flute + Fierce Female Rap! 📈🔥 T-ara-Inspired 2nd-Gen K-Pop Investing Parody`
+      ],
+      ytDesc: `🪈🌙 "Day by day! Watching candles whip and shake, I never run away—compounding till the breakout comes to stay!"
+Inspired by 2nd-Gen K-Pop classic T-ara's "Day by Day", this 118 BPM C# minor flute-driven synth-dance anthem celebrates surviving daily whipsaws and steadily compounding conviction plays like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM C# minor haunting flute motif, cinematic strings & sleek K-Pop dance groove
+• Emotive Girl-Group Hook: "${hookLineEn}"
+• Paired with a fierce 8-bar low-tone female rap verse on beating fakeouts, protecting stops, and stacking your edge!
+
+💬 Which ticker are you holding patiently "Day by Day" for the next breakout? Drop it below 🪈📈!
+
+#Tara #DayByDay #KPopParody #StockMarketMusic #FluteEDM #LongTermInvesting #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildWizSeeYouAgainPackage(p, bpm, flags) {
@@ -22491,6 +22667,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "tara-daybyday") {
+    return buildTaraDayByDayPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "wiz-seeyouagain") {
     return buildWizSeeYouAgainPackage(p, bpm, {
       hasNvda,
@@ -23834,6 +24021,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "tara-daybyday": "dark-club",
   "wiz-seeyouagain": "ballad-emo",
   "katiesky-monsters": "ballad-emo",
   "alanwalker-thespectre": "dark-club",
