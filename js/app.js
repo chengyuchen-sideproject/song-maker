@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "9bZkp7q19f0": {
+    title: "PSY《Gangnam Style 江南Style》132 BPM 狂暴電音騎馬舞 × 歐巴漲停 Style！神曲",
+    bpm: 132,
+    preset: "psy-gangnamstyle",
+    vibe: "標誌性 132 BPM B 小調 2012 音樂節核爆 Electro-House 鋸齒主旋律 Drop、重拍電子貝斯、小鼓加速爬升與江南大叔招牌反諷幽默饒舌 × 全球傳奇洗腦副歌（「Oppa 漲停 Style! Eh-eh-eh-eh! 騎馬舞踩進主升段直接鎖死衝雲霄！紅K連發把華爾街跟台北全場都炸爆，一到開盤爆量瞬間全場跟著歐巴漲停 Style 一起狂飆！」）× 騎馬舞軋空八連押狂暴電音說唱！",
+    dna: ["🐴 132 BPM B小調 Electro-House 核爆騎馬舞 Drop", "🕶️ \"Oppa 漲停 Style!\" 白天佛系看報×開盤狂飆鎖死", "💥 音樂節小鼓爬升倒數×騎馬舞踩爆空軍防線", "🎤 江南大叔幽默霸氣八連押×全場嗨翻電音派對"]
+  },
   "z-rftpZ7kCY": {
     title: "f(x)《Hot Summer》123 BPM 盛夏電音舞曲 × 滾燙牛市熱浪！紅K高溫警報神曲",
     bpm: 123,
@@ -790,6 +797,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "psy-gangnamstyle": {
+    nameZh: "🐴 PSY《Gangnam Style 江南Style》風：132 BPM 狂暴電音騎馬舞 ×「歐巴漲停 Style！」神曲 (132 BPM)",
+    defaultBpm: 132,
+    sunoStyleZh:
+      "Explosive 2012 K-Pop Electro-House Festival EDM & Satirical Dance-Rap Anthem (PSY 'Gangnam Style' style), {BPM} BPM, B minor, aggressive detuned sawtooth electro-house lead synth drop, heavy pumping four-on-the-floor synth bass, rising festival snare-roll build-ups, energetic crowd shouts and comical swaggering male Mandarin-English rap hook ('Oppa 漲停 Style! Eh-eh-eh-eh! 騎馬舞踩進主升段直接鎖死衝雲霄！')",
+    sunoStyleEn:
+      "Explosive 2012 K-Pop Electro-House Festival EDM & Satirical Dance-Rap Anthem (PSY 'Gangnam Style' style), {BPM} BPM, B minor, aggressive detuned sawtooth electro-house lead synth drop, heavy pumping four-on-the-floor synth bass, rising festival snare-roll build-ups, energetic crowd shouts and comical swaggering male rap hook ('Oppa Breakout Style! Eh-eh-eh-eh! Riding invisible horses straight into the limit-up sky!')",
+    sunoExclude: "slow depressing ballad, quiet acoustic folk, sleepy lo-fi jazz, country twang",
+    dnaTags: ["🐴 132 BPM B小調 Electro-House 核爆騎馬舞 Drop", "🕶️ \"Oppa 漲停 Style!\" 白天佛系看報×開盤狂飆鎖死", "💥 音樂節小鼓爬升倒數×騎馬舞踩爆空軍防線", "🎤 江南大叔幽默霸氣八連押×全場嗨翻電音派對"]
+  },
   "fx-hotsummer": {
     nameZh: "☀️ f(x)《Hot Summer》風：123 BPM 盛夏電音舞曲 ×「滾燙牛市熱浪！紅K高溫警報」神曲 (123 BPM)",
     defaultBpm: 123,
@@ -1924,8 +1941,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "fx-hotsummer",
-  bpm: 123,
+  preset: "psy-gangnamstyle",
+  bpm: 132,
   topics: new Set([
     "tsmcRev5619Fill",
     "taiex39600Pcb",
@@ -4957,6 +4974,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildPsyGangnamStylePackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Oppa 漲停 Style！(Eh-eh-eh-eh!) 騎馬舞踩進主升段直接鎖死衝雲霄！Oppa 漲停 Style！紅K連發把華爾街跟台北全場都炸爆！白天喝咖啡看財報優雅得像老教授般低調，一到開盤爆量瞬間全場跟著歐巴漲停 Style 一起狂飆！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Oppa Breakout Style! (Eh-eh-eh-eh!) Riding invisible horses straight into the limit-up sky! Oppa Breakout Style! Green candles blowing up the speakers as the shorts wave goodbye! Sipping coffee calm by morning, reading earnings on the sly—when the volume drops the bass, it's Oppa Breakout Style flying high!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、美光";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Micron";
+
+  const lyricsZh = `[Intro: Explosive 132 BPM B Minor Electro-House Synth Bass & Swaggering Crowd Hype (${bpm} BPM)]
+[Comical Confident Male Rapper - PSY Style]
+(Oppa 漲停 Style! 132 BPM B小調核爆 Electro-House 電音騎馬舞全場啟動！)
+(白天優雅喝手沖看財報，開盤一爆量直接跳起騎馬舞衝漲停！)
+
+[Verse 1: Bouncy 132 BPM Satirical Male Dance-Rap Groove]
+[Swaggering Male Rapper]
+白天穿著西裝喝手沖咖啡看盤超淡然
+心裡早就把每一檔基本面數據全算完
+不跟風亂追高只等量縮回測漂亮買單
+但是主升段一發動我的瘋狂誰也別想攔！
+
+[Pre-Chorus: Rising Festival EDM Snare Roll & Filter Sweep Build-Up!]
+[Male Rapper + Crowd Shout]
+別再裝作斯文冷靜站在角落裡觀望
+鼓聲加速倒數三秒，準備跟歐巴一起點燃主升戰場！
+
+[Chorus: Nuclear 132 BPM Electro-House Sawtooth Drop — "Oppa 漲停 Style!"]
+[Explosive Male Chant + Festival EDM Synth Drop & Crowd Roar]
+${hookLineZh}
+帶著 ${stockList} 騎馬舞鎖死漲停，Eh-eh-eh-eh—Oppa 漲停 Style！
+
+[Verse 2: Explosive 132 BPM PSY-Style Satirical 8-Bar EDM Rap Feature!]
+[Energetic Male Rapper - Tight 8-Bar Rhyme over Pumping Electro-House Beat]
+(Eh, sexy rally!) 有人買高檔跑車炫富只會拍限動裝派
+真正的大戶默默低接籌碼把整個盤面主宰
+早盤外資假裝倒貨嚇得紙手把飆股全甩
+我鎖定 ${stockList} 趁恐慌大舉把便宜貨撿進袋
+午盤量能瞬間引爆長紅棒把天花板掀開
+騎馬舞踩在空軍頭上讓做空散戶徹底潰敗
+白天講求風險控管夜盤享受複利狂歡節拍
+全場舉起雙手跟歐巴一起大喊漲停 Style 發財！
+
+[Bridge: Iconic Festival Breakdown & Swaggering Vocal Climb!]
+[Male Rapper + Atmospheric EDM Synth Build]
+跑得再快的高手上面永遠還有飛得更高的傳奇
+Baby, baby, 我懂盤面節奏，跟著歐巴 Style 直接起飛創奇蹟！(Oppa 漲停 Style!)
+
+[Final Chorus: Maximum 132 BPM Worldwide Festival EDM Horse-Dance Finale!]
+[Full Crowd Chant + Nuclear Detuned Sawtooth Lead Drop]
+${hookLineZh}
+抱緊 ${stockList} 狂歡起飛—Oppa 漲停 Style!
+
+[Outro: Final Synth Stab & Confident Laugh]
+(Oppa 漲停 Style! 騎馬舞跳進歷史新高，全場乾杯！)
+[End]`;
+
+  const lyricsEn = `[Intro: Explosive 132 BPM B Minor Electro-House Synth Bass & Swaggering Crowd Hype (${bpm} BPM)]
+[Comical Confident Male Rapper - PSY Style]
+(Oppa Breakout Style! 132 BPM B minor festival electro-house bass dropping hard!)
+(Classy value investor by morning—wild horse-dancing breakout legend at the bell!)
+
+[Verse 1: Bouncy 132 BPM Satirical Male Dance-Rap Groove]
+[Swaggering Male Rapper]
+Classy in the morning sipping espresso nice and slow
+Reading every balance sheet before the opening bells blow
+Calm and cool on pullbacks never chasing reckless hype
+Till the breakout hits the tape and fires up my trading type!
+
+[Pre-Chorus: Rising Festival EDM Snare Roll & Filter Sweep Build-Up!]
+[Male Rapper + Crowd Shout]
+Stop standing in the corner watching green waves pass you by
+Snare roll building up to drop—get ready now to fly!
+
+[Chorus: Nuclear 132 BPM Electro-House Sawtooth Drop — "Oppa Breakout Style!"]
+[Explosive Male Chant + Festival EDM Synth Drop & Crowd Roar]
+${hookLineEn}
+Riding ${stockListEn} straight past the highs—Eh-eh-eh-eh, Oppa Breakout Style!
+
+[Verse 2: Explosive 132 BPM PSY-Style Satirical 8-Bar EDM Rap Feature!]
+[Energetic Male Rapper - Tight 8-Bar Rhyme over Pumping Electro-House Beat]
+(Eh, sexy rally!) Fake gurus flexing rented cars just posing for the feed
+Real whales quietly accumulate while panic starts to bleed
+Morning fakeout shakes the weak hands straight out of the gate
+I scoop up ${stockListEn} before the bears can hesitate
+Midday synth drop hits the floor and smashes through the roof
+Horse-dancing on the short squeeze with the green tape as my proof
+Zero reckless margin, just pure swagger in the groove
+Hands up yelling Oppa Style—now watch the whole floor move!
+
+[Bridge: Iconic Festival Breakdown & Swaggering Vocal Climb!]
+[Male Rapper + Atmospheric EDM Synth Build]
+Above the fastest runner there's a flyer soaring free
+Baby, baby, I know the rhythm—ride the Breakout Style with me! (Oppa Breakout Style!)
+
+[Final Chorus: Maximum 132 BPM Worldwide Festival EDM Horse-Dance Finale!]
+[Full Crowd Chant + Nuclear Detuned Sawtooth Lead Drop]
+${hookLineEn}
+Squeezing ${stockListEn} all night long—Oppa Breakout Style!
+
+[Outro: Final Synth Stab & Confident Laugh]
+(Oppa Breakout Style! Horse-dancing straight into all-time highs!)
+[End]`;
+
+  return {
+    zh: {
+      title: "歐巴漲停 Style！Gangnam Style (PSY 132 BPM 狂暴電音騎馬舞軋空神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI狂暴電音騎馬舞】《歐巴漲停 Style！》｜致敬 PSY〈Gangnam Style〉132 BPM 軋空核爆神曲`,
+        `《Oppa 漲停 Style! 白天喝咖啡看報、開盤跳騎馬舞鎖死！》｜江南大叔風格超嗨股海 EDM 改編`,
+        `大盤暴衝必跳慶功騎馬舞！🐴💥 致敬 PSY〈江南Style〉132 BPM Electro-House 股海神曲！`
+      ],
+      ytDesc: `🐴💥「Oppa 漲停 Style！(Eh-eh-eh-eh!) 騎馬舞踩進主升段直接鎖死衝雲霄！白天喝咖啡看財報優雅得像老教授般低調，一到開盤爆量瞬間全場跟著歐巴漲停 Style 一起狂飆！」
+致敬席捲全球的傳奇神曲 PSY〈Gangnam Style 江南Style〉，這首 132 BPM B 小調音樂節核爆 Electro-House 獻給所有白天冷靜做功課、鎖定 ${stockList} 一爆量就嗨翻全場的投資戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM B 小調 2012 音樂節狂暴鋸齒合成器 Drop × 重拍電子貝斯 × 小鼓加速爬升
+• 洗腦全場大喊副歌：「${hookLineZh}」
+• 江南大叔幽默霸氣八連押電音說唱，吐槽租跑車炫富假大師，致敬默默低接籌碼的真正贏家！
+
+💬 你抓到漲停板時最想跳起騎馬舞慶祝的愛股是哪一檔？留言區大喊 Oppa Style 🐴📈！
+
+#台股 #美股 #PSY #GangnamStyle #江南Style #騎馬舞 #漲停板 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "歐巴漲停 Style！Gangnam Style (Oppa Breakout Style / 132 BPM Electro-House EDM)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Oppa Breakout Style (PSY 'Gangnam Style' Stock Market Parody) | 132 BPM Electro-House EDM`,
+        `"Oppa Breakout Style! Riding Invisible Horses to Limit-Up!" 🐴💥 Festival Bull-Run Anthem`,
+        `132 BPM Festival EDM Drop + Satirical Trading Rap! 📈🕶️ PSY-Inspired Market Parody`
+      ],
+      ytDesc: `🐴💥 "Oppa Breakout Style! Riding invisible horses straight into the limit-up sky—when the volume drops the bass, it's Oppa Breakout Style flying high!"
+Inspired by PSY's global phenomenon "Gangnam Style", this 132 BPM B minor festival electro-house banger roasts fake rented-car gurus and celebrates disciplined breakout wins in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM B minor aggressive detuned sawtooth EDM drop, pumping synth bass & festival snare build-ups
+• Explosive Party Hook: "${hookLineEn}"
+• Paired with a comical, swaggering 8-bar rap verse on scooping panic dips and horse-dancing on short squeezes!
+
+💬 Which ticker had you horse-dancing around the room at closing bell? Drop it below 🐴📈!
+
+#PSY #GangnamStyle #KPopParody #ElectroHouse #StockMarketMusic #ShortSqueeze #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildFxHotSummerPackage(p, bpm, flags) {
@@ -24251,6 +24427,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "psy-gangnamstyle") {
+    return buildPsyGangnamStylePackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "fx-hotsummer") {
     return buildFxHotSummerPackage(p, bpm, {
       hasNvda,
@@ -25704,6 +25891,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "psy-gangnamstyle": "dark-club",
   "fx-hotsummer": "dark-club",
   "tara-crycry": "dark-club",
   "snsd-oh": "dark-club",
