@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "x6QA3m58DQw": {
+    title: "Super Junior《SORRY, SORRY》130 BPM 都會放克舞曲 × 搓手軋空！空軍兄弟真抱歉神曲",
+    bpm: 130,
+    preset: "suju-sorrysorry",
+    vibe: "標誌性 130 BPM B 小調 Urban Minimal Funky 都會極簡放克舞曲、厚實電子次低音貝斯、絲滑 SM 風格 R&B 轉音與招牌搓手舞斷奏吟唱 × 傳奇洗腦副歌（「Sorry, sorry, sorry, sorry! 空軍兄弟真抱歉我先漲停一步！搓手跳進主升段把空單全數軋哭，翻倍走勢太狂妄讓我先向你說聲抱歉太酷！」）× 霸氣男團八連押搓手軋空說唱！",
+    dna: ["🕺 130 BPM B小調 Urban Minimal Funky 都會放克", "🙏 \"Sorry, Sorry!\" 搓手軋空×空軍兄弟真抱歉", "🚀 開盤跳空鎖死亮燈×融券強制回補軋到起飛", "🎤 絲滑男團 R&B 轉音×俐落八連押放克舞曲 Rap"]
+  },
   "U7mPqycQ0tQ": {
     title: "少女時代 SNSD《Gee》100 BPM 閃耀泡泡糖電音 × Gee Gee Gee！開盤亮燈鎖死神曲",
     bpm: 100,
@@ -748,6 +755,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "suju-sorrysorry": {
+    nameZh: "🕺 Super Junior《SORRY, SORRY》風：130 BPM 都會放克舞曲 ×「搓手軋空！空軍兄弟真抱歉」神曲 (130 BPM)",
+    defaultBpm: 130,
+    sunoStyleZh:
+      "Sleek 2000s K-Pop Urban Minimal Funky & Boy-Band Dance R&B Anthem (Super Junior 'Sorry, Sorry' style), {BPM} BPM, B minor, infectious staccato electro-funk synth hooks, punchy sub-bass groove, crisp syncopated club drums and handclaps, silky male R&B vocal runs into hyper-catchy chanted Mandarin-English boy-band chorus ('Sorry, sorry, sorry, sorry! 空軍兄弟真抱歉我先漲停一步！搓手跳進主升段把空單全數軋哭！') paired with a sharp swaggering boy-band dance-rap verse",
+    sunoStyleEn:
+      "Sleek 2000s K-Pop Urban Minimal Funky & Boy-Band Dance R&B Anthem (Super Junior 'Sorry, Sorry' style), {BPM} BPM, B minor, infectious staccato electro-funk synth hooks, punchy sub-bass groove, crisp syncopated club drums and handclaps, silky male R&B vocal runs into hyper-catchy chanted boy-band chorus ('Sorry, sorry, sorry, sorry! Bears, I'm sorry that my breakout left you in the dust—it's boom and never bust!') paired with a sharp swaggering boy-band dance-rap verse",
+    sunoExclude: "slow acoustic folk ballad, country twang, heavy death metal screaming, sleepy lo-fi jazz",
+    dnaTags: ["🕺 130 BPM B小調 Urban Minimal Funky 都會放克", "🙏 \"Sorry, Sorry!\" 搓手軋空×空軍兄弟真抱歉", "🚀 開盤跳空鎖死亮燈×融券強制回補軋到起飛", "🎤 絲滑男團 R&B 轉音×俐落八連押放克舞曲 Rap"]
+  },
   "snsd-gee": {
     nameZh: "✨ 少女時代 SNSD《Gee》風：100 BPM 閃耀泡泡糖電音 ×「Gee Gee Gee！開盤亮燈鎖死」神曲 (100 BPM)",
     defaultBpm: 100,
@@ -1822,8 +1839,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "snsd-gee",
-  bpm: 100,
+  preset: "suju-sorrysorry",
+  bpm: 130,
   topics: new Set([
     "tsmcRev5619Fill",
     "taiex39600Pcb",
@@ -4855,6 +4872,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildSujuSorrySorryPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Sorry, sorry, sorry, sorry！空軍兄弟真抱歉我先漲停一步！Sorry, sorry, sorry, sorry！搓手跳進主升段把空單全數軋哭！開盤爆量長紅鎖死誰也擋不住，Shawty, shawty, shawty, shawty—翻倍走勢太狂妄讓我先向你說聲抱歉太酷！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Sorry, sorry, sorry, sorry! Bears, I'm sorry that my breakout left you in the dust! Sorry, sorry, sorry, sorry! Rubbing hands together as the short-squeeze blows your trust! Limit-up on opening bell, you know this rally's just—Shawty, shawty, shawty, shawty, catching green waves back to back, it's boom and never bust!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、美光";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Micron";
+
+  const lyricsZh = `[Intro: Sleek 130 BPM B Minor Urban Minimal Funky Synth Stabs & Punchy Sub-Bass (${bpm} BPM)]
+[Boy-Band Staccato Vocal Chant + Syncopated Handclaps]
+(Dance! 130 BPM B小調都會極簡放克舞曲與招牌搓手節奏全面引爆！)
+(Sorry, sorry, sorry, sorry! 空軍兄弟真抱歉，今天開盤我又不小心漲停鎖死啦！)
+
+[Verse 1: Funky 130 BPM Urban Dance-Pop Boy-Band Groove]
+[Slick Male Boy-Band Vocals]
+昨天盤後大家都在空軍群組狂歡
+結果今天早盤開高直接跳空翻盤
+搓著雙手看五檔委買一秒堆滿
+這波軋空力道太猛讓空頭全部腿軟！
+
+[Pre-Chorus: Silky SM-Style R&B Vocal Run & Rising Synth Pulse]
+[Smooth Male R&B Lead Vocalist]
+不是我要故意讓你補倉補到喘不過氣
+只能怪基本面太強，多頭列車根本停不住腳步衝上天際！
+
+[Chorus: Iconic 130 BPM Staccato "Sorry, Sorry" Urban Funk Hook!]
+[Full Boy-Band Layered Chant + Punchy Electro-Funk Bass]
+${hookLineZh}
+帶著 ${stockList} 搓手軋空全場，Sorry, sorry—多頭勢如破竹無人可擋！
+
+[Verse 2: Swaggering 130 BPM Boy-Band 8-Bar Urban Funk Rap Feature!]
+[Sharp Male Rapper - Tight 8-Bar Rhyme over Minimal Funky Beat]
+(Dance! Let's go!) 借券餘額堆成高山還以為穩贏不會爆
+結果財報一開獎營收數字直接把空頭嚇到跳
+開盤九點零一分大單敲進亮燈鎖死沒人逃
+看 ${stockList} 帶頭衝鋒全場資金瘋狂往裡倒
+融券強制回補排隊買不到只能對著螢幕叫
+我搓著雙手跳著舞把獲利袋子裝滿笑得傲
+別怪多頭不講武德是你的空單硬扛太浮躁
+下一波漲勢準備發動先說聲抱歉讓你看個飽！
+
+[Bridge: Silky R&B High-Note Breakdown & Sleek Dance Drop!]
+[Powerhouse Male R&B Vocalist + Atmospheric Synth Pads]
+燈光打在漲停板上閃耀著自信的光芒
+收起你的空軍執念，跟著節奏一起翻多才是最強方向！(Sorry, sorry!)
+
+[Final Chorus: Maximum 130 BPM Urban Funk Boy-Band Finale!]
+[Full Boy-Band Harmonies + Explosive Funk Synth & Club Claps]
+${hookLineZh}
+抱緊 ${stockList} 搓手慶功—Sorry, sorry, sorry, sorry!
+
+[Outro: Minimal Funky Bass Fade & Confident Snap]
+(Sorry, sorry... 空軍兄弟真抱歉，多頭派對才剛開始！)
+[End]`;
+
+  const lyricsEn = `[Intro: Sleek 130 BPM B Minor Urban Minimal Funky Synth Stabs & Punchy Sub-Bass (${bpm} BPM)]
+[Boy-Band Staccato Vocal Chant + Syncopated Handclaps]
+(Dance! 130 BPM B minor urban minimal funky synths and club claps kicking in!)
+(Sorry, sorry, sorry, sorry! Bears, forgive us for the opening-bell short squeeze!)
+
+[Verse 1: Funky 130 BPM Urban Dance-Pop Boy-Band Groove]
+[Slick Male Boy-Band Vocals]
+Last night bears were celebrating in the chatroom loud and proud
+Opening bell gaps right above and silences the crowd
+Rubbing hands across the floor as bids stack ten miles deep
+Short sellers scrambling for the exit while my profits leap!
+
+[Pre-Chorus: Silky SM-Style R&B Vocal Run & Rising Synth Pulse]
+[Smooth Male R&B Lead Vocalist]
+Didn't mean to squeeze your margin right before the noon
+Blame the monster earnings beat that launched us to the moon!
+
+[Chorus: Iconic 130 BPM Staccato "Sorry, Sorry" Urban Funk Hook!]
+[Full Boy-Band Layered Chant + Punchy Electro-Funk Bass]
+${hookLineEn}
+Riding ${stockListEn} past the shorts—Sorry, sorry, bulls control the courts!
+
+[Verse 2: Swaggering 130 BPM Boy-Band 8-Bar Urban Funk Rap Feature!]
+[Sharp Male Rapper - Tight 8-Bar Rhyme over Minimal Funky Beat]
+(Dance! Let's go!) Short interest stacked up to the roof, they swore it had to crack
+Guidance smashed the Street and sent the green tape roaring back
+Nine-oh-one the volume hits, resistance turns to air
+Leading names like ${stockListEn} leave the shorts in full despair
+Forced buy-ins lining up the tape with zero shares to lend
+I'm dancing to the funky bass while riding out the trend
+Next time read the cash-flow sheet before you bet it down
+Sorry, sorry to the bears—the bulls just took the crown!
+
+[Bridge: Silky R&B High-Note Breakdown & Sleek Dance Drop!]
+[Powerhouse Male R&B Vocalist + Atmospheric Synth Pads]
+Spotlight shining on the green board glowing through the night
+Drop the stubborn short position, flip to long and feel the vibe right! (Sorry, sorry!)
+
+[Final Chorus: Maximum 130 BPM Urban Funk Boy-Band Finale!]
+[Full Boy-Band Harmonies + Explosive Funk Synth & Club Claps]
+${hookLineEn}
+Squeezing ${stockListEn} all the way—Sorry, sorry, sorry, sorry!
+
+[Outro: Minimal Funky Bass Fade & Confident Snap]
+(Sorry, sorry... bears, better cover before the next green wave!)
+[End]`;
+
+  return {
+    zh: {
+      title: "搓手軋空！Sorry, Sorry (Super Junior 130 BPM 都會放克軋空神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI都會放克舞曲】《搓手軋空！Sorry, Sorry》｜致敬 Super Junior 130 BPM 搓手舞空軍真抱歉神曲`,
+        `《Sorry, Sorry! 空軍兄弟真抱歉我先漲停一步！》｜Super Junior 風格 Urban Funk 軋空爆笑大合唱`,
+        `開盤跳空鎖死直接搓手慶功！🕺🙏 致敬 Super Junior〈SORRY, SORRY〉130 BPM 股海放克改編！`
+      ],
+      ytDesc: `🕺🙏「Sorry, sorry, sorry, sorry！空軍兄弟真抱歉我先漲停一步！搓手跳進主升段把空單全數軋哭，翻倍走勢太狂妄讓我先向你說聲抱歉太酷！」
+致敬風靡亞洲的韓流傳奇神曲 Super Junior〈SORRY, SORRY〉，這首 130 BPM 都會極簡放克舞曲獻給所有看著 ${stockList} 跳空開高、融券強制回補，忍不住搓手微笑的多頭戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM B 小調 Urban Minimal Funky 都會極簡放克合成器 × 厚實次低音貝斯 × 俐落舞曲拍手
+• 洗腦搓手斷奏大合唱副歌：「${hookLineZh}」
+• 霸氣男團八連押放克說唱＋絲滑 R&B 轉音，完美詮釋空軍被軋空的崩潰與多頭搓手慶功的爽感！
+
+💬 你最近哪一檔持股「Sorry, sorry」直接把空軍軋到懷疑人生？留言區點名 🕺📈！
+
+#台股 #美股 #SuperJunior #SorrySorry #搓手舞 #軋空 #韓流舞曲 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "搓手軋空！Sorry, Sorry (Sorry Bears Short Squeeze / 130 BPM Urban Funk K-Pop)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Sorry Bears Short Squeeze (Super Junior 'Sorry, Sorry' Stock Parody) | 130 BPM Urban Funk K-Pop`,
+        `"Sorry, Sorry! Bears, I'm Sorry That My Breakout Left You in the Dust!" 🕺🙏 Short-Squeeze Anthem`,
+        `Urban Minimal Funk + Slick Boy-Band Rap! 📈🔥 Super Junior-Inspired Trading Parody`
+      ],
+      ytDesc: `🕺🙏 "Sorry, sorry, sorry, sorry! Bears, I'm sorry that my breakout left you in the dust—it's boom and never bust!"
+Inspired by Super Junior's iconic K-Pop classic "SORRY, SORRY", this 130 BPM urban minimal funky dance anthem celebrates watching heavy short interest get squeezed into orbit on leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM B minor urban minimal funky synth hooks, punchy sub-bass & crisp club claps
+• Iconic Staccato Boy-Band Hook: "${hookLineEn}"
+• Paired with silky R&B vocal runs and a sharp 8-bar swaggering dance-rap verse on forced buy-ins!
+
+💬 Which ticker recently delivered the cleanest "Sorry, sorry" short squeeze on your screen? Drop it below 🕺📈!
+
+#SuperJunior #SorrySorry #KPopParody #ShortSqueeze #UrbanFunk #StockMarketMusic #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildSnsdGeePackage(p, bpm, flags) {
@@ -23195,6 +23371,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "suju-sorrysorry") {
+    return buildSujuSorrySorryPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "snsd-gee") {
     return buildSnsdGeePackage(p, bpm, {
       hasNvda,
@@ -24582,6 +24769,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "suju-sorrysorry": "dark-club",
   "snsd-gee": "dark-club",
   "wondergirls-nobody": "dark-club",
   "turtles-bingo": "dark-club",
