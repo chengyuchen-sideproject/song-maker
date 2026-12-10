@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "5M69TE1yzt4": {
+    title: "T-ara《Cry Cry》115 BPM 佛朗明哥韓流舞曲 × 哭吧空頭！西班牙吉他多頭反殺神曲",
+    bpm: 115,
+    preset: "tara-crycry",
+    vibe: "標誌性 115 BPM F♯ 小調熾熱西班牙佛朗明哥木吉他撥弦、清脆響板與拉丁打擊樂、戲劇張力滿點的史詩弦樂與韓流舞曲重拍 × T-ara 經典復仇副歌（「Cry, cry, can't you see the music?! 讓空頭看著長紅突破徹底崩潰流淚！佛朗明哥吉他燃起多頭反殺的焰火光輝，這波強勢大漲勢直接把虧損全數追回！」）× 絕地反殺八連押佛朗明哥女聲說唱！",
+    dna: ["🎸 115 BPM F♯小調熾熱西班牙佛朗明哥木吉他", "🔥 \"Cry, Cry!\" 讓空頭流淚×多頭絕地反殺復仇曲", "🎻 響板拉丁打擊樂×戲劇張力史詩交響弦樂", "🎤 韓流女團濃烈情感合唱×霸氣女聲八連押 Rap"]
+  },
   "TGbwL8kSpEk": {
     title: "少女時代 SNSD《Oh!》144 BPM 啦啦隊電音舞曲 × 多頭應援全壘打！Oh Oh Oh 神曲",
     bpm: 144,
@@ -776,6 +783,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "tara-crycry": {
+    nameZh: "🎸 T-ara《Cry Cry》風：115 BPM 佛朗明哥韓流舞曲 ×「哭吧空頭！多頭反殺」神曲 (115 BPM)",
+    defaultBpm: 115,
+    sunoStyleZh:
+      "Dramatic Spanish Flamenco Guitar & 2011 K-Pop Latin Dance-Pop Anthem (T-ara 'Cry Cry' style), {BPM} BPM, F# minor, passionate rapid Spanish flamenco acoustic guitar picking, crisp castanets and Latin handclap percussion, dramatic sweeping cinematic strings, driving electronic dance-pop beat, emotive powerhouse female girl-group Mandarin-English chorus ('Cry, cry, can't you see the music?! 讓空頭看著長紅突破徹底崩潰流淚！佛朗明哥吉他燃起多頭反殺的焰火光輝！') paired with a fierce dramatic female rap verse",
+    sunoStyleEn:
+      "Dramatic Spanish Flamenco Guitar & 2011 K-Pop Latin Dance-Pop Anthem (T-ara 'Cry Cry' style), {BPM} BPM, F# minor, passionate rapid Spanish flamenco acoustic guitar picking, crisp castanets and Latin handclap percussion, dramatic sweeping cinematic strings, driving electronic dance-pop beat, emotive powerhouse female girl-group chorus ('Cry, cry, can't you see the music?! Watch the bears break down as green flames light the floor—Spanish guitar blazing while the breakout starts to roar!') paired with a fierce dramatic female rap verse",
+    sunoExclude: "slow sleepy lo-fi, country acoustic twang, heavy death metal screaming, goofy novelty comedy",
+    dnaTags: ["🎸 115 BPM F♯小調熾熱西班牙佛朗明哥木吉他", "🔥 \"Cry, Cry!\" 讓空頭流淚×多頭絕地反殺復仇曲", "🎻 響板拉丁打擊樂×戲劇張力史詩交響弦樂", "🎤 韓流女團濃烈情感合唱×霸氣女聲八連押 Rap"]
+  },
   "snsd-oh": {
     nameZh: "📣 少女時代 SNSD《Oh!》風：144 BPM 啦啦隊電音舞曲 ×「多頭應援全壘打！Oh Oh Oh」神曲 (144 BPM)",
     defaultBpm: 144,
@@ -1890,8 +1907,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "snsd-oh",
-  bpm: 144,
+  preset: "tara-crycry",
+  bpm: 115,
   topics: new Set([
     "tsmcRev5619Fill",
     "taiex39600Pcb",
@@ -4923,6 +4940,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildTaraCryCryPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Cry, cry, can't you see the music?! 讓空頭看著長紅突破徹底崩潰流淚！Cry, cry, can't you see the music?! 佛朗明哥吉他燃起多頭反殺的焰火光輝！擦乾過去套牢的眼淚別再回頭傷悲，Let's dance, cry, cry—這波強勢大漲勢直接把虧損全數追回！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Cry, cry, can't you see the music?! Watch the bears break down as green flames light the floor! Cry, cry, can't you see the music?! Spanish guitar blazing while the breakout starts to roar! Wipe away the red-day tears, we're settling the score—Let's dance, cry, cry, watch the bull run take the crown once more!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、美光";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Micron";
+
+  const lyricsZh = `[Intro: Passionate 115 BPM F# Minor Spanish Flamenco Guitar Picking, Castanets & Dramatic Strings (${bpm} BPM)]
+[Cinematic Latin Percussion + Emotive Female Ad-Libs]
+(115 BPM F♯小調熾熱西班牙佛朗明哥木吉他與清脆響板瞬間點燃戰場！)
+(Cry, cry! 擦乾過去套牢的眼淚，今天換多頭絕地反殺，讓空頭徹底流淚！)
+
+[Verse 1: Fiery 115 BPM Flamenco-Pop K-Pop Groove]
+[Passionate Female Girl-Group Vocals + Spanish Guitar]
+西班牙吉他撥動琴弦像戰場號角點燃
+過去在股災裡流過的眼淚今天一次清算
+響板敲出節奏把所有恐慌雜音全數切斷
+我看穿主力洗盤劇本準備華麗登場翻盤！
+
+[Pre-Chorus: Dramatic Sweeping Strings & Latin Clap Build]
+[Soaring Powerhouse Female Vocalist]
+別再對著螢幕裡閃爍的綠燈暗自感傷
+當多頭的火焰劃破黑夜，該哭的換成空頭這一方！
+
+[Chorus: Explosive 115 BPM Flamenco Dance-Pop "Cry Cry" Hook!]
+[Full Girl-Group Chorus + Blazing Spanish Guitar & Strings]
+${hookLineZh}
+帶著 ${stockList} 絕地大反攻，Cry, cry—讓空軍見識多頭焰火有多猛！
+
+[Verse 2: Fierce 115 BPM Flamenco K-Pop Female 8-Bar Rap Feature!]
+[Confident Dramatic Female Rapper - Tight 8-Bar Rhyme over Flamenco Guitar & Club Beat]
+(Uh, listen!) 還記得去年崩盤那晚對帳單綠到心如刀絞
+滿手追高部位砍不下手躲在棉被裡默默祈禱
+後來我把每一筆錯誤交易寫成紀律筆記收好
+鎖定 ${stockList} 等到量縮回測均線才果斷出招
+西班牙吉他伴奏下買盤瞬間湧進把壓力轟爆
+昨天還在酸我的空軍此刻只能盯著漲停哀嚎
+不靠運氣賭博而是用冷靜風控把雜音掃掉
+擦乾眼淚換你 Cry Cry 看著我的帳戶一路狂飆！
+
+[Bridge: Virtuoso Spanish Flamenco Guitar Solo & Dramatic High-Note Climax!]
+[Powerhouse Female Vocalist + Full Orchestral Strings]
+熾熱的琴弦在風暴中央燃燒著復仇的勇氣
+從谷底爬起來的靈魂，終將在紅K舞台上演出逆轉奇蹟！(Cry, cry!)
+
+[Final Chorus: Maximum 115 BPM Spanish Flamenco K-Pop Finale!]
+[Full Girl-Group Harmonies + Explosive Castanets, Guitar & Orchestra]
+${hookLineZh}
+抱緊 ${stockList} 華麗翻身—Let's dance, cry, cry!
+
+[Outro: Passionate Flamenco Guitar Flourish & Final Castanet Snap]
+(Cry, cry... 擦乾眼淚，多頭反殺完美落幕！)
+[End]`;
+
+  const lyricsEn = `[Intro: Passionate 115 BPM F# Minor Spanish Flamenco Guitar Picking, Castanets & Dramatic Strings (${bpm} BPM)]
+[Cinematic Latin Percussion + Emotive Female Ad-Libs]
+(115 BPM F# minor passionate Spanish flamenco guitar and castanets setting the floor on fire!)
+(Cry, cry! Wipe the bear-market tears away—tonight the bulls take back the crown!)
+
+[Verse 1: Fiery 115 BPM Flamenco-Pop K-Pop Groove]
+[Passionate Female Girl-Group Vocals + Spanish Guitar]
+Flamenco strings ignite the room before the bell can ring
+Every painful bear-run scar just taught me how to swing
+Castanets and pounding drums dissolve the fear inside
+I read the sharks' whole shakeout game and flipped the rising tide!
+
+[Pre-Chorus: Dramatic Sweeping Strings & Latin Clap Build]
+[Soaring Powerhouse Female Vocalist]
+No more weeping in the dark beneath a bleeding chart
+When green fire hits the tape, it's bears who fall apart!
+
+[Chorus: Explosive 115 BPM Flamenco Dance-Pop "Cry Cry" Hook!]
+[Full Girl-Group Chorus + Blazing Spanish Guitar & Strings]
+${hookLineEn}
+Riding ${stockListEn} through the flame—Cry, cry, bulls just flipped the game!
+
+[Verse 2: Fierce 115 BPM Flamenco K-Pop Female 8-Bar Rap Feature!]
+[Confident Dramatic Female Rapper - Tight 8-Bar Rhyme over Flamenco Guitar & Club Beat]
+(Uh, listen!) Remember sitting frozen when the drawdown cut so deep
+Staring at the red account and losing all my sleep
+Turned every costly rookie scar into a razor-sharp rule
+Locked my eyes on ${stockListEn} and played the pullback cool
+Spanish guitar slicing through the air as heavy volume hits
+Bears who mocked the bottom now are calling it quits
+Zero reckless margin, just pure discipline and fire
+Now it's your turn to Cry Cry as my portfolio climbs higher!
+
+[Bridge: Virtuoso Spanish Flamenco Guitar Solo & Dramatic High-Note Climax!]
+[Powerhouse Female Vocalist + Full Orchestral Strings]
+Passionate guitars burn through the storm clouds overhead
+Rising from the ashes till the green outshines the red! (Cry, cry!)
+
+[Final Chorus: Maximum 115 BPM Spanish Flamenco K-Pop Finale!]
+[Full Girl-Group Harmonies + Explosive Castanets, Guitar & Orchestra]
+${hookLineEn}
+Charging ${stockListEn} to the top—Let's dance, cry, cry!
+
+[Outro: Passionate Flamenco Guitar Flourish & Final Castanet Snap]
+(Cry, cry... from bear-run scars to green-tape victory!)
+[End]`;
+
+  return {
+    zh: {
+      title: "哭吧空頭！Cry Cry (T-ara 115 BPM 佛朗明哥西班牙吉他多頭反殺神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI佛朗明哥韓流】《哭吧空頭！Cry Cry》｜致敬 T-ara 115 BPM 西班牙吉他多頭絕地反殺神曲`,
+        `《Cry, Cry! 擦乾套牢眼淚換空頭崩潰！》｜T-ara 風格佛朗明哥弦樂股海復仇大合唱`,
+        `從谷底翻身、把虧損全數追回必聽！🎸🔥 致敬 T-ara〈Cry Cry〉115 BPM 拉丁韓流改編！`
+      ],
+      ytDesc: `🎸🔥「Cry, cry, can't you see the music?! 讓空頭看著長紅突破徹底崩潰流淚！佛朗明哥吉他燃起多頭反殺的焰火光輝，這波強勢大漲勢直接把虧損全數追回！」
+致敬二代韓流戲劇神曲 T-ara〈Cry Cry〉，這首 115 BPM F♯ 小調西班牙佛朗明哥韓流舞曲獻給所有從虧損谷底站起來、用紀律與 ${stockList} 完成絕地反殺的投資戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM F♯ 小調熾熱西班牙佛朗明哥木吉他 × 清脆響板拉丁打擊樂 × 史詩戲劇弦樂
+• 女團濃烈情感大合唱副歌：「${hookLineZh}」
+• 霸氣女聲八連押佛朗明哥說唱，從套牢筆記覺醒，等到量縮回測果斷出招反殺空軍！
+
+💬 你曾經靠哪一檔持股完成最爽的「谷底反殺」、把虧損全部賺回來？留言區分享戰績 🎸📈！
+
+#台股 #美股 #Tara #CryCry #佛朗明哥 #西班牙吉他 #絕地反殺 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "哭吧空頭！Cry Cry (Make the Bears Cry Cry / 115 BPM Spanish Flamenco K-Pop)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Make the Bears Cry Cry (T-ara 'Cry Cry' Stock Market Parody) | 115 BPM Flamenco K-Pop Dance`,
+        `"Cry, Cry! Wipe the Red-Day Tears, We're Settling the Score!" 🎸🔥 Dramatic Comeback Anthem`,
+        `Spanish Flamenco Guitar + Fierce Female Rap! 📈🎻 T-ara-Inspired Bull Revenge Parody`
+      ],
+      ytDesc: `🎸🔥 "Cry, cry, can't you see the music?! Watch the bears break down as green flames light the floor—Spanish guitar blazing while the breakout starts to roar!"
+Inspired by T-ara's dramatic 2011 flamenco-pop classic "Cry Cry", this 115 BPM F# minor anthem celebrates turning painful drawdown scars into disciplined comebacks on leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM F# minor rapid Spanish flamenco guitar picking, crisp castanets & sweeping cinematic strings
+• Powerhouse Girl-Group Hook: "${hookLineEn}"
+• Paired with a fierce 8-bar dramatic female rap verse on zero margin, sharp rules, and rising from the ashes!
+
+💬 Which comeback trade helped you turn a tough drawdown into a triumphant green finish? Drop it below 🎸📈!
+
+#Tara #CryCry #KPopParody #FlamencoPop #StockMarketMusic #TradingComeback #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildSnsdOhPackage(p, bpm, flags) {
@@ -23899,6 +24075,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "tara-crycry") {
+    return buildTaraCryCryPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "snsd-oh") {
     return buildSnsdOhPackage(p, bpm, {
       hasNvda,
@@ -25330,6 +25517,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "tara-crycry": "dark-club",
   "snsd-oh": "dark-club",
   "tara-loveydovey": "dark-club",
   "tara-rolypoly": "dark-club",
