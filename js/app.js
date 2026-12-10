@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "fbIKYMimWmw": {
+    title: "Turtles 烏龜組合《Bingo (빙고)》135 BPM 歡樂韓流復古舞曲 × 賓果！漲停連線全命中神曲",
+    bpm: 135,
+    preset: "turtles-bingo",
+    vibe: "標誌性 135 BPM G♯ 小調 2000s 歡樂韓流復古歐陸舞曲合成器、疾走四拍迪斯可鼓組、陽光吉他刷弦與烏龜男主唱招牌暖心快活說唱 × 雙女聲派對大合唱副歌（「賓果！Assa! Bingo! 停損做完反手買進直接漲停全命中！一切都會照你想的紅K一路往前衝，選對主升飆股今天帳戶直接大爆紅！」）× 正能量八連押歡樂慶功說唱！",
+    dna: ["🎯 135 BPM 2000s 歡樂韓流復古電音×迪斯可舞曲", "🎉 \"Assa! Bingo!\" 漲停連線全命中×心想事成大爆紅", "☀️ 告別綠字嘆氣焦慮×紀律做對好運自然登台", "🎤 烏龜暖男歡樂八連押 Rap×雙女聲陽光大合唱"]
+  },
   "_O9WsC4UAdE": {
     title: "T-ara《Day by Day》118 BPM 淒美長笛韓流電音 × 一天又一天！複利熬出主升段神曲",
     bpm: 118,
@@ -727,6 +734,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "turtles-bingo": {
+    nameZh: "🎯 Turtles 烏龜組合《Bingo》風：135 BPM 歡樂韓流復古舞曲 ×「賓果！漲停連線全命中」慶功神曲 (135 BPM)",
+    defaultBpm: 135,
+    sunoStyleZh:
+      "Joyful 2000s Korean Retro Euro-Dance & Cheerful Mixed-Group Hip-Hop Pop Anthem (Turtles 'Bingo' style), {BPM} BPM, G# minor, bouncy vintage euro-dance lead synths, energetic four-on-the-floor disco drums with crisp hi-hats, bright festive acoustic guitar strums, uplifting bright female duo Mandarin-English chorus ('賓果！Assa! Bingo! 停損做完反手買進直接漲停全命中！一切都會照你想的紅K一路往前衝！') paired with warm cheerful male rap verses",
+    sunoStyleEn:
+      "Joyful 2000s Korean Retro Euro-Dance & Cheerful Mixed-Group Hip-Hop Pop Anthem (Turtles 'Bingo' style), {BPM} BPM, G# minor, bouncy vintage euro-dance lead synths, energetic four-on-the-floor disco drums with crisp hi-hats, bright festive acoustic guitar strums, uplifting bright female duo chorus ('Bingo! Assa! Bingo! Every breakout candle lining up right in a row—hit the limit-up and steal the Wall Street show!') paired with warm cheerful male rap verses",
+    sunoExclude: "slow depressing ballad, dark horror industrial, heavy death metal screaming, aggressive angry trap, sleepy lo-fi",
+    dnaTags: ["🎯 135 BPM 2000s 歡樂韓流復古電音×迪斯可舞曲", "🎉 \"Assa! Bingo!\" 漲停連線全命中×心想事成大爆紅", "☀️ 告別綠字嘆氣焦慮×紀律做對好運自然登台", "🎤 烏龜暖男歡樂八連押 Rap×雙女聲陽光大合唱"]
+  },
   "tara-daybyday": {
     nameZh: "🪈 T-ara《Day by Day》風：118 BPM 淒美長笛韓流電音 ×「一天又一天！複利熬出主升段」神曲 (118 BPM)",
     defaultBpm: 118,
@@ -1771,8 +1788,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "tara-daybyday",
-  bpm: 118,
+  preset: "turtles-bingo",
+  bpm: 135,
   topics: new Set([
     "tsmcRev5619Fill",
     "taiex39600Pcb",
@@ -4804,6 +4821,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildTurtlesBingoPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "賓果！(Assa! Bingo!) 停損做完反手買進直接漲停全命中！賓果！(Bingo!) 一切都會照你想的紅K一路往前衝！別再對著綠字嘆氣把眉頭全都放鬆，Bingo, bingo—選對主升飆股今天帳戶直接大爆紅！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Bingo! (Assa! Bingo!) Every breakout candle lining up right in a row! Bingo! (Bingo!) Everything you planned is turning green and ready to glow! Drop the stress and shake the red days off before we go—Bingo, bingo, hit the limit-up and steal the Wall Street show!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、美光";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Micron";
+
+  const lyricsZh = `[Intro: Bouncy 135 BPM 2000s Retro K-Pop Euro-Dance Synth & Festive Handclaps (${bpm} BPM)]
+[Warm Cheerful Male Rapper + Bright Female Duo Ad-Libs]
+(Assa! Bingo! 135 BPM 歡樂復古韓流舞曲合成器與迪斯可鼓點全面啟動！)
+(別再嘆氣看綠盤啦！跟著節奏微笑下單，今天全部紅K連線大賓果！)
+
+[Verse 1: Upbeat 135 BPM Feel-Good Male Rap Groove (Turtleman Style)]
+[Warm Energetic Male Rapper]
+早上九點打開盤面別先急著皺眉發呆
+昨天被主力洗出場外今天照樣重新再來
+跟著熱錢流向走把基本面跟量能都看明白
+微笑面對紅綠起伏好運自然會把漲停端上台！
+
+[Pre-Chorus: Bright Festive Synth Rise & Uplifting Female Duo]
+[Cheerful Female Duo Vocals]
+把所有追高後悔的陰影全部拋到雲端
+深呼吸點下這筆好單，一切都會照你想的圓滿！
+
+[Chorus: Explosive 135 BPM Retro K-Pop Euro-Dance Party Hook!]
+[Bright Female Duo + Crowd Shout "Assa! Bingo!"]
+${hookLineZh}
+帶著 ${stockList} 一路長紅連線，Assa! Bingo—財富自由就在眼前！
+
+[Verse 2: Joyful 135 BPM 8-Bar Feel-Good Male Rap Feature!]
+[Warm Cheerful Male Rapper - Tight 8-Bar Rhyme over Euro-Dance Disco Beat]
+(Assa! Come on!) 有人每天盯著五檔跳動搞得自己心慌慌
+我放著復古電音跟著節奏在牛市裡盡情逛
+消息面滿天飛舞別讓情緒帶你亂撞牆
+鎖定 ${stockList} 營收創高站穩最強大方向
+該停損時乾脆俐落絕不跟爛股硬扛逞強
+該抱緊時穩如泰山讓複利雪球越滾越亮
+盤中震盪當成暖身拉回就是進場好時光
+等鐘聲響起亮燈鎖死全場舉杯一起喊賓果超爽！
+
+[Bridge: Uplifting Bright Female Duo Harmony & Clap-Along Breakdown!]
+[Female Duo + Acoustic Guitar & Synth Build]
+就算偶爾遇上黑天鵝也別把微笑輕易放棄
+只要心態穩住節奏對了，明天開盤就能迎來賓果奇蹟！(Assa! Bingo!)
+
+[Final Chorus: Maximum 135 BPM Festival Sing-Along Finale!]
+[Full Mixed-Group Vocals + Retro Synth Riff & Confetti Energy]
+${hookLineZh}
+抱緊 ${stockList} 漲停連線全中—Assa! Bingo!
+
+[Outro: Bouncy Retro Synth Fade & Joyful Laughter]
+(Assa! Bingo! 一切都會照你想的紅K成真！)
+[End]`;
+
+  const lyricsEn = `[Intro: Bouncy 135 BPM 2000s Retro K-Pop Euro-Dance Synth & Festive Handclaps (${bpm} BPM)]
+[Warm Cheerful Male Rapper + Bright Female Duo Ad-Libs]
+(Assa! Bingo! 135 BPM joyful 2000s K-Pop euro-dance synths kicking off!)
+(Drop the red-day frown—smile, stick to the plan, and call out Bingo!)
+
+[Verse 1: Upbeat 135 BPM Feel-Good Male Rap Groove (Turtleman Style)]
+[Warm Energetic Male Rapper]
+Nine a.m. the bell is ringing, put a smile across your face
+Yesterday's rough whipsaw candle never slows my steady pace
+Follow volume, check the earnings, keep the trading checklist clean
+Good discipline brings lucky hits and paints the whole portfolio green!
+
+[Pre-Chorus: Bright Festive Synth Rise & Uplifting Female Duo]
+[Cheerful Female Duo Vocals]
+Throw the panic and the FOMO way up in the sky
+Take a breath and trust your setup, watch the green flags fly!
+
+[Chorus: Explosive 135 BPM Retro K-Pop Euro-Dance Party Hook!]
+[Bright Female Duo + Crowd Shout "Assa! Bingo!"]
+${hookLineEn}
+Riding ${stockListEn} straight to green—Assa! Bingo, living out the dream!
+
+[Verse 2: Joyful 135 BPM 8-Bar Feel-Good Male Rap Feature!]
+[Warm Cheerful Male Rapper - Tight 8-Bar Rhyme over Euro-Dance Disco Beat]
+(Assa! Come on!) Half the floor is panicking at every tiny tick
+I keep my retro dance beat spinning while I make my patient pick
+Headlines screaming chaos trying hard to make me fold
+I stick with ${stockListEn} where the real cash flows are bold
+Cut the losers quick and easy, never marry broken charts
+Ride the winners when they break out straight from where the rally starts
+Every dip is just a warm-up, every pullback sets the stage
+Shout out Bingo at the closing bell and turn the golden page!
+
+[Bridge: Uplifting Bright Female Duo Harmony & Clap-Along Breakdown!]
+[Female Duo + Acoustic Guitar & Synth Build]
+Even when a sudden storm tries knocking out the beat
+Keep your cool and hold the rhythm till the Bingo win's complete! (Assa! Bingo!)
+
+[Final Chorus: Maximum 135 BPM Festival Sing-Along Finale!]
+[Full Mixed-Group Vocals + Retro Synth Riff & Confetti Energy]
+${hookLineEn}
+Stacking ${stockListEn} all in a row—Assa! Bingo!
+
+[Outro: Bouncy Retro Synth Fade & Joyful Laughter]
+(Assa! Bingo! Everything goes green just the way you planned!)
+[End]`;
+
+  return {
+    zh: {
+      title: "賓果！漲停全命中 Bingo (Turtles 烏龜組合 135 BPM 歡樂韓流復古慶功神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI歡樂韓流舞曲】《賓果！漲停全命中 Bingo》｜致敬 Turtles 烏龜組合 135 BPM 復古電音慶功神曲`,
+        `《Assa! Bingo! 一切都會照你想的紅K往前衝！》｜「告別綠字嘆氣！」正能量股海復古迪斯可大合唱`,
+        `開盤前必聽超開運神曲！🎯🎉 致敬烏龜組合〈Bingo 빙고〉135 BPM 漲停連線改編！`
+      ],
+      ytDesc: `🎯🎉「賓果！(Assa! Bingo!) 停損做完反手買進直接漲停全命中！一切都會照你想的紅K一路往前衝，選對主升飆股今天帳戶直接大爆紅！」
+致敬韓國國民歡樂神曲 Turtles 烏龜組合〈Bingo (빙고)〉，這首 135 BPM 2000s 復古韓流歐陸舞曲獻給所有保持微笑、嚴守紀律、鎖定 ${stockList} 靜待漲停連線大賓果的投資戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM G♯ 小調經典 2000s 歡樂復古電音合成器 × 四拍迪斯可鼓組 × 陽光吉他刷弦
+• 雙女聲派對大合唱副歌：「${hookLineZh}」
+• 烏龜暖男風格八連押歡樂說唱，幫你把盯盤焦慮一掃而空，每天開盤好運爆棚！
+
+💬 你最近「Bingo！」買進就起飛的神操作是哪一檔？留言區分享好運 🎯📈！
+
+#台股 #美股 #Turtles #烏龜組合 #Bingo #빙고 #韓流舞曲 #漲停板 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "賓果！漲停全命中 Bingo (Assa! Bingo Breakout / 135 BPM Retro K-Pop Euro-Dance)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Assa! Bingo Breakout (Turtles 'Bingo' Stock Market Parody) | 135 BPM Retro K-Pop Euro-Dance`,
+        `"Bingo! Every Breakout Candle Lining Up Right in a Row!" 🎯🎉 Feel-Good Trader Celebration Anthem`,
+        `Good-Luck Opening Bell Dance Hit! 📈✨ Turtles-Inspired 2000s K-Pop Investing Parody`
+      ],
+      ytDesc: `🎯🎉 "Bingo! (Assa! Bingo!) Every breakout candle lining up right in a row—hit the limit-up and steal the Wall Street show!"
+Inspired by South Korea's timeless feel-good classic Turtles "Bingo (빙고)", this 135 BPM 2000s retro euro-dance anthem brings pure opening-bell joy to traders staying disciplined on leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM G# minor bouncy 2000s euro-dance synths, energetic disco drums & bright acoustic guitar strums
+• Uplifting Female Duo Hook: "${hookLineEn}"
+• Paired with a warm, cheerful 8-bar male rap verse about shaking off FOMO and letting clean setups pay!
+
+💬 What was your luckiest "Bingo!" breakout trade this season? Drop the ticker below 🎯📈!
+
+#Turtles #Bingo #KPopParody #StockMarketMusic #RetroEuroDance #TradingMotivation #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildTaraDayByDayPackage(p, bpm, flags) {
@@ -22667,6 +22843,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "turtles-bingo") {
+    return buildTurtlesBingoPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "tara-daybyday") {
     return buildTaraDayByDayPackage(p, bpm, {
       hasNvda,
@@ -24021,6 +24208,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "turtles-bingo": "dark-club",
   "tara-daybyday": "dark-club",
   "wiz-seeyouagain": "ballad-emo",
   "katiesky-monsters": "ballad-emo",
