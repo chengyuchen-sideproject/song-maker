@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "CJ0djllyqwY": {
+    title: "T-ara《Lovey-Dovey》128 BPM 電音鬼步舞曲 × 僵屍股復活！爆量翻紅鬼步神曲",
+    bpm: 128,
+    preset: "tara-loveydovey",
+    vibe: "標誌性 128 BPM F♯ 小調 Electro-House 電音鬼步舞曲、魔性牛鈴敲擊、復古 DJ 刷碟音效、重拍四拍舞池貝斯與僵屍派對能量 × T-ara 洗腦夜店副歌（「Lovey-Dovey, Dovey, uh-uh-uh-uh! 套牢的僵屍股今晚全部復活起飛衝！踩著鬼步舞滑進漲停電音舞池中，爆量翻紅讓帳戶直接大爆紅！」）× 僵屍股復活八連押電音鬼步說唱！",
+    dna: ["🧟 128 BPM F♯小調 Electro-House×魔性牛鈴鬼步舞", "🎧 \"Lovey-Dovey!\" DJ 刷碟×僵屍股起死回生爆紅", "🚀 橫盤半年放量點火×五檔滑步閃躲假單收割", "🎤 夜店電音女團合唱×霸氣女聲八連押 Shuffle Rap"]
+  },
   "8Z9RTdj93o8": {
     title: "T-ara《Roly-Poly》130 BPM 80s 復古迪斯可舞曲 × 不倒翁 V 轉！怎麼砸盤都彈回來神曲",
     bpm: 130,
@@ -762,6 +769,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "tara-loveydovey": {
+    nameZh: "🧟 T-ara《Lovey-Dovey》風：128 BPM 電音鬼步舞曲 ×「僵屍股復活！爆量翻紅」神曲 (128 BPM)",
+    defaultBpm: 128,
+    sunoStyleZh:
+      "High-Energy 2012 K-Pop Electro-House & Shuffle Dance Club Anthem (T-ara 'Lovey-Dovey' style), {BPM} BPM, F# minor, pumping four-on-the-floor electro-house bass, prominent rhythmic cowbell hooks, retro DJ turntable scratching, glossy vocoder synth layers, hyper-catchy club female girl-group Mandarin-English chorus ('Lovey-Dovey, Dovey, uh-uh-uh-uh! 套牢的僵屍股今晚全部復活起飛衝！踩著鬼步舞滑進漲停電音舞池中！') paired with a fierce electro-shuffle female rap verse",
+    sunoStyleEn:
+      "High-Energy 2012 K-Pop Electro-House & Shuffle Dance Club Anthem (T-ara 'Lovey-Dovey' style), {BPM} BPM, F# minor, pumping four-on-the-floor electro-house bass, prominent rhythmic cowbell hooks, retro DJ turntable scratching, glossy vocoder synth layers, hyper-catchy club female girl-group chorus ('Lovey-Dovey, Dovey, uh-uh-uh-uh! Dead-flat zombie tickers waking up to rock the night—shuffle-dancing past resistance into neon green light!') paired with a fierce electro-shuffle female rap verse",
+    sunoExclude: "slow acoustic ballad, country twang, heavy death metal screaming, sleepy lo-fi jazz",
+    dnaTags: ["🧟 128 BPM F♯小調 Electro-House×魔性牛鈴鬼步舞", "🎧 \"Lovey-Dovey!\" DJ 刷碟×僵屍股起死回生爆紅", "🚀 橫盤半年放量點火×五檔滑步閃躲假單收割", "🎤 夜店電音女團合唱×霸氣女聲八連押 Shuffle Rap"]
+  },
   "tara-rolypoly": {
     nameZh: "🪩 T-ara《Roly-Poly》風：130 BPM 80s 復古迪斯可舞曲 ×「不倒翁 V 轉！怎麼砸盤都彈回來」神曲 (130 BPM)",
     defaultBpm: 130,
@@ -1856,8 +1873,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "tara-rolypoly",
-  bpm: 130,
+  preset: "tara-loveydovey",
+  bpm: 128,
   topics: new Set([
     "tsmcRev5619Fill",
     "taiex39600Pcb",
@@ -4889,6 +4906,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildTaraLoveyDoveyPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Lovey-Dovey, Dovey, uh-uh-uh-uh！套牢的僵屍股今晚全部復活起飛衝！Lovey-Dovey, Dovey, uh-uh-uh-uh！踩著鬼步舞滑進漲停電音舞池中！放量突破把套牢籌碼一次掃清空，Lovey-Dovey, Dovey—爆量翻紅讓帳戶直接大爆紅！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Lovey-Dovey, Dovey, uh-uh-uh-uh! Dead-flat zombie tickers waking up to rock the night! Lovey-Dovey, Dovey, uh-uh-uh-uh! Shuffle-dancing past resistance into neon green light! Heavy volume sweeps the ceiling, shorts are running out of sight—Lovey-Dovey, Dovey, electro breakout burning oh so bright!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、美光";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Micron";
+
+  const lyricsZh = `[Intro: Pumping 128 BPM F# Minor Electro-House Beat, Cowbell Hook & DJ Turntable Scratching (${bpm} BPM)]
+[Club Vocoder Ad-Libs + Shuffle Dance Bass]
+(128 BPM F♯小調魔性牛鈴、DJ 刷碟與電音鬼步舞節奏全面引爆！)
+(Lovey-Dovey, Dovey, uh-uh-uh-uh! 橫盤半年的僵屍股，今晚全部起死回生爆量翻紅！)
+
+[Verse 1: Driving 128 BPM Electro-House Girl-Group Groove]
+[Energetic Club Female Vocals + Rhythmic Cowbell]
+沉睡了整整半年的冷門股終於醒來翻盤
+像午夜派對裡復活的僵屍衝破所有阻力關
+牛鈴聲敲響節奏DJ刷碟把成交量點燃
+這波起死回生的爆發力讓全場散戶驚嘆！
+
+[Pre-Chorus: Glossy Vocoder Build & Rising Electro-House Synth]
+[Layered Female Group Vocals]
+別再站在一旁發呆看別人賺得眉開眼笑
+跟著一二八拍鬼步節奏，一起衝進這波主升狂潮！
+
+[Chorus: Explosive 128 BPM Electro-Shuffle "Lovey-Dovey" Club Hook!]
+[Full Girl-Group Chorus + Pumping House Bass & Cowbells]
+${hookLineZh}
+帶著 ${stockList} 滑步突破高點，Lovey-Dovey—起死回生就在今晚！
+
+[Verse 2: Fierce 128 BPM Electro-Shuffle Female 8-Bar Rap Feature!]
+[Confident Female Rapper - Tight 8-Bar Rhyme over Electro-House & DJ Scratches]
+(Drop the beat!) 當初橫盤躺平大家都嫌它沉悶沒人愛
+誰知道主力暗中吸籌早把底部籌碼收進袋
+DJ刷碟牛鈴一響長紅棒直接把壓力線掀開
+跟著 ${stockList} 放量表態把空軍陣營徹底打敗
+踩著電音鬼步舞在五檔之間輕巧左右搖擺
+昨天套牢像僵屍今天直接起死回生重登舞台
+守好停損不追高就能穩穩把波段獲利全摘
+今夜舞池全紅燈高喊 Lovey-Dovey 準備發財！
+
+[Bridge: Hypnotic Club Breakdown, Vocoder Swell & Turntable Drop!]
+[Emotive Female Vocalist + Sweeping Electro Pads]
+就算盤勢一度死寂像掉進無底黑夜裡
+只要量能回來牛鈴響起，僵屍股也能瞬間演出翻倍奇蹟！(Lovey-Dovey!)
+
+[Final Chorus: Maximum 128 BPM Zombie-Club Electro-Shuffle Finale!]
+[Full Girl-Group Harmonies + Explosive Cowbells & Festival Synths]
+${hookLineZh}
+抱緊 ${stockList} 鬼步狂飆—Lovey-Dovey, Dovey, uh-uh-uh-uh!
+
+[Outro: DJ Turntable Scratch Fade & Cowbell Groove]
+(Lovey-Dovey, Dovey... 僵屍股復活，今晚舞池全場大爆紅！)
+[End]`;
+
+  const lyricsEn = `[Intro: Pumping 128 BPM F# Minor Electro-House Beat, Cowbell Hook & DJ Turntable Scratching (${bpm} BPM)]
+[Club Vocoder Ad-Libs + Shuffle Dance Bass]
+(128 BPM F# minor cowbell hooks, turntable scratches and electro-shuffle bass dropping in!)
+(Lovey-Dovey, Dovey, uh-uh-uh-uh! Sleeping zombie charts waking up for a midnight breakout!)
+
+[Verse 1: Driving 128 BPM Electro-House Girl-Group Groove]
+[Energetic Club Female Vocals + Rhythmic Cowbell]
+Sleeping sideways half the year, nobody gave a glance
+Now the zombie ticker rises up to join the midnight dance
+Cowbell hitting, turntable scratching, volume breaks the wall
+Back from the dead with limit-up speed stunning one and all!
+
+[Pre-Chorus: Glossy Vocoder Build & Rising Electro-House Synth]
+[Layered Female Group Vocals]
+Don't just freeze beside the screen while green bars start to climb
+Slide into the shuffle groove and ride the wave in time!
+
+[Chorus: Explosive 128 BPM Electro-Shuffle "Lovey-Dovey" Club Hook!]
+[Full Girl-Group Chorus + Pumping House Bass & Cowbells]
+${hookLineEn}
+Shuffling with ${stockListEn} straight past highs—Lovey-Dovey, lighting up the skies!
+
+[Verse 2: Fierce 128 BPM Electro-Shuffle Female 8-Bar Rap Feature!]
+[Confident Female Rapper - Tight 8-Bar Rhyme over Electro-House & DJ Scratches]
+(Drop the beat!) Months of quiet sideways tape, the crowd called it a ghost
+Smart money scooped the bottom floor while panic hit the most
+Turntable scratch and cowbell drop, the breakout candle fires
+Watching ${stockListEn} ignite the late-night buyers
+Shuffle-stepping through the orderbook, dodging every trap
+Zombie chart comes back alive and blasts across the map
+Tight stops keep the risk in check, no margin on the floor
+Hands up yelling Lovey-Dovey as the green lights roar!
+
+[Bridge: Hypnotic Club Breakdown, Vocoder Swell & Turntable Drop!]
+[Emotive Female Vocalist + Sweeping Electro Pads]
+Even when a sleeping chart feels buried in the gray
+When the cowbell drops and volume surges, zombies own the day! (Lovey-Dovey!)
+
+[Final Chorus: Maximum 128 BPM Zombie-Club Electro-Shuffle Finale!]
+[Full Girl-Group Harmonies + Explosive Cowbells & Festival Synths]
+${hookLineEn}
+Riding ${stockListEn} all night long—Lovey-Dovey, Dovey, uh-uh-uh-uh!
+
+[Outro: DJ Turntable Scratch Fade & Cowbell Groove]
+(Lovey-Dovey, Dovey... dead-flat charts revived on the club floor!)
+[End]`;
+
+  return {
+    zh: {
+      title: "僵屍股復活鬼步舞！Lovey-Dovey (T-ara 128 BPM 電音鬼步爆量翻紅神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI電音鬼步舞】《僵屍股復活！Lovey-Dovey》｜致敬 T-ara 128 BPM 僵屍版牛鈴刷碟爆量翻紅神曲`,
+        `《Lovey-Dovey! 套牢僵屍股今晚全部起死回生！》｜T-ara 風格 Electro-House 鬼步舞大合唱`,
+        `冷門橫盤股突然爆量亮燈必播！🧟🎧 致敬 T-ara〈Lovey-Dovey〉128 BPM 電音股海改編！`
+      ],
+      ytDesc: `🧟🎧「Lovey-Dovey, Dovey, uh-uh-uh-uh！套牢的僵屍股今晚全部復活起飛衝！踩著鬼步舞滑進漲停電音舞池中，爆量翻紅讓帳戶直接大爆紅！」
+致敬 2012 電音鬼步舞傳奇神曲 T-ara〈Lovey-Dovey (Zombie Ver.)〉，這首 128 BPM F♯ 小調 Electro-House 夜店舞曲獻給所有苦等橫盤冷門股與 ${stockList} 終於放量起死回生的鬼步戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM F♯ 小調重拍 Electro-House 舞池貝斯 × 魔性牛鈴敲擊 × 復古 DJ 刷碟音效
+• 洗腦夜店女團大合唱副歌：「${hookLineZh}」
+• 霸氣女聲八連押電音鬼步說唱，記錄底部吸籌、牛鈴一響長紅棒掀翻壓力線的爽快瞬間！
+
+💬 你庫存裡哪一檔沉睡已久的「僵屍股」最近終於放量復活？留言區報喜 🧟📈！
+
+#台股 #美股 #Tara #LoveyDovey #鬼步舞 #僵屍股復活 #電音舞曲 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "僵屍股復活鬼步舞！Lovey-Dovey (Zombie Chart Revival / 128 BPM Electro-Shuffle K-Pop)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Zombie Chart Revival (T-ara 'Lovey-Dovey' Stock Market Parody) | 128 BPM Electro-Shuffle K-Pop`,
+        `"Lovey-Dovey! Dead-Flat Zombie Tickers Waking Up to Rock the Night!" 🧟🎧 Breakout Club Anthem`,
+        `Cowbells + DJ Scratches + Electro Shuffle! 📈🔥 T-ara-Inspired Sleeping-Stock Parody`
+      ],
+      ytDesc: `🧟🎧 "Lovey-Dovey, Dovey, uh-uh-uh-uh! Dead-flat zombie tickers waking up to rock the night—shuffle-dancing past resistance into neon green light!"
+Inspired by T-ara's iconic 2012 electro-shuffle anthem "Lovey-Dovey (Zombie Ver.)", this 128 BPM F# minor club banger celebrates sleepy sideways charts roaring back to life alongside leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM F# minor pumping electro-house bass, rhythmic cowbell hooks & retro DJ turntable scratching
+• Hyper-Catchy Club Girl-Group Hook: "${hookLineEn}"
+• Paired with a fierce 8-bar electro-shuffle female rap verse on quiet accumulation and sudden volume breakouts!
+
+💬 Which sleepy "zombie stock" in your portfolio just woke up with massive volume? Drop it below 🧟📈!
+
+#Tara #LoveyDovey #KPopParody #ElectroHouse #ShuffleDance #StockMarketMusic #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildTaraRolyPolyPackage(p, bpm, flags) {
@@ -23547,6 +23723,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "tara-loveydovey") {
+    return buildTaraLoveyDoveyPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "tara-rolypoly") {
     return buildTaraRolyPolyPackage(p, bpm, {
       hasNvda,
@@ -24956,6 +25143,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "tara-loveydovey": "dark-club",
   "tara-rolypoly": "dark-club",
   "suju-sorrysorry": "dark-club",
   "snsd-gee": "dark-club",
