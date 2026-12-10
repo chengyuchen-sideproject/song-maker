@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "8Z9RTdj93o8": {
+    title: "T-ara《Roly-Poly》130 BPM 80s 復古迪斯可舞曲 × 不倒翁 V 轉！怎麼砸盤都彈回來神曲",
+    bpm: 130,
+    preset: "tara-rolypoly",
+    vibe: "標誌性 130 BPM G 大調 1980s 溜冰場復古迪斯可舞曲、閃亮 Roland 合成銅管、彈跳 Slap 迪斯可貝斯、放克刷弦電吉他與費城靈魂樂弦樂 × T-ara 洗腦復古副歌（「Roly-Poly, Roly-Roly-Poly! 就算被主力狠砸重挫我照樣彈回來！像不倒翁越壓越猛直接V轉衝雲彩，霓虹迪斯可紅K今晚點亮大舞台！」）× 不倒翁神功八連押復古迪斯可說唱！",
+    dna: ["🪩 130 BPM G大調 80s 復古迪斯可×合成銅管貝斯", "🪆 \"Roly-Poly!\" 不倒翁 V 轉×怎麼砸盤都彈回來", "⚡ 留長下影線急殺拉尾盤×霓虹紅K派對逆轉勝", "🎤 女團復古派對合唱×霸氣女聲八連押迪斯可 Rap"]
+  },
   "x6QA3m58DQw": {
     title: "Super Junior《SORRY, SORRY》130 BPM 都會放克舞曲 × 搓手軋空！空軍兄弟真抱歉神曲",
     bpm: 130,
@@ -755,6 +762,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "tara-rolypoly": {
+    nameZh: "🪩 T-ara《Roly-Poly》風：130 BPM 80s 復古迪斯可舞曲 ×「不倒翁 V 轉！怎麼砸盤都彈回來」神曲 (130 BPM)",
+    defaultBpm: 130,
+    sunoStyleZh:
+      "1980s Retro Roller-Rink Disco & K-Pop Girl-Group Dance Anthem (T-ara 'Roly-Poly' style), {BPM} BPM, G major, bright vintage 80s synth brass stabs, driving four-on-the-floor disco kick and backbeat claps, bouncy slap disco bassline, funky muted disco-strut rhythm guitar, Philly soul string sweeps and retro party whistles, hyper-catchy Mandarin-English girl-group chorus ('Roly-Poly, Roly-Roly-Poly! 就算被主力狠砸重挫我照樣彈回來！像不倒翁越壓越猛直接V轉衝雲彩！') paired with a sassy retro disco female rap verse",
+    sunoStyleEn:
+      "1980s Retro Roller-Rink Disco & K-Pop Girl-Group Dance Anthem (T-ara 'Roly-Poly' style), {BPM} BPM, G major, bright vintage 80s synth brass stabs, driving four-on-the-floor disco kick and backbeat claps, bouncy slap disco bassline, funky muted disco-strut rhythm guitar, Philly soul string sweeps and retro party whistles, hyper-catchy girl-group chorus ('Roly-Poly, Roly-Roly-Poly! Push my chart straight down and watch me bounce right back up high—like a tumbler doll in green, I V-shape to the sky!') paired with a sassy retro disco female rap verse",
+    sunoExclude: "slow depressing ballad, dark horror industrial, heavy death metal screaming, sleepy lo-fi jazz",
+    dnaTags: ["🪩 130 BPM G大調 80s 復古迪斯可×合成銅管貝斯", "🪆 \"Roly-Poly!\" 不倒翁 V 轉×怎麼砸盤都彈回來", "⚡ 留長下影線急殺拉尾盤×霓虹紅K派對逆轉勝", "🎤 女團復古派對合唱×霸氣女聲八連押迪斯可 Rap"]
+  },
   "suju-sorrysorry": {
     nameZh: "🕺 Super Junior《SORRY, SORRY》風：130 BPM 都會放克舞曲 ×「搓手軋空！空軍兄弟真抱歉」神曲 (130 BPM)",
     defaultBpm: 130,
@@ -1839,7 +1856,7 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "suju-sorrysorry",
+  preset: "tara-rolypoly",
   bpm: 130,
   topics: new Set([
     "tsmcRev5619Fill",
@@ -4872,6 +4889,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildTaraRolyPolyPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Roly-Poly, Roly-Roly-Poly！就算被主力狠砸重挫我照樣彈回來！Roly-Poly, Roly-Roly-Poly！像不倒翁越壓越猛直接V轉衝雲彩！管它盤中怎麼洗盤震盪別想把我踢出場外，I like this, I like that—霓虹迪斯可紅K今晚點亮大舞台！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Roly-Poly, Roly-Roly-Poly! Push my chart straight down and watch me bounce right back up high! Roly-Poly, Roly-Roly-Poly! Like a tumbler doll in green, I V-shape to the sky! Try to shake me out the floor, I never wave goodbye—I like this, I like that, under neon disco candles watch the breakout fly!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、美光";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Micron";
+
+  const lyricsZh = `[Intro: Sparkling 130 BPM G Major 1980s Roller-Disco Synth Brass, Whistles & Slap Bass (${bpm} BPM)]
+[Retro Disco Girl-Group Ad-Libs + Four-on-the-Floor Claps]
+(Hey! 130 BPM 1980s 復古迪斯可旋轉彩球與合成銅管全面開趴！)
+(Roly-Poly, Roly-Roly-Poly! 像不倒翁一樣，主力怎麼砸盤我都照樣 V 轉彈回來！)
+
+[Verse 1: Bouncy 130 BPM 80s Retro Disco Girl-Group Groove]
+[Playful Energetic Female Vocals + Funky Strut Guitar]
+早盤開低跳水全場散戶嚇到亂尖叫
+主力拼命倒貨測試我們心臟夠不夠牢
+別人砍在最低點轉身抱著頭在懊惱
+我像不倒翁穩住重心笑著等V轉訊號！
+
+[Pre-Chorus: Lush Philly Disco Strings Swell & Retro Synth Sweep]
+[Soaring Female Lead Vocalist]
+把復古迪斯可球轉起來照亮整個交易場
+急殺過後的下影線，正是多頭反攻最強樂章！
+
+[Chorus: Explosive 130 BPM 80s Retro Disco "Roly-Poly" Party Hook!]
+[Full Girl-Group Chorus + Bright Synth Brass & Crowd Cheers]
+${hookLineZh}
+帶著 ${stockList} 帥氣V轉翻紅，Roly-Poly—不倒翁神功稱霸全場！
+
+[Verse 2: Sassy 130 BPM Retro Disco Female 8-Bar Rap Feature!]
+[Confident Female Rapper - Tight 8-Bar Rhyme over 80s Slap Bass & Disco Drums]
+(Hey! Disco night!) 外資隔日沖大軍開盤聯手瘋狂壓低
+以為灌一根長黑就能把我嚇得交出籌碼逃離
+可惜我練就不倒翁神功越跌越冷靜分析
+鎖定 ${stockList} 守住季線買盤立刻強勢反擊
+午盤量能瞬間放大把空頭防線徹底洗禮
+從跌深一路拉到翻紅上演教科書級大奇蹟
+別怪主力洗不動我因為停損跟資金配比夠細
+踩著八零復古舞步迎接這場漲停迪斯可派對勝利！
+
+[Bridge: Retro Laser Synth Sweep & Dramatic Disco Climax!]
+[Emotive Female Vocalist + Sweeping 80s Strings]
+不管盤勢再怎麼劇烈搖晃像坐雲霄飛船
+不倒翁的信仰永不倒下，拉尾盤翻紅直接完美逆轉！(Roly-Poly!)
+
+[Final Chorus: Maximum 130 BPM Neon Roller-Disco Finale!]
+[Full Girl-Group Harmonies + Explosive Brass, Whistles & Disco Ball Energy]
+${hookLineZh}
+抱緊 ${stockList} 越壓越彈—Roly-Poly, Roly-Roly-Poly!
+
+[Outro: Funky Disco Bass Fade & Party Whistle]
+(I like this, I like that! 不倒翁 V 轉，紅K收盤完美散場！)
+[End]`;
+
+  const lyricsEn = `[Intro: Sparkling 130 BPM G Major 1980s Roller-Disco Synth Brass, Whistles & Slap Bass (${bpm} BPM)]
+[Retro Disco Girl-Group Ad-Libs + Four-on-the-Floor Claps]
+(Hey! 130 BPM 1980s retro roller-disco synth brass and whistles lighting up the floor!)
+(Roly-Poly, Roly-Roly-Poly! Knock the chart down and watch this tumbler bounce back green!)
+
+[Verse 1: Bouncy 130 BPM 80s Retro Disco Girl-Group Groove]
+[Playful Energetic Female Vocals + Funky Strut Guitar]
+Opening bell gaps lower and the panic starts to spread
+Sharks are dumping heavy blocks to paint the whole tape red
+Weak hands hit the sell button and bolt right for the door
+I bounce back like a tumbler doll right off the support floor!
+
+[Pre-Chorus: Lush Philly Disco Strings Swell & Retro Synth Sweep]
+[Soaring Female Lead Vocalist]
+Spin the silver disco ball across the trading night
+That long lower wick is flashing—get ready for the flight!
+
+[Chorus: Explosive 130 BPM 80s Retro Disco "Roly-Poly" Party Hook!]
+[Full Girl-Group Chorus + Bright Synth Brass & Crowd Cheers]
+${hookLineEn}
+Riding ${stockListEn} off the lows—Roly-Poly, watch how the V-shape goes!
+
+[Verse 2: Sassy 130 BPM Retro Disco Female 8-Bar Rap Feature!]
+[Confident Female Rapper - Tight 8-Bar Rhyme over 80s Slap Bass & Disco Drums]
+(Hey! Disco night!) Morning shorts came swinging hard to break the moving line
+Thought one heavy red-bar flush would shake this nerve of mine
+I kept my cool and watched the bids absorb the morning flood
+Leaders like ${stockListEn} got diamond in their blood
+Midday volume flips the script, the green tape starts to groove
+Short sellers tripping on the floor can't match my disco move
+Zero margin, steady size, I never hit the mat
+V-shaped rally to the close—I like this, I like that!
+
+[Bridge: Retro Laser Synth Sweep & Dramatic Disco Climax!]
+[Emotive Female Vocalist + Sweeping 80s Strings]
+No matter how the whipsaw tries to knock me off my feet
+A Roly-Poly trader always bounces to the beat! (Roly-Poly!)
+
+[Final Chorus: Maximum 130 BPM Neon Roller-Disco Finale!]
+[Full Girl-Group Harmonies + Explosive Brass, Whistles & Disco Ball Energy]
+${hookLineEn}
+Bouncing ${stockListEn} straight to green—Roly-Poly, Roly-Roly-Poly!
+
+[Outro: Funky Disco Bass Fade & Party Whistle]
+(I like this, I like that! V-shaped recovery under the neon lights!)
+[End]`;
+
+  return {
+    zh: {
+      title: "不倒翁 V 轉！Roly-Poly (T-ara 130 BPM 80s 復古迪斯可拉尾盤神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI復古迪斯可】《不倒翁 V 轉！Roly-Poly》｜致敬 T-ara 130 BPM 80s 霓虹舞廳急殺翻紅神曲`,
+        `《Roly-Poly! 就算被砸盤我照樣彈回來！》｜T-ara 風格復古迪斯可長下影線 V 轉大合唱`,
+        `開低走高拉尾盤必播慶功曲！🪩🪆 致敬 T-ara〈Roly-Poly〉130 BPM 80s 復古股海改編！`
+      ],
+      ytDesc: `🪩🪆「Roly-Poly, Roly-Roly-Poly！就算被主力狠砸重挫我照樣彈回來！像不倒翁越壓越猛直接V轉衝雲彩，霓虹迪斯可紅K今晚點亮大舞台！」
+致敬二代韓流復古迪斯可神曲 T-ara〈Roly-Poly〉，這首 130 BPM 1980s 復古霓虹舞廳舞曲獻給所有扛過早盤急殺洗盤、跟著 ${stockList} 演出教科書級 V 轉翻紅的不倒翁戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM G 大調 1980s 復古合成銅管 × 彈跳 Slap 迪斯可貝斯 × 放克刷弦吉他與費城靈魂弦樂
+• 復古女團洗腦派對副歌：「${hookLineZh}」
+• 霸氣女聲八連押復古迪斯可說唱，記錄守住季線、午盤爆量翻紅的熱血逆轉瞬間！
+
+💬 你最近哪一檔愛股像「Roly-Poly 不倒翁」一樣，開盤急殺卻拉尾盤翻紅？留言區報喜 🪩📈！
+
+#台股 #美股 #Tara #RolyPoly #復古迪斯可 #V轉翻紅 #不倒翁 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "不倒翁 V 轉！Roly-Poly (Roly-Poly V-Shape Bounce / 130 BPM 80s Retro Disco K-Pop)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Roly-Poly V-Shape Bounce (T-ara 'Roly-Poly' Stock Parody) | 130 BPM 80s Retro Disco K-Pop`,
+        `"Roly-Poly! Push My Chart Straight Down and Watch Me Bounce Back High!" 🪩🪆 V-Shape Anthem`,
+        `80s Roller-Rink Disco + Sassy Female Rap! 📈✨ T-ara-Inspired Intraday Reversal Parody`
+      ],
+      ytDesc: `🪩🪆 "Roly-Poly, Roly-Roly-Poly! Push my chart straight down and watch me bounce right back up high—like a tumbler doll in green, I V-shape to the sky!"
+Inspired by T-ara's timeless 80s retro-disco K-Pop hit "Roly-Poly", this 130 BPM neon dance anthem celebrates surviving morning flushes and riding textbook V-shaped rebounds in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM G major 80s synth brass stabs, bouncy slap disco bass, funky strut guitar & Philly strings
+• Hyper-Catchy Girl-Group Hook: "${hookLineEn}"
+• Paired with a sassy 8-bar retro disco female rap verse on absorbing morning dumps and closing green!
+
+💬 Which stock in your portfolio bounced back like a "Roly-Poly" tumbler off the lows? Drop it below 🪩📈!
+
+#Tara #RolyPoly #KPopParody #80sDisco #StockMarketMusic #VShapeRecovery #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildSujuSorrySorryPackage(p, bpm, flags) {
@@ -23371,6 +23547,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "tara-rolypoly") {
+    return buildTaraRolyPolyPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "suju-sorrysorry") {
     return buildSujuSorrySorryPackage(p, bpm, {
       hasNvda,
@@ -24769,6 +24956,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "tara-rolypoly": "dark-club",
   "suju-sorrysorry": "dark-club",
   "snsd-gee": "dark-club",
   "wondergirls-nobody": "dark-club",
