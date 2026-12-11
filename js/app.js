@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "jWQx2f-CErU": {
+    title: "aespa《Whiplash》126 BPM 賽博暗黑鐵克諾 × 多空甩鞭 V 轉！Whip-Whiplash 神曲",
+    bpm: 126,
+    preset: "aespa-whiplash",
+    vibe: "標誌性 126 BPM D♯ 小調 2024 賽博暗黑 Techno-House、冷酷工業金屬重低音、極簡四拍時尚伸展台鼓組 × 超洗腦冰冷副歌（「One look give 'em whiplash! 盤面急甩尾直接 V 轉超帥！Beat drop with a big flash! 一根長紅把追空散戶全甩開！」）× 冷豔女團八連押賽博快嘴說唱與空靈高音橋段！",
+    dna: ["⚡ 126 BPM D♯小調 賽博暗黑 Techno-House × 冰冷金屬重低音", "🕶️ \"One look give 'em whiplash!\" 假跌破急甩尾 × 瞬間 V 轉鎖死", "🎤 冷豔女團時尚走秀唸唱 × 八連押賽博冷血快嘴說唱", "💎 華麗空靈高音橋段 × 不受恐慌動搖的鐵血控盤女王"]
+  },
   "AAbokV76tkU": {
     title: "BIGBANG《FANTASTIC BABY》130 BPM 電音夜店核爆 × Boom Shakalaka！奇蹟漲停神曲",
     bpm: 130,
@@ -811,6 +818,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "aespa-whiplash": {
+    nameZh: "⚡ aespa《Whiplash》風：126 BPM 賽博暗黑鐵克諾 ×「多空甩鞭 V 轉！Whip-Whiplash」神曲 (126 BPM)",
+    defaultBpm: 126,
+    sunoStyleZh:
+      "Hypnotic 2024 Cyberpunk Dark Techno-House & High-Fashion K-Pop Runway Anthem (aespa 'Whiplash' style), {BPM} BPM, D# minor, pounding minimal four-on-the-floor techno kick, gritty metallic industrial bassline, icy monotone girl-group chant hook ('One look give 'em whiplash! Beat drop with a big flash! Whip-whiplash! 盤面急甩尾直接 V 轉超帥！'), razor-sharp cool female Mandarin-English rap verse, and soaring ethereal high-note vocal bridge",
+    sunoStyleEn:
+      "Hypnotic 2024 Cyberpunk Dark Techno-House & High-Fashion K-Pop Runway Anthem (aespa 'Whiplash' style), {BPM} BPM, D# minor, pounding minimal four-on-the-floor techno kick, gritty metallic industrial bassline, icy monotone girl-group chant hook ('One look give 'em whiplash! Beat drop with a big flash! Whip-whiplash!'), razor-sharp cool female rap verse, and soaring ethereal high-note vocal bridge",
+    sunoExclude: "slow sad acoustic ballad, country guitar twang, warm retro jazz, cheerful bubblegum pop",
+    dnaTags: ["⚡ 126 BPM D♯小調 賽博暗黑 Techno-House × 冰冷金屬重低音", "🕶️ \"One look give 'em whiplash!\" 假跌破急甩尾 × 瞬間 V 轉鎖死", "🎤 冷豔女團時尚走秀唸唱 × 八連押賽博冷血快嘴說唱", "💎 華麗空靈高音橋段 × 不受恐慌動搖的鐵血控盤女王"]
+  },
   "bigbang-fantasticbaby": {
     nameZh: "👑 BIGBANG《FANTASTIC BABY》風：130 BPM 電音夜店核爆 ×「Boom Shakalaka！奇蹟漲停」神曲 (130 BPM)",
     defaultBpm: 130,
@@ -1975,8 +1992,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "bigbang-fantasticbaby",
-  bpm: 130,
+  preset: "aespa-whiplash",
+  bpm: 126,
   topics: new Set([
     "taiexCrash2065",
     "tsmc2000Defense",
@@ -5006,6 +5023,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAespaWhiplashPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "One look give 'em whiplash! 盤面急甩尾直接 V 轉超帥！Beat drop with a big flash! 一根長紅把追空散戶全甩開！Whip-whiplash! Whip-whiplash! 冷血控盤站在伸展台主宰，One look give 'em whiplash!";
+  const hookLineEn =
+    currentState.customHook ||
+    "One look give 'em whiplash! Reversing off the lows in a single flash! Beat drop with a big flash! Turning bear-trap panic straight into cash! Whip-whiplash! Whip-whiplash! Walking down the trading runway with no crash—One look give 'em whiplash!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、博通";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Broadcom";
+
+  const lyricsZh = `[Intro: Hypnotic 126 BPM D# Minor Metallic Techno Kick & Cyberpunk Runway Bass (${bpm} BPM)]
+[Icy High-Fashion Female Group - aespa Style]
+(One look give 'em whiplash! 126 BPM D♯小調賽博暗黑鐵克諾走秀啟動！)
+(假跌破急甩尾，下一秒冷血 V 轉讓全場目瞪口呆！)
+
+[Verse 1: Minimalist Cool Female Runway Flow over Pounding Techno Groove]
+[Cool Female Vocalists]
+早盤急殺百點全場尖叫陷入失控
+我戴上墨鏡看著Ｋ線節奏從容不動
+別想用假跌破洗掉我手上的核心倉重
+下一秒反手拉抬讓全場看清誰才是王座正統！
+
+[Pre-Chorus: Dark Metallic Synth Filter & Ice-Cold Tension Build!]
+[Sultry Female Vocalist + Minimal Techno Pulse]
+呼吸放慢盯緊五檔掛單別眨眼看
+低音鼓點逼近臨界，下一秒甩尾翻紅讓全場震撼！
+
+[Chorus: Hypnotic 126 BPM Dark Techno-House Drop — "Whip-Whiplash!"]
+[Icy Monotone Group Chant + Industrial Metallic Bass Drop]
+${hookLineZh}
+帶著 ${stockList} 急轉拉紅—Whip-whiplash!
+
+[Verse 2: Razor-Sharp 126 BPM Cyberpunk Female 8-Bar Techno-Rap Feature!]
+[Cool Female Rappers - Tight 8-Bar Rhyme over Minimal Techno-House Beat]
+(Whip-whiplash!) 昨夜利空連發全場恐慌警報大聲響起不停
+只有我眼神銳利鎖定轉折點像賽博女王般冷靜
+空軍大舉壓境以為這波破底已經塵埃落定
+誰知 ${stockList} 突然爆量點火直接改變盤面宿命
+下影線長到像閃電劃破夜空把止損單全清
+反手急拉翻紅讓做空散戶瞬間原地結冰
+走上我的金融伸展台不需要向任何雜音證明
+Whip-whiplash 一個眼神就把多空局勢徹底贏定！
+
+[Bridge: Ethereal Soaring High-Note Vocal & Atmospheric Techno Breakdown!]
+[Powerhouse Female High-Note Belt + Shimmering Cyberpunk Synth]
+在風暴中心依然優雅，不被千點震盪遮住光芒
+節拍重新落下那刻，看我用最俐落的Ｖ轉稱霸全場！(Whip-whiplash!)
+
+[Final Chorus: Maximum 126 BPM Cyberpunk Runway Techno-House Finale!]
+[Full Girl-Group Chant + Heavy Industrial Bass & Flashing Strobe Drop]
+${hookLineZh}
+鎖定 ${stockList} 冷血主宰—One look give 'em whiplash!
+
+[Outro: Final Metallic Bass Hit & Icy Whisper]
+(Whip-whiplash... 走上伸展台，多空甩鞭由我主宰。)
+[End]`;
+
+  const lyricsEn = `[Intro: Hypnotic 126 BPM D# Minor Metallic Techno Kick & Cyberpunk Runway Bass (${bpm} BPM)]
+[Icy High-Fashion Female Group - aespa Style]
+(One look give 'em whiplash! 126 BPM D# minor dark techno-house runway locked in!)
+(Fake breakdown, instant V-turn—watch the whole floor freeze!)
+
+[Verse 1: Minimalist Cool Female Runway Flow over Pounding Techno Groove]
+[Cool Female Vocalists]
+Morning flush hits heavy while the whole floor loses cool
+Shades on at the terminal, I never break my rule
+Stop-hunt wicks can't shake the core conviction in my hand
+Watch the sudden V-turn snap right back on my command!
+
+[Pre-Chorus: Dark Metallic Synth Filter & Ice-Cold Tension Build!]
+[Sultry Female Vocalist + Minimal Techno Pulse]
+Hold your breath and watch the order book begin to shift
+Metallic bass is building—brace yourself for the sudden lift!
+
+[Chorus: Hypnotic 126 BPM Dark Techno-House Drop — "Whip-Whiplash!"]
+[Icy Monotone Group Chant + Industrial Metallic Bass Drop]
+${hookLineEn}
+Snapping ${stockListEn} straight to green—Whip-whiplash!
+
+[Verse 2: Razor-Sharp 126 BPM Cyberpunk Female 8-Bar Techno-Rap Feature!]
+[Cool Female Rappers - Tight 8-Bar Rhyme over Minimal Techno-House Beat]
+(Whip-whiplash!) Overnight headlines screaming red across every screen
+I stay ice-cold reading volume like a cybernetic queen
+Short sellers piling heavy thinking support was dead and gone
+Till ${stockListEn} snapped right back before the midday bell was drawn
+Long lower wick slices clean, wiping every timid bear
+Instant green reversal leaving doubters frozen in the air
+No panic, no chasing, just runway poise in every trade
+One look give 'em whiplash—watch how legends get paid!
+
+[Bridge: Ethereal Soaring High-Note Vocal & Atmospheric Techno Breakdown!]
+[Powerhouse Female High-Note Belt + Shimmering Cyberpunk Synth]
+Graceful in the eye of every thousand-point storm tonight
+When the techno bass drops back, we turn the dark tape blinding bright! (Whip-whiplash!)
+
+[Final Chorus: Maximum 126 BPM Cyberpunk Runway Techno-House Finale!]
+[Full Girl-Group Chant + Heavy Industrial Bass & Flashing Strobe Drop]
+${hookLineEn}
+Owning ${stockListEn} on the runway—One look give 'em whiplash!
+
+[Outro: Final Metallic Bass Hit & Icy Whisper]
+(Whip-whiplash... ice-cold V-turn, runway owned.)
+[End]`;
+
+  return {
+    zh: {
+      title: "多空甩鞭 V 轉！Whip-Whiplash (aespa 126 BPM 賽博暗黑鐵克諾神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI賽博暗黑鐵克諾】《多空甩鞭 V 轉！Whip-Whiplash》｜致敬 aespa〈Whiplash〉126 BPM 冷血控盤神曲`,
+        `《One look give 'em whiplash! 假跌破急甩尾瞬間 V 轉翻紅！》｜aespa 風格極致時尚股海電音`,
+        `大盤雙巴洗盤必聽冷靜神曲！⚡🕶️ 致敬 aespa〈Whiplash〉126 BPM Techno-House 八連押說唱！`
+      ],
+      ytDesc: `⚡🕶️「One look give 'em whiplash! 盤面急甩尾直接 V 轉超帥！Beat drop with a big flash! 一根長紅把追空散戶全甩開！」
+致敬大勢女團 aespa 席捲全球的時尚神曲〈Whiplash〉，這首 126 BPM D♯ 小調賽博暗黑 Techno-House 獻給所有在多空雙巴洗盤中依然冷靜優雅、鎖定 ${stockList} 用最俐落 V 轉稱霸全場的控盤強者！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM D♯ 小調極簡四拍鐵克諾重鼓 × 工業金屬重低音 × 時尚伸展台冷豔氣場
+• 洗腦冰冷副歌：「${hookLineZh}」
+• 賽博女王八連押快嘴說唱 × 空靈華麗高音橋段，面對千點震盪依舊不動如山！
+
+💬 哪一檔愛股的「假跌破真 V 轉」甩尾最讓你印象深刻？留言區喊出 Whiplash ⚡📈！
+
+#台股 #美股 #aespa #Whiplash #多空雙巴 #V轉 #台積電 #輝達 #TechnoHouse #SunoAI #AI音樂`
+    },
+    en: {
+      title: "多空甩鞭 V 轉！Whip-Whiplash (126 BPM Cyberpunk Dark Techno-House Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Whiplash V-Turn! (aespa 'Whiplash' Stock Market Parody) | 126 BPM Cyberpunk Dark Techno-House`,
+        `"One Look Give 'Em Whiplash! Bear-Trap Panic Straight Into Cash!" ⚡🕶️ Runway Trading Anthem`,
+        `126 BPM Minimal Techno-House + Ice-Cold Female Trading Rap! 📈💎 aespa-Inspired Market Banger`
+      ],
+      ytDesc: `⚡🕶️ "One look give 'em whiplash! Reversing off the lows in a single flash—turning bear-trap panic straight into cash!"
+Inspired by aespa's viral runway smash "Whiplash", this 126 BPM D# minor cyberpunk dark techno-house anthem celebrates ice-cold discipline through brutal stop-hunts and instant V-turns in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM D# minor pounding minimal techno kick, metallic industrial bass & icy runway atmosphere
+• Hypnotic Runway Hook: "${hookLineEn}"
+• Razor-sharp 8-bar cyberpunk female rap verse + soaring ethereal high-note bridge!
+
+💬 Which ticker gave short sellers the nastiest V-turn whiplash this year? Drop it below ⚡📈!
+
+#aespa #Whiplash #KPopParody #TechnoHouse #CyberpunkEDM #StockMarketMusic #VTurn #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildBigbangFantasticBabyPackage(p, bpm, flags) {
@@ -24777,6 +24953,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "aespa-whiplash") {
+    return buildAespaWhiplashPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "bigbang-fantasticbaby") {
     return buildBigbangFantasticBabyPackage(p, bpm, {
       hasNvda,
@@ -26263,6 +26450,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "aespa-whiplash": "dark-club",
   "bigbang-fantasticbaby": "dark-club",
   "bigbang-bangbangbang": "dark-club",
   "psy-gangnamstyle": "dark-club",
