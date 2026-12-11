@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "NFFgRRLInD4": {
+    title: "T-ara & Supernova《TTL (Time To Love)》105 BPM 淒美鋼琴嘻哈舞曲 × Time To Long！重逢長紅神曲",
+    bpm: 105,
+    preset: "tara-ttl",
+    vibe: "標誌性 105 BPM A 小調 2009 韓流淒美古典鋼琴與悲壯弦樂、中板重拍電音嘻哈鼓點 × 男女雙團交錯霸氣副歌（「TTL! Time To Long! 擦乾眼淚現在是重逢長紅的時候！熬過漫長洗盤寒冬終於等到爆量突破口，這一次抱緊財富再也不放手！」）× 男女雙聲道八連押悲壯逆轉說唱！",
+    dna: ["🎹 105 BPM A小調 淒美古典鋼琴弦樂 × 2009 韓流重拍嘻哈舞曲", "💔 \"TTL! Time To Long!\" 賣飛重逢再愛一次 × 該進場擁抱長紅", "🎤 男女雙團霸氣交錯說唱 × 八連押悲壯破底翻身 Rap", "🔥 苦情爆發女聲高音副歌 × 熬過熊市寒冬的浪漫逆轉"]
+  },
   "jWQx2f-CErU": {
     title: "aespa《Whiplash》126 BPM 賽博暗黑鐵克諾 × 多空甩鞭 V 轉！Whip-Whiplash 神曲",
     bpm: 126,
@@ -818,6 +825,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "tara-ttl": {
+    nameZh: "🎹 T-ara & Supernova《TTL (Time To Love)》風：105 BPM 淒美鋼琴嘻哈舞曲 ×「Time To Long！重逢長紅」神曲 (105 BPM)",
+    defaultBpm: 105,
+    sunoStyleZh:
+      "Dramatic 2009 K-Pop Melancholic Piano Hip-Hop & Electro-Orchestral Dance-Pop Duet (T-ara & Supernova 'TTL Time To Love' style), {BPM} BPM, A minor, weeping classical piano arpeggios and sweeping tragic strings dropping into a hard-hitting mid-tempo hip-hop drum groove, fiery alternating male and female rap verses, soaring bittersweet powerhouse female Mandarin-English chorus ('TTL! Time To Long! 擦乾眼淚現在是重逢長紅的時候！')",
+    sunoStyleEn:
+      "Dramatic 2009 K-Pop Melancholic Piano Hip-Hop & Electro-Orchestral Dance-Pop Duet (T-ara & Supernova 'TTL Time To Love' style), {BPM} BPM, A minor, weeping classical piano arpeggios and sweeping tragic strings dropping into a hard-hitting mid-tempo hip-hop drum groove, fiery alternating male and female rap verses, soaring bittersweet powerhouse female chorus ('TTL! Time To Long! Wipe the tears away, it's time to ride the green wave strong!')",
+    sunoExclude: "cheerful bubblegum pop, country twang, happy ukulele folk, comedic novelty horns",
+    dnaTags: ["🎹 105 BPM A小調 淒美古典鋼琴弦樂 × 2009 韓流重拍嘻哈舞曲", "💔 \"TTL! Time To Long!\" 賣飛重逢再愛一次 × 該進場擁抱長紅", "🎤 男女雙團霸氣交錯說唱 × 八連押悲壯破底翻身 Rap", "🔥 苦情爆發女聲高音副歌 × 熬過熊市寒冬的浪漫逆轉"]
+  },
   "aespa-whiplash": {
     nameZh: "⚡ aespa《Whiplash》風：126 BPM 賽博暗黑鐵克諾 ×「多空甩鞭 V 轉！Whip-Whiplash」神曲 (126 BPM)",
     defaultBpm: 126,
@@ -1992,8 +2009,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "aespa-whiplash",
-  bpm: 126,
+  preset: "tara-ttl",
+  bpm: 105,
   topics: new Set([
     "taiexCrash2065",
     "tsmc2000Defense",
@@ -5023,6 +5040,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildTaraTtlPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "TTL! Time To Long! 擦乾眼淚現在是重逢長紅的時候！TTL! Time To Long! 曾把飆股賣飛讓我心痛到無法回頭！熬過漫長洗盤寒冬終於等到爆量突破口，TTL! Time To Long! 這一次抱緊財富再也不放手！";
+  const hookLineEn =
+    currentState.customHook ||
+    "TTL! Time To Long! Wipe the tears away, it's time to ride the green wave strong! TTL! Time To Long! Selling you too early was the heartbeat that went wrong! Survived the frozen bear-market night until the breakout rang the gong—TTL! Time To Long! Holding tight this time right where we belong!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、博通";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Broadcom";
+
+  const lyricsZh = `[Intro: Weeping 105 BPM A Minor Classical Piano & Sweeping Tragic Strings Dropping into Hip-Hop Beat (${bpm} BPM)]
+[Co-Ed K-Pop Duet - T-ara & Supernova Style]
+(TTL! Time To Long! 105 BPM A小調淒美鋼琴弦樂 × 重拍嘻哈舞曲響起！)
+(獻給所有曾經賣飛飆股、如今等到黃金回測重逢長紅的戰友！)
+
+[Verse 1: Dramatic Alternating Male & Female Hip-Hop Groove]
+[Male Rapper + Cool Female Vocalist]
+那年我在恐慌低點把你匆忙砍單
+看著你一路飆破前高心裡滿是遺憾
+空倉的日子裡盯著螢幕越看越孤單
+發誓下次修正回測絕不再讓機會流散！
+
+[Pre-Chorus: Rising Emotional Strings & Soaring Female Vocal Build!]
+[Emotive Female Vocalist + Orchestral Swell]
+琴聲響起弦樂拉滿，眼看均線再次翻揚發亮
+心跳加速別再猶豫，這次要陪你直奔主升戰場！
+
+[Chorus: Bittersweet Powerhouse 105 BPM Piano-Hip-Hop Anthem — "TTL! Time To Long!"]
+[Soaring Female Lead + Male Harmony + Hard-Hitting Hip-Hop Beat]
+${hookLineZh}
+帶著 ${stockList} 重逢翻紅—TTL! Time To Long!
+
+[Verse 2: Fiery 105 BPM Co-Ed 8-Bar Emotional Hip-Hop Rap Showdown!]
+[Male & Female Rappers Alternating - Tight 8-Bar Rhyme over Electro-Orchestral Beat]
+(Time To Long!) 曾經被假跌破騙走籌碼躲在深夜裡流淚
+看別人曬出對帳單只剩滿腹悔恨與疲憊
+歷經千點暴跌洗禮學會冷靜面對市場是非
+鎖定 ${stockList} 等到量縮築底不再盲目亂追
+空頭還在嘲笑盤面疲弱以為多軍早該撤退
+誰知一根帶量長紅直接把套牢區徹底擊碎
+男女雙聲道齊發宣示這波反攻誰都別想擋位
+TTL 屬於強者的時刻終於回來讓空頭後悔！
+
+[Bridge: Stripped-Back Weeping Classical Piano & Dramatic High-Note Climax!]
+[Powerhouse Female Vocalist + Sweeping Strings]
+如果當初沒放開手，也許早就站在山頂看星辰指引
+但命運給了第二次入場券，這次我用鐵血紀律把你抱緊！(TTL! Time To Long!)
+
+[Final Chorus: Maximum 105 BPM Dramatic Co-Ed Orchestral Hip-Hop Finale!]
+[Full Co-Ed Vocals + Explosive Strings & Heavy Hip-Hop Drums]
+${hookLineZh}
+抱緊 ${stockList} 絕不放手—TTL! Time To Long!
+
+[Outro: Echoing Classical Piano Fade & Soft Whisper]
+(TTL... Time To Long... 這一次，陪你走到歷史新高。)
+[End]`;
+
+  const lyricsEn = `[Intro: Weeping 105 BPM A Minor Classical Piano & Sweeping Tragic Strings Dropping into Hip-Hop Beat (${bpm} BPM)]
+[Co-Ed K-Pop Duet - T-ara & Supernova Style]
+(TTL! Time To Long! 105 BPM A minor melancholic piano & orchestral hip-hop beat!)
+(For every trader who sold a winner too soon and waited for the golden reunion!)
+
+[Verse 1: Dramatic Alternating Male & Female Hip-Hop Groove]
+[Male Rapper + Cool Female Vocalist]
+I panicked at the bottom and I let my winner go
+Watched you climb to all-time highs from down here in the snow
+Empty screen and lonely nights regretting every trade
+Swore the next time you pull back I'll never be afraid!
+
+[Pre-Chorus: Rising Emotional Strings & Soaring Female Vocal Build!]
+[Emotive Female Vocalist + Orchestral Swell]
+Melancholic piano rises while the strings begin to soar
+Moving averages are crossing—hear the breakout volume roar!
+
+[Chorus: Bittersweet Powerhouse 105 BPM Piano-Hip-Hop Anthem — "TTL! Time To Long!"]
+[Soaring Female Lead + Male Harmony + Hard-Hitting Hip-Hop Beat]
+${hookLineEn}
+Reuniting with ${stockListEn}—TTL! Time To Long!
+
+[Verse 2: Fiery 105 BPM Co-Ed 8-Bar Emotional Hip-Hop Rap Showdown!]
+[Male & Female Rappers Alternating - Tight 8-Bar Rhyme over Electro-Orchestral Beat]
+(Time To Long!) Shaken out by midnight fakeouts crying in the dark
+Watching other traders flexing while I missed the spark
+Battle-tested by the crash, I mastered every chart
+Tracking ${stockListEn} with an ice-cold iron heart
+Short sellers laughing loud thinking bulls had lost the fight
+Till a massive green candle tore the resistance wall tonight
+Co-ed voices firing back, no more paper-hand regret
+TTL—it's Time To Long, the greatest comeback yet!
+
+[Bridge: Stripped-Back Weeping Classical Piano & Dramatic High-Note Climax!]
+[Powerhouse Female Vocalist + Sweeping Strings]
+If I hadn't folded early we'd be dancing in the sky
+Now destiny deals a second entry—never saying goodbye! (TTL! Time To Long!)
+
+[Final Chorus: Maximum 105 BPM Dramatic Co-Ed Orchestral Hip-Hop Finale!]
+[Full Co-Ed Vocals + Explosive Strings & Heavy Hip-Hop Drums]
+${hookLineEn}
+Holding ${stockListEn} all the way—TTL! Time To Long!
+
+[Outro: Echoing Classical Piano Fade & Soft Whisper]
+(TTL... Time To Long... never letting go at the bottom again.)
+[End]`;
+
+  return {
+    zh: {
+      title: "Time To Long！重逢長紅 TTL (T-ara & Supernova 105 BPM 淒美鋼琴嘻哈舞曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI淒美鋼琴嘻哈舞曲】《Time To Long！重逢長紅 TTL》｜致敬 T-ara & Supernova〈TTL〉105 BPM 男女雙團逆轉神曲`,
+        `《TTL! Time To Long! 曾把飆股賣飛，這次抱緊再也不放手！》｜二代團經典神曲股海深情改編`,
+        `賣飛飆股必聽催淚反攻曲！🎹💔 致敬 T-ara〈Time To Love〉105 BPM 悲壯弦樂 × 男女八連押說唱！`
+      ],
+      ytDesc: `🎹💔「TTL! Time To Long! 擦乾眼淚現在是重逢長紅的時候！熬過漫長洗盤寒冬終於等到爆量突破口，這一次抱緊財富再也不放手！」
+致敬二代韓流傳奇男女合作神曲 T-ara & Supernova〈TTL (Time To Love)〉，這首 105 BPM A 小調淒美鋼琴弦樂 × 重拍嘻哈舞曲獻給所有曾經在恐慌底賣飛、如今鎖定 ${stockList} 準備迎來浪漫逆轉的投資戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM A 小調淒美古典鋼琴與悲壯弦樂 × 2009 經典中板重拍嘻哈鼓點
+• 催淚爆發女聲副歌：「${hookLineZh}」
+• 男女雙聲道交錯八連押逆轉說唱，從賣飛懊悔到鐵血抱緊長紅！
+
+💬 哪一檔讓你賣飛後最想在回測時「重逢再愛一次」的愛股？留言區喊出 TTL 🎹📈！
+
+#台股 #美股 #Tara #Supernova #TTL #TimeToLove #賣飛 #重逢長紅 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "Time To Long！重逢長紅 TTL (T-ara & Supernova Style 105 BPM Piano Hip-Hop Duet)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `TTL (Time To Long)! (T-ara & Supernova 'TTL' Stock Market Parody) | 105 BPM Piano Hip-Hop Duet`,
+        `"TTL! Time To Long! Never Selling My Winner at the Bottom Again!" 🎹💔 Comeback Anthem`,
+        `105 BPM Melancholic Piano + Co-Ed Trading Rap! 📈🔥 2nd-Gen K-Pop Inspired Market Banger`
+      ],
+      ytDesc: `🎹💔 "TTL! Time To Long! Wipe the tears away, it's time to ride the green wave strong—holding tight this time right where we belong!"
+Inspired by T-ara & Supernova's iconic 2009 co-ed classic "TTL (Time To Love)", this 105 BPM A minor melancholic piano hip-hop duet is for every trader who sold too soon and waited for a second chance in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM A minor weeping classical piano, sweeping tragic strings & hard-hitting mid-tempo hip-hop drums
+• Soaring Bittersweet Hook: "${hookLineEn}"
+• Fiery alternating male & female 8-bar rap showdown from paper-hand regret to diamond-hand comeback!
+
+💬 Which stock did you sell too early and vow to buy back on the pullback? Drop it below 🎹📈!
+
+#Tara #Supernova #TTL #TimeToLove #KPopParody #PianoHipHop #StockMarketMusic #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildAespaWhiplashPackage(p, bpm, flags) {
@@ -24953,6 +25129,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "tara-ttl") {
+    return buildTaraTtlPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "aespa-whiplash") {
     return buildAespaWhiplashPackage(p, bpm, {
       hasNvda,
@@ -26450,6 +26637,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "tara-ttl": "dark-club",
   "aespa-whiplash": "dark-club",
   "bigbang-fantasticbaby": "dark-club",
   "bigbang-bangbangbang": "dark-club",
