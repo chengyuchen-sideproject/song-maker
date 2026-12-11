@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "e5KOIrBcwj8": {
+    title: "AOA《ELVIS》135 BPM 樂團搖滾電音 × 飆股貓王降臨！ELVIS 心動漲停神曲",
+    bpm: 135,
+    preset: "aoa-elvis",
+    vibe: "標誌性 135 BPM G 大調 2012 女子樂團流行搖滾、爽快雙電吉他刷扣與閃亮電音合成器 × 爆發洗腦副歌（「ELVIS! My Elvis! 你就是盤面最耀眼的搖滾王者！紅K一登場全場氣氛瞬間沸騰超炙熱！」）× Jimin 風格俏皮快嘴八連押與 Choa 式高亢爆發橋段！",
+    dna: ["🎸 135 BPM G大調 2012 女子樂團流行搖滾 × 閃亮電音合成器", "👑 \"ELVIS! My Elvis!\" 鎖定盤面搖滾王者 × 一登場全場心跳爆表", "🎤 Jimin 風格俏皮快嘴八連押 × Choa 式高亢爆發副歌", "⚡ 雙吉他熱血刷扣 × 帶量突破主升段的偶像級飆股應援"]
+  },
   "-0aB7EDZ6TU": {
     title: "郭富城《Para Para Sakura》151 BPM 極速歐陸櫻花舞曲 × 芭啦芭啦櫻花紅！滿屏漲停神曲",
     bpm: 151,
@@ -860,6 +867,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "aoa-elvis": {
+    nameZh: "🎸 AOA《ELVIS》風：135 BPM 樂團搖滾電音 ×「飆股貓王降臨！ELVIS 心動漲停」神曲 (135 BPM)",
+    defaultBpm: 135,
+    sunoStyleZh:
+      "Energetic 2012 K-Pop Girl-Band Pop-Rock & Sparkling Electropop Anthem (AOA 'ELVIS' style), {BPM} BPM, G major, bright driving electric guitar power chords, punchy live band drums fused with glittering dance synths, soaring powerhouse female Mandarin-English chorus ('ELVIS! My Elvis! 你就是盤面最耀眼的搖滾王者！') paired with a quirky high-tone sassy female pop-rock rap verse",
+    sunoStyleEn:
+      "Energetic 2012 K-Pop Girl-Band Pop-Rock & Sparkling Electropop Anthem (AOA 'ELVIS' style), {BPM} BPM, G major, bright driving electric guitar power chords, punchy live band drums fused with glittering dance synths, soaring powerhouse female chorus ('ELVIS! My Elvis! You're the rock-and-roll king lighting up the tape tonight!') paired with a quirky high-tone sassy female pop-rock rap verse",
+    sunoExclude: "slow sad acoustic ballad, sleepy lo-fi jazz, dark gloomy industrial, country twang",
+    dnaTags: ["🎸 135 BPM G大調 2012 女子樂團流行搖滾 × 閃亮電音合成器", "👑 \"ELVIS! My Elvis!\" 鎖定盤面搖滾王者 × 一登場全場心跳爆表", "🎤 Jimin 風格俏皮快嘴八連押 × Choa 式高亢爆發副歌", "⚡ 雙吉他熱血刷扣 × 帶量突破主升段的偶像級飆股應援"]
+  },
   "aaronkwok-parapara": {
     nameZh: "🌸 郭富城《Para Para Sakura》風：151 BPM 極速歐陸櫻花舞曲 ×「芭啦芭啦櫻花紅！滿屏漲停」神曲 (151 BPM)",
     defaultBpm: 151,
@@ -2094,8 +2111,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "aaronkwok-parapara",
-  bpm: 151,
+  preset: "aoa-elvis",
+  bpm: 135,
   topics: new Set([
     "taiexCrash2065",
     "tsmc2000Defense",
@@ -5125,6 +5142,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAoaElvisPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "ELVIS! My Elvis! 你就是盤面最耀眼的搖滾王者！紅K一登場全場氣氛瞬間沸騰超炙熱！帶量衝破壓制把所有懷疑徹底撕破，ELVIS! My Elvis! 抱緊這檔冠軍飆股直衝銀河！";
+  const hookLineEn =
+    currentState.customHook ||
+    "ELVIS! My Elvis! You're the rock-and-roll king lighting up the tape tonight! Every breakout candle making every chart shine blinding bright! Volume smashing past resistance putting bears to flight—ELVIS! My Elvis! Riding with the market legend straight into the starry height!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、博通";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Broadcom";
+
+  const lyricsZh = `[Intro: Bright 135 BPM G Major Electric Guitar Power Chords & Sparkling Dance Synths (${bpm} BPM)]
+[Energetic K-Pop Girl Band - AOA Style]
+(ELVIS! My Elvis! 135 BPM G大調女子樂團流行搖滾 × 閃亮電音全開！)
+(盤面搖滾王者閃耀登台，帶量突破讓全場心跳瞬間爆表！)
+
+[Verse 1: Driving 135 BPM Pop-Rock Band Groove & Bright Female Vocals]
+[Bright Energetic Female Vocalists]
+早盤鐘聲敲響聚光燈全打在你身上
+電吉他刷扣一響量能瞬間衝破想像
+別人追著雜魚盤整耗盡耐心又迷惘
+我眼裡只有盤面王者帶領多頭齊聲合唱！
+
+[Pre-Chorus: Escalating Dual Guitars & Punchy Band Drum Build-Up!]
+[Power Female Vocalists + Glittering Synth]
+別再回頭張望那些已經過氣的舊題材
+鼓聲加速倒數三秒，準備迎接飆股貓王閃耀登台！
+
+[Chorus: Explosive 135 BPM Pop-Rock Electropop Hook — "ELVIS! My Elvis!"]
+[Soaring Layered Girl-Group Chorus + Driving Electric Guitar & Synth Drop]
+${hookLineZh}
+帶著 ${stockList} 稱霸舞台—ELVIS! My Elvis!
+
+[Verse 2: Quirky-Fierce 135 BPM AOA-Style 8-Bar Pop-Rock Rap Feature!]
+[High-Tone Sassy Female Rapper - Tight 8-Bar Rhyme over Punchy Band-Electro Beat]
+(Hey ELVIS!) 市場震盪洗盤讓膽小散戶天天心驚
+我戴起墨鏡盯緊量價結構眼神無比冷靜
+空軍大軍壓境以為這波多頭已經見頂
+誰知 ${stockList} 突然爆量噴出全場瞬間清醒
+一根長紅穿雲把所有套牢賣壓全數清零
+就像搖滾巨星登台瞬間點燃全場熱情
+不跟風亂猜底只抱最強龍頭一路贏定
+ELVIS 飆股王者駕到今晚帳戶亮燈不停！
+
+[Bridge: Powerhouse High-Note Belt & Soaring Electric Guitar Breakdown!]
+[Soaring Lead Female Vocalist + Live Band Crescendo]
+不管外資怎麼忽買忽賣製造風雨考驗節奏
+當王者開麥拉出長紅那刻，全場只剩熱血歡呼與跟隨不回頭！(ELVIS!)
+
+[Final Chorus: Maximum 135 BPM Girl-Band Rock-Electropop Finale!]
+[Full Girl-Group Power Chorus + Blazing Dual Guitars & Synths]
+${hookLineZh}
+抱緊 ${stockList} 搖滾直衝—ELVIS! My Elvis!
+
+[Outro: Final Guitar Power Chord & Sparkling Synth Fade]
+(ELVIS! My Elvis! 飆股貓王駕到，全場漲停乾杯！)
+[End]`;
+
+  const lyricsEn = `[Intro: Bright 135 BPM G Major Electric Guitar Power Chords & Sparkling Dance Synths (${bpm} BPM)]
+[Energetic K-Pop Girl Band - AOA Style]
+(ELVIS! My Elvis! 135 BPM G major girl-band pop-rock & glittering synths!)
+(The market rock-and-roll king hits the stage—watch the breakout light up the floor!)
+
+[Verse 1: Driving 135 BPM Pop-Rock Band Groove & Bright Female Vocals]
+[Bright Energetic Female Vocalists]
+Opening bell hits and the stadium spotlights glow
+Electric guitar riffs launching volume in a row
+Everybody chasing choppy laggards losing all their steam
+I only hold the headline leader rocking every screen!
+
+[Pre-Chorus: Escalating Dual Guitars & Punchy Band Drum Build-Up!]
+[Power Female Vocalists + Glittering Synth]
+Leave the fading yesterday stories sitting on the shelf
+Drum roll climbing higher—here comes the king himself!
+
+[Chorus: Explosive 135 BPM Pop-Rock Electropop Hook — "ELVIS! My Elvis!"]
+[Soaring Layered Girl-Group Chorus + Driving Electric Guitar & Synth Drop]
+${hookLineEn}
+Rocking ${stockListEn} past the highs—ELVIS! My Elvis!
+
+[Verse 2: Quirky-Fierce 135 BPM AOA-Style 8-Bar Pop-Rock Rap Feature!]
+[High-Tone Sassy Female Rapper - Tight 8-Bar Rhyme over Punchy Band-Electro Beat]
+(Hey ELVIS!) Choppy sessions got the nervous traders losing cool
+I keep my sunglasses on and never break a rule
+Short sellers laughing loud thinking the bull run hit a wall
+Till ${stockListEn} blasted higher answering the call
+Green bar tearing through the roof like a rock-star guitar flame
+Leaving every doubting bear whispering the leader's name
+No panic, no noise, just pure momentum on our side
+ELVIS owns the chart tonight—enjoy the limit-up ride!
+
+[Bridge: Powerhouse High-Note Belt & Soaring Electric Guitar Breakdown!]
+[Soaring Lead Female Vocalist + Live Band Crescendo]
+Let the macro headlines rumble like a passing summer storm
+When the market king steps on the stage, we watch the breakout form! (ELVIS!)
+
+[Final Chorus: Maximum 135 BPM Girl-Band Rock-Electropop Finale!]
+[Full Girl-Group Power Chorus + Blazing Dual Guitars & Synths]
+${hookLineEn}
+Cheering ${stockListEn} to the top—ELVIS! My Elvis!
+
+[Outro: Final Guitar Power Chord & Sparkling Synth Fade]
+(ELVIS! My Elvis! The breakout king rules the chart!)
+[End]`;
+
+  return {
+    zh: {
+      title: "飆股貓王降臨！ELVIS (AOA 135 BPM 女子樂團搖滾電音應援神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI女子樂團搖滾電音】《飆股貓王降臨！ELVIS》｜致敬 AOA〈ELVIS〉135 BPM 龍頭突破應援神曲`,
+        `《ELVIS! My Elvis! 盤面搖滾王者一登場全場沸騰！》｜AOA 風格超燃股海樂團改編`,
+        `抓到主流龍頭必聽神曲！🎸👑 致敬 AOA〈ELVIS〉135 BPM 雙吉他刷扣 × 八連押快嘴說唱！`
+      ],
+      ytDesc: `🎸👑「ELVIS! My Elvis! 你就是盤面最耀眼的搖滾王者！紅K一登場全場氣氛瞬間沸騰超炙熱！」
+致敬韓流女子樂團女團 AOA 出道經典代表作〈ELVIS〉，這首 135 BPM G 大調流行搖滾 × 閃亮電音舞曲獻給所有不追雜魚、只鎖定 ${stockList} 盤面最強龍頭一路贏定的投資戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM G 大調爽快雙電吉他強力和弦 × 現場樂團鼓組 × 閃亮電音合成器
+• 高亢爆發洗腦副歌：「${hookLineZh}」
+• 俏皮高音女聲八連押快嘴說唱，拒絕追低迷雜魚，只抱最強主流龍頭直衝銀河！
+
+💬 你心目中誰是目前台美股盤面最耀眼的「飆股貓王 ELVIS」？留言區點名 🎸📈！
+
+#台股 #美股 #AOA #ELVIS #女子樂團 #主流龍頭 #漲停板 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "飆股貓王降臨！ELVIS (AOA Style 135 BPM Girl-Band Pop-Rock Electropop Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Market King ELVIS! (AOA 'ELVIS' Stock Market Parody) | 135 BPM Girl-Band Pop-Rock Electropop`,
+        `"ELVIS! My Elvis! The Rock-and-Roll King Lighting Up the Tape!" 🎸👑 Breakout Anthem`,
+        `135 BPM Electric Guitar K-Pop + Sassy Female Trading Rap! 📈⚡ AOA-Inspired Market Banger`
+      ],
+      ytDesc: `🎸👑 "ELVIS! My Elvis! You're the rock-and-roll king lighting up the tape tonight—volume smashing past resistance putting bears to flight!"
+Inspired by AOA's iconic 2012 debut band-dance hit "ELVIS", this 135 BPM G major pop-rock electropop anthem celebrates ignoring choppy laggards and riding true market leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM G major bright electric guitar power chords, live band drums & glittering dance synths
+• Soaring Powerhouse Hook: "${hookLineEn}"
+• Quirky sassy 8-bar pop-rock rap verse built for breakout celebrations!
+
+💬 Which market-leading stock is your "ELVIS" right now? Drop the ticker below 🎸📈!
+
+#AOA #ELVIS #KPopParody #PopRock #Electropop #StockMarketMusic #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildAaronKwokParaParaPackage(p, bpm, flags) {
@@ -26009,6 +26185,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "aoa-elvis") {
+    return buildAoaElvisPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "aaronkwok-parapara") {
     return buildAaronKwokParaParaPackage(p, bpm, {
       hasNvda,
@@ -27572,6 +27759,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "aoa-elvis": "dark-club",
   "aaronkwok-parapara": "dark-club",
   "tara-whatswrong": "dark-club",
   "tara-bopeep": "dark-club",
