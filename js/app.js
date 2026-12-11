@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "q_gfD3nvh-8": {
+    title: "少女時代 SNSD《Run Devil Run》130 BPM 暗黑電音搖滾 × 空頭快逃！Run Devil Run 警告神曲",
+    bpm: 130,
+    preset: "snsd-rundevilrun",
+    vibe: "標誌性 130 BPM B 小調 2010 黑化少女時代暗黑電音搖滾、重拍失真合成貝斯、俐落金屬拍手鼓組 × 霸氣群唱警告副歌（「You better run, run, run, run, run! 空頭惡魔快逃別再回來亂！Run Devil Run! 紅K爆量追殺讓你瞬間完蛋！」）× 嗆辣女團八連押電音說唱與爆發高音橋段！",
+    dna: ["😈 130 BPM B小調 黑化少女時代暗黑電音 × 重拍搖滾合成貝斯", "🚨 \"You better run, run, run!\" 警告空頭快逃 × 紅K軋空全面追殺", "🎤 霸氣女團群唱警告 × 八連押嗆辣電音說唱揭穿假主力", "⚡ Taeyeon 式高亢爆發橋段 × 俐落反殺讓做空惡魔全潰敗"]
+  },
   "NFFgRRLInD4": {
     title: "T-ara & Supernova《TTL (Time To Love)》105 BPM 淒美鋼琴嘻哈舞曲 × Time To Long！重逢長紅神曲",
     bpm: 105,
@@ -825,6 +832,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "snsd-rundevilrun": {
+    nameZh: "😈 少女時代 SNSD《Run Devil Run》風：130 BPM 暗黑電音搖滾 ×「空頭快逃！Run Devil Run」警告神曲 (130 BPM)",
+    defaultBpm: 130,
+    sunoStyleZh:
+      "Fierce 2010 Dark K-Pop Electropop & Glam Synth-Rock Warning Anthem (Girls' Generation SNSD 'Run Devil Run' style), {BPM} BPM, B minor, heavy distorted synth-rock bassline, pounding stomping electronic drums with sharp metallic claps, edgy dark synth stabs, commanding layered female girl-group Mandarin-English chorus ('You better run, run, run, run, run! 空頭惡魔快逃別再回來亂！Run Devil Run!'), sassy female electropop rap verse, and powerhouse soaring high-note bridge",
+    sunoStyleEn:
+      "Fierce 2010 Dark K-Pop Electropop & Glam Synth-Rock Warning Anthem (Girls' Generation SNSD 'Run Devil Run' style), {BPM} BPM, B minor, heavy distorted synth-rock bassline, pounding stomping electronic drums with sharp metallic claps, edgy dark synth stabs, commanding layered female girl-group chorus ('You better run, run, run, run, run! Greedy bears, your shady games are done! Run Devil Run!'), sassy female electropop rap verse, and powerhouse soaring high-note bridge",
+    sunoExclude: "slow sad acoustic ballad, cute bubblegum pop, country twang, sleepy lo-fi jazz",
+    dnaTags: ["😈 130 BPM B小調 黑化少女時代暗黑電音 × 重拍搖滾合成貝斯", "🚨 \"You better run, run, run!\" 警告空頭快逃 × 紅K軋空全面追殺", "🎤 霸氣女團群唱警告 × 八連押嗆辣電音說唱揭穿假主力", "⚡ Taeyeon 式高亢爆發橋段 × 俐落反殺讓做空惡魔全潰敗"]
+  },
   "tara-ttl": {
     nameZh: "🎹 T-ara & Supernova《TTL (Time To Love)》風：105 BPM 淒美鋼琴嘻哈舞曲 ×「Time To Long！重逢長紅」神曲 (105 BPM)",
     defaultBpm: 105,
@@ -2009,8 +2026,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "tara-ttl",
-  bpm: 105,
+  preset: "snsd-rundevilrun",
+  bpm: 130,
   topics: new Set([
     "taiexCrash2065",
     "tsmc2000Defense",
@@ -5040,6 +5057,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildSnsdRunDevilRunPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "You better run, run, run, run, run! 空頭惡魔快逃別再回來亂！Run Devil Run! 紅K爆量追殺讓你瞬間完蛋！看透你的假跌破跟洗盤小手段，You better run, run, run—多頭女王駕到直接把你轟散！";
+  const hookLineEn =
+    currentState.customHook ||
+    "You better run, run, run, run, run! Greedy bears, your shady games are done! Run Devil Run! Green candles chasing you beneath the neon sun! Saw right through your fakeout traps and beat you one by one—You better run, run, run, the bull-run queens have won!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、博通";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Broadcom";
+
+  const lyricsZh = `[Intro: Fierce 130 BPM B Minor Distorted Synth-Rock Bass & Stomping Dark Electropop Drums (${bpm} BPM)]
+[Dark Glam Female Group - Black SoShi Style]
+(You better run, run, run! 130 BPM B小調黑化少女時代暗黑電音啟動！)
+(警告所有散播恐慌的做空惡魔，多頭反殺倒數計時開始！)
+
+[Verse 1: Edgy Attitude Female Electropop Groove with Sharp Metallic Claps]
+[Confident Female Vocalists]
+別以為發點假利空就能騙走我籌碼到手
+你在股版散播恐慌的套路我早全看透
+放空單疊成山還笑得那麼得意忘形太臭
+警告你現在回補還來得及別怪我不留後！
+
+[Pre-Chorus: Escalating Synth-Rock Tension & Commanding Countdown!]
+[Fierce Female Vocalists + Rising Drum Build]
+警鈴大響燈光切暗，這場反殺劇本已經敲定
+倒數三秒買盤點火，你最好轉身狂奔保住性命！
+
+[Chorus: Explosive 130 BPM Dark Glam-Electropop Drop — "Run Devil Run!"]
+[Commanding Layered Girl-Group Chant + Heavy Distorted Synth-Rock Beat]
+${hookLineZh}
+帶著 ${stockList} 全面軋空—Run Devil Run!
+
+[Verse 2: Sassy 130 BPM Black-SoShi 8-Bar Dark Electropop Rap Feature!]
+[Fierce Female Rappers - Tight 8-Bar Rhyme over Stomping Synth-Rock Beat]
+(Run Devil Run!) 主力半夜偷掛假單想把散戶嚇跑
+結果黑化多頭女王冷笑直接把底部抄爆
+鎖定 ${stockList} 財報硬到連空軍都怕到求饒
+開盤一根跳空長紅把你空頭防線全數拆掉
+軋空警報全面響起融券回補排隊瘋狂尖叫
+別想再裝無辜喊冤說這波漲勢太不講道
+紀律握在手裡不怕你耍詐我偏要贏得漂亮高調
+You better run, run, run 惡魔快逃今晚由我主導！
+
+[Bridge: Powerhouse High-Note Belt & Dramatic Glam-Rock Breakdown!]
+[Soaring Lead Female Vocalist + Heavy Electric Synth Swell]
+再多暗箭與洗盤都無法讓我的眼神失去方向
+燈光全亮紅K破頂，看那些做空惡魔落荒逃離戰場！(You better run, run, run!)
+
+[Final Chorus: Maximum 130 BPM Dark Electropop Stadium Finale!]
+[Full Girl-Group Power Chant + Heavy Synth-Rock Drums]
+${hookLineZh}
+抱緊 ${stockList} 稱霸全場—Run Devil Run!
+
+[Outro: Final Stomping Synth Stab & Cold Laugh]
+(You better run, run, run, run, run... Run Devil Run!)
+[End]`;
+
+  const lyricsEn = `[Intro: Fierce 130 BPM B Minor Distorted Synth-Rock Bass & Stomping Dark Electropop Drums (${bpm} BPM)]
+[Dark Glam Female Group - Black SoShi Style]
+(You better run, run, run! 130 BPM B minor dark electropop synth-rock locked in!)
+(Warning every shady short seller on the floor—the bull-run comeback starts right now!)
+
+[Verse 1: Edgy Attitude Female Electropop Groove with Sharp Metallic Claps]
+[Confident Female Vocalists]
+Thought a midnight rumor dump would shake me off the floor
+I read your dirty short-sell tricks a hundred times before
+Stacking bearish bets so high while flexing on the feed
+Better cover right away before you start to bleed!
+
+[Pre-Chorus: Escalating Synth-Rock Tension & Commanding Countdown!]
+[Fierce Female Vocalists + Rising Drum Build]
+Red alerts are flashing dark, the trap is closing tight
+Three seconds till the breakout hits—you better take to flight!
+
+[Chorus: Explosive 130 BPM Dark Glam-Electropop Drop — "Run Devil Run!"]
+[Commanding Layered Girl-Group Chant + Heavy Distorted Synth-Rock Beat]
+${hookLineEn}
+Squeezing ${stockListEn} straight through the roof—Run Devil Run!
+
+[Verse 2: Sassy 130 BPM Black-SoShi 8-Bar Dark Electropop Rap Feature!]
+[Fierce Female Rappers - Tight 8-Bar Rhyme over Stomping Synth-Rock Beat]
+(Run Devil Run!) Spoofing bids before the bell to scare the weak away
+Dark-mode bull queens laughing cool while scooping up the play
+Locked on ${stockListEn} with earnings strong enough to stun
+Gap-up candle smashes high before the bears can run
+Forced buy-ins jamming up the queue, short sellers screaming loud
+No more mercy for the traps you tried to sell the crowd
+Iron discipline in hand, we own the glowing chart
+You better run, run, run—we tore your short thesis apart!
+
+[Bridge: Powerhouse High-Note Belt & Dramatic Glam-Rock Breakdown!]
+[Soaring Lead Female Vocalist + Heavy Electric Synth Swell]
+All your shady head-fakes never made my diamond hands shake
+Watch the limit-up ignite—there's nothing left for bears to take! (You better run, run, run!)
+
+[Final Chorus: Maximum 130 BPM Dark Electropop Stadium Finale!]
+[Full Girl-Group Power Chant + Heavy Synth-Rock Drums]
+${hookLineEn}
+Dominating ${stockListEn} tonight—Run Devil Run!
+
+[Outro: Final Stomping Synth Stab & Cold Laugh]
+(You better run, run, run, run, run... Run Devil Run!)
+[End]`;
+
+  return {
+    zh: {
+      title: "空頭快逃！Run Devil Run (少女時代 SNSD 130 BPM 暗黑電音搖滾軋空神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI暗黑電音搖滾】《空頭快逃！Run Devil Run》｜致敬少女時代 SNSD 130 BPM 黑化女團軋空警告神曲`,
+        `《You better run, run, run! 空頭惡魔快逃，紅K爆量追殺！》｜黑化少時風格超帥股海改編`,
+        `看穿假跌破必聽反殺神曲！😈🚨 致敬 SNSD〈Run Devil Run〉130 BPM 八連押嗆辣電音說唱！`
+      ],
+      ytDesc: `😈🚨「You better run, run, run, run, run! 空頭惡魔快逃別再回來亂！Run Devil Run! 紅K爆量追殺讓你瞬間完蛋！」
+致敬少女時代經典黑化轉型神曲 SNSD〈Run Devil Run〉，這首 130 BPM B 小調暗黑電音搖滾獻給所有看透假利空洗盤、鎖定 ${stockList} 霸氣反殺空頭的狠角色戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM B 小調重拍失真搖滾合成貝斯 × 俐落金屬拍手鼓組 × 黑化暗黑電音氣場
+• 霸氣群唱警告副歌：「${hookLineZh}」
+• 嗆辣女團八連押電音說唱 × 高亢爆發高音橋段，讓做空惡魔落荒而逃！
+
+💬 哪一次「假利空真軋空」讓你最想對空軍大喊 Run Devil Run？留言區開嗆 😈📈！
+
+#台股 #美股 #少女時代 #SNSD #RunDevilRun #軋空 #漲停板 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "空頭快逃！Run Devil Run (SNSD Style 130 BPM Dark Electropop Synth-Rock Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Run Devil Run! (SNSD 'Run Devil Run' Stock Market Parody) | 130 BPM Dark Electropop Short-Squeeze Anthem`,
+        `"You Better Run, Run, Run! Greedy Bears Your Shady Games Are Done!" 😈🚨 Bull-Run Banger`,
+        `130 BPM Dark Synth-Rock + Fierce Female Trading Rap! 📈⚡ SNSD-Inspired Market Warning`
+      ],
+      ytDesc: `😈🚨 "You better run, run, run, run, run! Greedy bears, your shady games are done—green candles chasing you beneath the neon sun!"
+Inspired by Girls' Generation's iconic dark-glam anthem "Run Devil Run", this 130 BPM B minor dark electropop synth-rock banger warns shady short sellers to cover fast in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM B minor heavy distorted synth-rock bassline, stomping drums & sharp metallic claps
+• Commanding Girl-Group Warning Hook: "${hookLineEn}"
+• Sassy 8-bar electropop rap verse + powerhouse high-note bridge!
+
+💬 Which short-squeeze breakout had bears screaming and running for cover? Drop it below 😈📈!
+
+#SNSD #GirlsGeneration #RunDevilRun #KPopParody #DarkElectropop #ShortSqueeze #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildTaraTtlPackage(p, bpm, flags) {
@@ -25129,6 +25305,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "snsd-rundevilrun") {
+    return buildSnsdRunDevilRunPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "tara-ttl") {
     return buildTaraTtlPackage(p, bpm, {
       hasNvda,
@@ -26637,6 +26824,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "snsd-rundevilrun": "dark-club",
   "tara-ttl": "dark-club",
   "aespa-whiplash": "dark-club",
   "bigbang-fantasticbaby": "dark-club",
