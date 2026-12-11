@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "2ips2mM7Zqw": {
+    title: "BIGBANG《BANG BANG BANG 뱅뱅뱅》135 BPM 核爆電音嘻哈 × 轟炸漲停板！神曲",
+    bpm: 135,
+    preset: "bigbang-bangbangbang",
+    vibe: "標誌性 135 BPM E 小調 2015 韓流天團核爆電音嘻哈、重砲銅管與警報爬升、半拍 Trap 808 重擊 Drop × 霸氣洗腦副歌（「BANG! BANG! BANG! 盤面開火直接轟炸漲停板！紅K爆量把空軍防線炸到稀巴爛，今晚全場舉起雙手跟著多頭一起 BANG! BANG! BANG!」）× GD／T.O.P 雙聲道狂傲八連押電音說唱與終場 Let the bass drum go 狂歡跳動！",
+    dna: ["💣 135 BPM E小調 核爆銅管電音嘻哈 × 半拍 Trap 重擊 Drop", "🔥 \"BANG! BANG! BANG!\" 爆量開火鎖死漲停 × 空頭防線全炸裂", "🎤 GD/T.O.P 雙聲道狂傲快嘴八連押 × 主唱熱血爬升破頂", "🚀 終場狂歡 \"Let the bass drum go!\" 全場跳爆多頭派對"]
+  },
   "9bZkp7q19f0": {
     title: "PSY《Gangnam Style 江南Style》132 BPM 狂暴電音騎馬舞 × 歐巴漲停 Style！神曲",
     bpm: 132,
@@ -797,6 +804,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "bigbang-bangbangbang": {
+    nameZh: "💣 BIGBANG《BANG BANG BANG》風：135 BPM 核爆電音嘻哈 ×「轟炸漲停板！BANG BANG BANG」神曲 (135 BPM)",
+    defaultBpm: 135,
+    sunoStyleZh:
+      "Explosive 2015 K-Pop Electro-Hip-Hop & Stadium Trap-EDM Anthem (BIGBANG 'BANG BANG BANG' style), {BPM} BPM, E minor, aggressive brass horn stabs, siren synth risers, hard-hitting half-time trap 808 chorus drop, swaggering dual male rap verses (sharp high-tone flow + deep gravelly flow), soaring male pre-chorus build, and explosive crowd-chant Mandarin-English hook ('BANG! BANG! BANG! 盤面開火直接轟炸漲停板！') climaxing in a wild 'Let the bass drum go!' festival rave finale",
+    sunoStyleEn:
+      "Explosive 2015 K-Pop Electro-Hip-Hop & Stadium Trap-EDM Anthem (BIGBANG 'BANG BANG BANG' style), {BPM} BPM, E minor, aggressive brass horn stabs, siren synth risers, hard-hitting half-time trap 808 chorus drop, swaggering dual male rap verses (sharp high-tone flow + deep gravelly flow), soaring male pre-chorus build, and explosive crowd-chant hook ('BANG! BANG! BANG! Firing green candles straight through the ceiling tonight!') climaxing in a wild 'Let the bass drum go!' festival rave finale",
+    sunoExclude: "slow sad acoustic ballad, quiet lo-fi jazz, sleepy ambient folk, country twang",
+    dnaTags: ["💣 135 BPM E小調 核爆銅管電音嘻哈 × 半拍 Trap 重擊 Drop", "🔥 \"BANG! BANG! BANG!\" 爆量開火鎖死漲停 × 空頭防線全炸裂", "🎤 GD/T.O.P 雙聲道狂傲快嘴八連押 × 主唱熱血爬升破頂", "🚀 終場狂歡 \"Let the bass drum go!\" 全場跳爆多頭派對"]
+  },
   "psy-gangnamstyle": {
     nameZh: "🐴 PSY《Gangnam Style 江南Style》風：132 BPM 狂暴電音騎馬舞 ×「歐巴漲停 Style！」神曲 (132 BPM)",
     defaultBpm: 132,
@@ -1941,8 +1958,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "psy-gangnamstyle",
-  bpm: 132,
+  preset: "bigbang-bangbangbang",
+  bpm: 135,
   topics: new Set([
     "taiexCrash2065",
     "tsmc2000Defense",
@@ -4972,6 +4989,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildBigbangBangBangBangPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "BANG! BANG! BANG! 盤面開火直接轟炸漲停板！BANG! BANG! BANG! 紅K爆量把空軍防線炸到稀巴爛！像子彈衝破前高壓力全都閃邊站，今晚全場舉起雙手跟著多頭一起 BANG! BANG! BANG!";
+  const hookLineEn =
+    currentState.customHook ||
+    "BANG! BANG! BANG! Firing green candles straight through the ceiling tonight! BANG! BANG! BANG! Blowing up the short squeeze in the stadium light! Like a cannonball smashing every bear wall out of sight—hands up to the sky, let the bulls go BANG! BANG! BANG!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、博通";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Broadcom";
+
+  const lyricsZh = `[Intro: Explosive 135 BPM E Minor Brass Horn Stabs & Stadium Siren Riser (${bpm} BPM)]
+[Swaggering Dual Male Rappers - BIGBANG Style]
+(BANG! BANG! BANG! 135 BPM E小調核爆銅管電音嘻哈全場點火！)
+(準星鎖定前高壓力，今晚多頭重砲齊發直接轟炸漲停板！)
+
+[Verse 1: Sharp High-Tone & Deep Gravelly Dual Male Hip-Hop Groove]
+[Dual Male Rappers]
+開盤鐘聲響起燈光瞬間全部照耀
+籌碼早就鎖定準備引爆今夜風暴
+別跟我提停損恐慌盤我越看越笑
+全場屏息倒數看我點燃多頭火藥！
+
+[Pre-Chorus: Soaring Male Power Vocals & Rising EDM Snare Roll!]
+[Power Male Vocalist + Crowd Shout]
+拉高轉速別再猶豫快跟上這波熱浪
+警笛拉響準星鎖定，全場準備開火炸翻交易戰場！
+
+[Chorus: Half-Time Trap 808 & Heavy Brass Drop — "BANG! BANG! BANG!"]
+[Explosive Group Chant + Nuclear Half-Time Trap Brass Drop]
+${hookLineZh}
+帶著 ${stockList} 爆量穿雲鎖死，全場一起喊 BANG! BANG! BANG!
+
+[Verse 2: Fierce 135 BPM Dual-Flow 8-Bar Electro-Hip-Hop Rap Feature!]
+[Dual Male Rappers - Tight 8-Bar Rhyme over Hard-Hitting Trap-EDM Beat]
+(Let's go!) 昨天滿屏綠光嚇得紙手連滾帶爬逃開
+我盯緊盤口低接籌碼冷眼笑看市場洗牌
+空頭大軍以為穩贏還在股版得意忘形耍帥
+誰知 ${stockList} 突然爆量點火把天靈蓋掀開
+一根穿雲長紅像重砲齊發把空單全轟歪
+融券強制回補踩踏搶買急得像熱鍋螞蟻排
+高利率跟雜音通通靠邊站別想擋我節拍
+今晚多頭統治全場 BANG BANG BANG 直接封神主宰！
+
+[Bridge: Iconic Festival Rave Breakdown — "Let the bass drum go!"]
+[Full Group Chant + Pumping Jump-Up Electro-Rave Build]
+Let the bass drum go! 心跳跟著紅K直衝雲霄別再放空
+全部站起來雙手舉高，這場多頭狂歡派對永遠不劇終！(BANG! BANG! BANG!)
+
+[Final Chorus: Maximum 135 BPM Stadium Trap-Rave Jump-Up Finale!]
+[Full Group Chant + Nuclear Brass Horn & 808 Drop]
+${hookLineZh}
+抱緊 ${stockList} 轟炸全場—BANG! BANG! BANG!
+
+[Outro: Final Brass Blast & Stadium Crowd Roar]
+(Let the bass drum go! BANG! BANG! BANG! 多頭王者炸翻全場！)
+[End]`;
+
+  const lyricsEn = `[Intro: Explosive 135 BPM E Minor Brass Horn Stabs & Stadium Siren Riser (${bpm} BPM)]
+[Swaggering Dual Male Rappers - BIGBANG Style]
+(BANG! BANG! BANG! 135 BPM E minor brass horns and siren risers locked in!)
+(Target locked on the breakout ceiling—watch the bulls blow the roof off tonight!)
+
+[Verse 1: Sharp High-Tone & Deep Gravelly Dual Male Hip-Hop Groove]
+[Dual Male Rappers]
+Opening bell rings and the spotlights start to blaze
+Accumulated quietly through every panic craze
+Bears talking loud while we load up on the floor
+Countdown to ignition—now watch the volume roar!
+
+[Pre-Chorus: Soaring Male Power Vocals & Rising EDM Snare Roll!]
+[Power Male Vocalist + Crowd Shout]
+Siren rising higher, feel the pressure in your chest
+Lock the target on the breakout, put the short sellers to rest!
+
+[Chorus: Half-Time Trap 808 & Heavy Brass Drop — "BANG! BANG! BANG!"]
+[Explosive Group Chant + Nuclear Half-Time Trap Brass Drop]
+${hookLineEn}
+Blasting ${stockListEn} past the highs—everybody scream BANG! BANG! BANG!
+
+[Verse 2: Fierce 135 BPM Dual-Flow 8-Bar Electro-Hip-Hop Rap Feature!]
+[Dual Male Rappers - Tight 8-Bar Rhyme over Hard-Hitting Trap-EDM Beat]
+(Let's go!) Yesterday's bloodbath had the paper hands running scared
+While we scooped up ${stockListEn} cool, calm, and prepared
+Short sellers flexing early thinking bears had won the crown
+Till the sudden volume surge blew their whole defense line down
+Heavy brass horns hit as the green bar rips the sky
+Forced buy-ins scrambling crazy while the limit-ups fly high
+Hawkish noise and panic headlines fade into the past
+We own the stadium tonight—BANG BANG BANG built to last!
+
+[Bridge: Iconic Festival Rave Breakdown — "Let the bass drum go!"]
+[Full Group Chant + Pumping Jump-Up Electro-Rave Build]
+Let the bass drum go! Feel the floor shake under every green wave
+Jump up to the rafters—tonight belongs to the bold and the brave! (BANG! BANG! BANG!)
+
+[Final Chorus: Maximum 135 BPM Stadium Trap-Rave Jump-Up Finale!]
+[Full Group Chant + Nuclear Brass Horn & 808 Drop]
+${hookLineEn}
+Squeezing ${stockListEn} to the moon—BANG! BANG! BANG!
+
+[Outro: Final Brass Blast & Stadium Crowd Roar]
+(Let the bass drum go! BANG! BANG! BANG! Bulls own the stadium!)
+[End]`;
+
+  return {
+    zh: {
+      title: "轟炸漲停板！BANG BANG BANG (BIGBANG 135 BPM 核爆電音嘻哈軋空神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI核爆電音嘻哈】《轟炸漲停板！BANG BANG BANG》｜致敬 BIGBANG〈뱅뱅뱅〉135 BPM 半拍 Trap 軋空神曲`,
+        `《BANG BANG BANG! 紅K爆量把空軍防線炸到稀巴爛！》｜BIGBANG 風格超炸股海電音改編`,
+        `大盤反攻必聽核爆神曲！💣🔥 致敬 BIGBANG〈BANG BANG BANG〉135 BPM 雙聲道說唱 × Let the bass drum go！`
+      ],
+      ytDesc: `💣🔥「BANG! BANG! BANG! 盤面開火直接轟炸漲停板！紅K爆量把空軍防線炸到稀巴爛，今晚全場舉起雙手跟著多頭一起 BANG! BANG! BANG!」
+致敬韓流傳奇天團 BIGBANG 經典核爆神曲〈BANG BANG BANG 뱅뱅뱅〉，這首 135 BPM E 小調重砲銅管電音嘻哈 × 半拍 Trap Drop 獻給所有在恐慌洗盤中冷靜低接、鎖定 ${stockList} 一舉炸翻空頭防線的熱血戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM E 小調核爆銅管 × 警報爬升 × 半拍 Trap 808 重擊副歌 Drop
+• 全場齊喊洗腦副歌：「${hookLineZh}」
+• GD／T.O.P 雙聲道狂傲八連押快嘴說唱 × 終場 "Let the bass drum go!" 體育館全場狂跳派對！
+
+💬 哪一檔愛股的爆量長紅最讓你熱血沸騰想大喊 BANG BANG BANG？留言區開火 💣📈！
+
+#台股 #美股 #BIGBANG #BANGBANGBANG #뱅뱅뱅 #軋空 #漲停板 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "轟炸漲停板！BANG BANG BANG (Breakout Cannon / 135 BPM Electro-Hip-Hop Trap Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `BANG BANG BANG! (BIGBANG Stock Market Parody) | 135 BPM Electro-Hip-Hop & Half-Time Trap Anthem`,
+        `"BANG BANG BANG! Firing Green Candles Through the Ceiling!" 💣🔥 Stadium Short-Squeeze Banger`,
+        `135 BPM Brass Trap Drop + Dual-Flow Trading Rap! 📈💥 BIGBANG-Inspired Market Anthem`
+      ],
+      ytDesc: `💣🔥 "BANG! BANG! BANG! Firing green candles straight through the ceiling tonight—blowing up the short squeeze in the stadium light!"
+Inspired by BIGBANG's legendary stadium anthem "BANG BANG BANG", this 135 BPM E minor electro-hip-hop & half-time trap banger celebrates scooping panic bloodbaths and blasting through bear walls in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM E minor heavy brass horn stabs, siren risers, and a hard-hitting half-time trap 808 drop
+• Explosive Stadium Hook: "${hookLineEn}"
+• Dual-flow swaggering 8-bar rap verse climaxing in a wild "Let the bass drum go!" rave jump-up finale!
+
+💬 Which ticker's breakout candle hit your screen like a cannonball? Drop it below 💣📈!
+
+#BIGBANG #BANGBANGBANG #KPopParody #ElectroHipHop #TrapEDM #StockMarketMusic #ShortSqueeze #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildPsyGangnamStylePackage(p, bpm, flags) {
@@ -24425,6 +24601,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "bigbang-bangbangbang") {
+    return buildBigbangBangBangBangPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "psy-gangnamstyle") {
     return buildPsyGangnamStylePackage(p, bpm, {
       hasNvda,
@@ -25889,6 +26076,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "bigbang-bangbangbang": "dark-club",
   "psy-gangnamstyle": "dark-club",
   "fx-hotsummer": "dark-club",
   "tara-crycry": "dark-club",
