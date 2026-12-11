@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "FrG4TEcSuRg": {
+    title: "PSY ft. CL《DADDY》132 BPM 狂歡電音彈跳 × 股神爸爸教的！I Got It From My DADDY 神曲",
+    bpm: 132,
+    preset: "psy-daddy",
+    vibe: "標誌性 132 BPM F♯ 小調 2015 Big-Room EDM 核爆彈跳、重拍電音銅管 Drop 與 PSY 招牌幽默說唱 × CL 風格霸氣女聲提問副歌（「Hey! Where'd you get that profit from? I got it from my DADDY! 這手複利絕活全靠股神爸爸教的霸氣！」）× 八連押反諷暴跌抄底派對神曲！",
+    dna: ["🕶️ 132 BPM F♯小調 Big-Room EDM 核爆彈跳 × 重拍電音銅管", "💸 \"I got it from my DADDY!\" 這波複利跟膽識全靠股神爸爸教", "🎤 PSY 幽默狂傲快嘴八連押 × CL 風格霸氣女聲提問副歌", "🚀 節拍狂炸派對跳起來 × 存股傳家寶一路飆進新時代"]
+  },
   "q_gfD3nvh-8": {
     title: "少女時代 SNSD《Run Devil Run》130 BPM 暗黑電音搖滾 × 空頭快逃！Run Devil Run 警告神曲",
     bpm: 130,
@@ -832,6 +839,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "psy-daddy": {
+    nameZh: "🕶️ PSY ft. CL《DADDY》風：132 BPM 狂歡電音彈跳 ×「股神爸爸教的！I Got It From My DADDY」神曲 (132 BPM)",
+    defaultBpm: 132,
+    sunoStyleZh:
+      "Hyper-Energetic 2015 K-Pop Big-Room EDM & Melbourne-Bounce Festival Party Anthem (PSY feat. CL 'DADDY' style), {BPM} BPM, F# minor, bouncy electro-brass synth lead drop, heavy pumping festival kick and sub-bass, comical swaggering male Mandarin-English dance-rap verses paired with a fierce charismatic female call-and-response hook ('Hey! Where'd you get that profit from? I got it from my DADDY! 這手複利絕活全靠股神爸爸教的霸氣！')",
+    sunoStyleEn:
+      "Hyper-Energetic 2015 K-Pop Big-Room EDM & Melbourne-Bounce Festival Party Anthem (PSY feat. CL 'DADDY' style), {BPM} BPM, F# minor, bouncy electro-brass synth lead drop, heavy pumping festival kick and sub-bass, comical swaggering male dance-rap verses paired with a fierce charismatic female call-and-response hook ('Hey! Where'd you get that profit from? I got it from my DADDY! Stacking compound winners like a legend, cool and classy!')",
+    sunoExclude: "slow depressing ballad, quiet acoustic folk, sleepy lo-fi jazz, country twang",
+    dnaTags: ["🕶️ 132 BPM F♯小調 Big-Room EDM 核爆彈跳 × 重拍電音銅管", "💸 \"I got it from my DADDY!\" 這波複利跟膽識全靠股神爸爸教", "🎤 PSY 幽默狂傲快嘴八連押 × CL 風格霸氣女聲提問副歌", "🚀 節拍狂炸派對跳起來 × 存股傳家寶一路飆進新時代"]
+  },
   "snsd-rundevilrun": {
     nameZh: "😈 少女時代 SNSD《Run Devil Run》風：130 BPM 暗黑電音搖滾 ×「空頭快逃！Run Devil Run」警告神曲 (130 BPM)",
     defaultBpm: 130,
@@ -2026,8 +2043,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "snsd-rundevilrun",
-  bpm: 130,
+  preset: "psy-daddy",
+  bpm: 132,
   topics: new Set([
     "taiexCrash2065",
     "tsmc2000Defense",
@@ -5057,6 +5074,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildPsyDaddyPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Hey! Where'd you get that profit from? I got it from my DADDY! 這手複利絕活全靠股神爸爸教的霸氣！紅K跳空鎖死讓全場羨慕到快要窒息，I got it, I got it, I got it from my DADDY!";
+  const hookLineEn =
+    currentState.customHook ||
+    "Hey! Where'd you get that profit from? I got it from my DADDY! Stacking compound winners like a legend, cool and classy! Green candles bouncing higher while the short squeeze gets nasty—I got it, I got it, I got it from my DADDY!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、博通";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Broadcom";
+
+  const lyricsZh = `[Intro: Bouncy 132 BPM F# Minor Electro-Brass Drop & Festival Crowd Hype (${bpm} BPM)]
+[Comical Male Rapper + Fierce Female Vocalist - PSY & CL Style]
+(I got it from my DADDY! 132 BPM F♯小調狂歡電音彈跳全場炸裂！)
+(問我這手暴跌抄底跟複利絕活哪裡學的？全靠股神爸爸傳下來的霸氣！)
+
+[Verse 1: Playful 132 BPM Swaggering Male Bounce-Rap Groove]
+[Comical Confident Male Rapper]
+別問我怎麼在暴跌夜裡還睡得這麼安然
+從小看老爸抱著績優權值股穩穩翻番
+別人追高殺低天天忙著進進出出搶單
+我笑著喝杯冰美式看帳戶默默突破天花板！
+
+[Pre-Chorus: Fierce Female Call-and-Response & Rising Big-Room Snare Roll!]
+[Charismatic Female Rapper + Festival Build-Up]
+全場都在追問這套選股神功哪裡學到
+低音鼓聲爬升倒數，準備聽我大聲炫耀這張王牌底稿！
+
+[Chorus: Nuclear 132 BPM Melbourne-Bounce Brass Drop — "I Got It From My DADDY!"]
+[Fierce Female Call + Explosive Male Chant + Bouncy Brass EDM Drop]
+${hookLineZh}
+抱著 ${stockList} 穩穩翻倍—I got it from my DADDY!
+
+[Verse 2: Hilarious 132 BPM PSY-Style 8-Bar Bounce-EDM Rap Feature!]
+[Energetic Male Rapper - Tight 8-Bar Rhyme over Pumping Big-Room Beat]
+(I got it from my DADDY!) 有人信明牌聽內線結果錢包直接破財
+我照著老爸教的價值護城河把籌碼穩穩撿起來
+大盤崩跌兩千點滿街哀嚎嚇得路人都在發呆
+我鎖定 ${stockList} 逢低加碼把黃金門票全收進袋
+隔天長紅直接點火反攻讓空頭防線徹底潰敗
+不需要靠運氣蒙對方向因為基本面就是王牌
+從老爸傳到我手上的投資基因永遠不會過時淘汰
+舉起雙手全場跳起來大喊 I got it from my DADDY 最帥！
+
+[Bridge: Iconic Big-Room Festival Breakdown & Crowd Jump-Up!]
+[Male Rapper + Female Vocalist + Escalating Synth Riser]
+誰說年輕人只會無腦當沖把本金全送空
+把老派複利配上電音節奏，今晚我們全場跳爆紅通通！(I got it from my DADDY!)
+
+[Final Chorus: Maximum 132 BPM Worldwide Festival Bounce-EDM Finale!]
+[Full Crowd Chant + Nuclear Electro-Brass Drop]
+${hookLineZh}
+帶著 ${stockList} 嗨翻全場—I got it from my DADDY!
+
+[Outro: Final Bouncy Brass Hit & Playful Laugh]
+(Hey! Where'd you get that profit from? I got it from my DADDY!)
+[End]`;
+
+  const lyricsEn = `[Intro: Bouncy 132 BPM F# Minor Electro-Brass Drop & Festival Crowd Hype (${bpm} BPM)]
+[Comical Male Rapper + Fierce Female Vocalist - PSY & CL Style]
+(I got it from my DADDY! 132 BPM F# minor festival bounce EDM dropping hard!)
+(Ask me where I learned to buy the blood and compound like a boss—I got it from my DADDY!)
+
+[Verse 1: Playful 132 BPM Swaggering Male Bounce-Rap Groove]
+[Comical Confident Male Rapper]
+Ask me how I sleep so sound through every crazy crash
+Learned to hold the compound kings and never trade for flash
+Day-traders chasing every rumor burning up their screen
+I sip my iced coffee while the portfolio turns green!
+
+[Pre-Chorus: Fierce Female Call-and-Response & Rising Big-Room Snare Roll!]
+[Charismatic Female Rapper + Festival Build-Up]
+Everybody asking where I got this diamond-hand flair
+Snare roll climbing higher—throw your hands up in the air!
+
+[Chorus: Nuclear 132 BPM Melbourne-Bounce Brass Drop — "I Got It From My DADDY!"]
+[Fierce Female Call + Explosive Male Chant + Bouncy Brass EDM Drop]
+${hookLineEn}
+Holding ${stockListEn} like a legend—I got it from my DADDY!
+
+[Verse 2: Hilarious 132 BPM PSY-Style 8-Bar Bounce-EDM Rap Feature!]
+[Energetic Male Rapper - Tight 8-Bar Rhyme over Pumping Big-Room Beat]
+(I got it from my DADDY!) Chasing shady hot tips only leaves your account dry
+I follow old-school cash-flow rules and watch the earnings fly
+Market drops two thousand points while panic fills the street
+I load up on ${stockListEn} and bounce right to the beat
+Next morning gap-up hits the tape and leaves the bears in shock
+No luck needed when you own the strongest fortress stock
+Generational conviction pumping loud across the floor
+Jump up yelling I got it from my DADDY—watch us score!
+
+[Bridge: Iconic Big-Room Festival Breakdown & Crowd Jump-Up!]
+[Male Rapper + Female Vocalist + Escalating Synth Riser]
+Who said compound patience can't ignite a festival rave
+Old-school wisdom meets the bass drop—riding every green wave! (I got it from my DADDY!)
+
+[Final Chorus: Maximum 132 BPM Worldwide Festival Bounce-EDM Finale!]
+[Full Crowd Chant + Nuclear Electro-Brass Drop]
+${hookLineEn}
+Bouncing with ${stockListEn} all night—I got it from my DADDY!
+
+[Outro: Final Bouncy Brass Hit & Playful Laugh]
+(Hey! Where'd you get that profit from? I got it from my DADDY!)
+[End]`;
+
+  return {
+    zh: {
+      title: "股神爸爸教的！DADDY (PSY ft. CL 132 BPM 狂歡電音彈跳神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI狂歡電音彈跳】《股神爸爸教的！DADDY》｜致敬 PSY ft. CL〈DADDY〉132 BPM Big-Room 抄底神曲`,
+        `《I got it from my DADDY! 暴跌兩千點照抄底的複利基因！》｜PSY 風格超洗腦股海 EDM`,
+        `存股派對必跳狂歡曲！🕶️💸 致敬 PSY〈DADDY〉132 BPM 核爆電音銅管 × 八連押反諷說唱！`
+      ],
+      ytDesc: `🕶️💸「Hey! Where'd you get that profit from? I got it from my DADDY! 這手複利絕活全靠股神爸爸教的霸氣！」
+致敬鳥叔 PSY 攜手 2NE1 CL 的全球狂歡神曲〈DADDY〉，這首 132 BPM F♯ 小調 Big-Room 電音彈跳舞曲獻給所有把價值投資基因刻進骨子裡、鎖定 ${stockList} 趁恐慌穩穩撿便宜的長期贏家！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM F♯ 小調 Melbourne-Bounce 核爆電音銅管 × 重拍音樂節彈跳低音
+• 男女霸氣提問洗腦副歌：「${hookLineZh}」
+• PSY 式幽默八連押電音說唱，吐槽聽明牌破財、致敬逢低買進績優股的傳家寶心法！
+
+💬 你從長輩或股神身上學到最受用的一句投資金句是什麼？留言區大喊 I got it from my DADDY 🕶️📈！
+
+#台股 #美股 #PSY #CL #DADDY #價值投資 #存股 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "股神爸爸教的！DADDY (PSY ft. CL Style 132 BPM Big-Room Bounce EDM Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `I Got It From My DADDY! (PSY ft. CL 'DADDY' Stock Market Parody) | 132 BPM Big-Room Bounce EDM`,
+        `"Where'd You Get That Profit From? I Got It From My DADDY!" 🕶️💸 Compounding Party Anthem`,
+        `132 BPM Electro-Brass Drop + Satirical Trading Rap! 📈🚀 PSY-Inspired Market Banger`
+      ],
+      ytDesc: `🕶️💸 "Hey! Where'd you get that profit from? I got it from my DADDY! Stacking compound winners like a legend, cool and classy!"
+Inspired by PSY & CL's explosive party hit "DADDY", this 132 BPM F# minor Big-Room Bounce EDM anthem celebrates old-school compounding discipline and scooping panic dips in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM F# minor bouncy electro-brass synth drop, heavy festival kick & pumping sub-bass
+• Fierce Call-and-Response Party Hook: "${hookLineEn}"
+• Comical swaggering 8-bar rap verse roasting hot-tip gamblers and celebrating cash-flow compounders!
+
+💬 What's the best investing lesson passed down to you? Drop it below 🕶️📈!
+
+#PSY #CL #DADDY #KPopParody #BigRoomEDM #ValueInvesting #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildSnsdRunDevilRunPackage(p, bpm, flags) {
@@ -25305,6 +25481,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "psy-daddy") {
+    return buildPsyDaddyPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "snsd-rundevilrun") {
     return buildSnsdRunDevilRunPackage(p, bpm, {
       hasNvda,
@@ -26824,6 +27011,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "psy-daddy": "dark-club",
   "snsd-rundevilrun": "dark-club",
   "tara-ttl": "dark-club",
   "aespa-whiplash": "dark-club",
