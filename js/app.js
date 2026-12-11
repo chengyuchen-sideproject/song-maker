@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "-0aB7EDZ6TU": {
+    title: "郭富城《Para Para Sakura》151 BPM 極速歐陸櫻花舞曲 × 芭啦芭啦櫻花紅！滿屏漲停神曲",
+    bpm: 151,
+    preset: "aaronkwok-parapara",
+    vibe: "標誌性 151 BPM B 小調 2001 港日歐陸舞曲 Eurobeat、極速八度合成貝斯與櫻花電音銅管 × 天王熱血動感副歌（「Come on and dance with me! Para Para 櫻花紅滿天飛！滿屏紅K像櫻花雨把帳戶點綴得超美！」）× 151 BPM 八連押極速芭啦芭啦漲停慶功說唱！",
+    dna: ["🌸 151 BPM B小調 2001 歐陸舞曲 Eurobeat × 極速八度電音貝斯", "💃 \"Para Para 櫻花紅!\" 滿屏紅K像櫻花雨 × 雙手搖擺芭啦芭啦舞", "🎤 天王級熱血動感男聲副歌 × 151 BPM 八連押極速歐陸說唱", "🎉 港日復古千禧舞廳能量 × 熬過震盪迎來漫天紅花綻放"]
+  },
   "h7ewuda5th4": {
     title: "T-ara《What's Wrong? 왜 이러니》125 BPM 復古電音搖滾 × 盤面你怎麼這樣！翻臉洗盤神曲",
     bpm: 125,
@@ -853,6 +860,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "aaronkwok-parapara": {
+    nameZh: "🌸 郭富城《Para Para Sakura》風：151 BPM 極速歐陸櫻花舞曲 ×「芭啦芭啦櫻花紅！滿屏漲停」神曲 (151 BPM)",
+    defaultBpm: 151,
+    sunoStyleZh:
+      "High-Speed 2001 Hong Kong & Japanese Eurobeat Para Para Dance Anthem (Aaron Kwok 'Para Para Sakura' style), {BPM} BPM, B minor, blazing hi-NRG octave synth bassline, glittering Eurobeat brass synth stabs, festive Japanese sakura melody flourishes, pounding four-on-the-floor disco-eurobeat drums, energetic charismatic male Mandarin-English chorus ('Come on and dance with me! Para Para 櫻花紅滿天飛！') paired with a hyper-energetic fast-flow rap verse",
+    sunoStyleEn:
+      "High-Speed 2001 Hong Kong & Japanese Eurobeat Para Para Dance Anthem (Aaron Kwok 'Para Para Sakura' style), {BPM} BPM, B minor, blazing hi-NRG octave synth bassline, glittering Eurobeat brass synth stabs, festive Japanese sakura melody flourishes, pounding four-on-the-floor disco-eurobeat drums, energetic charismatic male chorus ('Come on and dance with me! Para Para Sakura green candles flying free!') paired with a hyper-energetic fast-flow rap verse",
+    sunoExclude: "slow depressing ballad, quiet lo-fi jazz, acoustic folk, heavy doom metal",
+    dnaTags: ["🌸 151 BPM B小調 2001 歐陸舞曲 Eurobeat × 極速八度電音貝斯", "💃 \"Para Para 櫻花紅!\" 滿屏紅K像櫻花雨 × 雙手搖擺芭啦芭啦舞", "🎤 天王級熱血動感男聲副歌 × 151 BPM 八連押極速歐陸說唱", "🎉 港日復古千禧舞廳能量 × 熬過震盪迎來漫天紅花綻放"]
+  },
   "tara-whatswrong": {
     nameZh: "❓ T-ara《What's Wrong? 왜 이러니》風：125 BPM 復古電音搖滾 ×「盤面你怎麼這樣！翻臉洗盤」神曲 (125 BPM)",
     defaultBpm: 125,
@@ -2077,8 +2094,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "tara-whatswrong",
-  bpm: 125,
+  preset: "aaronkwok-parapara",
+  bpm: 151,
   topics: new Set([
     "taiexCrash2065",
     "tsmc2000Defense",
@@ -5108,6 +5125,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildAaronKwokParaParaPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Come on and dance with me! Para Para 櫻花紅滿天飛！滿屏紅K像櫻花雨把帳戶點綴得超美！跟著一五一拍揮動雙手把空頭全甩尾，Para Para Sakura! 今晚多頭舞池我們誰也不怕累！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Come on and dance with me! Para Para Sakura green candles flying free! Raining profits like spring blossoms as far as eyes can see! Wave your hands at one-five-one and leave the bears behind with glee—Para Para Sakura! Tonight the bull-run dance floor owns the victory!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、博通";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Broadcom";
+
+  const lyricsZh = `[Intro: Blazing 151 BPM B Minor Eurobeat Synth Brass & Shimmering Sakura Melody (${bpm} BPM)]
+[Energetic Male Pop King - Aaron Kwok Style]
+(Come on and dance with me! 151 BPM B小調千禧歐陸芭啦芭啦櫻花舞曲啟動！)
+(雙手舉高畫出弧線，滿屏漲停紅K就像櫻花雨漫天飛舞！)
+
+[Verse 1: High-Speed 151 BPM Hi-NRG Eurobeat Male Groove]
+[Charismatic Energetic Male Vocalist]
+踏進千禧舞廳螢幕紅光閃耀全場
+熬過寒冬洗盤終於迎來櫻花季綻放
+雙手跟著極速節拍左右畫出漂亮波浪
+誰還低頭看空我早已乘著主升段飛翔！
+
+[Pre-Chorus: Escalating Eurobeat Synth Brass & Pounding Hi-NRG Build-Up!]
+[Energetic Male Vocalist + Crowd Claps]
+歐陸合成銅管響起把所有烏雲通通吹走
+心跳衝上極速一百五，跟著天王舞步一起往前衝透！
+
+[Chorus: Explosive 151 BPM Eurobeat Para Para Drop — "Para Para Sakura!"]
+[Joyful Energetic Male Lead + Festival Crowd Chant + Blazing Eurobeat Synth]
+${hookLineZh}
+帶著 ${stockList} 綻放櫻花紅—Para Para Sakura!
+
+[Verse 2: Hyper-Energetic 151 BPM Eurobeat 8-Bar Celebration Rap Feature!]
+[Fast-Flow Male Rapper - Tight 8-Bar Rhyme over Blazing Octave Eurobeat Bass]
+(Para Para!) 昨天暴跌洗盤嚇得大家腳軟不敢跳
+今早開盤一陣春風把整片紅海直接點爆
+歐陸電音加速前進就像多頭買盤狂飆
+看 ${stockList} 帶量突破像櫻花漫天飛舞閃耀
+空頭還在等著破底結果被軋到舉手求饒
+我們擺出芭啦芭啦手勢笑看帳戶數字衝高
+不借高利不亂追假訊號只抓最強趨勢主導
+Para Para 櫻花紅今晚慶功派對熱度直接破表！
+
+[Bridge: Shimmering Japanese Sakura Synth & High-Speed Eurobeat Riser!]
+[Soaring Male Vocalist + Glittering Synth Arpeggio]
+櫻花紛飛的季節裡每一根長紅都是最美禮讚
+舉起雙手跟全場一起搖擺，這場多頭狂歡永不散！(Para Para Sakura!)
+
+[Final Chorus: Maximum 151 BPM Millennium Eurobeat Para Para Finale!]
+[Full Crowd Chant + Blazing Synth Brass & Hi-NRG Drums]
+${hookLineZh}
+抱緊 ${stockList} 舞動全場—Para Para Sakura!
+
+[Outro: Final Eurobeat Synth Brass Fanfare & Joyful Shout]
+(Come on and dance with me! Para Para 櫻花紅！漲停慶功全場乾杯！)
+[End]`;
+
+  const lyricsEn = `[Intro: Blazing 151 BPM B Minor Eurobeat Synth Brass & Shimmering Sakura Melody (${bpm} BPM)]
+[Energetic Male Pop King - Aaron Kwok Style]
+(Come on and dance with me! 151 BPM B minor millennium Eurobeat Para Para launching!)
+(Hands up tracing arcs in the air—breakout profits raining like spring sakura!)
+
+[Verse 1: High-Speed 151 BPM Hi-NRG Eurobeat Male Groove]
+[Charismatic Energetic Male Vocalist]
+Step into the neon floor where glowing charts ignite
+Survived the frozen winter now the blossoms bloom so bright
+Hands up tracing high-speed arcs across the trading hall
+No more bears can stop the groove once breakout orders call!
+
+[Pre-Chorus: Escalating Eurobeat Synth Brass & Pounding Hi-NRG Build-Up!]
+[Energetic Male Vocalist + Crowd Claps]
+Eurobeat brass horns blast the cloudy fear away
+Heartbeats hitting one-five-one—let's dance the breakout way!
+
+[Chorus: Explosive 151 BPM Eurobeat Para Para Drop — "Para Para Sakura!"]
+[Joyful Energetic Male Lead + Festival Crowd Chant + Blazing Eurobeat Synth]
+${hookLineEn}
+Dancing with ${stockListEn} all night—Para Para Sakura!
+
+[Verse 2: Hyper-Energetic 151 BPM Eurobeat 8-Bar Celebration Rap Feature!]
+[Fast-Flow Male Rapper - Tight 8-Bar Rhyme over Blazing Octave Eurobeat Bass]
+(Para Para!) Yesterday's shakeout had the nervous crowd afraid to move
+This morning spring winds hit the tape and launched us in the groove
+High-speed synths accelerating just like volume on the run
+Watch ${stockListEn} explode like blossoms shining in the sun
+Short sellers waiting for a crash get swept into the sky
+We flash the Para Para hands as limit-ups fly high
+Zero reckless margin, pure momentum on our side
+Para Para Sakura—the sweetest bull-run ride!
+
+[Bridge: Shimmering Japanese Sakura Synth & High-Speed Eurobeat Riser!]
+[Soaring Male Vocalist + Glittering Synth Arpeggio]
+Blossoms falling over every green bar shining clear
+Wave your hands across the floor—the winning season's here! (Para Para Sakura!)
+
+[Final Chorus: Maximum 151 BPM Millennium Eurobeat Para Para Finale!]
+[Full Crowd Chant + Blazing Synth Brass & Hi-NRG Drums]
+${hookLineEn}
+Celebrating ${stockListEn} tonight—Para Para Sakura!
+
+[Outro: Final Eurobeat Synth Brass Fanfare & Joyful Shout]
+(Come on and dance with me! Para Para Sakura! Dancing straight to all-time highs!)
+[End]`;
+
+  return {
+    zh: {
+      title: "芭啦芭啦櫻花紅！Para Para Sakura (郭富城 151 BPM 極速歐陸漲停舞曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI極速歐陸櫻花舞曲】《芭啦芭啦櫻花紅！Para Para Sakura》｜致敬郭富城 151 BPM 滿屏漲停慶功神曲`,
+        `《Come on and dance with me! 滿屏紅K像櫻花雨漫天飛！》｜千禧歐陸 Eurobeat 股海熱舞改編`,
+        `大盤反攻必跳慶功芭啦芭啦舞！🌸💃 致敬郭富城〈Para Para Sakura〉151 BPM 極速八連押說唱！`
+      ],
+      ytDesc: `🌸💃「Come on and dance with me! Para Para 櫻花紅滿天飛！滿屏紅K像櫻花雨把帳戶點綴得超美！」
+致敬舞台王者郭富城 2001 千禧經典神曲〈Para Para Sakura〉，這首 151 BPM B 小調極速歐陸 Eurobeat 舞曲獻給所有熬過寒冬洗盤、鎖定 ${stockList} 一起雙手搖擺迎接漫天漲停紅花的投資戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM B 小調千禧歐陸舞曲 Eurobeat × 極速八度合成貝斯 × 閃亮櫻花電音銅管
+• 天王級熱血洗腦副歌：「${hookLineZh}」
+• 151 BPM 極速八連押慶功說唱，滿屏紅K綻放全場一起跳起芭啦芭啦舞！
+
+💬 哪一檔愛股的長紅綻放最讓你忍不住舉起雙手跳起 Para Para？留言區開跳 🌸📈！
+
+#台股 #美股 #郭富城 #ParaParaSakura #芭啦芭啦櫻之花 #Eurobeat #漲停板 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "芭啦芭啦櫻花紅！Para Para Sakura (Aaron Kwok Style 151 BPM Eurobeat Dance Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Para Para Sakura Bull Run! (Aaron Kwok Eurobeat Stock Parody) | 151 BPM Hi-NRG Dance Anthem`,
+        `"Come On And Dance With Me! Green Candles Flying Free!" 🌸💃 Eurobeat Trading Party`,
+        `151 BPM Millennium Eurobeat + High-Speed Trading Rap! 📈🎉 Aaron Kwok-Inspired Market Banger`
+      ],
+      ytDesc: `🌸💃 "Come on and dance with me! Para Para Sakura green candles flying free—raining profits like spring blossoms as far as eyes can see!"
+Inspired by Aaron Kwok's iconic 2001 Eurobeat smash "Para Para Sakura", this 151 BPM B minor hi-NRG dance anthem celebrates surviving winter shakeouts and dancing into spring breakouts in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM B minor blazing Eurobeat synth brass, hi-NRG octave bass & shimmering sakura melodies
+• Joyful Party Hook: "${hookLineEn}"
+• High-speed 8-bar celebration rap verse built for maximum closing-bell energy!
+
+💬 Which ticker's spring breakout had you dancing at 151 BPM? Drop it below 🌸📈!
+
+#AaronKwok #ParaParaSakura #Eurobeat #StockMarketMusic #BullRun #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildTaraWhatsWrongPackage(p, bpm, flags) {
@@ -25833,6 +26009,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "aaronkwok-parapara") {
+    return buildAaronKwokParaParaPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "tara-whatswrong") {
     return buildTaraWhatsWrongPackage(p, bpm, {
       hasNvda,
@@ -27385,6 +27572,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "aaronkwok-parapara": "dark-club",
   "tara-whatswrong": "dark-club",
   "tara-bopeep": "dark-club",
   "psy-daddy": "dark-club",
