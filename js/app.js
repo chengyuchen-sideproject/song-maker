@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "AAbokV76tkU": {
+    title: "BIGBANG《FANTASTIC BABY》130 BPM 電音夜店核爆 × Boom Shakalaka！奇蹟漲停神曲",
+    bpm: 130,
+    preset: "bigbang-fantasticbaby",
+    vibe: "標誌性 130 BPM D 小調 2012 韓流天團 Electro-House 核爆電音、重低音 Wobble 合成貝斯、四拍重擊舞池鼓組 × 全球洗腦副歌（「WOW! FANTASTIC BABY! 紅K衝天奇蹟漲停太無敵！Dance! I wanna dan-dan-dan-dan-dance! Boom Shakalaka! 把所有空軍防線震碎到天際！」）× GD／T.O.P 雙聲道狂傲八連押電音說唱！",
+    dna: ["👑 130 BPM D小調 2012 Electro-House 核爆電音 × 震撼重低音", "⚡ \"WOW! FANTASTIC BABY!\" 奇蹟漲停翻倍 × Boom Shakalaka 炸場", "🎤 GD/T.O.P 雙聲道狂傲八連押 × 主唱魔性洗腦節奏爬升", "🪩 \"I wanna dan-dan-dan-dan-dance!\" 帳戶翻紅全場狂歡派對"]
+  },
   "2ips2mM7Zqw": {
     title: "BIGBANG《BANG BANG BANG 뱅뱅뱅》135 BPM 核爆電音嘻哈 × 轟炸漲停板！神曲",
     bpm: 135,
@@ -804,6 +811,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "bigbang-fantasticbaby": {
+    nameZh: "👑 BIGBANG《FANTASTIC BABY》風：130 BPM 電音夜店核爆 ×「Boom Shakalaka！奇蹟漲停」神曲 (130 BPM)",
+    defaultBpm: 130,
+    sunoStyleZh:
+      "Explosive 2012 K-Pop Electro-House & Complextro Club Rave Anthem (BIGBANG 'FANTASTIC BABY' style), {BPM} BPM, D minor, heavy wobbling electro bassline, gritty sawtooth club synth drops, pounding four-on-the-floor festival drums, swaggering dual male rap verses (sharp nasal flow + deep baritone flow), soaring melodic pre-chorus, and iconic stadium chant Mandarin-English hook ('WOW! FANTASTIC BABY! Dance! I wanna dan-dan-dan-dan-dance! Boom Shakalaka!')",
+    sunoStyleEn:
+      "Explosive 2012 K-Pop Electro-House & Complextro Club Rave Anthem (BIGBANG 'FANTASTIC BABY' style), {BPM} BPM, D minor, heavy wobbling electro bassline, gritty sawtooth club synth drops, pounding four-on-the-floor festival drums, swaggering dual male rap verses (sharp nasal flow + deep baritone flow), soaring melodic pre-chorus, and iconic stadium chant hook ('WOW! FANTASTIC BABY! Dance! I wanna dan-dan-dan-dan-dance! Boom Shakalaka!')",
+    sunoExclude: "slow sad acoustic ballad, quiet lo-fi jazz, sleepy ambient folk, country twang",
+    dnaTags: ["👑 130 BPM D小調 2012 Electro-House 核爆電音 × 震撼重低音", "⚡ \"WOW! FANTASTIC BABY!\" 奇蹟漲停翻倍 × Boom Shakalaka 炸場", "🎤 GD/T.O.P 雙聲道狂傲八連押 × 主唱魔性洗腦節奏爬升", "🪩 \"I wanna dan-dan-dan-dan-dance!\" 帳戶翻紅全場狂歡派對"]
+  },
   "bigbang-bangbangbang": {
     nameZh: "💣 BIGBANG《BANG BANG BANG》風：135 BPM 核爆電音嘻哈 ×「轟炸漲停板！BANG BANG BANG」神曲 (135 BPM)",
     defaultBpm: 135,
@@ -1958,8 +1975,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "bigbang-bangbangbang",
-  bpm: 135,
+  preset: "bigbang-fantasticbaby",
+  bpm: 130,
   topics: new Set([
     "taiexCrash2065",
     "tsmc2000Defense",
@@ -4989,6 +5006,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildBigbangFantasticBabyPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "WOW! FANTASTIC BABY! 紅K衝天奇蹟漲停太無敵！Dance! I wanna dan-dan-dan-dan-dance! 帶著獲利在多頭派對舞到底！Boom Shakalaka! Boom Shakalaka! 把所有空軍防線震碎到天際，WOW! FANTASTIC BABY!";
+  const hookLineEn =
+    currentState.customHook ||
+    "WOW! FANTASTIC BABY! Green candles blasting to the moon tonight! Dance! I wanna dan-dan-dan-dan-dance! Riding compound profits in the neon light! Boom Shakalaka! Boom Shakalaka! Shaking every short seller out of sight—WOW! FANTASTIC BABY!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、博通";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Broadcom";
+
+  const lyricsZh = `[Intro: Explosive 130 BPM D Minor Electro-House Wobble Bass & Neon Club Strobe (${bpm} BPM)]
+[Swaggering Dual Male Rappers - BIGBANG Style]
+(WOW! FANTASTIC BABY! 130 BPM D小調核爆 Electro-House 舞池全開！)
+(Boom Shakalaka! 今晚奇蹟漲停派對正式啟動！)
+
+[Verse 1: Sharp High-Tone & Deep Baritone Dual Male Electro-Rap Groove]
+[Dual Male Rappers]
+踏進交易大廳所有目光全部聚焦在我身上
+不跟風亂猜底只抓最強趨勢直接起航
+紅K一根接一根像煙火在夜空徹底綻放
+誰還躲在角落懷疑今晚多頭有多狂妄！
+
+[Pre-Chorus: Soaring Male Melodic Build & Pumping Club Filter Sweep!]
+[Power Male Vocalist + Synth Riser]
+從現在開始把恐慌雜念全部拋在腦後
+跟著心跳加速倒數，準備迎接最狂暴的翻倍節奏！
+
+[Chorus: Nuclear 130 BPM Complextro Club Drop — "WOW! FANTASTIC BABY!"]
+[Explosive Group Chant + Wobbling Electro-House Synth Drop]
+${hookLineZh}
+帶著 ${stockList} 衝破天花板—Boom Shakalaka! WOW! FANTASTIC BABY!
+
+[Verse 2: Fierce 130 BPM Dual-Flow 8-Bar Electro-House Rap Feature!]
+[Dual Male Rappers - Tight 8-Bar Rhyme over Pounding Club Beat]
+(Boom Shakalaka!) 昨夜美股劇烈震盪全市場都在尖叫
+只有我冷靜鎖定籌碼提前卡位笑看風暴
+別跟我談那些聽起來頭昏腦脹的假利空預告
+看 ${stockList} 突然爆量發動直接把盤勢點爆
+長紅衝破所有均線壓制讓空單全數套牢
+追價買盤瘋狂湧入掛單排隊高到看不到
+不借高利不亂凹單靠紀律把複利越滾越高
+WOW FANTASTIC BABY 今晚帳戶翻紅全場一起狂飆！
+
+[Bridge: Iconic Neon Rave Breakdown — "Boom Shakalaka!"]
+[Full Group Chant + Escalating Festival Synth Build]
+Boom Shakalaka! 從台北到華爾街把多頭狂歡徹底打開
+I wanna dan-dan-dan-dan-dance! 奇蹟漲停派對誰都別想停下來！(WOW! FANTASTIC BABY!)
+
+[Final Chorus: Maximum 130 BPM Worldwide Stadium Club-Rave Finale!]
+[Full Group Chant + Nuclear Sawtooth & Wobble Bass Drop]
+${hookLineZh}
+抱緊 ${stockList} 舞動全場—WOW! FANTASTIC BABY!
+
+[Outro: Final Synth Drop & Confident Crowd Roar]
+(Boom Shakalaka! WOW! FANTASTIC BABY! 奇蹟漲停全場乾杯！)
+[End]`;
+
+  const lyricsEn = `[Intro: Explosive 130 BPM D Minor Electro-House Wobble Bass & Neon Club Strobe (${bpm} BPM)]
+[Swaggering Dual Male Rappers - BIGBANG Style]
+(WOW! FANTASTIC BABY! 130 BPM D minor electro-house club bass shaking the floor!)
+(Boom Shakalaka! Breakout party igniting across the screens tonight!)
+
+[Verse 1: Sharp High-Tone & Deep Baritone Dual Male Electro-Rap Groove]
+[Dual Male Rappers]
+Step into the trading floor and watch the spotlights glow
+Never chasing yesterday—I ride the strongest flow
+Green bars stacking higher like a fireworks display
+Doubters sitting frozen while we own the breakout play!
+
+[Pre-Chorus: Soaring Male Melodic Build & Pumping Club Filter Sweep!]
+[Power Male Vocalist + Synth Riser]
+Leave the panic headlines and the trembling hands behind
+Feel the synth bass climbing—leave the bear trap out of mind!
+
+[Chorus: Nuclear 130 BPM Complextro Club Drop — "WOW! FANTASTIC BABY!"]
+[Explosive Group Chant + Wobbling Electro-House Synth Drop]
+${hookLineEn}
+Riding ${stockListEn} past the roof—Boom Shakalaka! WOW! FANTASTIC BABY!
+
+[Verse 2: Fierce 130 BPM Dual-Flow 8-Bar Electro-House Rap Feature!]
+[Dual Male Rappers - Tight 8-Bar Rhyme over Pounding Club Beat]
+(Boom Shakalaka!) Overnight futures swinging wild while everybody screams
+I stayed ice-cold stacking shares and building winning teams
+Ignore the noisy pundits selling fear across the feed
+Watch ${stockListEn} ignite the tape with supersonic speed
+Breaking every moving average, locking bears inside the cage
+Limit-up momentum turning red charts to a golden stage
+Zero reckless leverage, pure conviction in the groove
+WOW FANTASTIC BABY—now watch the whole floor move!
+
+[Bridge: Iconic Neon Rave Breakdown — "Boom Shakalaka!"]
+[Full Group Chant + Escalating Festival Synth Build]
+Boom Shakalaka! From Taipei screens to Wall Street lights we own the night
+I wanna dan-dan-dan-dan-dance! Keep the bull-run party blazing bright! (WOW! FANTASTIC BABY!)
+
+[Final Chorus: Maximum 130 BPM Worldwide Stadium Club-Rave Finale!]
+[Full Group Chant + Nuclear Sawtooth & Wobble Bass Drop]
+${hookLineEn}
+Squeezing ${stockListEn} all night long—WOW! FANTASTIC BABY!
+
+[Outro: Final Synth Drop & Confident Crowd Roar]
+(Boom Shakalaka! WOW! FANTASTIC BABY! Dancing into all-time highs!)
+[End]`;
+
+  return {
+    zh: {
+      title: "Boom Shakalaka！奇蹟漲停 FANTASTIC BABY (BIGBANG 130 BPM 電音夜店核爆神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI電音夜店核爆】《Boom Shakalaka！奇蹟漲停 FANTASTIC BABY》｜致敬 BIGBANG 130 BPM Electro-House 軋空神曲`,
+        `《WOW! FANTASTIC BABY! 紅K衝天奇蹟漲停太無敵！》｜BIGBANG 風格超嗨股海電音改編`,
+        `帳戶翻紅必跳狂歡神曲！👑⚡ 致敬 BIGBANG〈FANTASTIC BABY〉130 BPM 雙聲道說唱 × Boom Shakalaka！`
+      ],
+      ytDesc: `👑⚡「WOW! FANTASTIC BABY! 紅K衝天奇蹟漲停太無敵！Dance! I wanna dan-dan-dan-dan-dance! Boom Shakalaka! 把所有空軍防線震碎到天際！」
+致敬韓流傳奇天團 BIGBANG 經典夜店核爆神曲〈FANTASTIC BABY〉，這首 130 BPM D 小調 Electro-House 重低音舞曲獻給所有在震盪盤面保持冷靜紀律、鎖定 ${stockList} 一起跳進奇蹟漲停派對的投資戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM D 小調 2012 Electro-House 核爆重低音 Wobble Bass × 四拍重擊舞池鼓組
+• 全球洗腦全場齊喊副歌：「${hookLineZh}」
+• GD／T.O.P 雙聲道狂傲八連押電音說唱 × Boom Shakalaka 全場狂歡派對！
+
+💬 哪一檔愛股的飆漲最讓你忍不住大喊 WOW FANTASTIC BABY？留言區開跳 👑📈！
+
+#台股 #美股 #BIGBANG #FANTASTICBABY #BoomShakalaka #軋空 #漲停板 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "Boom Shakalaka！奇蹟漲停 FANTASTIC BABY (130 BPM Electro-House Club Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `WOW! FANTASTIC BABY! (BIGBANG Stock Market Parody) | 130 BPM Electro-House Club Anthem`,
+        `"Boom Shakalaka! Green Candles Blasting to the Moon!" 👑⚡ Bull-Run Rave Banger`,
+        `130 BPM Electro-House Drop + Dual-Flow Trading Rap! 📈🪩 BIGBANG-Inspired Market Anthem`
+      ],
+      ytDesc: `👑⚡ "WOW! FANTASTIC BABY! Green candles blasting to the moon tonight—Boom Shakalaka shaking every short seller out of sight!"
+Inspired by BIGBANG's legendary club anthem "FANTASTIC BABY", this 130 BPM D minor electro-house banger celebrates staying ice-cold through volatile swings and dancing into breakouts in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM D minor wobbling electro-house bassline, gritty sawtooth drops & four-on-the-floor festival drums
+• Iconic Stadium Hook: "${hookLineEn}"
+• Dual-flow swaggering 8-bar rap verse with an explosive "Boom Shakalaka!" rave finale!
+
+💬 Which ticker had you dancing around the room screaming WOW FANTASTIC BABY? Drop it below 👑📈!
+
+#BIGBANG #FANTASTICBABY #BoomShakalaka #KPopParody #ElectroHouse #StockMarketMusic #ShortSqueeze #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildBigbangBangBangBangPackage(p, bpm, flags) {
@@ -24601,6 +24777,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "bigbang-fantasticbaby") {
+    return buildBigbangFantasticBabyPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "bigbang-bangbangbang") {
     return buildBigbangBangBangBangPackage(p, bpm, {
       hasNvda,
@@ -26076,6 +26263,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "bigbang-fantasticbaby": "dark-club",
   "bigbang-bangbangbang": "dark-club",
   "psy-gangnamstyle": "dark-club",
   "fx-hotsummer": "dark-club",
