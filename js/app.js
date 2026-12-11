@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "XmXIrcUFGfA": {
+    title: "T-ara《Bo Peep Bo Peep》128 BPM 貓爪電音舞曲 × 保庇保庇漲停喔！Bo Peep 神曲",
+    bpm: 128,
+    preset: "tara-bopeep",
+    vibe: "標誌性 128 BPM C♯ 大調 2009 韓流超洗腦貓爪電音舞曲、彈跳合成器主旋律與輕快四拍舞曲鼓組 × 魔性保庇招財副歌（「Bo Peep Bo Peep Bo Peep Oh! 保庇保庇今天直接亮燈喔！貓爪招財把套牢全部趕走，保庇獲利滿載笑開口！」）× 甜酷女團八連押俏皮開運說唱！",
+    dna: ["🐾 128 BPM C♯大調 2009 韓流洗腦貓爪電音 × 彈跳合成器舞曲", "🙏 \"Bo Peep Bo Peep Oh!\" 保庇保庇保庇喔 × 帳戶天天紅通通", "🎤 甜酷女團魔性洗腦副歌 × 八連押俏皮說唱笑看洗盤", "✨ 貓掌一揮招財進寶 × 遠離套牢斷頭的開運漲停舞曲"]
+  },
   "FrG4TEcSuRg": {
     title: "PSY ft. CL《DADDY》132 BPM 狂歡電音彈跳 × 股神爸爸教的！I Got It From My DADDY 神曲",
     bpm: 132,
@@ -839,6 +846,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "tara-bopeep": {
+    nameZh: "🐾 T-ara《Bo Peep Bo Peep》風：128 BPM 貓爪電音舞曲 ×「保庇保庇漲停喔！Bo Peep」神曲 (128 BPM)",
+    defaultBpm: 128,
+    sunoStyleZh:
+      "Ultra-Catchy 2009 K-Pop Cute-Chic Electropop & Bouncy Synth-Dance Anthem (T-ara 'Bo Peep Bo Peep' style), {BPM} BPM, C# major, playful sparkling lead synth riff, punchy four-on-the-floor electronic dance beat, bouncy synth bass, adorable hyper-addictive girl-group Mandarin-English hook ('Bo Peep Bo Peep Bo Peep Oh! 保庇保庇今天直接亮燈喔！') paired with a cheeky playful female electropop rap verse",
+    sunoStyleEn:
+      "Ultra-Catchy 2009 K-Pop Cute-Chic Electropop & Bouncy Synth-Dance Anthem (T-ara 'Bo Peep Bo Peep' style), {BPM} BPM, C# major, playful sparkling lead synth riff, punchy four-on-the-floor electronic dance beat, bouncy synth bass, adorable hyper-addictive girl-group hook ('Bo Peep Bo Peep Bo Peep Oh! Lucky cat paws bringing green waves on the go!') paired with a cheeky playful female electropop rap verse",
+    sunoExclude: "slow sad acoustic ballad, heavy death metal screaming, dark gloomy ambient, country twang",
+    dnaTags: ["🐾 128 BPM C♯大調 2009 韓流洗腦貓爪電音 × 彈跳合成器舞曲", "🙏 \"Bo Peep Bo Peep Oh!\" 保庇保庇保庇喔 × 帳戶天天紅通通", "🎤 甜酷女團魔性洗腦副歌 × 八連押俏皮說唱笑看洗盤", "✨ 貓掌一揮招財進寶 × 遠離套牢斷頭的開運漲停舞曲"]
+  },
   "psy-daddy": {
     nameZh: "🕶️ PSY ft. CL《DADDY》風：132 BPM 狂歡電音彈跳 ×「股神爸爸教的！I Got It From My DADDY」神曲 (132 BPM)",
     defaultBpm: 132,
@@ -2043,8 +2060,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "psy-daddy",
-  bpm: 132,
+  preset: "tara-bopeep",
+  bpm: 128,
   topics: new Set([
     "taiexCrash2065",
     "tsmc2000Defense",
@@ -5074,6 +5091,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildTaraBoPeepPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "Bo Peep Bo Peep Bo Peep Oh! 保庇保庇今天直接亮燈喔！Bo Peep Bo Peep Bo Peep Oh! 貓爪招財把套牢全部趕走！不追高不慌張紅K一路飆升超順手，Bo Peep Bo Peep Bo Peep Oh! 保庇獲利滿載笑開口！";
+  const hookLineEn =
+    currentState.customHook ||
+    "Bo Peep Bo Peep Bo Peep Oh! Lucky cat paws bringing green waves on the go! Bo Peep Bo Peep Bo Peep Oh! Chasing every bear trap out the studio! No margin calls, no panic dips, just watching profits grow—Bo Peep Bo Peep Bo Peep Oh! Keep the limit-up party stealing the show!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、博通";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Broadcom";
+
+  const lyricsZh = `[Intro: Sparkling 128 BPM C# Major Bouncy Synth Riff & Cute-Chic Dance Beat (${bpm} BPM)]
+[Playful Girl Group - T-ara Style]
+(Bo Peep Bo Peep Bo Peep Oh! 128 BPM C♯大調貓爪招財電音舞曲全場開跳！)
+(保庇保庇保庇喔！遠離套牢斷頭，今天帳戶天天紅通通！)
+
+[Verse 1: Playful 128 BPM Bouncy Electropop Female Groove]
+[Sweet & Cheeky Female Vocalists]
+開盤前先泡杯茶打開螢幕看盤
+乖乖守著紀律不再衝動亂下單
+主力別生氣也別故意把股價砸翻
+貓爪輕輕一招手就讓買盤全部靠岸！
+
+[Pre-Chorus: Rising Sparkling Synth & Cute Handclap Build-Up!]
+[Bright Girl-Group Harmonies]
+別再皺著眉頭怕明天大盤會不會摔壞
+跟著節奏比出貓掌，好運跟紅K馬上就會一起來！
+
+[Chorus: Ultra-Addictive 128 BPM Synth-Dance Hook — "Bo Peep Bo Peep Oh!"]
+[Bright Layered Girl-Group Chant + Bouncy Electropop Synth Drop]
+${hookLineZh}
+帶著 ${stockList} 一起開運漲停—Bo Peep Bo Peep Oh!
+
+[Verse 2: Cheeky 128 BPM T-ara-Style 8-Bar Playful Electropop Rap Feature!]
+[Playful Female Rappers - Tight 8-Bar Rhyme over Sparkling Dance Beat]
+(Bo Peep Bo Peep!) 昨天震盪洗盤嚇得大家心臟狂跳
+我舉起幸運貓爪對著螢幕甜甜一笑
+拒絕融資開滿槓桿不怕半夜追繳警報
+鎖定 ${stockList} 穩穩存股越看越驕傲
+空頭大軍來襲想把底部籌碼全都騙跑
+結果量能一爆開盤直接亮燈把空單套牢
+保庇保庇好運降臨把所有的虧損一次清掉
+跟著可愛電音舞步一路跳進歷史新高！
+
+[Bridge: Sweet Sparkling Synth Breakdown & Cheerful Crowd Clap!]
+[Sweet Lead Female Vocalist + Shimmering Synth Pad]
+不管是台股夜盤還是華爾街風雨不停
+只要心態穩健加上一點保庇，天天都是好風景！(Bo Peep Bo Peep Oh!)
+
+[Final Chorus: Maximum 128 BPM Lucky Cat-Paw Synth-Dance Finale!]
+[Full Girl-Group Chant + Sparkling Electropop Drop]
+${hookLineZh}
+抱緊 ${stockList} 保庇發財—Bo Peep Bo Peep Oh!
+
+[Outro: Cute Synth Riff Fade & Playful Wink]
+(Bo Peep Bo Peep Bo Peep Oh! 保庇保庇漲停喔！)
+[End]`;
+
+  const lyricsEn = `[Intro: Sparkling 128 BPM C# Major Bouncy Synth Riff & Cute-Chic Dance Beat (${bpm} BPM)]
+[Playful Girl Group - T-ara Style]
+(Bo Peep Bo Peep Bo Peep Oh! 128 BPM C# major lucky cat-paw electropop beat!)
+(Good luck charms locked in—let's dance straight into a limit-up day!)
+
+[Verse 1: Playful 128 BPM Bouncy Electropop Female Groove]
+[Sweet & Cheeky Female Vocalists]
+Sip my morning tea before the opening bell can chime
+Sticking to my trading plan and taking all my time
+Market makers don't be mad, don't shake the chart today
+Wave the lucky cat paws and watch buyers come to play!
+
+[Pre-Chorus: Rising Sparkling Synth & Cute Handclap Build-Up!]
+[Bright Girl-Group Harmonies]
+Don't you frown at red bars when the morning starts to dip
+Clap along to 128—we're ready for the flip!
+
+[Chorus: Ultra-Addictive 128 BPM Synth-Dance Hook — "Bo Peep Bo Peep Oh!"]
+[Bright Layered Girl-Group Chant + Bouncy Electropop Synth Drop]
+${hookLineEn}
+Riding ${stockListEn} to the moon—Bo Peep Bo Peep Oh!
+
+[Verse 2: Cheeky 128 BPM T-ara-Style 8-Bar Playful Electropop Rap Feature!]
+[Playful Female Rappers - Tight 8-Bar Rhyme over Sparkling Dance Beat]
+(Bo Peep Bo Peep!) Yesterday's whipsaw had the whole crowd losing sleep
+I flashed the lucky cat paws while I scooped the bargains cheap
+Zero reckless leverage so I never dread the bell
+Holding ${stockListEn} while the fundamentals swell
+Short sellers sneaking in to push the price down low
+Till the sudden volume spark made every candle glow
+Blessings on the portfolio, waving bad luck away
+Dancing to the synth beat on a limit-up day!
+
+[Bridge: Sweet Sparkling Synth Breakdown & Cheerful Crowd Clap!]
+[Sweet Lead Female Vocalist + Shimmering Synth Pad]
+From Taipei opening bells to Wall Street flashing bright
+Steady hands and lucky charms make every chart feel right! (Bo Peep Bo Peep Oh!)
+
+[Final Chorus: Maximum 128 BPM Lucky Cat-Paw Synth-Dance Finale!]
+[Full Girl-Group Chant + Sparkling Electropop Drop]
+${hookLineEn}
+Holding ${stockListEn} with a smile—Bo Peep Bo Peep Oh!
+
+[Outro: Cute Synth Riff Fade & Playful Wink]
+(Bo Peep Bo Peep Bo Peep Oh! Lucky breakout day!)
+[End]`;
+
+  return {
+    zh: {
+      title: "保庇保庇漲停喔！Bo Peep Bo Peep (T-ara 128 BPM 貓爪電音招財神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI貓爪電音招財】《保庇保庇漲停喔！Bo Peep Bo Peep》｜致敬 T-ara 128 BPM 開運洗腦舞曲`,
+        `《Bo Peep Bo Peep Oh! 貓爪一揮保庇帳戶天天紅通通！》｜T-ara 經典保庇風格股海改編`,
+        `開盤必聽招財保庇神曲！🐾🙏 致敬 T-ara〈Bo Peep Bo Peep〉128 BPM 八連押甜酷說唱！`
+      ],
+      ytDesc: `🐾🙏「Bo Peep Bo Peep Bo Peep Oh! 保庇保庇今天直接亮燈喔！貓爪招財把套牢全部趕走，保庇獲利滿載笑開口！」
+致敬二代女團 T-ara 台灣人最熟悉的「保庇」神曲〈Bo Peep Bo Peep〉，這首 128 BPM C♯ 大調超洗腦貓爪電音舞曲獻給所有開盤前想招財開運、鎖定 ${stockList} 穩穩存股笑看洗盤的投資戰友！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM C♯ 大調 2009 韓流彈跳合成器主旋律 × 輕快四拍舞曲鼓組
+• 超魔性保庇招財副歌：「${hookLineZh}」
+• 甜酷女團八連押俏皮說唱，拒絕融資斷頭，用好心態加一點保庇跳進歷史新高！
+
+💬 今天開盤前最想「保庇」哪一檔愛股亮燈漲停？留言區比出貓爪 🐾📈！
+
+#台股 #美股 #Tara #BoPeepBoPeep #保庇 #招財 #漲停板 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "保庇保庇漲停喔！Bo Peep Bo Peep (T-ara Style 128 BPM Lucky Cat-Paw Electropop)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `Bo Peep Bo Peep Breakout! (T-ara Stock Market Parody) | 128 BPM Lucky Cat-Paw Electropop`,
+        `"Bo Peep Bo Peep Oh! Lucky Cat Paws Bringing Green Waves!" 🐾✨ Trading Dance Anthem`,
+        `128 BPM Sparkling K-Pop Synth-Dance + Cheeky Female Rap! 📈🙏 T-ara-Inspired Market Banger`
+      ],
+      ytDesc: `🐾✨ "Bo Peep Bo Peep Bo Peep Oh! Lucky cat paws bringing green waves on the go—no margin calls, no panic dips, just watching profits grow!"
+Inspired by T-ara's ultra-addictive 2009 earworm "Bo Peep Bo Peep", this 128 BPM C# major electropop dance anthem brings lucky cat-paw vibes and calm discipline to leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM C# major sparkling bouncy synth riff & crisp four-on-the-floor dance beat
+• Hyper-Addictive Hook: "${hookLineEn}"
+• Cheeky 8-bar female electropop rap verse celebrating zero-leverage patience and lucky breakout days!
+
+💬 Which ticker needs a lucky cat-paw blessing before the opening bell? Drop it below 🐾📈!
+
+#Tara #BoPeepBoPeep #KPopParody #Electropop #StockMarketMusic #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildPsyDaddyPackage(p, bpm, flags) {
@@ -25481,6 +25657,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "tara-bopeep") {
+    return buildTaraBoPeepPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "psy-daddy") {
     return buildPsyDaddyPackage(p, bpm, {
       hasNvda,
@@ -27011,6 +27198,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "tara-bopeep": "dark-club",
   "psy-daddy": "dark-club",
   "snsd-rundevilrun": "dark-club",
   "tara-ttl": "dark-club",
