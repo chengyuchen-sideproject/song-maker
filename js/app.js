@@ -10,6 +10,13 @@
  */
 
 const KNOWN_YT_REFS = {
+  "h7ewuda5th4": {
+    title: "T-ara《What's Wrong? 왜 이러니》125 BPM 復古電音搖滾 × 盤面你怎麼這樣！翻臉洗盤神曲",
+    bpm: 125,
+    preset: "tara-whatswrong",
+    vibe: "標誌性 125 BPM F 大調／D 小調 2010 韓流電音搖滾、爽脆失真電吉他切分與閃亮合成器舞曲節奏 × 戲劇質問副歌（「What's wrong with you? 大盤你到底怎麼會這樣！昨天還紅光滿面今天翻臉直接跳水讓人發慌！」）× 吐槽主力變臉八連押電音說唱！",
+    dna: ["❓ 125 BPM F大調/D小調 2010 韓流電音搖滾 × 失真電吉他切分", "🎢 \"What's wrong with you?\" 昨天才噴漲停今天翻臉跳水", "🎤 戲劇張力女團怨念質問副歌 × 八連押吐槽主力變臉說唱", "🔥 笑看籌碼劇烈洗盤 × 不被主力情緒勒索的淡定贏家"]
+  },
   "XmXIrcUFGfA": {
     title: "T-ara《Bo Peep Bo Peep》128 BPM 貓爪電音舞曲 × 保庇保庇漲停喔！Bo Peep 神曲",
     bpm: 128,
@@ -846,6 +853,16 @@ const KNOWN_YT_REFS = {
 };
 
 const STYLE_PRESETS = {
+  "tara-whatswrong": {
+    nameZh: "❓ T-ara《What's Wrong? 왜 이러니》風：125 BPM 復古電音搖滾 ×「盤面你怎麼這樣！翻臉洗盤」神曲 (125 BPM)",
+    defaultBpm: 125,
+    sunoStyleZh:
+      "Dramatic 2010 K-Pop Electro-Rock & Retro Synth-Dance Anthem (T-ara 'Why Are You Being Like This / What's Wrong?' style), {BPM} BPM, F major / D minor, crunchy distorted electric guitar riffs, glittering retro dance synths, punchy driving four-on-the-floor drums, theatrical expressive girl-group Mandarin-English chorus ('What's wrong with you? 大盤你到底怎麼會這樣！') paired with a sharp sassy female electro-rock rap verse",
+    sunoStyleEn:
+      "Dramatic 2010 K-Pop Electro-Rock & Retro Synth-Dance Anthem (T-ara 'Why Are You Being Like This / What's Wrong?' style), {BPM} BPM, F major / D minor, crunchy distorted electric guitar riffs, glittering retro dance synths, punchy driving four-on-the-floor drums, theatrical expressive girl-group chorus ('What's wrong with you? Yesterday rallying, today flipping red out of the blue!') paired with a sharp sassy female electro-rock rap verse",
+    sunoExclude: "slow sleepy acoustic ballad, quiet lo-fi jazz, country twang, heavy death metal growls",
+    dnaTags: ["❓ 125 BPM F大調/D小調 2010 韓流電音搖滾 × 失真電吉他切分", "🎢 \"What's wrong with you?\" 昨天才噴漲停今天翻臉跳水", "🎤 戲劇張力女團怨念質問副歌 × 八連押吐槽主力變臉說唱", "🔥 笑看籌碼劇烈洗盤 × 不被主力情緒勒索的淡定贏家"]
+  },
   "tara-bopeep": {
     nameZh: "🐾 T-ara《Bo Peep Bo Peep》風：128 BPM 貓爪電音舞曲 ×「保庇保庇漲停喔！Bo Peep」神曲 (128 BPM)",
     defaultBpm: 128,
@@ -2060,8 +2077,8 @@ const STYLE_PRESETS = {
 
 let currentState = {
   lang: "zh", // 'zh' | 'en' | 'bilingual'
-  preset: "tara-bopeep",
-  bpm: 128,
+  preset: "tara-whatswrong",
+  bpm: 125,
   topics: new Set([
     "taiexCrash2065",
     "tsmc2000Defense",
@@ -5091,6 +5108,165 @@ function analyzeYoutubeUrl() {
   randomizeSongKeywords(false);
   renderAll();
   showToast("🔍 已完成曲風解析並隨機抽取全新關鍵字創作歌詞！");
+}
+
+function buildTaraWhatsWrongPackage(p, bpm, flags) {
+  const hookLineZh =
+    currentState.customHook ||
+    "What's wrong with you? 大盤你到底怎麼會這樣！昨天還紅光滿面今天翻臉直接跳水讓人發慌！一下軋空一下殺低變臉快過翻書一樣，What's wrong with you? 不陪主力演戲我照樣穩守主升方向！";
+  const hookLineEn =
+    currentState.customHook ||
+    "What's wrong with you? Yesterday rallying, today flipping red out of the blue! One minute squeezing shorts, next minute shaking out the whole crew! Changing moods faster than a midnight headline breaking through—What's wrong with you? I don't play your drama, I just stick to what is true!";
+
+  const stockList =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.zh.split(" ")[0]).join("、")
+      : "台積電、輝達、博通";
+  const stockListEn =
+    currentState.autoRandomStocks && currentState.autoRandomStocks.length > 0
+      ? currentState.autoRandomStocks.map((s) => s.en.split(" ")[0]).join(", ")
+      : "TSMC, Nvidia, Broadcom";
+
+  const lyricsZh = `[Intro: Driving 125 BPM F Major / D Minor Crunchy Electric Guitar & Glittering Retro Dance Synths (${bpm} BPM)]
+[Theatrical Expressive Girl Group - T-ara Style]
+(What's wrong with you? 125 BPM 復古電音搖滾吉他切分火力全開！)
+(昨天還噴漲停今天翻臉跳水，大盤你到底在演哪一齣？)
+
+[Verse 1: Punchy 125 BPM Electro-Rock Female Groove]
+[Expressive Female Vocalists]
+早盤開高兩百點笑得那麼甜
+才剛泡好一杯茶股價突然變臉
+新聞標題一下利多一下又翻黑上演
+這場多空大戲每天都在考驗我底線！
+
+[Pre-Chorus: Rising Crunchy Guitar Chords & Dramatic Synth Tension!]
+[Power Female Vocalists + Drum Build-Up]
+別再裝作無辜問我為什麼不願跟著走
+電吉他聲拉滿張力，聽我一句句把主力套路拆透！
+
+[Chorus: Explosive 125 BPM Retro Electro-Rock Dance Hook — "What's Wrong With You?"]
+[Theatrical Layered Girl-Group Chorus + Driving Guitar & Synth Drop]
+${hookLineZh}
+看著 ${stockList} 劇烈洗盤—What's wrong with you?
+
+[Verse 2: Sassy 125 BPM T-ara-Style 8-Bar Electro-Rock Rap Feature!]
+[Sharp Female Rappers - Tight 8-Bar Rhyme over Crunchy Guitar Dance Beat]
+(What's wrong?) 昨天才剛喊著衝破四萬全場嗨起來
+今天開盤就賞一記重拳把追高族全打歪
+外資一下狂買一下倒貨翻臉比翻書還快
+連 ${stockList} 都被無端波及跟著上下劇烈搖擺
+散戶群組哀鴻遍野問這盤勢到底有多壞
+只有我冷靜翻開財報確認基本面依然實在
+主力越愛演變臉戲碼我越要把便宜籌碼撿進袋
+笑問一聲 What's wrong with you 最後勝利依然歸我主宰！
+
+[Bridge: Dramatic Electric Guitar Solo & Sparkling Synth Breakdown!]
+[Soaring Lead Female Vocalist + Sweeping Synth]
+不管盤面怎麼忽冷忽熱像場捉摸不定的雨淋
+握緊紀律與現金流，我就穩坐看台看這場大戲怎麼演進！(What's wrong with you!)
+
+[Final Chorus: Maximum 125 BPM Retro Electro-Rock Dance Finale!]
+[Full Girl-Group Power Chorus + Crunchy Guitar & Synth Blast]
+${hookLineZh}
+抱緊 ${stockList} 淡定勝出—What's wrong with you?
+
+[Outro: Final Electric Guitar Chord & Cheeky Sigh]
+(What's wrong with you? 盤面再怎麼變臉，贏家照樣淡定收尾！)
+[End]`;
+
+  const lyricsEn = `[Intro: Driving 125 BPM F Major / D Minor Crunchy Electric Guitar & Glittering Retro Dance Synths (${bpm} BPM)]
+[Theatrical Expressive Girl Group - T-ara Style]
+(What's wrong with you? 125 BPM crunchy electric guitar & retro synth-dance firing up!)
+(Mooning yesterday, dumping today—market, what drama are you playing now?)
+
+[Verse 1: Punchy 125 BPM Electro-Rock Female Groove]
+[Expressive Female Vocalists]
+Opened up two hundred points looking shiny, bright, and sweet
+Poured myself a coffee then the chart fell off its seat
+Headlines screaming bullish then reversing in a flash
+Every single session trying to shake me out of cash!
+
+[Pre-Chorus: Rising Crunchy Guitar Chords & Dramatic Synth Tension!]
+[Power Female Vocalists + Drum Build-Up]
+Don't act innocent when every candle turns around
+Electric guitars rising—let me break your mind games down!
+
+[Chorus: Explosive 125 BPM Retro Electro-Rock Dance Hook — "What's Wrong With You?"]
+[Theatrical Layered Girl-Group Chorus + Driving Guitar & Synth Drop]
+${hookLineEn}
+Watching ${stockListEn} swing wild—What's wrong with you?
+
+[Verse 2: Sassy 125 BPM T-ara-Style 8-Bar Electro-Rock Rap Feature!]
+[Sharp Female Rappers - Tight 8-Bar Rhyme over Crunchy Guitar Dance Beat]
+(What's wrong?) Yesterday screaming all-time highs across the trading floor
+Today slamming down the tape and locking every door
+Big funds buying heavy then dumping in the dark
+Dragging ${stockListEn} through a wild rollercoaster park
+Chatrooms full of panic asking why the sky turns gray
+While I check the earnings sheet and smile through the fray
+The wilder all your mood swings get, the cheaper shares I stack
+Laughing What's wrong with you—as we ride the breakout back!
+
+[Bridge: Dramatic Electric Guitar Solo & Sparkling Synth Breakdown!]
+[Soaring Lead Female Vocalist + Sweeping Synth]
+Hot and cold like sudden thunder tearing through the night
+Discipline and cash flow keep my compass burning bright! (What's wrong with you!)
+
+[Final Chorus: Maximum 125 BPM Retro Electro-Rock Dance Finale!]
+[Full Girl-Group Power Chorus + Crunchy Guitar & Synth Blast]
+${hookLineEn}
+Holding ${stockListEn} cool and steady—What's wrong with you?
+
+[Outro: Final Electric Guitar Chord & Cheeky Sigh]
+(What's wrong with you? All that mood-swing drama, and we still finish green!)
+[End]`;
+
+  return {
+    zh: {
+      title: "盤面你怎麼這樣！What's Wrong? (T-ara 125 BPM 復古電音搖滾洗盤神曲)",
+      sunoStyle: p.sunoStyleZh.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsZh,
+      ytTitles: [
+        `【AI復古電音搖滾】《盤面你怎麼這樣！What's Wrong?》｜致敬 T-ara〈왜 이러니〉125 BPM 吐槽主力翻臉神曲`,
+        `《What's wrong with you? 昨天衝四萬今天直接跳水！》｜T-ara 風格超有戲股海舞曲改編`,
+        `大盤翻臉比翻書還快必聽！❓🎢 致敬 T-ara〈What's Wrong?〉125 BPM 電吉他 × 八連押說唱！`
+      ],
+      ytDesc: `❓🎢「What's wrong with you? 大盤你到底怎麼會這樣！昨天還紅光滿面今天翻臉直接跳水讓人發慌！」
+致敬二代女團 T-ara 經典電音搖滾舞曲〈What's Wrong? 왜 이러니〉，這首 125 BPM 爽脆電吉他 × 復古合成器舞曲獻給所有被大盤翻臉洗盤逗笑、依舊鎖定 ${stockList} 逢低穩撿籌碼的淡定投資人！
+
+🎧 曲風與編曲亮點：
+• ${bpm} BPM F 大調／D 小調失真電吉他切分 × 2010 韓流閃亮合成器舞曲鼓組
+• 戲劇質問洗腦副歌：「${hookLineZh}」
+• 吐槽外資主力變臉八連押電音說唱，拒絕情緒勒索、笑看市場演戲！
+
+💬 最近哪一天的盤面翻臉最讓你忍不住對螢幕大喊「你到底怎麼這樣」？留言區開吐 ❓📈！
+
+#台股 #美股 #Tara #WhatsWrong #왜이러니 #洗盤 #多空雙巴 #台積電 #輝達 #SunoAI #AI音樂`
+    },
+    en: {
+      title: "盤面你怎麼這樣！What's Wrong? (T-ara Style 125 BPM Retro Electro-Rock Dance Anthem)",
+      sunoStyle: p.sunoStyleEn.replace("{BPM}", bpm),
+      sunoExclude: p.sunoExclude,
+      lyrics: lyricsEn,
+      ytTitles: [
+        `What's Wrong With This Market?! (T-ara 'What's Wrong?' Stock Parody) | 125 BPM Retro Electro-Rock`,
+        `"Yesterday Rallying, Today Flipping Red Out of the Blue!" ❓🎢 Market Mood-Swing Anthem`,
+        `125 BPM Crunchy Guitar Synth-Dance + Sassy Female Rap! 📈🔥 T-ara-Inspired Trading Banger`
+      ],
+      ytDesc: `❓🎢 "What's wrong with you? Yesterday rallying, today flipping red out of the blue—I don't play your drama, I just stick to what is true!"
+Inspired by T-ara's dramatic 2010 electro-rock classic "What's Wrong? (Why Are You Being Like This)", this 125 BPM guitar-driven dance anthem roasts wild market mood swings while stacking bargains in leaders like ${stockListEn}!
+
+🎧 Track Highlights:
+• ${bpm} BPM F major / D minor crunchy electric guitar riffs, glittering retro synths & driving dance drums
+• Theatrical Questioning Hook: "${hookLineEn}"
+• Sassy 8-bar electro-rock rap verse on ignoring market drama and buying the fear!
+
+💬 Which session's sudden reversal had you yelling "What's wrong with you?!" at the screen? Drop it below ❓📈!
+
+#Tara #WhatsWrong #KPopParody #ElectroRock #StockMarketMusic #MarketWhipsaw #NVDA #TSMC #SunoAI #AIMusic`
+    }
+  };
 }
 
 function buildTaraBoPeepPackage(p, bpm, flags) {
@@ -25657,6 +25833,17 @@ function buildSongPackage() {
   const hasSqueeze = currentState.topics.has("squeeze");
   const hasOptions = currentState.topics.has("options");
 
+  if (currentState.preset === "tara-whatswrong") {
+    return buildTaraWhatsWrongPackage(p, bpm, {
+      hasNvda,
+      hasTsmc,
+      hasWhipsaw,
+      hasTariff,
+      hasSqueeze,
+      hasOptions
+    });
+  }
+
   if (currentState.preset === "tara-bopeep") {
     return buildTaraBoPeepPackage(p, bpm, {
       hasNvda,
@@ -27198,6 +27385,7 @@ function formatLyricsHtml(text) {
 }
 
 const PRESET_VIBE_MAP = {
+  "tara-whatswrong": "dark-club",
   "tara-bopeep": "dark-club",
   "psy-daddy": "dark-club",
   "snsd-rundevilrun": "dark-club",
